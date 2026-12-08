@@ -1,0 +1,381 @@
+@import "tailwindcss" source(none);
+@source "../components";
+@source "../routes";
+@source "../lib";
+
+@theme {
+  --color-paper: #FFFFFF;
+  --color-paper-deep: #F8FAFC;
+  --color-ink: #0A1628;
+  --color-ink-secondary: #425466;
+  --color-ink-muted: rgba(10, 22, 40, 0.62);
+  --color-ink-line: rgba(15, 23, 42, 0.09);
+  --color-mist: #1E293B;
+  --color-navy: #0A1628;
+  --color-navy-deep: #060E1B;
+  --color-brand-primary: #0052cb;
+  --color-cobalt: #0052cb;
+  --color-electric: #0066ff;
+  --color-accent: #0052cb;
+  --color-accent-hover: #003da8;
+  --color-accent-light: #2563eb;
+  --color-accent-cyan: #38bdf8;
+  --color-slate-surface: #F8FAFC;
+  --color-dark-void: #071121;
+  --color-dark-surface: #0F1D35;
+  --font-bricolage: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-inter-tight: 'Inter Tight', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-editorial: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-inter-tight);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-inter-tight);
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-bricolage);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+}
+
+.font-bricolage {
+  font-family: var(--font-bricolage);
+}
+
+.font-inter-tight {
+  font-family: var(--font-inter-tight);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.enterprise-rule {
+  height: 2px;
+  width: 2.5rem;
+  background-color: var(--color-brand-primary);
+  border-radius: 9999px;
+}
+
+/* Stripe-inspired architectural hierarchy & tactile card surfaces */
+/* Retired decorative vertical hairlines: they cut through cards and made long pages feel noisy.
+   Class name kept so existing markup stays valid. */
+.stripe-guide-bg {
+  background-image: none;
+}
+
+/* One consistent vertical rhythm for every full-width section */
+.section-y {
+  padding-block: clamp(2.75rem, 6vw, 5.25rem);
+}
+
+/* Anchored sections land below the sticky header instead of underneath it */
+:target {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Cleaner reading: avoid single-word last lines in body copy */
+p {
+  text-wrap: pretty;
+}
+
+.stripe-card {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    0 6px 18px -6px rgba(10, 22, 40, 0.07),
+    0 2px 6px -2px rgba(10, 22, 40, 0.04);
+  transition:
+    transform 0.28s var(--ease-premium),
+    box-shadow 0.28s var(--ease-premium),
+    border-color 0.28s var(--ease-premium);
+}
+
+.stripe-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 82, 203, 0.34);
+  box-shadow:
+    0 18px 36px -12px rgba(10, 22, 40, 0.14),
+    0 8px 18px -8px rgba(0, 82, 203, 0.12);
+}
+
+.stripe-card-dark {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 20px 44px -16px rgba(2, 6, 23, 0.55),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  transition:
+    transform 0.28s var(--ease-premium),
+    box-shadow 0.28s var(--ease-premium),
+    border-color 0.28s var(--ease-premium);
+}
+
+.stripe-card-dark:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow:
+    0 24px 52px -14px rgba(2, 6, 23, 0.65),
+    0 10px 24px -10px rgba(0, 82, 203, 0.28),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+}
+
+.stripe-input {
+  transition:
+    border-color 150ms var(--ease-premium),
+    box-shadow 150ms var(--ease-premium),
+    background-color 150ms var(--ease-premium);
+  box-shadow: 0 1px 2px rgba(10, 22, 40, 0.04);
+}
+
+.stripe-input:focus {
+  outline: none;
+  border-color: #0052cb;
+  background-color: #ffffff;
+  box-shadow:
+    0 1px 2px rgba(10, 22, 40, 0.04),
+    0 0 0 3px rgba(0, 82, 203, 0.16);
+}
+
+.ease-premium {
+  transition-timing-function: var(--ease-premium);
+}
+
+/* Vercel-inspired precision product surfaces, hairline grids & terminal window primitives */
+.vercel-grid-frame {
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow:
+    0 20px 50px -24px rgba(10, 22, 40, 0.14),
+    0 1px 0 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.vercel-window {
+  background: linear-gradient(180deg, #0b162a 0%, #060e1b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 24px 56px -18px rgba(2, 6, 23, 0.72),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+}
+
+.vercel-kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  padding: 0.25rem 0.45rem;
+  border-radius: 0.375rem;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(248, 250, 252, 0.95);
+  color: #425466;
+}
+
+/* Marquee animations matching original keyframes & smooth GPU acceleration */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-y {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-120%) rotate(-12deg);
+  }
+  100% {
+    transform: translateX(220%) rotate(-12deg);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee var(--marquee-duration, 35s) linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-marquee-y {
+  display: flex;
+  flex-direction: column;
+  height: max-content;
+  will-change: transform;
+  animation: marquee-y var(--marquee-duration, 25s) linear infinite;
+}
+
+.animate-marquee-y:hover {
+  animation-play-state: paused;
+}
+
+/* Edge gradient masks */
+.mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.mask-fade-y {
+  mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+}
+
+/* Architectural grid & atmospheric lighting utilities */
+.bg-grid-pattern {
+  background-size: 36px 36px;
+  background-image:
+    linear-gradient(to right, rgba(0, 82, 203, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 82, 203, 0.05) 1px, transparent 1px);
+}
+
+.bg-dots-pattern {
+  background-size: 20px 20px;
+  background-image: radial-gradient(rgba(0, 82, 203, 0.14) 1px, transparent 1px);
+}
+
+.bg-radial-glow {
+  background: radial-gradient(circle at 50% 0%, rgba(0, 82, 203, 0.12) 0%, rgba(255, 255, 255, 0) 65%);
+}
+
+.bg-radial-hero {
+  background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 82, 203, 0.18) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.ambient-glow-cobalt {
+  background: radial-gradient(circle at 50% 100%, rgba(0, 82, 204, 0.08) 0%, rgba(248, 250, 252, 0) 65%);
+}
+
+/* Glassmorphism & card styling */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 82, 203, 0.1);
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 82, 203, 0.08);
+}
+
+.glass-card-hover {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -15px rgba(0, 82, 203, 0.16), 0 0 0 1px rgba(0, 82, 203, 0.25);
+}
+
+.glass-pill-light {
+  background: rgba(15, 23, 42, 0.035);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Calm primary action button (Roadmap Section 7: avoid glowing / shimmer effects competing with the message) */
+.btn-shimmer-cobalt {
+  position: relative;
+  background-color: #0052cb;
+  box-shadow: 0 1px 2px 0 rgba(10, 22, 40, 0.12);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-shimmer-cobalt:hover {
+  background-color: #003da8;
+  box-shadow: 0 2px 6px -1px rgba(10, 22, 40, 0.18);
+}
+
+.btn-shimmer-cobalt:focus-visible {
+  outline: 2px solid #0052cb;
+  outline-offset: 2px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 82, 203, 0.35);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0052cb;
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Respect WCAG 2.2 AA reduced-motion preference globally (Roadmap Section 7 & 12) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-marquee-y {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,401 @@
+import { useState } from 'react'
+import { createFileRoute } from '@tanstack/react-router'
+import { createServerFn } from '@tanstack/react-start'
+import { motion } from 'framer-motion'
+import {
+  Award,
+  ChevronDown,
+  Compass,
+  HeartHandshake,
+  HelpCircle,
+  Lightbulb,
+  Search,
+  ShieldCheck,
+  Target,
+  Trophy,
+  Users,
+} from 'lucide-react'
+import { PageBuilderBlockSchema, serializeJsonLdSafe } from '@covision/shared'
+import { AboutGovernanceSection } from '../components/about/AboutGovernanceSection'
+import { ArchitecturalContactSection } from '../components/contact/ArchitecturalContactSection'
+import { LexicalRenderer } from '../components/LexicalRenderer'
+import { PageHeroBanner } from '../components/layout/PageHeroBanner'
+import { CmsErrorBanner } from '../components/ui/CmsStates'
+import { HoverArrow } from '../components/ui/HoverArrow'
+import { SectionEyebrow } from '../components/ui/SectionEyebrow'
+import { SmartLink } from '../components/ui/SmartLink'
+import {
+  extractPlainTextFromLexicalNode,
+  parseAboutVisionMissionValues,
+} from '../lib/cms-section-adapters'
+import { sanitizePublicClaimText } from '../lib/credibility-governance'
+import { buildHeadMeta } from '../lib/seo'
+import {
+  fetchPublishedCaseStudies,
+  fetchPublishedFaqs,
+  fetchPublishedHomepageGlobal,
+  fetchPublishedPageBySlug,
+  fetchPublishedServices,
+  fetchPublishedStatistics,
+  fetchSiteChromeGlobals,
+} from '../server/cms/content-api'
+
+const getAboutPageFn = createServerFn({ method: 'GET' }).handler(async () => {
+  const [chrome, pageRes, faqsRes, homepageRes, servicesRes, caseStudiesRes, statsRes] = await Promise.all([
+    fetchSiteChromeGlobals(),
+    fetchPublishedPageBySlug('about'),
+    fetchPublishedFaqs(),
+    fetchPublishedHomepageGlobal(),
+    fetchPublishedServices(),
+    fetchPublishedCaseStudies(),
+    fetchPublishedStatistics(),
+  ])
+  return {
+    chrome,
+    page: pageRes.page,
+    faqs: faqsRes.faqs,
+    homepage: homepageRes.homepage,
+    services: servicesRes.services,
+    caseStudies: caseStudiesRes.caseStudies,
+    statistics: statsRes.statistics,
+    cmsUnavailable: chrome.cmsUnavailable || pageRes.cmsUnavailable,
+  }
+})
+
+export const Route = createFileRoute('/about')({
+  loader: () => getAboutPageFn(),
+  head: ({ loaderData }) => {
+    const page = loaderData?.page
+    const chrome = loaderData?.chrome
+    const seo = buildHeadMeta({
+      title: page?.seo?.metaTitle || page?.title || 'About CoVision Infotech',
+      description: page?.seo?.metaDescription || page?.summary,
+      pathname: '/about',
+      seo: page?.seo,
+      globalSeo: chrome?.globalSeo ?? null,
+      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+    })
+    return { meta: seo.meta, links: seo.links }
+  },
+  component: AboutPage,
+})
+
+const VALUE_ICON_MAP = [HeartHandshake, Award, Users, Trophy, Lightbulb, ShieldCheck]
+
+function AboutPage() {
+  const { chrome, page, faqs, services, cmsUnavailable } = Route.useLoaderData()
+  const [faqQuery, setFaqQuery] = useState('')
+  const [faqCategory, setFaqCategory] = useState<string>('all')
+  const [openFaqId, setOpenFaqId] = useState<string | number | null>(faqs[0]?.id ?? null)
+  const publicMediaBaseUrl = chrome.publicMediaBaseUrl
+
+  const firstHeroParsed =
+    Array.isArray(page?.sections) && page.sections[0]
+      ? PageBuilderBlockSchema.safeParse(page.sections[0])
+      : null
+  const heroBlock =
+    firstHeroParsed?.success && firstHeroParsed.data.blockType === 'hero'
+      ? firstHeroParsed.data
+      : null
+
+  const aboutData = parseAboutVisionMissionValues(page?.sections)
+
+  const faqJsonLd =
+    faqs.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: extractPlainTextFromLexicalNode(f.answer?.root) || f.question,
+            },
+          })),
+        }
+      : null
+
+  const filteredFaqs = faqs.filter((f) => {
+    const matchesCat = faqCategory === 'all' || f.category === faqCategory
+    const plainAns = extractPlainTextFromLexicalNode(f.answer?.root).toLowerCase()
+    const matchesQuery =
+      !faqQuery.trim() ||
+      f.question.toLowerCase().includes(faqQuery.toLowerCase()) ||
+      plainAns.includes(faqQuery.toLowerCase())
+    return matchesCat && matchesQuery
+  })
+
+  return (
+    <div className="w-full overflow-x-clip bg-paper text-ink font-inter-tight">
+      {cmsUnavailable ? (
+        <div className="mx-auto max-w-7xl px-4 pt-24">
+          <CmsErrorBanner />
+        </div>
+      ) : null}
+      {faqJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLdSafe(faqJsonLd) }}
+        />
+      ) : null}
+
+      <PageHeroBanner
+        eyebrow={heroBlock?.eyebrow || 'About CoVision Infotech'}
+        headline={
+          heroBlock?.headline || page?.title || 'Engineering Living Technology. Where AI Converges.'
+        }
+        subheadline={heroBlock?.subheadline || page?.summary}
+        heroMedia={heroBlock?.media}
+        publicMediaBaseUrl={publicMediaBaseUrl}
+        canonicalBaseUrl={chrome.globalSeo?.canonicalBaseUrl}
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Company' }]}
+        tone="dark"
+        layoutVariant="hero-overlay-left"
+        actions={
+          <>
+            <button
+              type="button"
+              onClick={() => {
+                if (typeof document !== 'undefined') {
+                  document.getElementById('about-us')?.scrollIntoView({ behavior: 'smooth' })
+                }
+              }}
+              className="group btn-shimmer-cobalt inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white text-xs sm:text-sm font-semibold cursor-pointer"
+            >
+              <span>Explore Ethos &amp; Values</span>
+              <HoverArrow />
+            </button>
+            <SmartLink
+              href={heroBlock?.primaryCtaHref || '/contact'}
+              className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-paper hover:bg-neutral-100 text-neutral-800 border border-ink-line text-xs sm:text-sm font-semibold transition-colors"
+            >
+              <span>{heroBlock?.primaryCtaLabel || 'Speak With Leadership'}</span>
+              <HoverArrow />
+            </SmartLink>
+          </>
+        }
+      />
+
+      {/* Corporate Identity, Elevated Vision/Mission & 6 Core Values */}
+      <section id="about-us" className="py-20 md:py-28 bg-paper-deep border-b border-ink-line">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-14">
+            <SectionEyebrow number="01" label="Corporate Identity & Leadership" tone="dark" className="mb-6" />
+            <h2 className="font-bricolage text-4xl sm:text-6xl font-semibold text-ink tracking-[-0.03em] leading-[1.02]">
+              About{' '}
+              <span className="font-editorial italic font-normal text-[#0052cb]">
+                CoVision Infotech.
+              </span>
+            </h2>
+            <p className="mt-4 text-base sm:text-lg text-neutral-600 leading-relaxed max-w-2xl">
+              {sanitizePublicClaimText(page?.summary) ||
+                'Full-cycle software engineering, modern cloud foundations, and practical AI platforms built to deliver measurable business value worldwide.'}
+            </p>
+          </div>
+
+          {aboutData ? (
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <motion.article
+                  initial={{ opacity: 0, x: -24 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.08 }}
+                  transition={{ duration: 0.5 }}
+                  className="bg-white rounded-3xl p-8 sm:p-10 stripe-card"
+                >
+                  <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0052cb] flex items-center justify-center mb-6">
+                    <Compass className="w-6 h-6" aria-hidden="true" />
+                  </div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#0052cb]">
+                    Our Vision
+                  </div>
+                  <h3 className="font-bricolage text-2xl font-bold text-slate-900 mt-1">
+                    {sanitizePublicClaimText(aboutData.visionTitle).replace(/^Our Vision\s*[—–-]\s*/i, '')}
+                  </h3>
+                  <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                    {sanitizePublicClaimText(aboutData.visionBody)}
+                  </p>
+                  <div className="mt-5 pt-4 border-t border-slate-100 font-editorial italic text-sm text-slate-600">
+                    &ldquo;Sustainable, socially responsible, and commercially enduring enterprise transformation.&rdquo;
+                  </div>
+                </motion.article>
+
+                <motion.article
+                  initial={{ opacity: 0, x: 24 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.08 }}
+                  transition={{ duration: 0.5 }}
+                  className="bg-white rounded-3xl p-8 sm:p-10 stripe-card"
+                >
+                  <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0052cb] flex items-center justify-center mb-6">
+                    <Target className="w-6 h-6" aria-hidden="true" />
+                  </div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#0052cb]">
+                    Our Mission
+                  </div>
+                  <h3 className="font-bricolage text-2xl font-bold text-slate-900 mt-1">
+                    {sanitizePublicClaimText(aboutData.missionTitle).replace(/^Our Mission\s*[—–-]\s*/i, '')}
+                  </h3>
+                  <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                    {sanitizePublicClaimText(aboutData.missionBody)}
+                  </p>
+                  <div className="mt-5 pt-4 border-t border-slate-100 font-editorial italic text-sm text-slate-600">
+                    &ldquo;Technology and creativity should act as agile catalysts — never operational friction.&rdquo;
+                  </div>
+                </motion.article>
+              </div>
+
+              {aboutData.values.length > 0 ? (
+                <div className="mt-16">
+                  <div className="text-center max-w-xl mx-auto mb-10">
+                    <h3 className="font-bricolage text-2xl sm:text-3xl font-bold text-slate-900">
+                      {sanitizePublicClaimText(aboutData.valuesHeading)}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                      Principles guiding every architecture review, sprint cadence, and deployment.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {aboutData.values.map((val, idx) => {
+                      const Icon = VALUE_ICON_MAP[idx % VALUE_ICON_MAP.length]
+                      return (
+                        <motion.article
+                          key={`${sanitizePublicClaimText(val.title)}-${idx}`}
+                          initial={{ opacity: 0, y: 20 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true, amount: 0.08 }}
+                          transition={{ duration: 0.45, delay: idx * 0.06 }}
+                          className="bg-white p-6 sm:p-7 rounded-3xl stripe-card"
+                        >
+                          <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0052cb] flex items-center justify-center mb-4">
+                            <Icon className="w-5 h-5" aria-hidden="true" />
+                          </div>
+                          <h4 className="font-bricolage text-base sm:text-lg font-bold text-slate-900">
+                            {sanitizePublicClaimText(val.title)}
+                          </h4>
+                          <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            {sanitizePublicClaimText(val.desc)}
+                          </p>
+                        </motion.article>
+                      )
+                    })}
+                  </div>
+
+                  <div className="mt-12 text-center">
+                    <SmartLink
+                      href="/contact"
+                      className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0052cb] text-white font-semibold text-xs sm:text-sm shadow-md hover:bg-[#003da8] transition-all"
+                    >
+                      <span>Speak With Our Leadership Team</span>
+                      <HoverArrow />
+                    </SmartLink>
+                  </div>
+                </div>
+              ) : null}
+            </>
+          ) : null}
+        </div>
+      </section>
+
+      {/* Searchable & Filterable FAQ Accordion matching Original FaqSection */}
+      {faqs.length > 0 ? (
+        <section id="faq" className="py-20 md:py-24 bg-white border-b border-ink-line">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold uppercase tracking-wider text-[#0052cb] mb-4">
+                  <HelpCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Clear Answers for Decision Makers</span>
+                </div>
+                <h2 className="font-bricolage text-3xl sm:text-5xl font-bold text-slate-900 tracking-[-0.03em]">
+                  Frequently Asked{' '}
+                  <span className="font-editorial italic font-normal text-[#0052cb]">Questions</span>
+                </h2>
+                <p className="mt-4 text-base text-slate-600">
+                  Straightforward answers covering how we partner, protect your intellectual property, and deliver lasting value.
+                </p>
+
+              <div className="mt-8 relative max-w-xl mx-auto">
+                <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                <input
+                  type="text"
+                  value={faqQuery}
+                  onChange={(e) => setFaqQuery(e.target.value)}
+                  aria-label="Search frequently asked questions"
+                  placeholder="Search questions by keyword..."
+                  className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0052cb] focus:bg-white transition-all"
+                />
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                {(['all', 'general', 'services', 'products', 'security', 'pricing'] as const).map(
+                  (cat) => (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setFaqCategory(cat)}
+                      className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold capitalize transition-all cursor-pointer ${
+                        faqCategory === cat
+                          ? 'bg-[#0052cb] text-white shadow-sm'
+                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  ),
+                )}
+              </div>
+            </div>
+
+            <div className="mt-10 space-y-4">
+              {filteredFaqs.map((faq) => {
+                const isOpen = openFaqId === faq.id
+                return (
+                  <div
+                    key={String(faq.id)}
+                    className="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-xs"
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
+                      className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors cursor-pointer"
+                    >
+                      <span className="font-bricolage text-sm sm:text-base font-bold text-slate-900">
+                        {faq.question}
+                      </span>
+                      <div
+                        className={`p-1.5 rounded-full transition-transform duration-200 shrink-0 ${
+                          isOpen
+                            ? 'rotate-180 bg-blue-50 text-[#0052cb]'
+                            : 'bg-slate-100 text-slate-500'
+                        }`}
+                      >
+                        <ChevronDown className="w-4 h-4" aria-hidden="true" />
+                      </div>
+                    </button>
+
+                    {isOpen && faq.answer ? (
+                      <div className="px-5 sm:px-6 pb-6 border-t border-slate-100 pt-4 text-sm text-neutral-600">
+                        <LexicalRenderer content={faq.answer} />
+                      </div>
+                    ) : null}
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <AboutGovernanceSection companyInfo={chrome.companyInfo} />
+
+      <ArchitecturalContactSection
+        companyInfo={chrome.companyInfo}
+        services={services}
+        sectionNumber="05"
+      />
+    </div>
+  )
+}

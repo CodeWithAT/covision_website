@@ -24,3 +24,26 @@ dist-ssr
 *.sw?
 
 .vercel
+
+# POC & Workspace build artifacts & local secrets
+.env.poc
+.env.poc.local
+poc/**/node_modules
+poc/**/.next
+poc/**/.output
+poc/**/.tanstack
+poc/**/playwright-report
+poc/**/test-results
+apps/**/node_modules
+apps/**/.next
+apps/**/.output
+apps/**/.tanstack
+apps/**/.nitro
+apps/**/playwright-report
+apps/**/test-results
+packages/**/node_modules
+*.tsbuildinfo
+*.lnk
+scratch_*.png
+tests/visual-baselines/
+tests/visual-forensics/

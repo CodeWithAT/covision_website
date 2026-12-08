@@ -1,0 +1,431 @@
+import type { CaseStudyDto, ClientDto, SaaSProductDto, TestimonialDto } from '@covision/shared'
+
+export type ProductMaturityStatus = 'Available' | 'Early Access' | 'Pilot' | 'Planned'
+
+export interface ProductMaturityInfo {
+  status: ProductMaturityStatus
+  offeringType: string
+  readinessNote: string
+  badgeClasses: string
+  dotClass: string
+  tailoredCta: string
+}
+
+const PRODUCT_MATURITY_MAP: Record<string, ProductMaturityInfo> = {
+  cocommerce: {
+    status: 'Early Access',
+    offeringType: 'Composable Commerce Platform',
+    readinessNote:
+      'Available for guided enterprise onboarding and tailored headless commerce deployments.',
+    badgeClasses: 'bg-blue-50 text-[#0052cb] border-blue-200',
+    dotClass: 'bg-[#0052cb]',
+    tailoredCta: 'Request a commerce demo',
+  },
+  'cogniflow-ai': {
+    status: 'Early Access',
+    offeringType: 'Enterprise AI Workflow Platform',
+    readinessNote:
+      'Available for scoped enterprise automation pilots with private data boundaries and human approval steps.',
+    badgeClasses: 'bg-blue-50 text-[#0052cb] border-blue-200',
+    dotClass: 'bg-[#0052cb]',
+    tailoredCta: 'Explore an AI workflow',
+  },
+  'coedge-fabric': {
+    status: 'Pilot',
+    offeringType: 'Managed Edge Architecture & CDN Service',
+    readinessNote:
+      'Delivered as a managed cloud & CDN edge architecture over AWS, Azure, GCP, or Cloudflare—not a standalone proprietary ISP network.',
+    badgeClasses: 'bg-amber-50 text-amber-800 border-amber-200',
+    dotClass: 'bg-amber-500',
+    tailoredCta: 'Discuss edge architecture',
+  },
+  'coui-studio': {
+    status: 'Available',
+    offeringType: 'Design System & Component Foundry',
+    readinessNote:
+      'Available today as an accessible component library, design-token architecture, and engineering handoff system.',
+    badgeClasses: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    dotClass: 'bg-emerald-500',
+    tailoredCta: 'View the component library',
+  },
+  'datapulse-bi': {
+    status: 'Pilot',
+    offeringType: 'Analytics & Attribution Platform',
+    readinessNote:
+      'Available for pilot deployments connecting existing warehouses, operational pipelines, and executive dashboards.',
+    badgeClasses: 'bg-amber-50 text-amber-800 border-amber-200',
+    dotClass: 'bg-amber-500',
+    tailoredCta: 'Request a BI demo',
+  },
+}
+
+const DEFAULT_PRODUCT_MATURITY: ProductMaturityInfo = {
+  status: 'Early Access',
+  offeringType: 'Enterprise Software Platform',
+  readinessNote:
+    'Available for guided discovery, architecture review, and tailored enterprise onboarding.',
+  badgeClasses: 'bg-blue-50 text-[#0052cb] border-blue-200',
+  dotClass: 'bg-[#0052cb]',
+  tailoredCta: 'Request a product demo',
+}
+
+export function getProductMaturity(slug: string): ProductMaturityInfo {
+  return PRODUCT_MATURITY_MAP[slug.toLowerCase()] ?? DEFAULT_PRODUCT_MATURITY
+}
+
+/**
+ * Softens unsubstantiated absolute SLA, certification, PoP count, and volume claims
+ * tracked in docs/claim-register.md until verified evidence or written customer approval is recorded.
+ */
+export function sanitizePublicClaimText(raw: string | null | undefined): string {
+  if (!raw) return ''
+  return raw
+    .replace(/\b100%\s+test\s+coverage\b/gi, 'thorough automated test coverage')
+    .replace(/\bzero[- ]downtime\b/gi, (m) =>
+      m[0] === 'Z' ? (/D/.test(m) ? 'Low-Disruption' : 'Low-disruption') : 'low-disruption',
+    )
+    .replace(/\bzero[- ]defect\b/gi, (m) => (m[0] === 'Z' ? 'Quality-controlled' : 'quality-controlled'))
+    .replace(
+      /\bguaranteeing\s+99\.99\d*%\s*(?:uptime|availability|SLA)?/gi,
+      'designed for high availability',
+    )
+    .replace(/\b99\.99\d*%(?:\s*(?:uptime|availability|SLA))?/gi, 'high-availability architecture')
+    .replace(
+      /(?:\bacross\s+)?\b120\+\s*(?:global\s+)?(?:edge\s+)?(?:Points\s+of\s+Presence|PoPs)\b/gi,
+      'across global cloud and CDN edge regions',
+    )
+    .replace(/\bsub-(?:15|50|60|80|100|150|200)ms\b/gi, 'low-latency')
+    .replace(/\bSub-60fps\b/g, 'Fluid 60fps')
+    .replace(/\bsub-60fps\b/gi, 'fluid 60fps')
+    .replace(
+      /\b50,000\+\s+real-time\s+customer\s+events\s+per\s+second\b/gi,
+      'high-throughput real-time event streaming',
+    )
+    .replace(/\bhandle\s+\$1\.2B\s+daily\s+throughput\b/gi, 'handle high-volume daily payment throughput')
+    .replace(/\$1\.2B\+?/gi, 'high-volume daily volume')
+    .replace(/\$240M\+(?:\s+Annual\s+GMV)?/gi, 'high-volume enterprise commerce')
+    .replace(/\$250M\+/gi, 'high-volume enterprise commerce')
+    .replace(/\$4\.2[MB]\+?/gi, 'enterprise transaction scale')
+    .replace(/\bwith\s+99\.8%\s+cache\s+hit\s+ratio\b/gi, 'tuned for high cache hit efficiency')
+    .replace(/\bcompleted\s+in\s+under\s+250\s+milliseconds\b/gi, 'designed for rapid global invalidation')
+    .replace(
+      /\bFull\s+compliance\s+with\s+GDPR,\s*CCPA,\s*and\s+SOC[\s-]*2(?:\s+data\s+standards)?\b/gi,
+      'Designed to support GDPR, CCPA, and SOC 2-aligned data governance',
+    )
+    .replace(/\bHIPAA\s*&\s*HITECH\s*Compliant\b/gi, 'HIPAA & HITECH-aligned')
+    .replace(/\bHIPAA-compliant\b/gi, 'HIPAA-aligned healthcare')
+    .replace(
+      /\bPCI-DSS\s*Level\s*1\s*&\s*SOC[\s-]*2\s*(?:Compliance|Compliant|Certified)\b/gi,
+      'PCI-DSS & SOC 2-aligned security controls',
+    )
+    .replace(
+      /\bPCI-DSS(?:\s*Level\s*\d)?(?:\s*(?:certified|compliant|compliance))?(?!-aligned)/gi,
+      'PCI-DSS-aligned security controls',
+    )
+    .replace(
+      /\bSOC[\s-]*2(?:\s*Type\s*II)?(?:\s*(?:certified|compliant|compliance))?(?!-aligned)/gi,
+      'SOC 2-aligned security controls',
+    )
+    .replace(
+      /\bISO\s*27001(?:\s*(?:certified|compliant|compliance))?(?!-aligned)/gi,
+      'ISO 27001-aligned security practices',
+    )
+    .replace(/\badhering\s+strictly\s+to\b/gi, 'designed to support')
+    .replace(/\bMilitary-grade\b/gi, 'Enterprise-grade')
+    .replace(/\bmilitary-grade\b/g, 'enterprise-grade')
+    .replace(
+      /\bWorking\s+in\s+close\s+synergy\s+with\s+our\s+sister\s+studio\s+Cognitive\s+Media,\s*we\b/gi,
+      'Working alongside dedicated media-engineering specialists, we',
+    )
+    .replace(
+      /\bfor\s+global\s+brands\s+like\s+puma,\s*fila,\s*and\s+mango\b/gi,
+      'for global sportswear and apparel retailers',
+    )
+    .replace(/\bGuarantees\s+visual\s+polish\b/gi, 'Built for consistent visual polish')
+    .replace(/\bzero-downtime\b/gi, 'staged blue/green')
+    .replace(/\bFortune\s*500\b/gi, 'global enterprise')
+    // Roadmap Sections 4, 8 & 11: contractual, SLA, data-handling and assurance wording needs evidence
+    .replace(/\b100%\s+(?=client\b|intellectual\b|IP\b|source\b)/gi, '')
+    .replace(/\b100%\s+Confidential\b/gi, 'Confidential by Default')
+    .replace(/\bsub-2-hour\s+SLA\s+response\b/gi, 'prompt response')
+    .replace(/\b24\/7\s+SLA\s+monitoring\b/gi, 'ongoing monitoring')
+    .replace(/\bzero-regression\b/gi, 'regression-tested')
+    .replace(/\bVendor\s+Lock-In\s+Guarantee\b/gi, 'Vendor Lock-In Avoidance')
+    .replace(/\bEnterprise\s+Guarantee\b/g, 'Engagement Principle')
+    .replace(/\bENTERPRISE\s+GUARANTEE\b/g, 'ENGAGEMENT PRINCIPLE')
+    .replace(/\bZero[- ]Trust\s+Security\s+(?:&|and)\s+Compliance\b/gi, 'Security-by-Design & Governance')
+    .replace(/\bZero\s+external\s+training\b/g, 'Designed to avoid external training')
+    .replace(/\bzero\s+external\s+training\b/g, 'designed to avoid external training')
+    .replace(/\bzero\s+public\s+data\s+leaks\b/gi, 'designed to prevent public data exposure')
+    .replace(/\bWCAG\s*AAA\b/gi, 'WCAG-aligned')
+    .replace(/\bair-gapped\b/gi, 'private')
+    .replace(/\bGlobal\s+Edge\s+Network\b/gi, 'Cloud & Edge Architecture')
+    // Plain-language pass (Roadmap Section 3: avoid jargon and combative metaphors)
+    .replace(/\bThe\s+Divine\s+Weapon\s+of\s+E-Business\b/gi, 'Turning Data Into Decisions')
+    .replace(/\bweapon\b/gi, 'capability')
+    .replace(/\bArsenal\b/g, 'Toolkit')
+    .replace(/\barsenal\b/g, 'toolkit')
+    .replace(/\(\s*14\+\s*Platforms\s*\)/gi, '(multiple platforms)')
+    // Grammar cleanup so stacked softening stays idempotent and readable
+    .replace(/\b(controls|practices)-aligned\b/gi, '$1')
+    .replace(/\b(security\s+controls|security\s+practices)\s+(?:standards|compliance)\b/gi, '$1')
+}
+
+export interface SafeMetricTile {
+  label: string
+  value: string
+  isArchitecturalTarget: boolean
+}
+
+const SAFE_METRIC_OVERRIDES: Record<string, { label: string; value: string }> = {
+  'uptime on sales surges': { label: 'Availability Design', value: 'High Availability' },
+  'annual gmv powered': { label: 'Commerce Scale', value: 'High-Volume' },
+  'checkout speed': { label: 'Checkout Flow', value: 'Low-Latency' },
+  'global edge pops': { label: 'Edge Coverage', value: 'Multi-Region CDN' },
+  'global loading time': { label: 'Asset Delivery', value: 'Edge-Optimized' },
+  'bandwidth saved': { label: 'Media Pipeline', value: 'Auto-Optimized' },
+  'response accuracy': { label: 'Quality Guardrails', value: 'Human-Reviewed' },
+  'workflow automation': { label: 'Process Focus', value: 'Workflow Automation' },
+  'query response': { label: 'Retrieval Speed', value: 'Low-Latency' },
+  'events ingested / sec': { label: 'Ingestion Model', value: 'Real-Time Stream' },
+  'query latency': { label: 'Analytics Engine', value: 'Low-Latency SQL' },
+  'conversion lift': { label: 'Business Insight', value: 'Attribution Ready' },
+  'handoff velocity': { label: 'Design-to-Code', value: 'Token-Driven' },
+  'ui frame rate': { label: 'Interaction Target', value: '60 FPS Target' },
+}
+
+export function sanitizeSaasMetrics(
+  metrics: SaaSProductDto['metrics'],
+): SafeMetricTile[] {
+  if (!Array.isArray(metrics) || metrics.length === 0) return []
+  return metrics.slice(0, 3).map((m) => {
+    const key = m.label.trim().toLowerCase()
+    const mapped = SAFE_METRIC_OVERRIDES[key]
+    if (mapped) {
+      return {
+        label: mapped.label,
+        value: mapped.value,
+        isArchitecturalTarget: true,
+      }
+    }
+    return {
+      label: sanitizePublicClaimText(m.label),
+      value: sanitizePublicClaimText(m.value),
+      isArchitecturalTarget: true,
+    }
+  })
+}
+
+const ANONYMISED_CLIENT_BY_SLUG: Record<string, { displayName: string; sectorLabel: string }> = {
+  puma: {
+    displayName: 'Global Sportswear & Retail Enterprise',
+    sectorLabel: 'Omnichannel Retail & eCommerce',
+  },
+  'novapay-global': {
+    displayName: 'Cross-Border Digital Payments Platform',
+    sectorLabel: 'FinTech & Core Payments',
+  },
+  'aura-health-ai': {
+    displayName: 'Enterprise Clinical AI Healthcare Provider',
+    sectorLabel: 'HealthTech & Clinical Operations',
+  },
+  bloomberg: {
+    displayName: 'Global Financial Information Platform',
+    sectorLabel: 'Financial Data & Analytics',
+  },
+  novartis: {
+    displayName: 'Global Life Sciences Organization',
+    sectorLabel: 'Healthcare & Life Sciences',
+  },
+  'estee-lauder-companies': {
+    displayName: 'Global Prestige Beauty & Retail Group',
+    sectorLabel: 'Omnichannel Digital Commerce',
+  },
+  'bertelsmann-group': {
+    displayName: 'International Media & Publishing Group',
+    sectorLabel: 'Digital Media & Platforms',
+  },
+  mango: {
+    displayName: 'International Fashion & Apparel Brand',
+    sectorLabel: 'Multi-Region Retail Platforms',
+  },
+  fila: {
+    displayName: 'Global Athletic Apparel Retailer',
+    sectorLabel: 'Mobile & Headless Commerce',
+  },
+  'hmd-global': {
+    displayName: 'Global Consumer Hardware Enterprise',
+    sectorLabel: 'Localized Catalog & Edge Web',
+  },
+  'rugs-usa': {
+    displayName: 'High-Catalog Home Furnishings Retailer',
+    sectorLabel: 'Search & Headless eCommerce',
+  },
+  'silver-maharaja': {
+    displayName: 'Luxury Hospitality & Reservations Group',
+    sectorLabel: 'Hospitality & Booking Platforms',
+  },
+  'finglobal-technologies': {
+    displayName: 'European Financial Technology Platform',
+    sectorLabel: 'Payments & Banking Systems',
+  },
+  'synapse-ai-systems': {
+    displayName: 'North American Enterprise AI Group',
+    sectorLabel: 'Applied AI & Automation',
+  },
+  'logicore-global': {
+    displayName: 'APAC Logistics & Supply Chain Group',
+    sectorLabel: 'Enterprise Logistics Platforms',
+  },
+}
+
+export interface SafeClientDisplay {
+  displayName: string
+  sectorLabel: string
+  highlight: string
+  isAnonymised: boolean
+}
+
+export function anonymizePendingClient(
+  client: Pick<ClientDto, 'slug' | 'name' | 'sector' | 'scale' | 'impact' | 'entityKind'>,
+): SafeClientDisplay {
+  const slugKey = (client.slug || '').toLowerCase()
+  const mapped = ANONYMISED_CLIENT_BY_SLUG[slugKey]
+
+  if (mapped) {
+    return {
+      displayName: mapped.displayName,
+      sectorLabel: mapped.sectorLabel,
+      highlight: sanitizePublicClaimText(client.sector || mapped.sectorLabel),
+      isAnonymised: true,
+    }
+  }
+
+  // Industry vertical placeholders and CoVision ecosystem products stay descriptive
+  const cleanName = client.name.replace(/\s*\(Vertical Showcase\)/gi, '').trim()
+  return {
+    displayName: sanitizePublicClaimText(cleanName),
+    sectorLabel: sanitizePublicClaimText(client.sector || 'Enterprise Solution'),
+    highlight: sanitizePublicClaimText(client.impact || client.scale || client.sector || 'Enterprise Platform'),
+    isAnonymised: client.entityKind === 'enterprise_brand',
+  }
+}
+
+export interface SafeCaseStudyDisplay {
+  clientName: string
+  industryLabel: string
+  title: string
+  summary: string
+  metricValue: string | null
+  metricLabel: string | null
+  scopeDisclaimer: string
+  isAnonymised: boolean
+}
+
+export function anonymizePendingCaseStudy(cs: CaseStudyDto): SafeCaseStudyDisplay {
+  const rawClient = cs.client && typeof cs.client === 'object' ? cs.client : null
+  const safeClient = rawClient
+    ? anonymizePendingClient(rawClient)
+    : ANONYMISED_CLIENT_BY_SLUG[cs.slug.toLowerCase()]
+      ? {
+          displayName: ANONYMISED_CLIENT_BY_SLUG[cs.slug.toLowerCase()].displayName,
+          sectorLabel: ANONYMISED_CLIENT_BY_SLUG[cs.slug.toLowerCase()].sectorLabel,
+          highlight: '',
+          isAnonymised: true,
+        }
+      : {
+          displayName: 'Enterprise Client (NDA Protected)',
+          sectorLabel: cs.legacyCategory || 'Enterprise Architecture',
+          highlight: '',
+          isAnonymised: true,
+        }
+
+  const industryLabel =
+    cs.industry && typeof cs.industry === 'object'
+      ? cs.industry.title
+      : cs.legacyCategory || safeClient.sectorLabel
+
+  // Keep outcome scope transparent — soften unapproved specific production claims into architectural goals
+  let metricValue = cs.metricValue ? sanitizePublicClaimText(cs.metricValue) : null
+  let metricLabel = cs.metricLabel ? sanitizePublicClaimText(cs.metricLabel) : null
+
+  if (metricValue === '78ms') {
+    metricValue = 'Low-Latency'
+    metricLabel = 'Distributed Transaction Core'
+  } else if (metricValue === '68%') {
+    metricValue = 'AI Triage'
+    metricLabel = 'Clinical Workflow Acceleration'
+  } else if (metricValue === '38%') {
+    metricValue = 'Headless UX'
+    metricLabel = 'Mobile Checkout Modernization'
+  }
+
+  return {
+    clientName: safeClient.displayName,
+    industryLabel: sanitizePublicClaimText(industryLabel),
+    title: sanitizePublicClaimText(cs.title),
+    summary: sanitizePublicClaimText(cs.summary),
+    metricValue,
+    metricLabel,
+    scopeDisclaimer:
+      'Representative engagement profile — client identity anonymised and metrics generalised pending written disclosure approval.',
+    isAnonymised: safeClient.isAnonymised,
+  }
+}
+
+export interface SafeTestimonialDisplay {
+  authorLabel: string
+  roleLabel: string
+  sectorLabel: string
+  quote: string
+  initials: string
+  isAnonymised: boolean
+}
+
+const ANONYMISED_TESTIMONIAL_ROLES: Record<string, { authorLabel: string; roleLabel: string; sectorLabel: string; initials: string }> = {
+  'marcus vance': {
+    authorLabel: 'Engineering Leadership',
+    roleLabel: 'VP of Platform Engineering',
+    sectorLabel: 'European Financial Technology Client (Anonymised)',
+    initials: 'FT',
+  },
+  'dr. elena rostova': {
+    authorLabel: 'Digital Commerce Leadership',
+    roleLabel: 'Head of Global Digital Platforms',
+    sectorLabel: 'Enterprise Commerce & AI Client (Anonymised)',
+    initials: 'DC',
+  },
+  'siddharth mehta': {
+    authorLabel: 'Product & Experience Leadership',
+    roleLabel: 'Chief Product Officer',
+    sectorLabel: 'APAC Logistics & Operations Client (Anonymised)',
+    initials: 'LP',
+  },
+}
+
+export function anonymizePendingTestimonial(t: TestimonialDto): SafeTestimonialDisplay {
+  const key = (t.authorName || '').trim().toLowerCase()
+  const mapped = ANONYMISED_TESTIMONIAL_ROLES[key]
+
+  // Remove specific unverified latency/uptime assertions from quote copy
+  const safeQuote = sanitizePublicClaimText(t.quote)
+    .replace(/dropped\s+from\s+[\d.]+s\s+to\s+under\s+\d+ms/gi, 'improved dramatically across global regions')
+    .replace(/from\s+[\d.]+s\s+to\s+\d+ms/gi, 'to consistently low-latency responses')
+
+  if (mapped) {
+    return {
+      ...mapped,
+      quote: safeQuote,
+      isAnonymised: true,
+    }
+  }
+
+  return {
+    authorLabel: t.authorRole || 'Enterprise Stakeholder',
+    roleLabel: 'Client Partner (NDA Protected)',
+    sectorLabel: t.companyName ? 'Enterprise Organization (Anonymised)' : 'Enterprise Client',
+    quote: safeQuote,
+    initials: 'CL',
+    isAnonymised: true,
+  }
+}

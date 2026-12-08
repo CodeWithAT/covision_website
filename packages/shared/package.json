@@ -1,0 +1,12 @@
+{
+  "name": "@covision/shared",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./contracts": "./src/contracts.ts",
+    "./security": "./src/security.ts",
+    "./routing": "./src/routing.ts"
+  }
+}

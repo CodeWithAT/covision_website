@@ -1,0 +1,313 @@
+import { useState } from 'react'
+import { createFileRoute } from '@tanstack/react-router'
+import { createServerFn } from '@tanstack/react-start'
+import { motion } from 'framer-motion'
+import { BookOpen, Cpu, FileText, Video } from 'lucide-react'
+import { PageHeroBanner } from '../components/layout/PageHeroBanner'
+import { ContinueExploringStrip } from '../components/shared/ContinueExploringStrip'
+import { CmsEmptyState, CmsErrorBanner } from '../components/ui/CmsStates'
+import { HoverArrow } from '../components/ui/HoverArrow'
+import { SafeMediaImage } from '../components/ui/SafeMediaImage'
+import { SectionEyebrow } from '../components/ui/SectionEyebrow'
+import { SmartLink } from '../components/ui/SmartLink'
+import { resolveMediaUrl } from '../lib/media-url'
+import { buildHeadMeta } from '../lib/seo'
+import {
+  fetchPublishedBlogPosts,
+  fetchPublishedCategories,
+  fetchPublishedResources,
+  fetchPublishedVideos,
+  fetchSiteChromeGlobals,
+} from '../server/cms/content-api'
+
+const getInsightsHubFn = createServerFn({ method: 'GET' }).handler(async () => {
+  const [chrome, postsRes, videosRes, resourcesRes, categoriesRes] = await Promise.all([
+    fetchSiteChromeGlobals(),
+    fetchPublishedBlogPosts({ limit: 24 }),
+    fetchPublishedVideos({ limit: 24 }),
+    fetchPublishedResources({ limit: 24 }),
+    fetchPublishedCategories(),
+  ])
+  return {
+    chrome,
+    posts: postsRes.posts,
+    videos: videosRes.videos,
+    resources: resourcesRes.resources,
+    categories: categoriesRes.categories,
+    cmsUnavailable: chrome.cmsUnavailable,
+  }
+})
+
+export const Route = createFileRoute('/insights')({
+  loader: () => getInsightsHubFn(),
+  head: ({ loaderData }) => {
+    const chrome = loaderData?.chrome
+    const seo = buildHeadMeta({
+      title: 'Engineering Insights, Videos & Resources',
+      description:
+        'Enterprise insights, AI strategy notes, video briefings, and executive playbooks from CoVision Infotech.',
+      pathname: '/insights',
+      globalSeo: chrome?.globalSeo ?? null,
+      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+    })
+    return { meta: seo.meta, links: seo.links }
+  },
+  component: InsightsHubPage,
+})
+
+function InsightsHubPage() {
+  const { chrome, posts, videos, resources, categories, cmsUnavailable } = Route.useLoaderData()
+  const [activeTab, setActiveTab] = useState<'all' | 'blog' | 'videos' | 'resources'>('all')
+  const publicMediaBaseUrl = chrome.publicMediaBaseUrl
+
+  const hasAnyContent = posts.length > 0 || videos.length > 0 || resources.length > 0
+
+  return (
+    <div className="w-full overflow-x-clip">
+      {cmsUnavailable ? <CmsErrorBanner /> : null}
+
+      <PageHeroBanner
+        eyebrow="Perspectives & Research"
+        headline="Insights, Engineering Briefings & Guides"
+        subheadline="Executive perspectives, technical walkthroughs, and transformation playbooks for modern business leaders."
+        heroMedia={chrome.websiteSettings?.brandLogo}
+        publicMediaBaseUrl={publicMediaBaseUrl}
+        canonicalBaseUrl={chrome.globalSeo?.canonicalBaseUrl}
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Resources' }]}
+        tone="dark"
+        layoutVariant="hero-overlay-left"
+      />
+
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-12">
+        {/* Inline Recently Viewed / Continue Exploring Strip (Roadmap Section 9.1) */}
+        <ContinueExploringStrip contextTitle="Continue Exploring Insights & Solutions" />
+
+        {/* Featured Digital Innovation & AI Hub Briefing Callout */}
+        <div className="rounded-3xl bg-gradient-to-r from-[#060E1B] via-[#0A1628] to-[#0D2552] text-white p-6 sm:p-8 stripe-card-dark flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-mono uppercase tracking-wider text-sky-300">
+              <Cpu className="size-3.5" aria-hidden="true" />
+              <span>AI &amp; Digital Innovation Spotlight</span>
+            </span>
+            <h2 className="font-bricolage text-2xl sm:text-3xl font-bold text-white leading-tight">
+              From Idea to Supervised{' '}
+              <span className="font-editorial italic font-normal text-sky-300">
+                Enterprise AI.
+              </span>
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Explore how our Innovation Studios and AI-accelerated delivery pods connect private company knowledge with everyday engineering speed.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <SmartLink
+              href="/ai"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0052cb] hover:bg-[#0066ff] text-white text-xs font-bold transition-colors"
+            >
+              <span>Explore AI Hub</span>
+              <HoverArrow />
+            </SmartLink>
+            <SmartLink
+              href="/living-tech"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-semibold transition-colors"
+            >
+              <span>Living Technology</span>
+            </SmartLink>
+          </div>
+        </div>
+
+        {/* Format & Category Navigation */}
+        <div className="space-y-4">
+          <div className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-full bg-white border border-slate-200/90 shadow-xs">
+            {(
+              [
+                ['all', `All Content (${posts.length + videos.length + resources.length})`],
+                ['blog', `Articles (${posts.length})`],
+                ['videos', `Videos (${videos.length})`],
+                ['resources', `Resources (${resources.length})`],
+              ] as const
+            ).map(([tabKey, label]) => {
+              const isSelected = activeTab === tabKey
+              return (
+                <button
+                  key={tabKey}
+                  type="button"
+                  onClick={() => setActiveTab(tabKey)}
+                  className={`relative rounded-full px-4 py-2 text-xs md:text-sm font-semibold transition-colors cursor-pointer ${
+                    isSelected ? 'text-white' : 'text-[#425466] hover:text-ink'
+                  }`}
+                >
+                  {isSelected ? (
+                    <motion.span
+                      layoutId="insights-tab-pill"
+                      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                      className="absolute inset-0 rounded-full bg-[#0052cb]"
+                    />
+                  ) : null}
+                  <span className="relative z-10">{label}</span>
+                </button>
+              )
+            })}
+          </div>
+
+          {categories.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-neutral-500 mr-1">
+                Topics:
+              </span>
+              {categories.map((cat) => (
+                <SmartLink
+                  key={cat.slug}
+                  href={`/categories/${cat.slug}`}
+                  className="rounded-full bg-[#F8FAFC] border border-slate-200 px-3 py-1 text-xs font-medium text-neutral-700 hover:border-[#0052cb] hover:text-[#0052cb] transition-colors"
+                >
+                  {cat.name}
+                </SmartLink>
+              ))}
+            </div>
+          ) : null}
+        </div>
+
+        {!hasAnyContent ? (
+          <CmsEmptyState
+            title="Editorial Publications Coming Soon"
+            description="New articles, executive briefings, and transformation playbooks are currently in editorial review."
+          />
+        ) : (
+          <div className="space-y-14">
+            {(activeTab === 'all' || activeTab === 'blog') ? (
+              <section className="space-y-6">
+                <div className="flex items-center justify-between">
+                  <SectionEyebrow number="01" label="Technical Articles & Engineering Blog" />
+                  <SmartLink href="/blog" className="text-xs font-semibold text-[#0052cb] hover:underline">
+                    View Blog Index →
+                  </SmartLink>
+                </div>
+                {posts.length === 0 ? (
+                  <CmsEmptyState
+                    title="No Articles Published"
+                    description="Upcoming articles and research notes will appear here as soon as our editorial review finalizes."
+                  />
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {posts.map((post) => {
+                      const hasCover = Boolean(resolveMediaUrl(post.coverImage, publicMediaBaseUrl))
+                      return (
+                        <SmartLink
+                          key={post.slug}
+                          href={`/blog/${post.slug}`}
+                          className="group rounded-3xl bg-white stripe-card overflow-hidden flex flex-col justify-between"
+                        >
+                          {hasCover ? (
+                            <div className="aspect-[16/10] bg-[#F8FAFC]">
+                              <SafeMediaImage
+                                media={post.coverImage}
+                                publicMediaBaseUrl={publicMediaBaseUrl}
+                                fallbackAlt={post.title}
+                              />
+                            </div>
+                          ) : (
+                            <div className="h-28 bg-gradient-to-br from-[#060E1B] via-[#0A1628] to-[#0D2552] p-5 flex items-end justify-between text-white">
+                              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-sky-300">
+                                CoVision Perspectives
+                              </span>
+                              <BookOpen className="size-4 text-sky-300" aria-hidden="true" />
+                            </div>
+                          )}
+                          <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
+                            <div className="space-y-2">
+                              <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase text-[#0052cb]">
+                                <BookOpen className="size-3.5" aria-hidden="true" />
+                                <span>Article</span>
+                              </div>
+                              <h2 className="font-bricolage text-xl font-bold text-ink group-hover:text-[#0052cb] transition-colors">
+                                {post.title}
+                              </h2>
+                              <p className="text-sm text-neutral-600 line-clamp-3">{post.excerpt}</p>
+                            </div>
+                            <div className="pt-3 border-t border-dashed border-slate-200 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb]">
+                              <span>Read Article</span>
+                              <HoverArrow />
+                            </div>
+                          </div>
+                        </SmartLink>
+                      )
+                    })}
+                  </div>
+                )}
+              </section>
+            ) : null}
+
+            {(activeTab === 'all' || activeTab === 'videos') ? (
+              <section className="space-y-6">
+                <div className="flex items-center justify-between">
+                  <SectionEyebrow number="02" label="Video Briefings & Architecture Demos" />
+                  <SmartLink href="/videos" className="text-xs font-semibold text-[#0052cb] hover:underline">
+                    View Videos Index →
+                  </SmartLink>
+                </div>
+                {videos.length === 0 ? (
+                  <CmsEmptyState
+                    title="No Video Briefings Published"
+                    description="New executive sessions and technical walkthroughs will appear here shortly."
+                  />
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {videos.map((vid) => (
+                      <SmartLink
+                        key={vid.slug}
+                        href={`/videos/${vid.slug}`}
+                        className="rounded-3xl bg-white border border-neutral-200 p-6 space-y-3 hover:border-[#0052cb] transition-all"
+                      >
+                        <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase text-[#0052cb]">
+                          <Video className="size-3.5" aria-hidden="true" />
+                          <span>Video</span>
+                        </div>
+                        <h3 className="font-bricolage text-xl font-bold text-ink">{vid.title}</h3>
+                        <p className="text-sm text-neutral-600 line-clamp-3">{vid.summary}</p>
+                      </SmartLink>
+                    ))}
+                  </div>
+                )}
+              </section>
+            ) : null}
+
+            {(activeTab === 'all' || activeTab === 'resources') ? (
+              <section className="space-y-6">
+                <div className="flex items-center justify-between">
+                  <SectionEyebrow number="03" label="Whitepapers, Checklists & Datasheets" />
+                  <SmartLink href="/resources" className="text-xs font-semibold text-[#0052cb] hover:underline">
+                    View Resources Index →
+                  </SmartLink>
+                </div>
+                {resources.length === 0 ? (
+                  <CmsEmptyState
+                    title="No Downloadable Resources Published"
+                    description="New executive whitepapers, checklists, and transformation guides will be available soon."
+                  />
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {resources.map((res) => (
+                      <SmartLink
+                        key={res.slug}
+                        href={`/resources/${res.slug}`}
+                        className="rounded-3xl bg-white border border-neutral-200 p-6 space-y-3 hover:border-[#0052cb] transition-all"
+                      >
+                        <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase text-[#0052cb]">
+                          <FileText className="size-3.5" aria-hidden="true" />
+                          <span>{res.resourceType}</span>
+                        </div>
+                        <h3 className="font-bricolage text-xl font-bold text-ink">{res.title}</h3>
+                        <p className="text-sm text-neutral-600 line-clamp-3">{res.summary}</p>
+                      </SmartLink>
+                    ))}
+                  </div>
+                )}
+              </section>
+            ) : null}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}

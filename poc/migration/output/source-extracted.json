@@ -1,0 +1,2418 @@
+{
+  "mockData": {
+    "COVISION_PHILOSOPHY": {
+      "name": "CoVision Infotech",
+      "tagline": "Living Technology: Where Engineering, AI & Design Converge",
+      "subheadline": "A premier digital engineering and enterprise cloud partner. We build scalable software ecosystems that adapt to market shifts, automate operations, and drive lasting business growth.",
+      "paradigms": [
+        {
+          "number": "01",
+          "title": "Intelligent Software That Learns & Adapts",
+          "description": "We integrate cognitive intelligence to build platforms that learn from user behavior in real time, automate complex workflows, and scale dynamically as your organization expands."
+        },
+        {
+          "number": "02",
+          "title": "Connected Ecosystems Built for Growth",
+          "description": "No system thrives in isolation. We architect unified digital ecosystems where your core ERP, mobile apps, web portals, and AI agents communicate seamlessly with zero bottlenecks."
+        }
+      ],
+      "trifecta": [
+        {
+          "title": "Engineering",
+          "role": "Scales Core Operations",
+          "desc": "High-availability web applications, mobile platforms, enterprise ERPs, and distributed cloud microservices.",
+          "icon": "Cpu"
+        },
+        {
+          "title": "Artificial Intelligence",
+          "role": "Automates Decision-Making",
+          "desc": "Predictive forecasting, computer vision, autonomous customer support agents, and custom machine learning pipelines.",
+          "icon": "Brain"
+        },
+        {
+          "title": "Immersive Design",
+          "role": "Captivates & Converts Customers",
+          "desc": "Interactive 3D configurators, intuitive UX workflows, and responsive micro-animations that boost user retention.",
+          "icon": "Sparkles"
+        }
+      ],
+      "synergySDLC": [
+        {
+          "layer": "Strategic Planning",
+          "aiContribution": "Predictive capacity modeling, scope estimation, and smart sprint roadmap prioritization."
+        },
+        {
+          "layer": "Agile Engineering",
+          "aiContribution": "Automated code quality auditing, continuous peer review, and preventative bug mitigation."
+        },
+        {
+          "layer": "Comprehensive QA",
+          "aiContribution": "Automated end-to-end regression testing and cross-device visual validation."
+        },
+        {
+          "layer": "Zero-Downtime Deployment",
+          "aiContribution": "Intelligent CI/CD pipelines, automated canary rollouts, and instant rollbacks."
+        },
+        {
+          "layer": "Proactive Telemetry",
+          "aiContribution": "24/7 real-time anomaly detection, user engagement tracking, and automated self-healing."
+        }
+      ]
+    },
+    "IT_SERVICES_DATA": [
+      {
+        "id": "software-engineering",
+        "number": "01",
+        "title": "Software Engineering",
+        "tagline": "Elevate your business with custom software solutions",
+        "category": "Software Engineering",
+        "description": "Every business operates within its own operating system, shaped by its unique audience, processes, and objectives. We engineer tailored software solutions that align seamlessly with your business needs and goals.",
+        "detailedScope": [
+          "Tailored Enterprise Solutions: Custom platforms engineered precisely around your workflows, proprietary processes, and revenue goals",
+          "Apto PeopleCore HRMS: Automated talent management, attendance tracking, appraisal matrices, and employee self-service portals",
+          "Apto Workforce OS: Enterprise-grade workforce planning, organizational hierarchy modeling, shift scheduling, and compliance automation",
+          "Apto GlobalPay Engine: Multi-currency automated payroll calculation, statutory compliance, tax withholdings, and instant bank-grade disbursement",
+          "Apto FlexPayroll Automation: Dynamic salary structures, automated overtime/bonus processing, benefits deductions, and digital pay-slips",
+          "Unified ERP Platforms: Bring all your business operations under one umbrella with integrated ERP solutions spanning finance, inventory, and supply chain"
+        ],
+        "sla": "99.99% Guaranteed Uptime • Enterprise Data Isolation • Sub-100ms API SLAs",
+        "metrics": [
+          {
+            "label": "Client Satisfaction",
+            "value": "99%"
+          },
+          {
+            "label": "Operational Efficiency",
+            "value": "+42%"
+          },
+          {
+            "label": "System Uptime SLA",
+            "value": "99.99%"
+          }
+        ],
+        "techStack": [
+          "TypeScript",
+          "React",
+          "Go",
+          "Python",
+          "PostgreSQL",
+          "Docker",
+          "Kubernetes"
+        ],
+        "iconName": "Cpu",
+        "badgeText": "01 • Core Practice",
+        "image": "/images/services/software_engineering.jpg",
+        "hrmsSystems": [
+          {
+            "name": "Apto PeopleCore HRMS",
+            "desc": "Comprehensive talent lifecycle management, biometric attendance sync, automated leaves, KPI evaluations, and self-service portals."
+          },
+          {
+            "name": "Apto Workforce OS",
+            "desc": "Enterprise workforce planning, shift roster optimization, organizational hierarchy management, and statutory labor law compliance."
+          }
+        ],
+        "payrollSystems": [
+          {
+            "name": "Apto GlobalPay Engine",
+            "desc": "Multi-country automated payroll processing, statutory tax withholding, direct bank disbursement rails, and automated year-end tax returns."
+          },
+          {
+            "name": "Apto FlexPayroll Automation",
+            "desc": "Dynamic incentive and overtime calculation, flexible benefits administration, automated pay-slip generation, and audit-ready ledger reporting."
+          }
+        ],
+        "erpPoints": [
+          "Bring all your business operations under one umbrella with ERP solutions.",
+          "Unified financial ledger and multi-entity consolidation with real-time balance sheet reconciliation.",
+          "End-to-end supply chain, procurement, inventory tracking, and warehouse automation.",
+          "Role-based access control, granular audit logging, and automated compliance reporting."
+        ]
+      },
+      {
+        "id": "app-development",
+        "number": "02",
+        "title": "Application Development and Management",
+        "tagline": "Turbo-charge your mobile app development with CoVision Infotech",
+        "category": "App Development",
+        "description": "Wide array of mobile app development solutions engineered for startups to enterprise-level IT architectures, delivering fluid 60fps performance and mission-critical reliability.",
+        "detailedScope": [
+          "Native App Development: High-performance iOS (Swift) and Android (Kotlin) applications utilizing native hardware acceleration and biometrics",
+          "Cross-Platform App Development: High-velocity Flutter and React Native apps with single-codebase efficiency across iOS and Android",
+          "Hybrid App Development: Modern web-containerized mobile architectures (Capacitor/Ionic) delivering rapid validation and cross-screen compatibility",
+          "Progressive Web Apps (PWA): Zero-install browser apps with offline data access, push notifications, and desktop/mobile responsiveness",
+          "Startup to Enterprise IT Architecture: Scalable architectures inspired by industry benchmark practices, from MVP launch to distributed cloud backends",
+          "Full App Lifecycle Management: 24/7 SLA monitoring, zero-regression patches, OS updates, and continuous performance optimization"
+        ],
+        "sla": "Fluid 60fps Performance • Offline-First Reliability • App Store Approval Guarantee",
+        "metrics": [
+          {
+            "label": "Time-to-Market",
+            "value": "40% Faster"
+          },
+          {
+            "label": "Code Reusability",
+            "value": "Up to 92%"
+          },
+          {
+            "label": "App Store Rating",
+            "value": "4.9 / 5"
+          }
+        ],
+        "techStack": [
+          "Swift",
+          "Kotlin",
+          "Flutter",
+          "React Native",
+          "Capacitor",
+          "Tailwind",
+          "Node.js"
+        ],
+        "iconName": "Smartphone",
+        "badgeText": "02 • Mobile Practice",
+        "image": "/images/services/mobile_app_development.webp",
+        "mobileSolutions": [
+          {
+            "title": "Native App Development",
+            "desc": "Platform-optimized Swift (iOS) and Kotlin (Android) apps engineered for maximum hardware acceleration, camera/sensor integration, and uncompromising speed.",
+            "icon": "Smartphone"
+          },
+          {
+            "title": "Cross-Platform App Development",
+            "desc": "Single-codebase efficiency using Flutter and React Native, achieving native-grade 60fps experiences with up to 90% shared code across iOS and Android.",
+            "icon": "Layers"
+          },
+          {
+            "title": "Hybrid App Development",
+            "desc": "Cost-effective, versatile web-containerized mobile applications built with Capacitor and Ionic for rapid cross-device rollout and frictionless updates.",
+            "icon": "Cpu"
+          },
+          {
+            "title": "Progressive Web Apps",
+            "desc": "Zero-install, instant-loading web apps with offline persistence, background sync, and push notifications, bypassing app store gatekeepers.",
+            "icon": "Sparkles"
+          }
+        ]
+      },
+      {
+        "id": "data-analytics",
+        "number": "03",
+        "title": "Data Analytics",
+        "tagline": "Business Analytics & Predictive Intelligence • The Divine Weapon of E-Business",
+        "category": "Data & AI",
+        "description": "Analytics is not merely a tool for data analysis but it is a transformative force in e-business. It serves as a strategic weapon that decodes real-time events, uncovers actionable insights, and equips businesses to anticipate and shape future outcomes.",
+        "detailedScope": [
+          "User Behaviour & Engagement: Customer journeys, interactions, and behavioural patterns",
+          "Traffic Sources & Audience Insights: Acquisition channels, demographics, and audience characteristics",
+          "E-Commerce & Conversion Performance: Sales funnels, conversion rates, and purchase behaviour",
+          "Pricing, Discounts & Revenue Optimisation: Pricing strategies, promotional effectiveness, and revenue opportunities",
+          "Fashion, Trends & Market Intelligence: Emerging trends, consumer preferences, and competitor activity",
+          "Content & Campaign Performance: Content engagement, marketing effectiveness, and campaign outcomes",
+          "Heatmaps & Session Recordings: On-page interactions, navigation patterns, and user experience",
+          "Predictive & AI-Driven Analytics: Forecasting, intelligent recommendations, and opportunity identification",
+          "Technical & Digital Performance: Website performance, technical issues, and digital experience metrics"
+        ],
+        "sla": "Real-Time Event Processing • Sub-Second Query Execution • Deterministic Reporting",
+        "metrics": [
+          {
+            "label": "Event Ingestion",
+            "value": "100k+ evt/s"
+          },
+          {
+            "label": "Query Latency",
+            "value": "Sub-Second"
+          },
+          {
+            "label": "Conversion Lift",
+            "value": "+32%"
+          }
+        ],
+        "techStack": [
+          "Google Analytics",
+          "Tableau",
+          "Qlik Sense",
+          "Mixpanel",
+          "ClickHouse",
+          "PostgreSQL",
+          "Python"
+        ],
+        "iconName": "BarChart3",
+        "badgeText": "03 • Analytics Practice",
+        "image": "/images/services/data_analytics.jpg",
+        "analyticsArsenal": {
+          "leadText": "At CoVision Infotech, we harness an extensive arsenal of analytical tools and intelligent platforms, including Google Analytics, Microsoft Clarity, Crazy Egg, Mixpanel, HubSpot Analytics, Adobe Analytics, Shopify Analytics, Albert AI, Pricefx, Dynamic Yield, Persado, BuzzSumo, Stitch Fix algorithms, Google Trends, Qlik Sense, and Tableau. These technologies help businesses analyse critical performance indicators across key dimensions:",
+          "tools": [
+            "Google Analytics",
+            "Microsoft Clarity",
+            "Crazy Egg",
+            "Mixpanel",
+            "HubSpot Analytics",
+            "Adobe Analytics",
+            "Shopify Analytics",
+            "Albert AI",
+            "Pricefx",
+            "Dynamic Yield",
+            "Persado",
+            "BuzzSumo",
+            "Stitch Fix algorithms",
+            "Google Trends",
+            "Qlik Sense",
+            "Tableau"
+          ],
+          "dimensions": [
+            {
+              "title": "User Behaviour & Engagement",
+              "desc": "Customer journeys, interactions, and behavioural patterns."
+            },
+            {
+              "title": "Traffic Sources & Audience Insights",
+              "desc": "Acquisition channels, demographics, and audience characteristics."
+            },
+            {
+              "title": "E-Commerce & Conversion Performance",
+              "desc": "Sales funnels, conversion rates, and purchase behaviour."
+            },
+            {
+              "title": "Pricing, Discounts & Revenue Optimisation",
+              "desc": "Pricing strategies, promotional effectiveness, and revenue opportunities."
+            },
+            {
+              "title": "Fashion, Trends & Market Intelligence",
+              "desc": "Emerging trends, consumer preferences, and competitor activity."
+            },
+            {
+              "title": "Content & Campaign Performance",
+              "desc": "Content engagement, marketing effectiveness, and campaign outcomes."
+            },
+            {
+              "title": "Heatmaps & Session Recordings",
+              "desc": "On-page interactions, navigation patterns, and user experience."
+            },
+            {
+              "title": "Predictive & AI-Driven Analytics",
+              "desc": "Forecasting, intelligent recommendations, and opportunity identification."
+            },
+            {
+              "title": "Technical & Digital Performance",
+              "desc": "Website performance, technical issues, and digital experience metrics."
+            }
+          ]
+        }
+      },
+      {
+        "id": "cloud-infrastructure",
+        "number": "04",
+        "title": "Cloud and Infrastructure",
+        "tagline": "Intelligent, Self-Optimizing & Predictive Digital Ecosystems",
+        "category": "Cloud & Edge",
+        "description": "cloud services are considered a powerful weapon in the arsenal of the digital business ecosystem. Fusion of AI with cloud engineering created intelligent, self-optimizing, and predictive digital ecosystems. Our strategic partnerships with leading hyperscalers—such as AWS, Microsoft Azure, and Google Cloud—enable us to leverage cutting-edge innovations to accelerate your digital transformation.",
+        "detailedScope": [
+          "Cloud Strategy, Architecture, Consulting, and Design: Strategize smart. Transform fast.",
+          "IT landscape assessment: Evaluate infrastructure and align with business goals",
+          "Tailored Cloud Roadmaps: Designing scalable, secure, and cost-optimized cloud architectures ranging from cloud-native to hybrid and multi-cloud",
+          "Cloud Migration Services: Application and data migration, lift-and-shift operations, cloud-to-cloud transitions, and legacy system modernization",
+          "Foundational Architecture: Media & Content-Centric Cloud Engineering centralizing media operations and enabling real-time collaboration",
+          "Cloud-Based Digital Asset Management (DAM): Scalable, secure repository to store, manage, and distribute multimedia assets via CDNs",
+          "Built-in Intelligence: AI-Powered Metadata Tagging via Computer Vision and NLP that automatically tags and organizes uploaded assets",
+          "Distribution & Engagement: AI-Based Recommendation Engines tracking viewer behaviour for hyper-personalized suggestions"
+        ],
+        "sla": "Sub-15ms Global Edge Response • 99.999% SLA • Automatic DDoS Mitigation",
+        "metrics": [
+          {
+            "label": "Bandwidth Savings",
+            "value": "Up to 52%"
+          },
+          {
+            "label": "Global PoPs",
+            "value": "120+"
+          },
+          {
+            "label": "Peak Capacity",
+            "value": "80+ Gbps"
+          }
+        ],
+        "techStack": [
+          "AWS",
+          "Microsoft Azure",
+          "Google Cloud",
+          "Cloudflare",
+          "Kubernetes",
+          "Terraform"
+        ],
+        "iconName": "Cloud",
+        "badgeText": "04 • Cloud Practice",
+        "image": "/images/services/cloud_infrastructure.jpg",
+        "cloudRoadmap": {
+          "strategyLead": "Strategize smart. Transform fast.",
+          "strategyPoints": [
+            {
+              "title": "IT landscape assessment",
+              "desc": "Evaluate infrastructure and align with business goals."
+            },
+            {
+              "title": "Tailored Cloud Roadmaps for cloud adoption and optimization",
+              "desc": "It includes designing scalable, secure, and cost-optimized cloud architectures—ranging from cloud-native and microservices-based systems to hybrid and multi-cloud environments."
+            }
+          ],
+          "migrationPoints": [
+            "Application and data migration",
+            "Lift-and-shift operations",
+            "Cloud-to-cloud transitions",
+            "Legacy system modernization"
+          ],
+          "mediaCloudPoints": [
+            {
+              "title": "Foundational Architecture",
+              "headline": "Media & Content-Centric Cloud Engineering",
+              "desc": "The core infrastructure that centralizes your media operations and enables real-time global collaboration."
+            },
+            {
+              "title": "The Core Platform",
+              "headline": "Cloud-Based Digital Asset Management (DAM) Systems",
+              "desc": "The scalable, secure repository to store, manage, and distribute all your multimedia assets via CDNs."
+            },
+            {
+              "title": "Built-in Intelligence",
+              "headline": "AI-Powered Metadata Tagging",
+              "desc": "Cloud-integrated Computer Vision and NLP that automatically tags, transcribes, and organizes your assets the moment they are uploaded."
+            },
+            {
+              "title": "Distribution & Engagement",
+              "headline": "AI-Based Recommendation Engines",
+              "desc": "Smart data models hosted in the cloud that track viewer behaviour to deliver hyper-personalized content suggestions."
+            }
+          ]
+        }
+      },
+      {
+        "id": "ai-ml-integration",
+        "number": "05",
+        "title": "AI/ML Integration",
+        "tagline": "Autonomous Cognitive Agents, Machine Learning & Vision Systems",
+        "category": "Data & AI",
+        "description": "Enterprise-grade artificial intelligence and machine learning pipelines engineered for autonomous decision-making, predictive modeling, and secure proprietary automation.",
+        "detailedScope": [
+          "Predictive Business Intelligence: Real-time forecasting models predicting customer demand, churn, and revenue trends",
+          "Computer Vision & Visual AI: Automated product defect detection, OCR document extraction, and facial recognition",
+          "Conversational AI Agents: Intelligent 24/7 customer support assistants trained on your internal documentation",
+          "Autonomous Workflow Automation: Smart bots that eliminate repetitive manual data entry and speed up approvals",
+          "Private & Secure Data Governance: Zero data leakage policies with air-gapped models that never share proprietary training data"
+        ],
+        "sla": "Sub-200ms Inference Speed • Zero Proprietary Data Leaks • Enterprise SOC 2 Standards",
+        "metrics": [
+          {
+            "label": "Automation Accuracy",
+            "value": "99.4%"
+          },
+          {
+            "label": "Process Acceleration",
+            "value": "10x Faster"
+          },
+          {
+            "label": "Productivity ROI",
+            "value": "+300%"
+          }
+        ],
+        "techStack": [
+          "PyTorch",
+          "TensorFlow",
+          "FastAPI",
+          "LangChain",
+          "Python",
+          "Qdrant"
+        ],
+        "iconName": "Brain",
+        "badgeText": "05 • AI Practice",
+        "image": "/images/services/ai_ml.jpg"
+      },
+      {
+        "id": "ux-ui-design",
+        "number": "06",
+        "title": "UX/UI",
+        "tagline": "ux/ui Design Is a Dialogue, Not Decoration—Creating Seamless Connections Between Brands and Users",
+        "category": "UX/UI & CoVision Lattice™",
+        "description": "At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+        "detailedScope": [
+          "Cognitive Science–Backed Design Thinking: Grounded in cognitive psychology and behavioural science to design interfaces that think, react, and resonate with users",
+          "Our Own Design System — Covision Lattice/ monolith: An operational strategy that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality",
+          "Cognitive Load Optimization: Clear visual hierarchy that guides user focus and accelerates task completion",
+          "Fluid Micro-Animations: Interactive cues and 60fps motion that make digital interactions feel responsive and alive",
+          "Accessibility & Usability Benchmarking: Rigorous compliance with WCAG standards and multi-device usability testing"
+        ],
+        "sla": "Pixel-Perfect Dev Fidelity • WCAG Accessibility Standards • 60fps Fluid Interactions",
+        "metrics": [
+          {
+            "label": "User Retention",
+            "value": "+45%"
+          },
+          {
+            "label": "Dev Handoff Speed",
+            "value": "2.5x Faster"
+          },
+          {
+            "label": "Usability Score",
+            "value": "98 / 100"
+          }
+        ],
+        "techStack": [
+          "Covision Lattice",
+          "monolith",
+          "Figma",
+          "Design Tokens",
+          "Tailwind CSS",
+          "Framer Motion"
+        ],
+        "iconName": "Palette",
+        "badgeText": "06 • Design Practice",
+        "image": "/images/services/ux_ui_design.jpg",
+        "designSystem": {
+          "leadQuote": "ux/ui Design Is a Dialogue, Not Decoration—Creating Seamless Connections Between Brands and Users.",
+          "cognitiveTitle": "Cognitive Science–Backed Design Thinking",
+          "cognitiveText": "At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+          "systemName": "Our Own Design System- Covision Lattice/ monolith",
+          "systemText": "Covision Lattice/ monolith isn’t just a library; it’s an operational strategy—one that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality."
+        }
+      }
+    ],
+    "ECOMMERCE_SUITE_DATA": [
+      {
+        "id": "custom-platform-dev",
+        "title": "Custom & Enterprise eCommerce Storefronts",
+        "subtitle": "High-Converting Digital Storefronts Built for Scale",
+        "description": "High-speed headless and platform-based stores engineered for rapid transaction velocity, sub-second checkout, and seamless global multi-currency operations.",
+        "capabilities": [
+          "Shopify & Shopify Plus: Custom storefront themes, custom checkout extensions, and global payment setups",
+          "Adobe Commerce (Magento): Robust enterprise architecture designed for high-volume catalogs and complex B2B rules",
+          "Modern Headless Commerce: Sub-second checkout speeds built with modern React, Next.js, and edge caching",
+          "Omnichannel Selling: Unified catalog and orders across Amazon, Instagram, and global digital storefronts",
+          "Conversion Rate Optimization: Streamlined checkout flows designed to eliminate cart abandonment"
+        ],
+        "platforms": [
+          "Shopify Plus",
+          "Adobe Commerce (Magento)",
+          "BigCommerce",
+          "WooCommerce",
+          "Custom Headless"
+        ],
+        "iconName": "ShoppingBag",
+        "badge": "Flagship Commerce",
+        "image": "/senior_image_catalog/06_eCommerce_and_Retail/01_flagship_digital_retail_experien.jpg"
+      },
+      {
+        "id": "ecommerce-migration",
+        "title": "Zero-Downtime Storefront Migration",
+        "subtitle": "Seamless Re-Platforming with 100% SEO & Data Preservation",
+        "description": "Re-platform from legacy monoliths to modern architectures without a single lost order or drop in organic search traffic.",
+        "capabilities": [
+          "100% SEO Preservation: Strict 301 redirect mapping to protect your organic search rankings and domain equity",
+          "Zero Order Interruption: Live cutover protocols that allow sales to continue uninterrupted during database migration",
+          "Customer & Order History Transfer: Complete migration of customer profiles, saved addresses, and past orders",
+          "Payment & Shipping Alignment: Seamless reconfiguration of payment gateways and automated tax calculators",
+          "Security & PCI Compliance: Verified against top-tier enterprise data protection standards"
+        ],
+        "platforms": [
+          "Magento to Shopify Plus",
+          "WooCommerce to BigCommerce",
+          "SAP Commerce to Composable",
+          "Salesforce Commerce Cloud"
+        ],
+        "iconName": "RefreshCw",
+        "badge": "Zero Downtime",
+        "image": "/senior_image_catalog/06_eCommerce_and_Retail/06_zero-downtime_e-commerce_cutover.jpg"
+      },
+      {
+        "id": "ecommerce-integration",
+        "title": "eCommerce Integrations & Middleware",
+        "subtitle": "Real-Time ERP, CRM, Payment & Logistics Sync",
+        "description": "Reliable bi-directional middleware connecting your storefront directly into SAP, NetSuite, Salesforce, Stripe, and global logistics carriers.",
+        "capabilities": [
+          "ERP System Synchronization: Real-time bi-directional sync with SAP, Oracle NetSuite, and Microsoft Dynamics",
+          "Automated Accounting: Seamless financial reconciliation with QuickBooks, Xero, and corporate ledger tools",
+          "Global Payment Gateways: Instant integration with Stripe, PayPal, Apple Pay, Google Pay, and localized gateways",
+          "Logistics & Shipping Pipelines: Automated fulfillment workflows with FedEx, DHL, UPS, and ShipStation",
+          "Unified Product Catalog (PIM): Centralized product data syndication across all digital sales channels"
+        ],
+        "platforms": [
+          "SAP S/4HANA",
+          "Oracle NetSuite",
+          "Salesforce CRM",
+          "Stripe Connect",
+          "FedEx / DHL APIs"
+        ],
+        "iconName": "Layers",
+        "badge": "Real-Time Sync",
+        "image": "/senior_image_catalog/19_API_Gateways_and_Integration/04_bi-directional_sap_and_salesforc.jpg"
+      },
+      {
+        "id": "creative-content-production",
+        "title": "Creative & Immersive Visuals",
+        "subtitle": "3D Product Rendering, AR Previews & Visual Storytelling",
+        "description": "Interactive 3D product visualizers, augmented reality try-ons, and high-fidelity brand photography that increase conversions by up to 40%.",
+        "capabilities": [
+          "3D Interactive Product Models: 360-degree interactive product turntables that increase shopper engagement",
+          "Augmented Reality (AR) Previews: Allow shoppers to view products in their physical room before buying",
+          "High-Resolution Commercial Imagery: Clean, brand-aligned catalog photography and digital retouching",
+          "Dynamic Video & Motion Graphics: High-converting social video assets and animated product demonstrations"
+        ],
+        "platforms": [
+          "Blender 4.0",
+          "Unreal Engine 5",
+          "Three.js / WebGL",
+          "Adobe Creative Suite",
+          "WebXR"
+        ],
+        "iconName": "Camera",
+        "badge": "Visual Experience",
+        "image": "/senior_image_catalog/17_3D_WebGL_and_Virtual/03_photorealistic_real-time_webgl_v.jpg"
+      },
+      {
+        "id": "business-process-services",
+        "title": "eCommerce Operations & Warehouse Sync",
+        "subtitle": "Automated Order Management, Barcode RFID & Inventory Tracking",
+        "description": "Operational software infrastructure managing end-to-end product catalogs, warehouse barcode/RFID tracking, and dynamic pricing rules.",
+        "capabilities": [
+          "Order Management System (OMS): Centralized multi-warehouse order routing and automated refund handling",
+          "Warehouse Barcode & RFID Tracking: Real-time stock counts that eliminate overselling and fulfillment delays",
+          "Automated Stock Alerts: Predictive inventory thresholds that prevent out-of-stock lost revenue",
+          "Dynamic Pricing Engines: Automated rule-based discounts and promotional campaign scheduling"
+        ],
+        "platforms": [
+          "Akeneo PIM",
+          "Zebra RFID Hardware",
+          "NetSuite OMS",
+          "Elasticsearch Vector",
+          "Kafka Streaming"
+        ],
+        "iconName": "CheckCircle2",
+        "badge": "Operations Hub",
+        "image": "/senior_image_catalog/16_Supply_Chain_and_Logistics/01_automated_high-bay_distribution_.jpg"
+      }
+    ],
+    "TECHNOLOGY_SPECTRUM": {
+      "languages": [
+        "TypeScript",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Python",
+        "Go",
+        "Rust",
+        "Swift",
+        "Kotlin",
+        "Dart",
+        "Java",
+        "PHP",
+        "C++",
+        "C",
+        "Ruby",
+        "SQL",
+        "Solidity",
+        "Bash",
+        "Scala",
+        "Julia",
+        "R"
+      ],
+      "frameworks": [
+        "React.js",
+        "Next.js",
+        "TanStack Query",
+        "Vue.js",
+        "Angular.js",
+        "Flutter",
+        "React Native",
+        "SwiftUI",
+        "Android SDK",
+        "Ionic",
+        "Django",
+        "Express.js",
+        "Spring Boot",
+        "Laravel",
+        "PyTorch",
+        "TensorFlow",
+        "Scikit-Learn",
+        "Ethereum",
+        "Hyperledger Fabric",
+        "Unity",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "PostgreSQL",
+        "MongoDB",
+        "Cassandra",
+        "AWS IoT",
+        "Cloudflare",
+        "Resend"
+      ],
+      "tools": [
+        "Figma",
+        "Midjourney",
+        "GitHub Actions",
+        "Xcode",
+        "Android Studio",
+        "Jupyter Notebook",
+        "Google Colab",
+        "MetaMask",
+        "Remix IDE",
+        "Ganache",
+        "CI/CD Pipelines",
+        "Google Data Studio",
+        "Postman",
+        "Adobe XD",
+        "Blender",
+        "Adobe After Effects",
+        "Stripe",
+        "AWS CLI",
+        "Google Cloud Console",
+        "Azure CLI"
+      ]
+    },
+    "PILLAR_CLIENTS": [
+      {
+        "name": "Banking and Financial Services",
+        "category": "FinTech & Core Banking",
+        "featuredProject": "Go microservices & zero-downtime Kubernetes failover handling $1.2B daily.",
+        "logoText": "BANKING & FINTECH"
+      },
+      {
+        "name": "Puma",
+        "category": "Retail & Sportswear",
+        "featuredProject": "Omnichannel mobile app experience & high-load catalog acceleration.",
+        "logoText": "PUMA"
+      },
+      {
+        "name": "Human Resource",
+        "category": "Enterprise HR & Workforce",
+        "featuredProject": "Automated global workforce management, payroll & compliance suite.",
+        "logoText": "HUMAN RESOURCE"
+      },
+      {
+        "name": "E-Commerce Industry",
+        "category": "Omnichannel Retail",
+        "featuredProject": "Headless multi-store architecture with automated PIM catalog sync.",
+        "logoText": "E-COMMERCE"
+      },
+      {
+        "name": "Education & Training",
+        "category": "EdTech & Digital Media",
+        "featuredProject": "Interactive PWA learning ecosystem with offline sync and assessments.",
+        "logoText": "EDUCATION & TRAINING"
+      },
+      {
+        "name": "Silver Maharaja",
+        "category": "Jewelry & Luxury",
+        "featuredProject": "Luxury e-commerce storefront with multi-currency checkout.",
+        "logoText": "SILVER MAHARAJA"
+      },
+      {
+        "name": "Fila",
+        "category": "Global Footwear",
+        "featuredProject": "Custom eCommerce storefront & 3D product visualizer.",
+        "logoText": "FILA"
+      },
+      {
+        "name": "Mango",
+        "category": "Fashion & Apparel",
+        "featuredProject": "Multi-region cloud infrastructure & headless checkout pipeline.",
+        "logoText": "MANGO"
+      },
+      {
+        "name": "Bertelsmann Group",
+        "category": "Media & Publishing",
+        "featuredProject": "Enterprise DAM & AI-powered metadata tagging engine.",
+        "logoText": "BERTELSMANN"
+      },
+      {
+        "name": "Estée Lauder Companies",
+        "category": "Luxury Beauty",
+        "featuredProject": "AR virtual try-on integration & personalized recommendation AI.",
+        "logoText": "ESTÉE LAUDER"
+      },
+      {
+        "name": "Rugs USA",
+        "category": "Home & Living",
+        "featuredProject": "High-throughput inventory synchronization & ERP integration.",
+        "logoText": "RUGS USA"
+      },
+      {
+        "name": "HMD Global",
+        "category": "Consumer Devices",
+        "featuredProject": "Global supply chain telemetry & warranty registration platform.",
+        "logoText": "HMD"
+      },
+      {
+        "name": "NovaPay Global",
+        "category": "FinTech Rails",
+        "featuredProject": "Mission-critical transaction routing & edge tokenization.",
+        "logoText": "NOVAPAY"
+      },
+      {
+        "name": "Aura Health AI",
+        "category": "MedTech",
+        "featuredProject": "HIPAA-compliant private RAG diagnostic intelligence.",
+        "logoText": "AURA HEALTH"
+      }
+    ],
+    "ABOUT_US_DETAILS": {
+      "vision": "To empower global enterprises with resilient Living Technology—transforming how modern businesses build, scale, and deliver digital experiences through the convergence of custom software, AI intelligence, and interactive media.",
+      "mission": "To deliver mission-critical digital systems that eliminate operational bottlenecks, unlock new revenue streams, and empower our clients to outpace competition with confidence.",
+      "values": [
+        {
+          "title": "Customer Commitment",
+          "desc": "Client outcomes define our success. We partner as dedicated technical co-founders with personalized service and transparent milestones."
+        },
+        {
+          "title": "Quality Excellence",
+          "desc": "Uncompromising engineering standards, 100% test coverage, and clean, modular architectures that scale effortlessly."
+        },
+        {
+          "title": "Collaborative Teamwork",
+          "desc": "Cross-functional pods of senior architects, product designers, and DevOps engineers operating as an agile extension of your in-house team."
+        },
+        {
+          "title": "Winning Spirit",
+          "desc": "Relentless pursuit of innovation, rapid sprint delivery, and market-leading craftsmanship that delivers clear commercial advantage."
+        },
+        {
+          "title": "Pragmatism & Relevance",
+          "desc": "We build what drives business revenue and efficiency—prioritizing practical, scalable solutions over unnecessary technical complexity."
+        },
+        {
+          "title": "Responsiveness & Accountability",
+          "desc": "Direct Slack communication with lead engineers, sub-2-hour SLA response, and 100% intellectual property ownership from day one."
+        }
+      ]
+    },
+    "CASE_STUDIES": [
+      {
+        "id": "novapay-global",
+        "client": "NovaPay Global",
+        "industry": "FinTech & Payments",
+        "headline": "Modernizing core transaction engine to handle $1.2B daily throughput",
+        "summary": "Re-architected monolithic banking rails into distributed Go microservices with TanStack dashboards, Kafka event bus, and zero-downtime Kubernetes failover.",
+        "challenge": "Legacy system suffered 1.4-second checkout latency during peak sales and lacked multi-region data compliance.",
+        "solution": "Designed an event-driven architecture with edge tokenization, TanStack Query state caching, and Anycast CDN origin shielding.",
+        "results": [
+          {
+            "metric": "78ms",
+            "label": "P99 Latency (down from 1.4s)"
+          },
+          {
+            "metric": "99.999%",
+            "label": "Yearly Platform Availability"
+          },
+          {
+            "metric": "$4.2M",
+            "label": "Cloud Infrastructure Savings"
+          }
+        ],
+        "technologies": [
+          "TypeScript",
+          "TanStack",
+          "Kubernetes",
+          "Anycast CDN",
+          "Go",
+          "Kafka"
+        ],
+        "accentColor": "#0052cb",
+        "bunnyCdnUsed": true,
+        "image": "/senior_image_catalog/10_FinTech_and_Banking/01_wall_street_algorithmic_trading_.jpg"
+      },
+      {
+        "id": "puma-omnichannel",
+        "client": "Puma Retail Suite",
+        "industry": "Sportswear & eCommerce",
+        "headline": "Sub-60fps mobile catalog and headless checkout transformation",
+        "summary": "Constructed an omnichannel mobile shopping experience with 3D product visualizations, instant inventory sync, and real-time POS connection.",
+        "challenge": "High cart abandonment rate on mobile devices and inventory desynchronization across 140 retail outlets.",
+        "solution": "Built a cross-platform Flutter and React Native application with global Anycast edge asset optimization and custom middleware sync.",
+        "results": [
+          {
+            "metric": "38%",
+            "label": "Mobile Conversion Increase"
+          },
+          {
+            "metric": "0s",
+            "label": "Inventory Lag Across Stores"
+          },
+          {
+            "metric": "4.9/5",
+            "label": "App Store Customer Rating"
+          }
+        ],
+        "technologies": [
+          "Flutter",
+          "React Native",
+          "Anycast CDN",
+          "TypeScript",
+          "Node.js",
+          "Redis"
+        ],
+        "accentColor": "#0052cb",
+        "bunnyCdnUsed": true,
+        "image": "/senior_image_catalog/06_eCommerce_and_Retail/02_sub-second_contactless_payment_p.jpg"
+      },
+      {
+        "id": "aura-health-ai",
+        "client": "Aura Health AI",
+        "industry": "HealthTech & Telemedicine",
+        "headline": "HIPAA-compliant autonomous clinical triage & document extraction",
+        "summary": "Engineered a private generative AI medical diagnostic assistant with hybrid vector search and sub-200ms clinician query response.",
+        "challenge": "Physicians spent 4.2 hours daily on chart notes and clinical coding with high manual error rates.",
+        "solution": "Fine-tuned medical LLMs with RAG on de-identified EHR records, running inside a private cloud enclave with Resend alerting.",
+        "results": [
+          {
+            "metric": "68%",
+            "label": "Physician Admin Time Cut"
+          },
+          {
+            "metric": "99.4%",
+            "label": "Diagnostic Extraction Accuracy"
+          },
+          {
+            "metric": "100%",
+            "label": "HIPAA & SOC 2 Compliance"
+          }
+        ],
+        "technologies": [
+          "PyTorch",
+          "vLLM",
+          "Qdrant",
+          "TypeScript",
+          "Resend",
+          "Docker"
+        ],
+        "accentColor": "#0284c7",
+        "bunnyCdnUsed": false,
+        "image": "/senior_image_catalog/15_Healthcare_IT_and_Medical/01_physician_clinical_diagnostic_ta.jpg"
+      }
+    ],
+    "TESTIMONIALS": [
+      {
+        "quote": "CoVision Infotech engineered our entire payments architecture and mobile retail suite from scratch. Their mastery of Living Technology, TypeScript, and TanStack allowed us to pass strict audits and scale revenue by 38% in record time.",
+        "author": "Marcus Vance",
+        "role": "Chief Technology Officer",
+        "company": "FinGlobal Technologies (London)",
+        "rating": 5,
+        "avatarUrl": "/images/avatars/marcus_vance.jpg",
+        "verifiedEnterprise": true
+      },
+      {
+        "quote": "When we integrated the custom 360° eCommerce Suite and global edge acceleration built by CoVision Infotech, our global API latency dropped from 280ms to 18ms. Their engineers do not just write code—they think like business owners.",
+        "author": "Dr. Elena Rostova",
+        "role": "VP of Engineering",
+        "company": "Synapse AI Systems (San Francisco)",
+        "rating": 5,
+        "avatarUrl": "/images/avatars/elena_rostova.jpg",
+        "verifiedEnterprise": true
+      },
+      {
+        "quote": "The level of craftsmanship, CoVision Lattice™ design fidelity, and performance obsession is unmatched. Every single interaction on our enterprise dashboard is silky smooth, and the automated CI/CD pipeline cut our release cycle to 10 minutes.",
+        "author": "Siddharth Mehta",
+        "role": "Head of Infrastructure",
+        "company": "LogiCore Global (Singapore)",
+        "rating": 5,
+        "avatarUrl": "/images/avatars/siddharth_mehta.jpg",
+        "verifiedEnterprise": true
+      }
+    ],
+    "FAQ_DATA": [
+      {
+        "question": "How does CoVision Infotech structure intellectual property (IP) and client confidentiality?",
+        "category": "Security & NDA",
+        "answer": "We provide 100% intellectual property transfer to your company upon milestone completion. Before any code is viewed or scoping begins, we execute a legally binding Mutual Non-Disclosure Agreement (MNDA). All repositories, AWS/GCP accounts, and secrets remain under your direct corporate ownership."
+      },
+      {
+        "question": "What is the \"Living Technology\" philosophy at CoVision Infotech?",
+        "category": "Architecture",
+        "answer": "CoVision Infotech: Technology That Connects Business and Creativity. We engineer proprietary software products, SaaS platforms, enterprise applications, and cloud infrastructure built for evolving business demands through the synergy of agile execution, DevOps automation, and autonomous AI integrations."
+      },
+      {
+        "question": "What is included in the 360° eCommerce Suite?",
+        "category": "Architecture",
+        "answer": "Our 360° eCommerce Suite covers the complete lifecycle: custom headless & platform builds (Shopify, Adobe Commerce/Magento, WooCommerce, BigCommerce), zero-downtime migrations, ERP/CRM middleware integrations, our creative content production wing (AI photography, 3D modeling, AR/VR), and business process operations (PIM, OMS, warehouse barcode/RFID)."
+      },
+      {
+        "question": "How do you ensure zero downtime during eCommerce and cloud migrations?",
+        "category": "Engagement",
+        "answer": "We use automated data replication, strict 301 SEO URL preservation, payment gateway sandbox pre-validation, and parallel traffic routing with automated health checks so your customers never experience a single minute of downtime."
+      },
+      {
+        "question": "What is your post-launch SLA and incident response guarantee?",
+        "category": "Pricing",
+        "answer": "Every deployment includes 60 days of complimentary hypercare support. For ongoing operations, our Managed 24/7 SRE SLA guarantees a 15-minute response time for P1 critical incidents with automated escalation and continuous uptime monitoring."
+      }
+    ]
+  },
+  "navbar": {
+    "serviceSubItems": [
+      {
+        "id": "software-engineering",
+        "title": "01. Software Engineering",
+        "desc": "Custom Software, HRMS & ERP Solutions"
+      },
+      {
+        "id": "application-development",
+        "title": "02. Application Development",
+        "desc": "Native, Cross-Platform, Hybrid & PWAs"
+      },
+      {
+        "id": "data-analytics",
+        "title": "03. Data Analytics",
+        "desc": "Predictive Intelligence & 9 Performance Dimensions"
+      },
+      {
+        "id": "cloud-infrastructure",
+        "title": "04. Cloud and Infrastructure",
+        "desc": "Hyperscalers, Migration & Media DAM Cloud"
+      },
+      {
+        "id": "ai-ml-integration",
+        "title": "05. AI/ML Integration",
+        "desc": "Autonomous Agents, Computer Vision & RAG"
+      },
+      {
+        "id": "ux-ui-design",
+        "title": "06. UX/UI Design",
+        "desc": "Cognitive Science & Covision Lattice / monolith"
+      }
+    ]
+  },
+  "footer": {},
+  "heroEditorialLight": {
+    "FEATURED_CLIENTS": [
+      {
+        "name": "PUMA",
+        "category": "Retail & Sportswear"
+      },
+      {
+        "name": "NOVAPAY",
+        "category": "FinTech Rails"
+      },
+      {
+        "name": "FILA",
+        "category": "Global Apparel"
+      },
+      {
+        "name": "SILVER MAHARAJA",
+        "category": "eCommerce"
+      },
+      {
+        "name": "BLOOMBERG",
+        "category": "Enterprise Data"
+      },
+      {
+        "name": "NOVARTIS",
+        "category": "Healthcare"
+      }
+    ]
+  },
+  "heroGlobeBackup": {},
+  "practicePortfolios": {
+    "CORE_SOLUTIONS": [
+      {
+        "number": "01",
+        "title": "Software Engineering",
+        "desc": "Custom software engineered for complex requirements, performance, security, and scalability.",
+        "badge": "Core Architecture",
+        "image": "/images/disciplines/software_engineering.webp",
+        "icon": "Code2",
+        "highlights": [
+          "Distributed backends & microservices",
+          "Fault-tolerant transactional rails"
+        ],
+        "pageRoute": "services",
+        "targetServiceId": "software-engineering",
+        "ctaText": "Explore Software Engineering"
+      },
+      {
+        "number": "02",
+        "title": "Custom SaaS Development",
+        "desc": "Purpose-built SaaS platforms, designed for secure, scalable business operations.",
+        "badge": "Proprietary IP",
+        "image": "/images/disciplines/saas_development.webp",
+        "imageFit": "contain",
+        "bgClassName": "bg-[#eaeffb]",
+        "imageClassName": "p-1.5 sm:p-2.5",
+        "icon": "Layers",
+        "highlights": [
+          "Multi-tenant cloud architecture",
+          "Real-time analytics & billing gateways"
+        ],
+        "pageRoute": "saas",
+        "ctaText": "Explore SaaS Platforms"
+      },
+      {
+        "number": "03",
+        "title": "Application Development & Management",
+        "desc": "Application development, modernization, integration, maintenance, and lifecycle management.",
+        "badge": "App Lifecycle",
+        "image": "/images/services/mobile_app_development.webp",
+        "icon": "Smartphone",
+        "highlights": [
+          "Cross-platform iOS, Android & web",
+          "24/7 SLA monitoring & lifecycle support"
+        ],
+        "pageRoute": "services",
+        "targetServiceId": "application-development",
+        "ctaText": "Explore App Management"
+      },
+      {
+        "number": "04",
+        "title": "Cloud & Infrastructure",
+        "desc": "Cloud architecture, infrastructure engineering, DevOps, monitoring, and optimization for reliable operations.",
+        "badge": "Multi-Cloud Fabric",
+        "image": "/images/services/cloud_infrastructure_isometric.webp",
+        "icon": "Cloud",
+        "highlights": [
+          "Kubernetes orchestration & GitOps CI/CD",
+          "Zero-trust security & SOC 2 compliance"
+        ],
+        "pageRoute": "services",
+        "targetServiceId": "cloud-infrastructure",
+        "ctaText": "Explore Cloud & DevOps"
+      }
+    ],
+    "AI_FEATURED_SOLUTION": {
+      "number": "05",
+      "title": "AI as a Service",
+      "desc": "AI agents, intelligent automation, and AI-powered integrations that streamline workflows and extend business capabilities.",
+      "badge": "Autonomous Intelligence",
+      "image": "/images/services/ai_robot_puzzle.webp",
+      "icon": "Brain",
+      "highlights": [
+        "Autonomous multi-agent workflows & decision automation",
+        "Private enterprise RAG pipelines & customized LLM integrations",
+        "Predictive analytics, computer vision & automated operations"
+      ],
+      "pageRoute": "ai",
+      "ctaText": "Explore AI & Automation"
+    }
+  },
+  "servicesSection": {
+    "SERVICE_GRID_CARDS": [
+      {
+        "id": "software-engineering",
+        "number": "01",
+        "icon": "Cpu",
+        "title": "Software Engineering",
+        "summary": "Bespoke enterprise software: HRMS, ERP, payroll systems, and scalable proprietary platforms.",
+        "image": "/images/disciplines/software_engineering.webp",
+        "metrics": {
+          "label": "Systems Delivered",
+          "value": "50+ Enterprise Systems"
+        }
+      },
+      {
+        "id": "application-development",
+        "number": "02",
+        "icon": "Smartphone",
+        "title": "Application Development & Management",
+        "summary": "Native, cross-platform, and progressive web applications engineered for 24/7 enterprise lifecycle.",
+        "image": "/images/services/mobile_app_development.webp",
+        "metrics": {
+          "label": "Platforms",
+          "value": "iOS · Android · Web · PWA"
+        }
+      },
+      {
+        "id": "data-analytics",
+        "number": "03",
+        "icon": "BarChart3",
+        "title": "Data Analytics & Predictive Intelligence",
+        "summary": "Real-time BI dashboards and 14+ analytics platforms that transform data into measurable outcomes.",
+        "image": "/images/services/data_analytics_hud.webp",
+        "metrics": {
+          "label": "Analytics Dimensions",
+          "value": "9 Critical KPIs"
+        }
+      },
+      {
+        "id": "cloud-infrastructure",
+        "number": "04",
+        "icon": "Cloud",
+        "title": "Cloud & Infrastructure",
+        "summary": "AWS, Azure, and GCP-certified cloud architecture and zero-downtime migration services.",
+        "image": "/images/services/cloud_infrastructure_isometric.webp",
+        "metrics": {
+          "label": "Hyperscaler Partners",
+          "value": "AWS · Azure · GCP"
+        }
+      },
+      {
+        "id": "ai-ml-integration",
+        "number": "05",
+        "icon": "Brain",
+        "title": "AI / ML Integration",
+        "summary": "Generative AI, autonomous agentic workflows, and cognitive connectors for SAP, Salesforce & ERP.",
+        "image": "/images/services/ai_robot_puzzle.webp",
+        "metrics": {
+          "label": "AI Capability",
+          "value": "Agentic · GenAI · MLOps"
+        }
+      },
+      {
+        "id": "ux-ui-design",
+        "number": "06",
+        "icon": "Palette",
+        "title": "UX / UI Design",
+        "summary": "Cognitive science-backed design, CoVision Lattice™ design system, and WCAG AAA compliant interfaces.",
+        "image": "/images/services/ux_ui_design_modern.jpg",
+        "metrics": {
+          "label": "Design System",
+          "value": "CoVision Lattice™"
+        }
+      }
+    ],
+    "SERVICE_SHOWCASES": [
+      {
+        "id": "software-engineering",
+        "number": "01",
+        "icon": "Cpu",
+        "badge": "Core Engineering Practice",
+        "title": "Custom Software Engineering",
+        "headline": "Elevate your business with tailored software that works like your own operating system.",
+        "body": "Every business operates within its own unique landscape — shaped by its audience, processes, and objectives. We engineer bespoke software solutions that align seamlessly with your operational reality, from complex HRMS platforms to sovereign ERP ecosystems.",
+        "image": "/images/disciplines/software_engineering.webp",
+        "imageAlt": "Principal Architect Software Engineering",
+        "bullets": [
+          {
+            "title": "HRMS & Human Capital Platforms",
+            "desc": "Apto HRMS — automating talent lifecycle, role hierarchies, performance governance, and employee self-service workflows."
+          },
+          {
+            "title": "Sovereign Payroll Engineering",
+            "desc": "Multi-country statutory tax compliance, banking API integration, and zero-defect automated wage disbursement systems."
+          },
+          {
+            "title": "Unified ERP Architecture",
+            "desc": "Bring all operations under one umbrella: CRM, procurement, inventory management, and automated accounting in one coherent system."
+          }
+        ],
+        "scope": "Software Engineering (HRMS, Payroll & ERP)",
+        "dataIndex": 0,
+        "imageLeft": true
+      },
+      {
+        "id": "application-development",
+        "number": "02",
+        "icon": "Smartphone",
+        "badge": "Application Practice",
+        "title": "Application Development & Management",
+        "headline": "Turbo-charge your mobile and web presence with CoVision Infotech engineering.",
+        "body": "Wide array of mobile app development solutions engineered for consumer-grade fluidity and mission-critical enterprise reliability — from native hardware-accelerated apps to progressive web experiences that reach users on every device.",
+        "image": "/images/services/mobile_app_development.webp",
+        "imageAlt": "Enterprise Mobile Application Engineering",
+        "bullets": [
+          {
+            "title": "Native App Development",
+            "desc": "Dedicated Swift (iOS) and Kotlin (Android) engineering maximizing hardware acceleration, 60fps fluidity, and platform-native UX."
+          },
+          {
+            "title": "Cross-Platform & Hybrid Architecture",
+            "desc": "Flutter and React Native sharing 95%+ unified codebase while delivering native-grade UI performance across both platforms."
+          },
+          {
+            "title": "Progressive Web Apps (PWA)",
+            "desc": "Zero-install web apps with offline-first service worker caching, push notifications, and instant cross-device reach."
+          }
+        ],
+        "scope": "Mobile App Development (Native, Cross-Platform & PWA)",
+        "dataIndex": 1,
+        "imageLeft": false
+      },
+      {
+        "id": "data-analytics",
+        "number": "03",
+        "icon": "BarChart3",
+        "badge": "Intelligence Practice",
+        "title": "Business Analytics & Predictive Intelligence",
+        "headline": "The Divine Weapon of E-Business. Powered by an Arsenal of Technological Expertise.",
+        "body": "Analytics is not merely a tool — it is a transformative strategic weapon that decodes real-time events, uncovers actionable insights, and equips businesses to anticipate and shape future outcomes. We harness 14+ enterprise-grade analytical platforms across 9 critical performance dimensions.",
+        "image": "/images/services/data_analytics_hud.webp",
+        "imageAlt": "Enterprise Business Intelligence & Analytics Hub",
+        "bullets": [
+          {
+            "title": "9 Critical Performance Dimensions",
+            "desc": "User behaviour, traffic channels, e-commerce conversion funnels, dynamic pricing, heatmap recordings, and predictive AI analytics."
+          },
+          {
+            "title": "Enterprise Analytics Arsenal (14+ Platforms)",
+            "desc": "Google Analytics, Microsoft Clarity, Mixpanel, Tableau, Adobe Analytics, Shopify Analytics, Albert AI, Pricefx, and Qlik Sense."
+          },
+          {
+            "title": "Predictive ML & Recommendation Engines",
+            "desc": "Forecasting customer lifetime value, automated trend discovery, churn prevention, and hyper-personalized recommendation algorithms."
+          }
+        ],
+        "scope": "Data Analytics & Predictive Intelligence",
+        "dataIndex": 2,
+        "imageLeft": true
+      },
+      {
+        "id": "cloud-infrastructure",
+        "number": "04",
+        "icon": "Cloud",
+        "badge": "Cloud Practice",
+        "title": "Cloud & Infrastructure",
+        "headline": "Strategize smart. Transform fast. The fusion of AI with cloud engineering.",
+        "body": "Cloud services are a powerful weapon in the digital business ecosystem. Our strategic partnerships with AWS, Microsoft Azure, and Google Cloud enable us to leverage cutting-edge cloud innovations, AI acceleration, and sovereign infrastructure to accelerate your digital transformation.",
+        "image": "/images/services/cloud_infrastructure_isometric.webp",
+        "imageAlt": "Enterprise Cloud Architecture and Server Infrastructure",
+        "bullets": [
+          {
+            "title": "Cloud Strategy, Architecture & Consulting",
+            "desc": "IT landscape assessment, tailored cloud adoption roadmaps, scalable cloud-native and microservices architectures, hybrid and multi-cloud environments."
+          },
+          {
+            "title": "Zero-Downtime Migration Services",
+            "desc": "Application & data migration, lift-and-shift operations, cloud-to-cloud transitions, and legacy system modernization with zero business disruption."
+          },
+          {
+            "title": "Media & Content Cloud Solutions",
+            "desc": "Cloud-Based DAM systems, AI Computer Vision metadata tagging, CDN asset distribution, and AI-based recommendation engines for content platforms."
+          }
+        ],
+        "scope": "Cloud & Infrastructure (AWS, Azure & GCP)",
+        "dataIndex": 3,
+        "imageLeft": false
+      },
+      {
+        "id": "ai-ml-integration",
+        "number": "05",
+        "icon": "Brain",
+        "badge": "AI Practice",
+        "title": "AI / ML Integration & Autonomous Intelligence",
+        "headline": "Unite Generative AI creativity with autonomous Agentic AI execution.",
+        "body": "Generative AI and agentic AI are the two foundational pillars of business-specific AI transformation. By learning and adapting to each organization's unique processes, workflows, and customer needs, we enable personalized, context-aware solutions that preserve the human touch.",
+        "image": "/images/services/ai_robot_puzzle.webp",
+        "imageAlt": "Human and Robot Hands Completing Puzzle in Autonomous AI Integration",
+        "bullets": [
+          {
+            "title": "Fine-Tuned Enterprise AI Models",
+            "desc": "Sovereign model training on private organizational datasets with strict data boundaries, safety rails, vector embeddings, and governance controls."
+          },
+          {
+            "title": "Autonomous Agentic Workflows",
+            "desc": "Multi-agent task orchestration, custom AI agents for business processes, intelligent document processing, and agentic workflow automation."
+          },
+          {
+            "title": "Enterprise Software AI Connectors",
+            "desc": "Seamless AI integration with CRM, ERP, HRMS, ticketing, and database systems — performing authorized actions and retrieving contextual information."
+          }
+        ],
+        "scope": "AI/ML Integration & Autonomous Agent Mesh",
+        "dataIndex": 4,
+        "imageLeft": true
+      },
+      {
+        "id": "ux-ui-design",
+        "number": "06",
+        "icon": "Palette",
+        "badge": "Design Practice",
+        "title": "UX / UI Design",
+        "headline": "UX/UI Design is a Dialogue, Not Decoration — Creating Seamless Connections Between Brands and Users.",
+        "body": "At CoVision Infotech, design is grounded in cognitive psychology and behavioural science. We design interfaces that think, react, and resonate with users — powered by the CoVision Lattice™ design system: an operational strategy delivering scalable, user-centric products.",
+        "image": "/images/services/ux_ui_design_modern.jpg",
+        "imageAlt": "CoVision UX/UI Design Studio",
+        "bullets": [
+          {
+            "title": "Cognitive Science–Backed Design Thinking",
+            "desc": "Grounded in cognitive psychology and behavioral science to minimize friction, sculpt frictionless user flows, and maximize engagement."
+          },
+          {
+            "title": "CoVision Lattice / Monolith™ Design System",
+            "desc": "Not just a library — an operational design strategy delivering scalable, tokenized, and user-centric interfaces with unmatched consistency."
+          },
+          {
+            "title": "WCAG AAA Accessibility & Performance",
+            "desc": "Full WCAG 2.1 AAA compliance, fluid micro-interactions, 60fps animation standards, and high-conversion transactional design flows."
+          }
+        ],
+        "scope": "UX/UI Design & CoVision Lattice",
+        "dataIndex": 5,
+        "imageLeft": false
+      }
+    ],
+    "TAB_NAV": [
+      {
+        "id": "software-engineering",
+        "num": "01",
+        "label": "Software Engineering"
+      },
+      {
+        "id": "application-development",
+        "num": "02",
+        "label": "Application Dev"
+      },
+      {
+        "id": "data-analytics",
+        "num": "03",
+        "label": "Data Analytics"
+      },
+      {
+        "id": "cloud-infrastructure",
+        "num": "04",
+        "label": "Cloud & Infrastructure"
+      },
+      {
+        "id": "ai-ml-integration",
+        "num": "05",
+        "label": "AI/ML Integration"
+      },
+      {
+        "id": "ux-ui-design",
+        "num": "06",
+        "label": "UX/UI Design"
+      }
+    ]
+  },
+  "saasProducts": {
+    "SAAS_PRODUCTS": [
+      {
+        "id": "cocommerce",
+        "name": "CoCommerce™",
+        "subdomain": "commerce.covisioninfotech.com",
+        "category": "Enterprise Composable Commerce",
+        "headline": "High-Performance Composable Commerce & Order Management",
+        "description": "A modular, API-first commerce platform engineered for high-volume retail brands. Delivers lightning-fast checkout speeds, automated multi-warehouse inventory routing, and native multi-currency support.",
+        "image": "/senior_image_catalog/06_eCommerce_and_Retail/09_peak_flash-sale_concurrency_hand.jpg",
+        "metrics": [
+          {
+            "label": "Checkout Speed",
+            "value": "< 150ms"
+          },
+          {
+            "label": "Uptime on Sales Surges",
+            "value": "99.99%"
+          },
+          {
+            "label": "Annual GMV Powered",
+            "value": "$240M+"
+          }
+        ],
+        "features": [
+          "Universal ERP Integration (SAP, NetSuite, Oracle, Microsoft Dynamics)",
+          "High-Traffic Surge Queue with automated bot protection",
+          "Unified Order Management across multiple fulfillment warehouses",
+          "Modern Storefront SDK for Next.js, React, and mobile apps"
+        ],
+        "techStack": [
+          "TypeScript",
+          "GraphQL",
+          "Redis",
+          "Cloudflare Edge",
+          "PostgreSQL"
+        ],
+        "liveDemoUrl": "https://commerce.covisioninfotech.com",
+        "documentationUrl": "https://docs.covisioninfotech.com/commerce",
+        "tag": "Flagship Platform"
+      },
+      {
+        "id": "cogniflow-ai",
+        "name": "CogniFlow AI™",
+        "subdomain": "ai.covisioninfotech.com",
+        "category": "Enterprise AI & Automation",
+        "headline": "Autonomous Enterprise AI & Multi-Agent Workflow Engine",
+        "description": "A secure enterprise AI platform that automates routine workflows, extracts intelligence from unstructured business documents, and provides 24/7 customer assistance with strict data privacy.",
+        "image": "/senior_image_catalog/05_Enterprise_AI_and_Robotics/04_synthetic_intelligence_core_proc.jpg",
+        "metrics": [
+          {
+            "label": "Workflow Automation",
+            "value": "88%"
+          },
+          {
+            "label": "Query Response",
+            "value": "< 400ms"
+          },
+          {
+            "label": "Response Accuracy",
+            "value": "99.8%"
+          }
+        ],
+        "features": [
+          "Self-healing automated task execution and smart escalation",
+          "Dedicated private knowledge base with zero public data leaks",
+          "Automated visual quality control and intelligent OCR scanning",
+          "Pre-built integrations for Salesforce, Zendesk, Jira & SAP"
+        ],
+        "techStack": [
+          "Python",
+          "LangChain",
+          "FastAPI",
+          "Vector DB",
+          "PyTorch"
+        ],
+        "liveDemoUrl": "https://ai.covisioninfotech.com",
+        "documentationUrl": "https://docs.covisioninfotech.com/cogniflow",
+        "tag": "Cognitive Engine"
+      },
+      {
+        "id": "coedge-fabric",
+        "name": "CoEdge Fabric™",
+        "subdomain": "edge.covisioninfotech.com",
+        "category": "Edge Infrastructure & Acceleration",
+        "headline": "Global Anycast Edge Network & Instant Media Optimization",
+        "description": "Built on tier-1 global Anycast routing with enterprise edge integration to deliver sub-15ms worldwide loading times across 120+ Points of Presence. Automatically compresses images and protects against DDoS attacks.",
+        "image": "/senior_image_catalog/01_Cloud_and_Datacenter/05_global_anycast_edge_facility.jpg",
+        "metrics": [
+          {
+            "label": "Global Loading Time",
+            "value": "< 15ms"
+          },
+          {
+            "label": "Bandwidth Saved",
+            "value": "78%"
+          },
+          {
+            "label": "Global Edge PoPs",
+            "value": "120+"
+          }
+        ],
+        "features": [
+          "High-speed NVMe edge tiering with 99.8% cache hit ratio",
+          "Real-time automated WebP and AVIF image compression",
+          "Enterprise DDoS mitigation protecting origin web servers",
+          "Instant global cache purge completed in under 250 milliseconds"
+        ],
+        "techStack": [
+          "Global Anycast Edge",
+          "Rust",
+          "WebAssembly",
+          "HTTP/3"
+        ],
+        "liveDemoUrl": "https://edge.covisioninfotech.com",
+        "documentationUrl": "https://docs.covisioninfotech.com/coedge",
+        "tag": "Edge Platform"
+      },
+      {
+        "id": "coui-studio",
+        "name": "CoVision Lattice Studio™",
+        "subdomain": "ui.covisioninfotech.com",
+        "category": "Design Systems & Component Library",
+        "headline": "Human-Centered Design Tokens & Fluid 60fps Components",
+        "description": "A production-grade design system and component foundry built on cognitive psychology and accessibility standards. Guarantees visual polish and lightning-fast developer handoff.",
+        "image": "/images/services/ux_ui_design_modern.jpg",
+        "metrics": [
+          {
+            "label": "UI Frame Rate",
+            "value": "60 FPS"
+          },
+          {
+            "label": "Handoff Velocity",
+            "value": "3x Faster"
+          },
+          {
+            "label": "Accessibility",
+            "value": "WCAG Ready"
+          }
+        ],
+        "features": [
+          "The I3D Process: Ideate, Investigate, Iterate, and Deliver",
+          "Harmonious color palettes with zero visual clutter",
+          "Subtle micro-animations calibrated for high engagement",
+          "Ready-to-use SDKs for React, React Native, and mobile apps"
+        ],
+        "techStack": [
+          "Framer Motion",
+          "Tailwind CSS",
+          "Figma Tokens",
+          "React"
+        ],
+        "liveDemoUrl": "https://ui.covisioninfotech.com",
+        "documentationUrl": "https://docs.covisioninfotech.com/lattice",
+        "tag": "Design System"
+      },
+      {
+        "id": "datapulse-bi",
+        "name": "DataPulse BI™",
+        "subdomain": "bi.covisioninfotech.com",
+        "category": "Real-Time Telemetry & Analytics",
+        "headline": "Real-Time Executive Dashboards & Conversion Attribution",
+        "description": "Enterprise data analytics platform capable of processing 50,000+ real-time customer events per second. Correlates customer behavior directly with warehouse inventory and revenue performance.",
+        "image": "/images/saas/pulse_metrics.jpg",
+        "metrics": [
+          {
+            "label": "Events Ingested / Sec",
+            "value": "50,000+"
+          },
+          {
+            "label": "Query Latency",
+            "value": "< 80ms"
+          },
+          {
+            "label": "Conversion Lift",
+            "value": "+24.6%"
+          }
+        ],
+        "features": [
+          "Real-time executive dashboards with instant data visualization",
+          "Automated customer journey tracking and churn prediction",
+          "Full compliance with GDPR, CCPA, and SOC-2 data standards",
+          "One-click synchronization with BigQuery, Snowflake, and PowerBI"
+        ],
+        "techStack": [
+          "Apache Kafka",
+          "ClickHouse",
+          "SQL",
+          "Python"
+        ],
+        "liveDemoUrl": "https://bi.covisioninfotech.com",
+        "documentationUrl": "https://docs.covisioninfotech.com/datapulse",
+        "tag": "Analytics Suite"
+      }
+    ]
+  },
+  "industries": {
+    "INDUSTRIES": [
+      {
+        "id": "ecommerce",
+        "number": "01",
+        "title": "High-Velocity eCommerce & Retail",
+        "headline": "Sub-second transactions during peak traffic surges",
+        "description": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, guaranteeing 99.99% availability during Black Friday events.",
+        "specs": [
+          "Shopify Plus & Adobe Commerce (Magento)",
+          "Automated ERP & Warehouse Integration",
+          "Custom 3D Product Configurator Engine",
+          "Sub-15ms Anycast Asset Delivery via Enterprise CDN"
+        ],
+        "metrics": [
+          {
+            "label": "Uptime on Flash Sales",
+            "value": "99.995%"
+          },
+          {
+            "label": "p99 Checkout Latency",
+            "value": "<180ms"
+          },
+          {
+            "label": "Annual GMV Processed",
+            "value": "$240M+"
+          }
+        ]
+      },
+      {
+        "id": "fintech",
+        "number": "02",
+        "title": "FinTech, Banking & Payments",
+        "headline": "Military-grade encryption and deterministic ledger accuracy",
+        "description": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001, and SOC-2 Type II standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
+        "specs": [
+          "PCI-DSS Level 1 & SOC-2 Compliance",
+          "Automated Fraud Detection & Risk Scoring",
+          "Multi-Rail Payment Gateway Integration",
+          "Bank-Grade AES-256 GCM Data Encryption"
+        ],
+        "metrics": [
+          {
+            "label": "Transactions/Sec",
+            "value": "15,000+"
+          },
+          {
+            "label": "Dispute Automation",
+            "value": "94%"
+          },
+          {
+            "label": "Audit Compliance",
+            "value": "100%"
+          }
+        ]
+      },
+      {
+        "id": "healthcare",
+        "number": "03",
+        "title": "Healthcare & Life Sciences",
+        "headline": "HIPAA-compliant telemedicine and secure clinical data pipelines",
+        "description": "Digital healthcare demands total patient privacy combined with instantaneous clinical data accessibility. We build HIPAA-compliant telehealth portals, electronic health record (EHR) bridges, and medical imaging streaming systems.\n\nAll protected health information (PHI) is isolated within zero-trust enclaves with role-based cryptographic access logs and automated audit trails.",
+        "specs": [
+          "HIPAA & HITECH Compliant Pipelines",
+          "HL7 / FHIR Standard Interoperability",
+          "Encrypted WebRTC Video Teleconsultations",
+          "Autonomous Medical Diagnostic Assistance"
+        ],
+        "metrics": [
+          {
+            "label": "Patient Records Secured",
+            "value": "2.5M+"
+          },
+          {
+            "label": "EHR Sync Latency",
+            "value": "<50ms"
+          },
+          {
+            "label": "HIPAA Compliance Score",
+            "value": "100%"
+          }
+        ]
+      },
+      {
+        "id": "logistics",
+        "number": "04",
+        "title": "Supply Chain, Logistics & Fleet",
+        "headline": "Real-time telemetry, route optimization, and cold-chain tracking",
+        "description": "Modern logistics networks break down when data silos cause blind spots. We engineer live telematics ingest pipelines, automated warehouse picking systems, and predictive dispatch algorithms.\n\nFrom GPS sensor integration to automated cross-docking workflows, our systems give dispatchers full operational visibility and reduce fuel waste through dynamic routing.",
+        "specs": [
+          "High-Throughput IoT Ingress via MQTT",
+          "Dynamic Real-Time Route Optimization",
+          "Automated Warehouse Barcode & RFID Sync",
+          "Cold-Chain Temperature Alert Engine"
+        ],
+        "metrics": [
+          {
+            "label": "Connected Fleet Units",
+            "value": "12,000+"
+          },
+          {
+            "label": "Fuel Overhead Reduction",
+            "value": "18.4%"
+          },
+          {
+            "label": "Event Ingestion Rate",
+            "value": "25k evt/s"
+          }
+        ]
+      },
+      {
+        "id": "media",
+        "number": "05",
+        "title": "Media, Streaming & Digital Assets",
+        "headline": "Ultra-low latency video transcoding and cognitive asset catalogs",
+        "description": "Digital media enterprises produce massive libraries of 4K video, 3D assets, and interactive media. Working in close synergy with our sister studio Cognitive Media, we engineer high-performance transcoding pipelines, Anycast edge distribution, and AI asset tagging.\n\nCreators and global distributors access instantaneous render previews and automated format conversions without network congestion.",
+        "specs": [
+          "Global Anycast Edge Delivery & Origin Shielding",
+          "Distributed GPU Video Transcoding",
+          "Cognitive AI Auto-Tagging & Metadata",
+          "Multi-Bitrate HLS & DASH Adaptive Streams"
+        ],
+        "metrics": [
+          {
+            "label": "Monthly Petabytes Streamed",
+            "value": "4.8 PB"
+          },
+          {
+            "label": "Global Video TTFB",
+            "value": "<22ms"
+          },
+          {
+            "label": "Transcoding Acceleration",
+            "value": "8x Real-Time"
+          }
+        ]
+      },
+      {
+        "id": "manufacturing",
+        "number": "06",
+        "title": "Manufacturing & Industrial IoT",
+        "headline": "Predictive maintenance, telemetry dashboards, and digital twins",
+        "description": "Factory downtime costs millions per hour. We architect industrial IoT monitoring suites that ingest thousands of vibration, temperature, and acoustic sensor readings per second.\n\nMachine learning anomaly detectors alert plant managers hours before mechanical failure, while 3D digital twins provide real-time spatial representations of the entire shop floor.",
+        "specs": [
+          "OPC-UA & Modbus Protocol Bridges",
+          "Edge ML Inference for Anomaly Detection",
+          "3D WebGL Digital Twin Visualizer",
+          "Automated Work-Order Generation"
+        ],
+        "metrics": [
+          {
+            "label": "Downtime Prevented",
+            "value": "34%"
+          },
+          {
+            "label": "Sensors Managed",
+            "value": "85,000+"
+          },
+          {
+            "label": "ROI Timeline",
+            "value": "<4.5 Mos"
+          }
+        ]
+      }
+    ]
+  },
+  "techStackMatrix": {
+    "DELIVERY_PILLARS": [
+      {
+        "id": "hyperscalers",
+        "number": "01",
+        "title": "Strategic Hyperscaler Alliances",
+        "subtitle": "Tier-1 Certified Cloud Architecture Across AWS, Microsoft Azure, Google Cloud & NVIDIA",
+        "category": "Cloud Alliances",
+        "sla": "Multi-Cloud",
+        "slaLabel": "Active-Active Redundancy",
+        "description": "As detailed in our core strategy, our direct partnerships with leading hyperscalers enable CoVision Infotech to leverage cutting-edge cloud innovations, pre-release AI accelerators, and sovereign enterprise infrastructure to accelerate your digital transformation.",
+        "image": "/senior_image_catalog/01_Cloud_and_Datacenter/01_enterprise_datacenter_array.jpg",
+        "accentColor": "#0052cb",
+        "accentBorder": "hover:border-blue-500/50",
+        "accentBg": "bg-blue-50 text-[#0052cb] border border-blue-200/80",
+        "highlights": [
+          {
+            "title": "AWS Advanced Tier Partner",
+            "detail": "Well-Architected reviews, Serverless Aurora, EKS microservice orchestration, and Graviton-optimized cost topologies.",
+            "badge": "AWS Certified"
+          },
+          {
+            "title": "Microsoft Azure Solutions Partner",
+            "detail": "Enterprise cloud migration, hybrid cloud fabric, Azure OpenAI integration, and Azure Synapse analytics pipelines.",
+            "badge": "Azure Partner"
+          },
+          {
+            "title": "Google Cloud Premier Partner",
+            "detail": "Multi-region BigQuery data lakes, Vertex AI machine learning pipelines, and highly resilient Cloud Spanner clusters.",
+            "badge": "GCP Premier"
+          },
+          {
+            "title": "NVIDIA AI Acceleration Ecosystem",
+            "detail": "GPU inference clustering, TensorRT model optimization, and private high-throughput edge intelligence deployments.",
+            "badge": "NVIDIA Inception"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "Cloud Architecture",
+            "value": "Multi-Cloud Active-Active"
+          },
+          {
+            "label": "Certified Architects",
+            "value": "100% Tier-1 Certified"
+          }
+        ]
+      },
+      {
+        "id": "engineering-pods",
+        "number": "02",
+        "title": "Autonomous Engineering Pods",
+        "subtitle": "The Synergy of Agile × Scrum × DevOps × AI: Dedicated High-Velocity Squads",
+        "category": "Delivery Methodology",
+        "sla": "Bi-Weekly",
+        "slaLabel": "Sprint Production Releases",
+        "description": "We combine architecture-led software engineering, agile sprint execution, automated CI/CD pipelines, and AI-assisted development into dedicated cross-functional pods that deliver continuous value with uncompromising engineering quality.",
+        "image": "/senior_image_catalog/09_Agile_Synergy_and_Pods/01_cross-functional_pod_synergy_des.jpg",
+        "accentColor": "#059669",
+        "accentBorder": "hover:border-emerald-500/50",
+        "accentBg": "bg-emerald-50 text-emerald-700 border border-emerald-200/80",
+        "highlights": [
+          {
+            "title": "Dedicated Cross-Functional Squads",
+            "detail": "Each pod is staffed by a Principal Solutions Architect, Senior Full-Stack Engineers, dedicated QA Automation Lead, and DevOps SRE.",
+            "badge": "Turnkey Pods"
+          },
+          {
+            "title": "Bi-Weekly Sprints & Full Transparency",
+            "detail": "Real-time Jira/Linear visibility, shared Slack Connect channels, weekly sprint demos, and transparent burndown metrics.",
+            "badge": "Agile & Scrum"
+          },
+          {
+            "title": "100% Client IP Sovereignty",
+            "detail": "All source code, infrastructure-as-code (Terraform), and proprietary data models are transferred with zero vendor lock-in.",
+            "badge": "IP Sovereignty"
+          },
+          {
+            "title": "AI-Assisted Engineering Acceleration",
+            "detail": "Leveraging AI-assisted unit test generation, automated code audits, and static security scanning for 2.4x sprint velocity.",
+            "badge": "AI-Powered"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "Delivery Cadence",
+            "value": "14-Day Sprint Cycles"
+          },
+          {
+            "label": "Client IP Ownership",
+            "value": "100% Transfer Guaranteed"
+          }
+        ]
+      },
+      {
+        "id": "governance-sla",
+        "number": "03",
+        "title": "Contractual SLAs & Zero-Trust Governance",
+        "subtitle": "Mission-Critical Availability Guarantees Backed by Rigorous Enterprise Compliance",
+        "category": "Security & SLAs",
+        "sla": "99.995%",
+        "slaLabel": "Contractual Uptime SLA",
+        "description": "Enterprise software must withstand mission-critical workloads without fail. We back our delivery with strict Master Service Agreement (MSA) uptime commitments, zero-trust cybersecurity, and independent security compliance certifications.",
+        "image": "/senior_image_catalog/11_Cybersecurity_and_SOC/01_enterprise_soc_operations_center.jpg",
+        "accentColor": "#7c3aed",
+        "accentBorder": "hover:border-purple-500/50",
+        "accentBg": "bg-purple-50 text-purple-700 border border-purple-200/80",
+        "highlights": [
+          {
+            "title": "Contractual 99.995% Uptime SLA",
+            "detail": "Guaranteed production availability with financial service credit penalties defined in contractual enterprise agreements.",
+            "badge": "MSA Backed"
+          },
+          {
+            "title": "Zero-Trust Architecture & Encryption",
+            "detail": "Principle of least privilege (PoLP), end-to-end TLS 1.3 encryption, role-based access control (RBAC), and mTLS service meshes.",
+            "badge": "Zero-Trust"
+          },
+          {
+            "title": "SOC 2 Type II & ISO 27001 Aligned",
+            "detail": "Independent third-party verification of security, confidentiality, availability, and processing integrity controls.",
+            "badge": "Audited Standards"
+          },
+          {
+            "title": "Automated Continuous SAST/DAST Audits",
+            "detail": "Every pull request is automatically analyzed for CVE vulnerabilities, dependency drift, and code regressions before deployment.",
+            "badge": "Canary Rollouts"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "Disaster Recovery RTO/RPO",
+            "value": "< 15 Minutes"
+          },
+          {
+            "label": "Security Compliance",
+            "value": "SOC 2 & ISO 27001"
+          }
+        ]
+      }
+    ],
+    "ENGAGEMENT_MODELS": [
+      {
+        "title": "Turnkey Platform Engineering",
+        "tag": "Outcome-Based",
+        "description": "End-to-end digital transformation delivered with defined milestones, performance SLAs, and fixed outcome accountability from architecture scoping to cutover.",
+        "features": [
+          "Comprehensive architecture roadmap",
+          "Fixed-price or milestone-based delivery",
+          "Post-launch 90-day warranty & hypercare",
+          "Dedicated Principal Architect oversight"
+        ]
+      },
+      {
+        "title": "Dedicated Engineering Pod Augmentation",
+        "tag": "Velocity-Driven",
+        "description": "High-velocity autonomous engineering squads (Architect, Backend, Frontend, QA, DevOps) that seamlessly embed into your existing engineering leadership.",
+        "features": [
+          "Scalable cross-functional technical squads",
+          "Direct integration with your Jira & Slack",
+          "Bi-weekly production sprint cadence",
+          "100% full IP transfer with zero lock-in"
+        ]
+      },
+      {
+        "title": "Enterprise Architecture & Modernization Advisory",
+        "tag": "Strategic Scoping",
+        "description": "Deep-dive technical assessment of existing IT landscapes, cloud migration roadmaps, legacy refactoring strategies, and cybersecurity gap remediation.",
+        "features": [
+          "Cloud & microservices readiness audit",
+          "Database modernization & data fabric scoping",
+          "Security posture & compliance roadmap",
+          "Executive board presentation & TCO analysis"
+        ]
+      }
+    ]
+  },
+  "pillarClients": {
+    "BRAND_PARTNERS_ROW1": [
+      {
+        "name": "Puma Global",
+        "ticker": "PUMA",
+        "category": "Retail & Sportswear",
+        "highlight": "4.2M+ Peak Shoppers Handled",
+        "icon": "ShoppingBag",
+        "accentColor": "from-amber-400/20 to-orange-500/20 text-orange-400 border-orange-500/30"
+      },
+      {
+        "name": "NovaPay Global",
+        "ticker": "NOVAPAY",
+        "category": "FinTech & Core Banking",
+        "highlight": "$1.2B+ Daily Transaction Rails",
+        "icon": "CreditCard",
+        "accentColor": "from-cyan-400/20 to-blue-600/20 text-cyan-400 border-cyan-500/30"
+      },
+      {
+        "name": "Silver Maharaja",
+        "ticker": "SILVER MAHARAJA",
+        "category": "Jewelry & Luxury Commerce",
+        "highlight": "Haute-Couture Omnichannel POS",
+        "icon": "Crown",
+        "accentColor": "from-yellow-400/20 to-amber-600/20 text-yellow-300 border-yellow-500/30"
+      },
+      {
+        "name": "Fila Footwear",
+        "ticker": "FILA",
+        "category": "Global Footwear & Lifestyle",
+        "highlight": "3D WebGL Digital Storefront",
+        "icon": "Zap",
+        "accentColor": "from-blue-400/20 to-indigo-600/20 text-blue-400 border-blue-500/30"
+      },
+      {
+        "name": "Mango Fashion",
+        "ticker": "MANGO",
+        "category": "Fashion & Apparel",
+        "highlight": "18 European Distribution Hubs",
+        "icon": "Layers",
+        "accentColor": "from-emerald-400/20 to-teal-600/20 text-emerald-400 border-emerald-500/30"
+      },
+      {
+        "name": "Bertelsmann Group",
+        "ticker": "BERTELSMANN",
+        "category": "Media & Global Publishing",
+        "highlight": "AI-Powered Digital Asset Engine",
+        "icon": "Globe2",
+        "accentColor": "from-purple-400/20 to-indigo-600/20 text-purple-400 border-purple-500/30"
+      }
+    ],
+    "BRAND_PARTNERS_ROW2": [
+      {
+        "name": "Estée Lauder Cos",
+        "ticker": "ESTÉE LAUDER",
+        "category": "Luxury Beauty & Cosmetics",
+        "highlight": "Personalized Recommendation AI",
+        "icon": "Sparkles",
+        "accentColor": "from-rose-400/20 to-pink-600/20 text-pink-300 border-pink-500/30"
+      },
+      {
+        "name": "Apto HRMS Suite",
+        "ticker": "APTO PEOPLE",
+        "category": "Enterprise HR & Workforce",
+        "highlight": "50k+ Active Seats Automated",
+        "icon": "Cpu",
+        "accentColor": "from-blue-500/20 to-sky-600/20 text-sky-400 border-sky-500/30"
+      },
+      {
+        "name": "Aura Health AI",
+        "ticker": "AURA HEALTH",
+        "category": "MedTech & Diagnostics",
+        "highlight": "HIPAA-Compliant Diagnostic Mesh",
+        "icon": "HeartPulse",
+        "accentColor": "from-teal-400/20 to-emerald-600/20 text-teal-300 border-teal-500/30"
+      },
+      {
+        "name": "Rugs USA",
+        "ticker": "RUGS USA",
+        "category": "Home & Living Commerce",
+        "highlight": "Sub-15ms Live Catalog Inventory",
+        "icon": "ShoppingBag",
+        "accentColor": "from-indigo-400/20 to-violet-600/20 text-indigo-300 border-indigo-500/30"
+      },
+      {
+        "name": "HMD Global",
+        "ticker": "HMD",
+        "category": "Consumer Electronics & IoT",
+        "highlight": "Global Supply Chain Telemetry",
+        "icon": "Activity",
+        "accentColor": "from-blue-400/20 to-cyan-600/20 text-cyan-300 border-cyan-500/30"
+      },
+      {
+        "name": "Banking & Financial",
+        "ticker": "FINTECH RAILS",
+        "category": "Global Remittance Hub",
+        "highlight": "Sub-22ms Fraud Scoring Rails",
+        "icon": "ShieldCheck",
+        "accentColor": "from-emerald-400/20 to-blue-600/20 text-emerald-400 border-emerald-500/30"
+      }
+    ],
+    "STRATEGIC_SPOTLIGHTS": [
+      {
+        "client": "Puma Global Retail",
+        "logoText": "PUMA",
+        "industry": "Retail & Sportswear",
+        "headline": "High-Concurrency Headless Storefront & Mobile Acceleration",
+        "image": "/images/ecommerce/enterprise_ecommerce.jpg",
+        "summary": "Engineered a resilient headless commerce architecture with 3D product visualizers, sub-120ms checkout latency, and real-time inventory synchronization across 140+ retail flagship locations.",
+        "architecture": [
+          "Headless Shopify Plus",
+          "Flutter Mobile App",
+          "Anycast Edge PoPs",
+          "Redis Cache Tier"
+        ],
+        "verifiedTag": "PCI-DSS Level 1 & SOC 2 Audited",
+        "impact": "4.2M+ Peak Shoppers Handled"
+      },
+      {
+        "client": "NovaPay Global Banking",
+        "logoText": "NOVAPAY",
+        "industry": "FinTech & Core Banking",
+        "headline": "Mission-Critical Transactional Engine Modernization",
+        "image": "/senior_image_catalog/10_FinTech_and_Banking/01_wall_street_algorithmic_trading_.jpg",
+        "summary": "Constructed an event-driven payment routing engine with edge tokenization, active-active multi-cloud failover, and automated fraud scoring executing in under 22 milliseconds.",
+        "architecture": [
+          "Kubernetes GitOps",
+          "Golang Transaction Rails",
+          "Mutual TLS 1.3",
+          "Kafka Event Streaming"
+        ],
+        "verifiedTag": "Zero-Downtime Blue/Green Deployments",
+        "impact": "$1.2B+ Daily Transaction Volume"
+      },
+      {
+        "client": "Mango Fashion Group",
+        "logoText": "MANGO",
+        "industry": "Fashion & Apparel",
+        "headline": "Multi-Region Edge Re-Platforming & Catalog Federation",
+        "image": "/images/ecommerce/marketplace_architecture.jpg",
+        "summary": "Migrated legacy monolith to a composable microservices fabric with real-time multi-currency routing, sub-14ms global catalog sync, and automated zero-downtime inventory updates.",
+        "architecture": [
+          "Go Microservices",
+          "Kafka Event Streaming",
+          "TanStack Query Sync",
+          "PostgreSQL Cluster"
+        ],
+        "verifiedTag": "100% SEO & URL Hash Preservation",
+        "impact": "18 European Distribution Hubs"
+      }
+    ]
+  },
+  "livingTech": {
+    "DEFINING_PILLARS": [
+      {
+        "number": "01",
+        "title": "Autonomous Architecture",
+        "subtitle": "Software Engineered to Learn & Self-Heal",
+        "category": "Core Architecture",
+        "tagline": "High-availability cloud engineering combined with proactive automation.",
+        "summary": "We combine robust software discipline with machine learning, building platforms that automatically optimize, prevent downtime, and scale effortlessly with your business.",
+        "bullets": [
+          "Rock-Solid Stability: Clean architecture, automated testing, and guaranteed 99.99% uptime.",
+          "Intelligent Automation: Self-tuning caching, automated anomaly detection, and predictive scaling.",
+          "Proactive Self-Healing: Microservices that resolve bottlenecks before your users ever notice."
+        ],
+        "badgeColor": "bg-blue-500",
+        "image": "/senior_image_catalog/01_Cloud_and_Datacenter/03_multi-cloud_rack_clusters.jpg"
+      },
+      {
+        "number": "02",
+        "title": "The CoVision Infotech Trifecta",
+        "subtitle": "Engineering • Artificial Intelligence • Immersive Design",
+        "category": "Unified Capabilities",
+        "tagline": "When code, intelligence, and visual storytelling operate as one unified force.",
+        "summary": "Engineering digitizes your operations, AI powers intelligent decision-making, and Immersive Design creates a memorable user experience that drives conversions.",
+        "bullets": [
+          "Cross-Functional Synergy: Senior engineers, AI researchers, and UX designers work in unison.",
+          "Connected Enterprise Data: Core business ERPs integrate seamlessly with customer touchpoints.",
+          "Commercial Impact: Every system is architected for speed, clarity, and measurable business growth."
+        ],
+        "badgeColor": "bg-emerald-500",
+        "image": "/senior_image_catalog/09_Agile_Synergy_and_Pods/01_cross-functional_pod_synergy_des.jpg"
+      },
+      {
+        "number": "03",
+        "title": "Enterprise eCommerce",
+        "subtitle": "Sub-Second Checkout & High Concurrency",
+        "category": "High-Velocity Commerce",
+        "tagline": "High-converting digital storefronts, zero-downtime migrations, and automated operations.",
+        "summary": "From headless commerce and multi-currency global stores to real-time ERP/warehouse sync and interactive 3D configurators that increase average order value.",
+        "bullets": [
+          "Industry-Leading Platforms: Shopify Plus, Adobe Commerce, and custom headless architectures.",
+          "Zero-Downtime Migration: Flawless customer, catalog, and SEO URL transfers with zero lost orders.",
+          "Real-Time Integration: Direct synchronization with SAP, NetSuite, and warehouse logistics."
+        ],
+        "badgeColor": "bg-indigo-500",
+        "image": "/senior_image_catalog/06_eCommerce_and_Retail/01_flagship_digital_retail_experien.jpg"
+      },
+      {
+        "number": "04",
+        "title": "Global Edge Network",
+        "subtitle": "Sub-15ms Worldwide Latency",
+        "category": "Cloud Infrastructure",
+        "tagline": "Global edge routing and high-performance Anycast acceleration across 120+ PoPs.",
+        "summary": "Deliver instant page loads to users around the globe. Enterprise DDoS mitigation, smart caching, and next-gen asset compression eliminate bounce rates.",
+        "bullets": [
+          "Lightning-Fast Global Reach: Sub-20ms median latency across the Americas, Europe, and Asia.",
+          "Surge Protection: Effortlessly handles viral traffic spikes and major promotional events.",
+          "Significant Cost Savings: Up to 50%+ reduction in cloud bandwidth and origin server costs."
+        ],
+        "badgeColor": "bg-amber-500",
+        "image": "/senior_image_catalog/01_Cloud_and_Datacenter/02_optical_fiber_corridors.jpg"
+      },
+      {
+        "number": "05",
+        "title": "CoVision Lattice™ Design Standard",
+        "subtitle": "Human-Centered Digital Experiences",
+        "category": "Design Systems",
+        "tagline": "Where behavioral psychology meets fluid, responsive micro-interactions.",
+        "summary": "CoVision Lattice™ reduces cognitive friction and guides user action. Clean visual hierarchy, accessible contrast, and smooth feedback loops create products customers love.",
+        "bullets": [
+          "The Proven I3D Process: Ideate, Investigate, Iterate, and Deliver with pixel-perfect precision.",
+          "Higher Engagement: Intuitive workflows designed to boost user retention and conversion rates.",
+          "Cross-Platform Harmony: Flawless consistency across desktop portals, tablets, and native mobile apps."
+        ],
+        "badgeColor": "bg-violet-500",
+        "image": "/senior_image_catalog/08_UX_UI_Design_Systems/02_coui_token_foundry_and_style_gu.jpg"
+      }
+    ]
+  },
+  "whyChooseUs": {
+    "VALUE_PROPS": [
+      {
+        "icon": "<Sparkles className=\"size-5\" />",
+        "title": "AI-Driven Automation & Intelligence",
+        "description": "We integrate custom machine learning workflows into enterprise backends—automating customer routing, predictive inventory sync, and real-time operational anomaly detection."
+      },
+      {
+        "icon": "<Layers className=\"size-5\" />",
+        "title": "End-to-End Engineering Under One Roof",
+        "description": "Custom cloud software, native iOS & Android apps, 360° eCommerce, and DevOps under one roof, completely eliminating vendor fragmentation and architectural drift."
+      },
+      {
+        "icon": "<Gauge className=\"size-5\" />",
+        "title": "Rapid Delivery Without Technical Debt",
+        "description": "Modern TypeScript architecture, reusable CoVision Lattice™ design tokens, and automated CI/CD pipelines that transform multi-month release cycles into days."
+      },
+      {
+        "icon": "<ShieldCheck className=\"size-5\" />",
+        "title": "Zero-Trust Security & Compliance",
+        "description": "SOC-2 Type II, ISO 27001, and HIPAA-compliant architecture with end-to-end data encryption, automated vulnerability scans, and strict data sovereignty."
+      },
+      {
+        "icon": "<Globe2 className=\"size-5\" />",
+        "title": "Ultra-Fast Global Edge Delivery",
+        "description": "Sub-15ms edge routing across 120+ global Points of Presence with automated image compression, smart caching, and multi-terabit DDoS mitigation."
+      },
+      {
+        "icon": "<Handshake className=\"size-5\" />",
+        "title": "Direct Access to Principal Engineers",
+        "description": "No junior intermediaries. You work directly with senior architects via dedicated Slack channels, transparent weekly sprints, and 100% intellectual property ownership."
+      }
+    ]
+  },
+  "contactSection": {
+    "GLOBAL_CHANNELS": [
+      {
+        "icon": "Mail",
+        "label": "contact@covisioninfotech.com",
+        "sub": "Executive & Client Desk",
+        "href": "mailto:contact@covisioninfotech.com",
+        "tag": "Response < 2h"
+      },
+      {
+        "icon": "Phone",
+        "label": "+1 (415) 890-4820",
+        "sub": "North America & Global On-Call",
+        "href": "tel:+14158904820",
+        "tag": "24/7 Available"
+      },
+      {
+        "icon": "MapPin",
+        "label": "Palo Alto • London • Singapore",
+        "sub": "Regional Solution Engineering Labs",
+        "href": "#",
+        "tag": "Global Presence"
+      }
+    ]
+  },
+  "indexHtml": {
+    "title": "CoVision Infotech — Living Technology | Enterprise AI, Custom Software & SaaS Platforms",
+    "metaDescription": "CoVision Infotech is a global enterprise digital engineering company. We engineer Living Technology through the convergence of Software Engineering, Autonomous Agentic AI, High-Scale Cloud Infrastructure, and Proprietary SaaS Platforms.",
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Corporation",
+            "@id": "https://covisioninfotech.com/#organization",
+            "name": "CoVision Infotech",
+            "alternateName": "CoVision",
+            "url": "https://covisioninfotech.com/",
+            "logo": "https://covisioninfotech.com/favicon.svg",
+            "image": "https://covisioninfotech.com/images/banners/services_banner_4k.jpg",
+            "description": "Global enterprise digital engineering partner engineering Living Technology through the convergence of Software Engineering, Generative AI, Cloud Infrastructure, and Proprietary SaaS Platforms.",
+            "slogan": "Living Technology: Where Engineering, AI, and Composable Architecture Converge.",
+            "knowsAbout": [
+              "Artificial Intelligence",
+              "Generative AI",
+              "Autonomous Agentic AI",
+              "Enterprise Software Engineering",
+              "Cloud Infrastructure",
+              "Proprietary SaaS Platforms",
+              "Living Technology",
+              "Distributed Systems Architecture",
+              "High-Concurrency FinTech Rails"
+            ],
+            "brand": {
+              "@type": "Brand",
+              "name": "CoVision"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "Enterprise Sales & Architecture Scoping",
+              "url": "https://covisioninfotech.com/#contact"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://covisioninfotech.com/#website",
+            "url": "https://covisioninfotech.com/",
+            "name": "CoVision Infotech",
+            "publisher": {
+              "@id": "https://covisioninfotech.com/#organization"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://covisioninfotech.com/#cocommerce",
+            "name": "CoCommerce™",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "All, Cloud-Native, Web",
+            "description": "High-performance headless composable commerce platform with sub-150ms checkout speeds and multi-warehouse routing.",
+            "url": "https://covisioninfotech.com/#saas",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.9",
+              "ratingCount": "120"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://covisioninfotech.com/#cogniflow",
+            "name": "CogniFlow AI™",
+            "applicationCategory": "ArtificialIntelligenceApplication",
+            "operatingSystem": "All, Cloud-Native, Private VPC",
+            "description": "Autonomous multi-agent orchestration engine with strict enterprise data privacy and audited validation logs.",
+            "url": "https://covisioninfotech.com/#saas",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.9",
+              "ratingCount": "98"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://covisioninfotech.com/#coedge",
+            "name": "CoEdge Fabric™",
+            "applicationCategory": "NetworkApplication",
+            "operatingSystem": "All, Anycast Edge",
+            "description": "Global Anycast edge delivery and instant media optimization across 120+ PoPs.",
+            "url": "https://covisioninfotech.com/#saas",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.9",
+              "ratingCount": "145"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://covisioninfotech.com/#lattice",
+            "name": "CoVision Lattice Studio™",
+            "applicationCategory": "DesignApplication",
+            "operatingSystem": "All, Web Application",
+            "description": "Enterprise design system and token management engine guaranteeing 60fps fluid UI physics.",
+            "url": "https://covisioninfotech.com/#saas",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.8",
+              "ratingCount": "84"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://covisioninfotech.com/#datapulse",
+            "name": "DataPulse BI™",
+            "applicationCategory": "AnalyticsApplication",
+            "operatingSystem": "All, Cloud-Native, Web",
+            "description": "Real-time executive performance dashboard processing 50,000+ events per second with sub-80ms query latency.",
+            "url": "https://covisioninfotech.com/#saas",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.9",
+              "ratingCount": "112"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://covisioninfotech.com/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is CoVision Infotech and what services do you provide?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "CoVision Infotech is a premier global enterprise digital engineering company. We provide 6 core engineering practices: AI & Automation, Custom Software Engineering, Mobile Applications, Cloud Infrastructure & Global Edge, Data & Analytics, and UX/UI Design Systems, along with 5 proprietary standalone enterprise SaaS platforms."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is CoVision's Living Technology philosophy?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Living Technology is our architectural doctrine where software systems are built to dynamically learn, adapt, and self-heal in real-time as enterprise workloads, customer behaviors, and technological paradigms shift."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does CoVision ensure enterprise data security and compliance?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "CoVision operates under SOC-2 Type II, ISO/IEC 27001, and HIPAA compliance frameworks with zero-trust networking, end-to-end data encryption, strict NDAs, and 100% intellectual property ownership retained by the client."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What production uptime SLA does CoVision guarantee?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We guarantee a 99.99% production uptime SLA backed by multi-region redundant cloud clusters, automated failover motherboards, and continuous telemetry monitoring."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "aiAutomation": {},
+  "legalModalsData": {},
+  "heroMetricsAndPillars": {
+    "FEATURED_CLIENTS": [
+      {
+        "name": "PUMA",
+        "category": "Retail & Sportswear"
+      },
+      {
+        "name": "NOVAPAY",
+        "category": "FinTech Rails"
+      },
+      {
+        "name": "FILA",
+        "category": "Global Apparel"
+      },
+      {
+        "name": "SILVER MAHARAJA",
+        "category": "eCommerce"
+      },
+      {
+        "name": "BLOOMBERG",
+        "category": "Enterprise Data"
+      },
+      {
+        "name": "NOVARTIS",
+        "category": "Healthcare"
+      }
+    ]
+  },
+  "heroAssurances": {}
+}

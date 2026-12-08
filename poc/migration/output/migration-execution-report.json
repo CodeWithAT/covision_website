@@ -1,0 +1,180 @@
+{
+  "mode": "import",
+  "dryRun": false,
+  "batchSize": 15,
+  "startedAt": "2026-12-04T07:06:04.560Z",
+  "finishedAt": "2026-12-04T07:06:05.448Z",
+  "collections": {
+    "categories": {
+      "planned": 5,
+      "created": 0,
+      "updated": 0,
+      "skippedExisting": 5,
+      "wouldCreate": 0,
+      "wouldUpdate": 0,
+      "failed": 0
+    },
+    "tags": {
+      "planned": 10,
+      "created": 0,
+      "updated": 0,
+      "skippedExisting": 10,
+      "wouldCreate": 0,
+      "wouldUpdate": 0,
+      "failed": 0
+    },
+    "authors": {
+      "planned": 1,
+      "created": 0,
+      "updated": 0,
+      "skippedExisting": 1,
+      "wouldCreate": 0,
+      "wouldUpdate": 0,
+      "failed": 0
+    },
+    "technologies": {
+      "planned": 100,
+      "created": 0,
+      "updated": 0,
+      "skippedExisting": 100,
+      "wouldCreate": 0,
+      "wouldUpdate": 0,
+      "failed": 0
+    },
+    "statistics": {
+      "planned": 18,
+      "created": 0,
+      "updated": 0,
+      "skippedExisting": 18,
+      "wouldCreate": 0,
+      "wouldUpdate": 0,
+      "failed": 0
+    },
+    "faqs": {
+      "planned": 9,
+      "created": 0,
+      "updated": 0,
+      "skippedExisting": 9,
+      "wouldCreate": 0,
+      "wouldUpdate": 0,
+      "failed": 0
+    },
+    "redirects": {
+      "planned": 3,
+      "created": 0,
+      "updated": 0,
+      "skippedExisting": 3,
+      "wouldCreate": 0,
+      "wouldUpdate": 0,
+      "failed": 0
+    },
+    "industries": {
+      "planned": 6,
+      "created": 0,
+      "updated": 0,
+      "skippedExisting": 6,
+      "wouldCreate": 0,
+      "wouldUpdate": 0,
+      "failed": 0
+    },
+    "clients": {
+      "planned": 20,
+      "created": 0,
+      "updated": 0,
+      "skippedExisting": 20,
+      "wouldCreate": 0,
+      "wouldUpdate": 0,
+      "failed": 0
+    },
+    "services": {
+      "planned": 6,
+      "created": 0,
+      "updated": 0,
+      "skippedExisting": 6,
+      "wouldCreate": 0,
+      "wouldUpdate": 0,
+      "failed": 0
+    },
+    "saas-products": {
+      "planned": 5,
+      "created": 0,
+      "updated": 0,
+      "skippedExisting": 5,
+      "wouldCreate": 0,
+      "wouldUpdate": 0,
+      "failed": 0
+    },
+    "case-studies": {
+      "planned": 3,
+      "created": 0,
+      "updated": 0,
+      "skippedExisting": 3,
+      "wouldCreate": 0,
+      "wouldUpdate": 0,
+      "failed": 0
+    },
+    "testimonials": {
+      "planned": 3,
+      "created": 0,
+      "updated": 0,
+      "skippedExisting": 3,
+      "wouldCreate": 0,
+      "wouldUpdate": 0,
+      "failed": 0
+    },
+    "solutions": {
+      "planned": 7,
+      "created": 0,
+      "updated": 0,
+      "skippedExisting": 7,
+      "wouldCreate": 0,
+      "wouldUpdate": 0,
+      "failed": 0
+    },
+    "pages": {
+      "planned": 11,
+      "created": 0,
+      "updated": 0,
+      "skippedExisting": 11,
+      "wouldCreate": 0,
+      "wouldUpdate": 0,
+      "failed": 0
+    }
+  },
+  "globals": {
+    "website-settings": {
+      "status": "updated",
+      "httpStatus": 200
+    },
+    "navigation": {
+      "status": "updated",
+      "httpStatus": 200
+    },
+    "footer": {
+      "status": "updated",
+      "httpStatus": 200
+    },
+    "company-information": {
+      "status": "updated",
+      "httpStatus": 200
+    },
+    "global-seo-settings": {
+      "status": "updated",
+      "httpStatus": 200
+    },
+    "homepage": {
+      "status": "updated",
+      "httpStatus": 200
+    }
+  },
+  "totals": {
+    "planned": 207,
+    "created": 0,
+    "updated": 0,
+    "skippedExisting": 207,
+    "wouldCreate": 0,
+    "wouldUpdate": 0,
+    "failed": 0
+  },
+  "failures": []
+}

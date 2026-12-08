@@ -1,0 +1,177 @@
+import { startTransition, useEffect } from 'react'
+import {
+  HeadContent,
+  Outlet,
+  Scripts,
+  createRootRoute,
+  useNavigate,
+  useRouterState,
+} from '@tanstack/react-router'
+import { motion, useScroll } from 'framer-motion'
+import { resolveLegacyHashRedirect } from '@covision/shared'
+import appCss from '../styles/app.css?url'
+import { CoVisionFooter } from '../components/layout/CoVisionFooter'
+import { CoVisionNavbar } from '../components/layout/CoVisionNavbar'
+import { MobileQuickContactBar } from '../components/layout/MobileQuickContactBar'
+import { CookieConsentBanner } from '../components/shared/CookieConsentBanner'
+import { RecentlyViewedWidget } from '../components/shared/RecentlyViewedWidget'
+import { CtaPill } from '../components/ui/CtaPill'
+import { setLenisInstance } from '../lib/lenis'
+import { getSiteChromeFn } from '../server/cms/chrome-fn'
+
+export const Route = createRootRoute({
+  loader: () => getSiteChromeFn(),
+  head: () => ({
+    meta: [
+      { charSet: 'utf-8' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      { name: 'theme-color', content: '#0052cb' },
+      { title: 'CoVision Infotech — Living Technology & Enterprise Engineering' },
+    ],
+    links: [
+      { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+      { rel: 'manifest', href: '/manifest.json' },
+      { rel: 'stylesheet', href: '/fonts/fonts.css' },
+      { rel: 'stylesheet', href: appCss },
+    ],
+  }),
+  notFoundComponent: NotFoundView,
+  component: RootLayout,
+})
+
+function NotFoundView() {
+  return (
+    <section className="mx-auto max-w-2xl px-4 pt-32 pb-24 text-center space-y-6">
+      <div className="inline-flex rounded-full border border-ink-line bg-white px-4 py-1.5 text-xs font-mono uppercase tracking-[0.2em] text-[#0052cb]">
+        404 • Route Not Found
+      </div>
+      <h1 className="font-bricolage text-4xl sm:text-5xl font-semibold tracking-tight text-ink">
+        Page Not Found
+      </h1>
+      <p className="font-inter-tight text-base text-neutral-600 leading-relaxed">
+        The requested page could not be found or has moved. Explore our solutions or return to the homepage.
+      </p>
+      <div className="flex flex-wrap justify-center gap-3 pt-2">
+        <CtaPill href="/" variant="brand">
+          Return Home
+        </CtaPill>
+        <CtaPill href="/services" variant="light">
+          Explore Services
+        </CtaPill>
+      </div>
+    </section>
+  )
+}
+
+function RootLayout() {
+  const chrome = Route.useLoaderData()
+  const navigate = useNavigate()
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const isPreviewRoute = pathname.startsWith('/preview')
+  const { scrollYProgress } = useScroll()
+
+  useEffect(() => {
+    const checkLegacyHash = () => {
+      const targetPath = resolveLegacyHashRedirect(window.location.hash)
+      if (targetPath && targetPath !== pathname) {
+        startTransition(() => {
+          void navigate({ to: targetPath as never, replace: true })
+        })
+      }
+    }
+    const timer = window.setTimeout(checkLegacyHash, 150)
+    window.addEventListener('hashchange', checkLegacyHash)
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('hashchange', checkLegacyHash)
+    }
+  }, [navigate, pathname])
+
+  useEffect(() => {
+    if (isPreviewRoute) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    let rafId = 0
+    let destroyed = false
+    let lenisInstance: { raf: (t: number) => void; destroy: () => void } | null = null
+
+    import('lenis')
+      .then(({ default: Lenis }) => {
+        if (destroyed) return
+        const lenis = new Lenis({
+          duration: 0.85,
+          easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          orientation: 'vertical',
+          gestureOrientation: 'vertical',
+          smoothWheel: true,
+          wheelMultiplier: 1.25,
+          touchMultiplier: 2.0,
+          infinite: false,
+        })
+        lenisInstance = lenis
+        setLenisInstance(lenis)
+        const loop = (time: number) => {
+          if (destroyed) return
+          lenisInstance?.raf(time)
+          rafId = window.requestAnimationFrame(loop)
+        }
+        rafId = window.requestAnimationFrame(loop)
+      })
+      .catch(() => {})
+
+    return () => {
+      destroyed = true
+      if (rafId) window.cancelAnimationFrame(rafId)
+      setLenisInstance(null)
+      lenisInstance?.destroy()
+    }
+  }, [isPreviewRoute])
+
+  return (
+    <html lang="en">
+      <head>
+        <HeadContent />
+      </head>
+      <body className="min-h-screen bg-paper text-ink flex flex-col font-inter-tight antialiased selection:bg-[#0052cb] selection:text-white">
+        {!isPreviewRoute ? (
+          <>
+            <motion.div
+              aria-hidden="true"
+              className="fixed top-0 left-0 right-0 h-[2.5px] bg-[#0052cb] origin-left z-[100] shadow-sm shadow-blue-500/50 pointer-events-none"
+              style={{ scaleX: scrollYProgress }}
+            />
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-[#0052cb] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
+            >
+              Skip to main content
+            </a>
+            <CoVisionNavbar
+              navigation={chrome?.navigation ?? null}
+              websiteSettings={chrome?.websiteSettings ?? null}
+              saasProducts={chrome?.saasProducts ?? []}
+            />
+          </>
+        ) : null}
+
+        <main id="main-content" className="flex-1 w-full bg-paper text-ink">
+          <Outlet />
+        </main>
+
+        {!isPreviewRoute ? (
+          <>
+            <CoVisionFooter
+              footer={chrome?.footer ?? null}
+              companyInfo={chrome?.companyInfo ?? null}
+              websiteSettings={chrome?.websiteSettings ?? null}
+            />
+            <RecentlyViewedWidget />
+            <MobileQuickContactBar />
+            <CookieConsentBanner />
+          </>
+        ) : null}
+        <Scripts />
+      </body>
+    </html>
+  )
+}

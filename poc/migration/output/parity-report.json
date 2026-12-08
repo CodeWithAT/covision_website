@@ -1,0 +1,2001 @@
+{
+  "verifiedAt": "2026-12-04T07:06:05.585Z",
+  "summary": {
+    "totalCheckedRecords": 213,
+    "successfullyMigrated": 182,
+    "intentionalTransformations": 8,
+    "needsOwnerConfirmation": 70,
+    "obsoleteOrArchived": 3,
+    "failedMigrations": 31,
+    "duplicateAnomalies": 0
+  },
+  "collections": {
+    "categories": {
+      "expected": 5,
+      "liveDocs": 5,
+      "passed": 5,
+      "failed": 0,
+      "duplicates": 0
+    },
+    "tags": {
+      "expected": 10,
+      "liveDocs": 10,
+      "passed": 10,
+      "failed": 0,
+      "duplicates": 0
+    },
+    "authors": {
+      "expected": 1,
+      "liveDocs": 1,
+      "passed": 1,
+      "failed": 0,
+      "duplicates": 0
+    },
+    "technologies": {
+      "expected": 100,
+      "liveDocs": 100,
+      "passed": 100,
+      "failed": 0,
+      "duplicates": 0
+    },
+    "statistics": {
+      "expected": 18,
+      "liveDocs": 18,
+      "passed": 18,
+      "failed": 0,
+      "duplicates": 0
+    },
+    "faqs": {
+      "expected": 9,
+      "liveDocs": 9,
+      "passed": 9,
+      "failed": 0,
+      "duplicates": 0
+    },
+    "redirects": {
+      "expected": 3,
+      "liveDocs": 3,
+      "passed": 3,
+      "failed": 0,
+      "duplicates": 0
+    },
+    "industries": {
+      "expected": 6,
+      "liveDocs": 6,
+      "passed": 6,
+      "failed": 0,
+      "duplicates": 0
+    },
+    "clients": {
+      "expected": 20,
+      "liveDocs": 20,
+      "passed": 0,
+      "failed": 20,
+      "duplicates": 0
+    },
+    "services": {
+      "expected": 6,
+      "liveDocs": 6,
+      "passed": 6,
+      "failed": 0,
+      "duplicates": 0
+    },
+    "saas-products": {
+      "expected": 5,
+      "liveDocs": 5,
+      "passed": 0,
+      "failed": 5,
+      "duplicates": 0
+    },
+    "case-studies": {
+      "expected": 3,
+      "liveDocs": 3,
+      "passed": 0,
+      "failed": 3,
+      "duplicates": 0
+    },
+    "testimonials": {
+      "expected": 3,
+      "liveDocs": 3,
+      "passed": 0,
+      "failed": 3,
+      "duplicates": 0
+    },
+    "solutions": {
+      "expected": 7,
+      "liveDocs": 7,
+      "passed": 7,
+      "failed": 0,
+      "duplicates": 0
+    },
+    "pages": {
+      "expected": 11,
+      "liveDocs": 11,
+      "passed": 11,
+      "failed": 0,
+      "duplicates": 0
+    }
+  },
+  "globals": {
+    "website-settings": {
+      "pass": true,
+      "notes": []
+    },
+    "homepage": {
+      "pass": true,
+      "notes": []
+    },
+    "navigation": {
+      "pass": true,
+      "notes": []
+    },
+    "footer": {
+      "pass": true,
+      "notes": []
+    },
+    "company-information": {
+      "pass": true,
+      "notes": []
+    },
+    "global-seo-settings": {
+      "pass": true,
+      "notes": []
+    }
+  },
+  "securityChecks": {
+    "anon_no_drafts_case-studies": {
+      "pass": false,
+      "leakedCount": 3
+    },
+    "anon_no_drafts_testimonials": {
+      "pass": false,
+      "leakedCount": 3
+    },
+    "anon_no_drafts_clients": {
+      "pass": false,
+      "leakedCount": 20
+    },
+    "anon_no_drafts_saas-products": {
+      "pass": false,
+      "leakedCount": 5
+    },
+    "poc_articles_preserved": {
+      "pass": true,
+      "totalArticles": 21
+    }
+  },
+  "taxonomyClassifications": {
+    "intentionalTransformations": [
+      "SPA hash routes (#services, #saas, #ai, #living-tech, #clients, #about, #contact) mapped cleanly to SSR path routes (/services, /saas, /ai, /living-tech, /clients, /about, /contact).",
+      "Navbar inconsistent service slug \"application-development\" unified with canonical \"app-development\" from mockData & Footer.",
+      "Footer privacy & terms modals transformed into versioned draft legal pages (/legal/privacy-policy, /legal/terms-and-sla).",
+      "Legacy PILLAR_CLIENTS generic category cards (Banking, HR, E-Commerce, Education) separated into Clients entityKind=\"industry_vertical_placeholder\".",
+      "Extension-mismatched /images/hero/architectural_light_backdrop.png (.png wrapping JPEG bytes) excluded in favor of canonical WebP /images/hero/architectural_light_backdrop_2k.webp.",
+      "7.444 MiB /globe.mp4 and XSS-gated /favicon.svg excluded from Media raster uploads; /globe_poster.webp migrated and video asset documented.",
+      "SaaS external subdomains (* .covisioninfotech.com) quarantined into legacyUnverifiedUrl while public productUrl uses internal canonical /saas/<slug>.",
+      "PracticePortfolios overlapping cards reconciled via Solution-to-Service relationships without creating duplicate Service records."
+    ],
+    "needsOwnerConfirmationCount": 70,
+    "obsoleteOrArchivedItems": [
+      "Footer sister domain CogniMedia temporary preview link (https://cogni-media-web.vercel.app/) marked OBSOLETE and redacted from public API responses.",
+      "mockData.ECOMMERCE_SUITE_DATA (5 offerings) & FAQ #3 preserved strictly as archived draft solution ecommerce-suite-archive matching App.tsx route replacement.",
+      "Commented Hero.tsx dark globe hero, LivingTechnologySection 5 DEFINING_PILLARS, and PillarClientsSection 3 STRATEGIC_SPOTLIGHTS preserved in draft archive page archive-legacy-sections.",
+      "Generic placeholder social URLs (https://linkedin.com, https://instagram.com) marked OBSOLETE and stripped from public CompanyInformation API responses."
+    ]
+  },
+  "failures": [
+    {
+      "collection": "clients",
+      "externalId": "client-puma",
+      "docId": 1,
+      "error": "must remain draft, got published"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-novapay-global",
+      "docId": 2,
+      "error": "must remain draft, got published"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-fila",
+      "docId": 3,
+      "error": "must remain draft, got published"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-silver-maharaja",
+      "docId": 4,
+      "error": "must remain draft, got published"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-bloomberg",
+      "docId": 5,
+      "error": "must remain draft, got published"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-novartis",
+      "docId": 6,
+      "error": "must remain draft, got published"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-mango",
+      "docId": 7,
+      "error": "must remain draft, got published"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-bertelsmann-group",
+      "docId": 8,
+      "error": "must remain draft, got published"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-estee-lauder-companies",
+      "docId": 9,
+      "error": "must remain draft, got published"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-rugs-usa",
+      "docId": 10,
+      "error": "must remain draft, got published"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-hmd-global",
+      "docId": 11,
+      "error": "must remain draft, got published"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-aura-health-ai",
+      "docId": 12,
+      "error": "must remain draft, got published"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-finglobal-technologies",
+      "docId": 13,
+      "error": "must remain draft, got published"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-synapse-ai-systems",
+      "docId": 14,
+      "error": "must remain draft, got published"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-logicore-global",
+      "docId": 15,
+      "error": "must remain draft, got published"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-apto-hrms-suite",
+      "docId": 16,
+      "error": "must remain draft, got published"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-vertical-bfsi",
+      "docId": 17,
+      "error": "must remain draft, got published"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-vertical-hr",
+      "docId": 18,
+      "error": "must remain draft, got published"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-vertical-ecommerce",
+      "docId": 19,
+      "error": "must remain draft, got published"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-vertical-education",
+      "docId": 20,
+      "error": "must remain draft, got published"
+    },
+    {
+      "collection": "saas-products",
+      "externalId": "saas-cocommerce",
+      "docId": 1,
+      "error": "SaaS must stay draft, got published"
+    },
+    {
+      "collection": "saas-products",
+      "externalId": "saas-cogniflow-ai",
+      "docId": 2,
+      "error": "SaaS must stay draft, got published"
+    },
+    {
+      "collection": "saas-products",
+      "externalId": "saas-coedge-fabric",
+      "docId": 3,
+      "error": "SaaS must stay draft, got published"
+    },
+    {
+      "collection": "saas-products",
+      "externalId": "saas-coui-studio",
+      "docId": 4,
+      "error": "SaaS must stay draft, got published"
+    },
+    {
+      "collection": "saas-products",
+      "externalId": "saas-datapulse-bi",
+      "docId": 5,
+      "error": "SaaS must stay draft, got published"
+    },
+    {
+      "collection": "case-studies",
+      "externalId": "cs-novapay-global",
+      "docId": 1,
+      "error": "CaseStudy must stay draft, got published"
+    },
+    {
+      "collection": "case-studies",
+      "externalId": "cs-puma-omnichannel",
+      "docId": 2,
+      "error": "CaseStudy must stay draft, got published"
+    },
+    {
+      "collection": "case-studies",
+      "externalId": "cs-aura-health-ai",
+      "docId": 3,
+      "error": "CaseStudy must stay draft, got published"
+    },
+    {
+      "collection": "testimonials",
+      "externalId": "testimonial-1",
+      "docId": 1,
+      "error": "Testimonial must stay draft, got published"
+    },
+    {
+      "collection": "testimonials",
+      "externalId": "testimonial-2",
+      "docId": 2,
+      "error": "Testimonial must stay draft, got published"
+    },
+    {
+      "collection": "testimonials",
+      "externalId": "testimonial-3",
+      "docId": 3,
+      "error": "Testimonial must stay draft, got published"
+    }
+  ],
+  "records": [
+    {
+      "collection": "categories",
+      "externalId": "cat-enterprise-engineering",
+      "docId": 6,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "categories",
+      "externalId": "cat-ai-automation",
+      "docId": 7,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "categories",
+      "externalId": "cat-cloud-infrastructure",
+      "docId": 8,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "categories",
+      "externalId": "cat-saas-platforms",
+      "docId": 9,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "categories",
+      "externalId": "cat-corporate-governance",
+      "docId": 10,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "tags",
+      "externalId": "tag-react",
+      "docId": 1,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "tags",
+      "externalId": "tag-typescript",
+      "docId": 2,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "tags",
+      "externalId": "tag-tanstack",
+      "docId": 3,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "tags",
+      "externalId": "tag-nodejs",
+      "docId": 4,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "tags",
+      "externalId": "tag-cloud-native",
+      "docId": 5,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "tags",
+      "externalId": "tag-generative-ai",
+      "docId": 6,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "tags",
+      "externalId": "tag-agentic-workflows",
+      "docId": 7,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "tags",
+      "externalId": "tag-data-bi",
+      "docId": 8,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "tags",
+      "externalId": "tag-ux-design-systems",
+      "docId": 9,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "tags",
+      "externalId": "tag-enterprise-security",
+      "docId": 10,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "authors",
+      "externalId": "author-covision-editorial",
+      "docId": 6,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-typescript",
+      "docId": 6,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-javascript",
+      "docId": 7,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-html5",
+      "docId": 8,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-css3",
+      "docId": 9,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-python",
+      "docId": 10,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-go",
+      "docId": 11,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-rust",
+      "docId": 12,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-swift",
+      "docId": 13,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-kotlin",
+      "docId": 14,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-dart",
+      "docId": 15,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-java",
+      "docId": 16,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-php",
+      "docId": 17,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-cpp",
+      "docId": 18,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-c",
+      "docId": 19,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-ruby",
+      "docId": 20,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-sql",
+      "docId": 21,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-solidity",
+      "docId": 22,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-bash",
+      "docId": 23,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-scala",
+      "docId": 24,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-julia",
+      "docId": 25,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-r",
+      "docId": 26,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-react-js",
+      "docId": 27,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-next-js",
+      "docId": 28,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-tanstack-query",
+      "docId": 29,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-vue-js",
+      "docId": 30,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-angular-js",
+      "docId": 31,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-flutter",
+      "docId": 32,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-react-native",
+      "docId": 33,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-swiftui",
+      "docId": 34,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-android-sdk",
+      "docId": 35,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-ionic",
+      "docId": 36,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-django",
+      "docId": 37,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-express-js",
+      "docId": 38,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-spring-boot",
+      "docId": 39,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-laravel",
+      "docId": 40,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-pytorch",
+      "docId": 41,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-tensorflow",
+      "docId": 42,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-scikit-learn",
+      "docId": 43,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-ethereum",
+      "docId": 44,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-hyperledger-fabric",
+      "docId": 45,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-unity",
+      "docId": 46,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-kubernetes",
+      "docId": 47,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-docker",
+      "docId": 48,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-terraform",
+      "docId": 49,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-postgresql",
+      "docId": 50,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-mongodb",
+      "docId": 51,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-cassandra",
+      "docId": 52,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-aws-iot",
+      "docId": 53,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-cloudflare",
+      "docId": 54,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-resend",
+      "docId": 55,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-figma",
+      "docId": 56,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-midjourney",
+      "docId": 57,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-github-actions",
+      "docId": 58,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-xcode",
+      "docId": 59,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-android-studio",
+      "docId": 60,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-jupyter-notebook",
+      "docId": 61,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-google-colab",
+      "docId": 62,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-metamask",
+      "docId": 63,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-remix-ide",
+      "docId": 64,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-ganache",
+      "docId": 65,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-ci-cd-pipelines",
+      "docId": 66,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-google-data-studio",
+      "docId": 67,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-postman",
+      "docId": 68,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-adobe-xd",
+      "docId": 69,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-blender",
+      "docId": 70,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-adobe-after-effects",
+      "docId": 71,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-stripe",
+      "docId": 72,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-aws-cli",
+      "docId": 73,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-google-cloud-console",
+      "docId": 74,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-azure-cli",
+      "docId": 75,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-capacitor",
+      "docId": 83,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-tailwind-css",
+      "docId": 84,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-node-js",
+      "docId": 79,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-google-analytics",
+      "docId": 85,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-tableau",
+      "docId": 86,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-qlik-sense",
+      "docId": 87,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-mixpanel",
+      "docId": 88,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-clickhouse",
+      "docId": 89,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-aws",
+      "docId": 90,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-microsoft-azure",
+      "docId": 91,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-google-cloud",
+      "docId": 92,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-fastapi",
+      "docId": 93,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-langchain",
+      "docId": 94,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-qdrant",
+      "docId": 82,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-covision-lattice",
+      "docId": 95,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-monolith",
+      "docId": 96,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-design-tokens",
+      "docId": 97,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-framer-motion",
+      "docId": 98,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-graphql",
+      "docId": 99,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-redis",
+      "docId": 80,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-cloudflare-edge",
+      "docId": 100,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-vector-db",
+      "docId": 101,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-global-anycast-edge",
+      "docId": 102,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-webassembly",
+      "docId": 103,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-http-3",
+      "docId": 104,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-figma-tokens",
+      "docId": 105,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-apache-kafka",
+      "docId": 106,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-tanstack",
+      "docId": 76,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-anycast-cdn",
+      "docId": 77,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "technologies",
+      "externalId": "tech-vllm",
+      "docId": 81,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "statistics",
+      "externalId": "stat-hero-uptime",
+      "docId": 1,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "statistics",
+      "externalId": "stat-hero-velocity",
+      "docId": 2,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "statistics",
+      "externalId": "stat-hero-zero-debt",
+      "docId": 3,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "statistics",
+      "externalId": "stat-proof-ip-transfer",
+      "docId": 4,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "statistics",
+      "externalId": "stat-proof-p1-sla",
+      "docId": 5,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "statistics",
+      "externalId": "stat-proof-certifications",
+      "docId": 6,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "statistics",
+      "externalId": "stat-proof-open-cloud",
+      "docId": 7,
+      "cmsStatus": "published",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "statistics",
+      "externalId": "stat-cs-novapay-latency",
+      "docId": 8,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "statistics",
+      "externalId": "stat-cs-novapay-uptime",
+      "docId": 9,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "statistics",
+      "externalId": "stat-cs-novapay-savings",
+      "docId": 10,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "statistics",
+      "externalId": "stat-cs-puma-conversion",
+      "docId": 11,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "statistics",
+      "externalId": "stat-cs-puma-lag",
+      "docId": 12,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "statistics",
+      "externalId": "stat-cs-puma-rating",
+      "docId": 13,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "statistics",
+      "externalId": "stat-cs-aura-timecut",
+      "docId": 14,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "statistics",
+      "externalId": "stat-cs-aura-accuracy",
+      "docId": 15,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "statistics",
+      "externalId": "stat-cs-aura-hipaa",
+      "docId": 16,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "statistics",
+      "externalId": "stat-sla-conflict-response",
+      "docId": 17,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "statistics",
+      "externalId": "stat-warranty-conflict-days",
+      "docId": 18,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "faqs",
+      "externalId": "faq-mock-1",
+      "docId": 1,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "faqs",
+      "externalId": "faq-mock-2",
+      "docId": 2,
+      "cmsStatus": "published",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "faqs",
+      "externalId": "faq-mock-3",
+      "docId": 3,
+      "cmsStatus": "draft",
+      "verificationStatus": "OBSOLETE",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "faqs",
+      "externalId": "faq-mock-4",
+      "docId": 4,
+      "cmsStatus": "published",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "faqs",
+      "externalId": "faq-mock-5",
+      "docId": 5,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "faqs",
+      "externalId": "faq-html-1",
+      "docId": 6,
+      "cmsStatus": "published",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "faqs",
+      "externalId": "faq-html-2",
+      "docId": 7,
+      "cmsStatus": "published",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "faqs",
+      "externalId": "faq-html-3",
+      "docId": 8,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "faqs",
+      "externalId": "faq-html-4",
+      "docId": 9,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "redirects",
+      "externalId": "redir-ecommerce",
+      "docId": 6,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "redirects",
+      "externalId": "redir-ecommerce-suite",
+      "docId": 7,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "redirects",
+      "externalId": "redir-living-technology",
+      "docId": 8,
+      "cmsStatus": "unversioned",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "industries",
+      "externalId": "industry-ecommerce",
+      "docId": 1,
+      "cmsStatus": "published",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "industries",
+      "externalId": "industry-fintech",
+      "docId": 2,
+      "cmsStatus": "published",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "industries",
+      "externalId": "industry-healthcare",
+      "docId": 3,
+      "cmsStatus": "published",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "industries",
+      "externalId": "industry-logistics",
+      "docId": 4,
+      "cmsStatus": "published",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "industries",
+      "externalId": "industry-media",
+      "docId": 5,
+      "cmsStatus": "published",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "industries",
+      "externalId": "industry-manufacturing",
+      "docId": 6,
+      "cmsStatus": "published",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-puma",
+      "docId": 1,
+      "error": "must remain draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-novapay-global",
+      "docId": 2,
+      "error": "must remain draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-fila",
+      "docId": 3,
+      "error": "must remain draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-silver-maharaja",
+      "docId": 4,
+      "error": "must remain draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-bloomberg",
+      "docId": 5,
+      "error": "must remain draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-novartis",
+      "docId": 6,
+      "error": "must remain draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-mango",
+      "docId": 7,
+      "error": "must remain draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-bertelsmann-group",
+      "docId": 8,
+      "error": "must remain draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-estee-lauder-companies",
+      "docId": 9,
+      "error": "must remain draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-rugs-usa",
+      "docId": 10,
+      "error": "must remain draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-hmd-global",
+      "docId": 11,
+      "error": "must remain draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-aura-health-ai",
+      "docId": 12,
+      "error": "must remain draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-finglobal-technologies",
+      "docId": 13,
+      "error": "must remain draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-synapse-ai-systems",
+      "docId": 14,
+      "error": "must remain draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-logicore-global",
+      "docId": 15,
+      "error": "must remain draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-apto-hrms-suite",
+      "docId": 16,
+      "error": "must remain draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-vertical-bfsi",
+      "docId": 17,
+      "error": "must remain draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-vertical-hr",
+      "docId": 18,
+      "error": "must remain draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-vertical-ecommerce",
+      "docId": 19,
+      "error": "must remain draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "clients",
+      "externalId": "client-vertical-education",
+      "docId": 20,
+      "error": "must remain draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "services",
+      "externalId": "service-software-engineering",
+      "docId": 6,
+      "cmsStatus": "published",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "services",
+      "externalId": "service-app-development",
+      "docId": 7,
+      "cmsStatus": "published",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "services",
+      "externalId": "service-data-analytics",
+      "docId": 8,
+      "cmsStatus": "published",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "services",
+      "externalId": "service-cloud-infrastructure",
+      "docId": 9,
+      "cmsStatus": "published",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "services",
+      "externalId": "service-ai-ml-integration",
+      "docId": 10,
+      "cmsStatus": "published",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "services",
+      "externalId": "service-ux-ui-design",
+      "docId": 11,
+      "cmsStatus": "published",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "saas-products",
+      "externalId": "saas-cocommerce",
+      "docId": 1,
+      "error": "SaaS must stay draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "saas-products",
+      "externalId": "saas-cogniflow-ai",
+      "docId": 2,
+      "error": "SaaS must stay draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "saas-products",
+      "externalId": "saas-coedge-fabric",
+      "docId": 3,
+      "error": "SaaS must stay draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "saas-products",
+      "externalId": "saas-coui-studio",
+      "docId": 4,
+      "error": "SaaS must stay draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "saas-products",
+      "externalId": "saas-datapulse-bi",
+      "docId": 5,
+      "error": "SaaS must stay draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "case-studies",
+      "externalId": "cs-novapay-global",
+      "docId": 1,
+      "error": "CaseStudy must stay draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "case-studies",
+      "externalId": "cs-puma-omnichannel",
+      "docId": 2,
+      "error": "CaseStudy must stay draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "case-studies",
+      "externalId": "cs-aura-health-ai",
+      "docId": 3,
+      "error": "CaseStudy must stay draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "testimonials",
+      "externalId": "testimonial-1",
+      "docId": 1,
+      "error": "Testimonial must stay draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "testimonials",
+      "externalId": "testimonial-2",
+      "docId": 2,
+      "error": "Testimonial must stay draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "testimonials",
+      "externalId": "testimonial-3",
+      "docId": 3,
+      "error": "Testimonial must stay draft, got published",
+      "status": "Failed migration"
+    },
+    {
+      "collection": "solutions",
+      "externalId": "solution-custom-saas-development",
+      "docId": 2,
+      "cmsStatus": "published",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "solutions",
+      "externalId": "solution-ai-as-a-service",
+      "docId": 3,
+      "cmsStatus": "published",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "solutions",
+      "externalId": "solution-generative-ai-production",
+      "docId": 4,
+      "cmsStatus": "published",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "solutions",
+      "externalId": "solution-autonomous-agentic-ai",
+      "docId": 5,
+      "cmsStatus": "published",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "solutions",
+      "externalId": "solution-ai-enterprise-capabilities",
+      "docId": 6,
+      "cmsStatus": "published",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "solutions",
+      "externalId": "solution-delivery-and-engagement-models",
+      "docId": 7,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "solutions",
+      "externalId": "solution-ecommerce-suite-archive",
+      "docId": 1,
+      "cmsStatus": "draft",
+      "verificationStatus": "OBSOLETE",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "pages",
+      "externalId": "page-home",
+      "docId": 14,
+      "cmsStatus": "published",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "pages",
+      "externalId": "page-services",
+      "docId": 15,
+      "cmsStatus": "published",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "pages",
+      "externalId": "page-saas",
+      "docId": 6,
+      "cmsStatus": "published",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "pages",
+      "externalId": "page-ai",
+      "docId": 7,
+      "cmsStatus": "published",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "pages",
+      "externalId": "page-living-tech",
+      "docId": 8,
+      "cmsStatus": "published",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "pages",
+      "externalId": "page-clients",
+      "docId": 16,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "pages",
+      "externalId": "page-about",
+      "docId": 9,
+      "cmsStatus": "published",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "pages",
+      "externalId": "page-contact",
+      "docId": 10,
+      "cmsStatus": "published",
+      "verificationStatus": "VERIFIED",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "pages",
+      "externalId": "page-legal-privacy",
+      "docId": 11,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "pages",
+      "externalId": "page-legal-terms",
+      "docId": 12,
+      "cmsStatus": "draft",
+      "verificationStatus": "NEEDS_OWNER_CONFIRMATION",
+      "status": "Successfully migrated"
+    },
+    {
+      "collection": "pages",
+      "externalId": "page-legacy-archived-sections",
+      "docId": 13,
+      "cmsStatus": "draft",
+      "verificationStatus": "OBSOLETE",
+      "status": "Successfully migrated"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "name": "covision-web-poc",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.22.3"
+  },
+  "scripts": {
+    "dev": "vite dev --port 3000",
+    "build": "vite build && tsc --noEmit",
+    "start": "node .output/server/index.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node scripts/db-cli.mjs up",
+    "db:rollback": "node scripts/db-cli.mjs down"
+  },
+  "dependencies": {
+    "@payloadcms/live-preview-react": "3.94.2",
+    "@tanstack/react-query": "^5.104.3",
+    "@tanstack/react-router": "1.170.46",
+    "@tanstack/react-router-ssr-query": "1.167.3",
+    "@tanstack/react-start": "1.170.0",
+    "canvas-confetti": "^1.9.4",
+    "clsx": "^2.1.1",
+    "d3": "^7.9.2",
+    "drizzle-orm": "^0.45.4",
+    "framer-motion": "^14.3.0",
+    "lenis": "^1.3.27",
+    "lucide-react": "^1.59.0",
+    "pg": "^8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "^3.7.0",
+    "topojson-client": "^3.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/d3": "^7.4.3",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@types/topojson-client": "^3.1.5",
+    "@vitejs/plugin-react": "^6.1.2",
+    "drizzle-kit": "^0.31.11",
+    "nitro": "3.0.261103-rc",
+    "oxlint": "^1.88.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.4",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,149 @@
+import { describe, expect, it } from 'vitest'
+import {
+  anonymizePendingCaseStudy,
+  anonymizePendingClient,
+  anonymizePendingTestimonial,
+  getProductMaturity,
+  sanitizePublicClaimText,
+  sanitizeSaasMetrics,
+} from '../src/lib/credibility-governance'
+
+describe('Phase 1 Credibility Governance & Claim Register Controls', () => {
+  it('softens unverified SLA, certification, PoP count, and benchmark strings cleanly', () => {
+    const raw =
+      'Built across 120+ global PoPs with SOC-2 Type II, ISO 27001, guaranteeing 99.99% availability, sub-15ms loading, HIPAA-compliant triage, and $240M+ Annual GMV for global brands like Puma, Fila, and Mango.'
+    const safe = sanitizePublicClaimText(raw)
+
+    expect(safe).not.toMatch(/99\.99%/i)
+    expect(safe).not.toMatch(/120\+\s*(global\s+)?(Points of Presence|PoPs)/i)
+    expect(safe).not.toMatch(/sub-15ms/i)
+    expect(safe).not.toMatch(/\$240M\+/i)
+    expect(safe).not.toMatch(/HIPAA-compliant/i)
+    expect(safe).not.toMatch(/SOC-2\s*Type\s*II/i)
+    expect(safe).not.toMatch(/\bPuma\b/i)
+    expect(safe).toContain('designed for high availability')
+    expect(safe).toContain('HIPAA-aligned healthcare')
+    expect(safe).toContain('SOC 2-aligned security controls')
+    expect(safe).toContain('ISO 27001-aligned security practices')
+
+    const industryRaw =
+      'Military-grade encryption adhering strictly to PCI-DSS Level 1 & SOC-2 Compliance, plus HIPAA & HITECH Compliant Pipelines.'
+    const industrySafe = sanitizePublicClaimText(industryRaw)
+    expect(industrySafe).not.toMatch(/Military-grade|PCI-DSS Level 1|SOC-2 Compliance|HITECH Compliant/i)
+    expect(industrySafe).toContain('Enterprise-grade')
+    expect(industrySafe).toContain('designed to support')
+    expect(industrySafe).toContain('HIPAA & HITECH-aligned')
+
+    const saasCapRaw =
+      'High-speed NVMe edge tiering with 99.8% cache hit ratio and instant global cache purge completed in under 250 milliseconds. Full compliance with GDPR, CCPA, and SOC-2 data standards.'
+    const saasCapSafe = sanitizePublicClaimText(saasCapRaw)
+    expect(saasCapSafe).not.toMatch(/99\.8%|250 milliseconds|Full compliance with/i)
+    expect(saasCapSafe).toContain('tuned for high cache hit efficiency')
+    expect(saasCapSafe).toContain('designed for rapid global invalidation')
+    // Idempotency + grammar: softening twice must not stack suffixes
+    expect(sanitizePublicClaimText(saasCapSafe)).toBe(saasCapSafe)
+    expect(saasCapSafe).not.toMatch(/controls-aligned|controls standards/i)
+  })
+
+  it('softens contractual, SLA and assurance wording flagged by the Phase 5 cross-audit', () => {
+    const raw =
+      'Direct Consultation • 100% Confidential. 100% Client IP Ownership. sub-2-hour SLA response. Vendor Lock-In Guarantee. ENTERPRISE GUARANTEE. Zero external training on files. Zero-Trust Security & Compliance. WCAG AAA Accessibility. Global Edge Network.'
+    const safe = sanitizePublicClaimText(raw)
+    expect(safe).not.toMatch(/100%|sub-2-hour|Guarantee|GUARANTEE|Zero external|Zero-Trust Security & Compliance|WCAG AAA|Global Edge Network/i)
+    expect(safe).toContain('Confidential by Default')
+    expect(safe).toContain('Client IP Ownership')
+    expect(safe).toContain('Vendor Lock-In Avoidance')
+    expect(safe).toContain('ENGAGEMENT PRINCIPLE')
+    expect(safe).toContain('Designed to avoid external training')
+    expect(safe).toContain('WCAG-aligned')
+    expect(sanitizePublicClaimText(safe)).toBe(safe)
+  })
+
+  it('replaces combative metaphors with plain business language', () => {
+    const safe = sanitizePublicClaimText(
+      'Analytics: The Divine Weapon of E-Business. A strategic weapon from our Enterprise Analytics Arsenal (14+ Platforms).',
+    )
+    expect(safe).not.toMatch(/weapon|arsenal|14\+/i)
+    expect(safe).toContain('Turning Data Into Decisions')
+    expect(sanitizePublicClaimText(safe)).toBe(safe)
+  })
+
+  it('replaces unbenchmarked SaaS metrics with honest architectural targets', () => {
+    const safeMetrics = sanitizeSaasMetrics([
+      { label: 'Uptime on Sales Surges', value: '99.99%' },
+      { label: 'Annual GMV Powered', value: '$240M+' },
+      { label: 'Global Edge PoPs', value: '120+' },
+    ])
+
+    expect(safeMetrics).toHaveLength(3)
+    expect(safeMetrics[0].value).toBe('High Availability')
+    expect(safeMetrics[1].value).toBe('High-Volume')
+    expect(safeMetrics[2].value).toBe('Multi-Region CDN')
+    expect(safeMetrics.every((m) => m.isArchitecturalTarget)).toBe(true)
+  })
+
+  it('returns canonical Roadmap Section 8 maturity statuses for all 5 products', () => {
+    const allowed = new Set(['Available', 'Early Access', 'Pilot', 'Planned'])
+    for (const slug of [
+      'cocommerce',
+      'cogniflow-ai',
+      'coedge-fabric',
+      'coui-studio',
+      'datapulse-bi',
+    ]) {
+      const info = getProductMaturity(slug)
+      expect(allowed.has(info.status)).toBe(true)
+      expect(info.tailoredCta.length).toBeGreaterThan(5)
+    }
+    expect(getProductMaturity('coedge-fabric').readinessNote).toMatch(/managed cloud & CDN edge/i)
+  })
+
+  it('anonymises pending-permission enterprise brands, case studies, and executive testimonials', () => {
+    const client = anonymizePendingClient({
+      slug: 'puma',
+      name: 'Puma',
+      sector: 'Retail',
+      entityKind: 'enterprise_brand',
+    })
+    expect(client.displayName).not.toContain('Puma')
+    expect(client.isAnonymised).toBe(true)
+
+    const cs = anonymizePendingCaseStudy({
+      id: 1,
+      slug: 'aura-health-ai',
+      title: 'HIPAA-compliant autonomous clinical triage',
+      summary: 'Built with sub-200ms query response.',
+      metricValue: '68%',
+      metricLabel: 'Physician Admin Time Cut',
+      client: { id: 12, slug: 'aura-health-ai', name: 'Aura Health AI', entityKind: 'enterprise_brand' },
+    })
+    expect(cs.clientName).not.toContain('Aura Health AI')
+    expect(cs.title).not.toContain('HIPAA-compliant')
+    expect(cs.summary).not.toContain('sub-200ms')
+    expect(cs.isAnonymised).toBe(true)
+
+    const testimonial = anonymizePendingTestimonial({
+      id: 2,
+      authorName: 'Dr. Elena Rostova',
+      authorRole: 'CTO',
+      companyName: 'Synapse AI Systems',
+      quote: 'Our global API latency dropped from 1.2s to under 15ms with 99.99% uptime.',
+    })
+    expect(testimonial.authorLabel).not.toContain('Elena Rostova')
+    expect(testimonial.quote).not.toMatch(/99\.99%/)
+    expect(testimonial.isAnonymised).toBe(true)
+  })
+
+  it('softens absolute quality claims (zero-downtime, zero-defect, 100% test coverage) and preserves casing', () => {
+    expect(sanitizePublicClaimText('Zero-Downtime Deployment')).toBe('Low-Disruption Deployment')
+    expect(sanitizePublicClaimText('staged zero-downtime releases')).toBe('staged low-disruption releases')
+    expect(sanitizePublicClaimText('automated zero-defect wage disbursement')).toBe(
+      'automated quality-controlled wage disbursement',
+    )
+    expect(sanitizePublicClaimText('Uncompromising standards, 100% test coverage')).toBe(
+      'Uncompromising standards, thorough automated test coverage',
+    )
+    const once = sanitizePublicClaimText('Zero-Downtime Deployment')
+    expect(sanitizePublicClaimText(once)).toBe(once)
+  })
+})

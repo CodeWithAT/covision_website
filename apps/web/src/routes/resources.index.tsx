@@ -1,0 +1,113 @@
+import { useState } from 'react'
+import { createFileRoute } from '@tanstack/react-router'
+import { createServerFn } from '@tanstack/react-start'
+import { FileText } from 'lucide-react'
+import { PageHeroBanner } from '../components/layout/PageHeroBanner'
+import { CmsEmptyState, CmsErrorBanner } from '../components/ui/CmsStates'
+import { SmartLink } from '../components/ui/SmartLink'
+import { buildHeadMeta } from '../lib/seo'
+import { fetchPublishedResources, fetchSiteChromeGlobals } from '../server/cms/content-api'
+
+const getResourcesIndexFn = createServerFn({ method: 'GET' }).handler(async () => {
+  const [chrome, res] = await Promise.all([
+    fetchSiteChromeGlobals(),
+    fetchPublishedResources({ limit: 50 }),
+  ])
+  return {
+    chrome,
+    resources: res.resources,
+    cmsUnavailable: chrome.cmsUnavailable || res.cmsUnavailable,
+  }
+})
+
+export const Route = createFileRoute('/resources/')({
+  loader: () => getResourcesIndexFn(),
+  head: ({ loaderData }) => {
+    const chrome = loaderData?.chrome
+    const seo = buildHeadMeta({
+      title: 'Technical Whitepapers, Guides & Checklists',
+      description:
+        'Enterprise playbooks, implementation checklists, and transformation guides curated by CoVision Infotech.',
+      pathname: '/resources',
+      globalSeo: chrome?.globalSeo ?? null,
+      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+    })
+    return { meta: seo.meta, links: seo.links }
+  },
+  component: ResourcesIndexPage,
+})
+
+function ResourcesIndexPage() {
+  const { chrome, resources, cmsUnavailable } = Route.useLoaderData()
+  const [typeFilter, setTypeFilter] = useState<string>('all')
+
+  const visible =
+    typeFilter === 'all' ? resources : resources.filter((r) => r.resourceType === typeFilter)
+
+  return (
+    <div className="w-full overflow-x-clip">
+      {cmsUnavailable ? <CmsErrorBanner /> : null}
+
+      <PageHeroBanner
+        eyebrow="Engineering Resources"
+        headline="Whitepapers, Checklists & Architecture Guides"
+        subheadline="Practical specifications, readiness checklists, and transformation playbooks for modern teams."
+        heroMedia={chrome.websiteSettings?.brandLogo}
+        publicMediaBaseUrl={chrome.publicMediaBaseUrl}
+        canonicalBaseUrl={chrome.globalSeo?.canonicalBaseUrl}
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Resources', href: '/insights' },
+          { label: 'Guides & Playbooks' },
+        ]}
+        backLabel="Insights Hub"
+        backHref="/insights"
+        tone="dark"
+        layoutVariant="hero-overlay-left"
+      />
+
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-8">
+        <div className="flex flex-wrap gap-2">
+          {(['all', 'whitepaper', 'guide', 'checklist', 'datasheet'] as const).map((t) => (
+            <button
+              key={t}
+              type="button"
+              onClick={() => setTypeFilter(t)}
+              className={`rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
+                typeFilter === t
+                  ? 'bg-[#0052cb] text-white'
+                  : 'bg-white border border-neutral-200 text-neutral-700 hover:border-[#0052cb]'
+              }`}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+
+        {visible.length === 0 ? (
+          <CmsEmptyState
+            title="No Resources Published Yet"
+            description="Whitepapers, guides, checklists, and datasheets appear here once approved for release."
+          />
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {visible.map((res) => (
+              <SmartLink
+                key={res.slug}
+                href={`/resources/${res.slug}`}
+                className="rounded-3xl bg-white stripe-card p-6 space-y-3"
+              >
+                <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase text-[#0052cb]">
+                  <FileText className="size-3.5" aria-hidden="true" />
+                  <span>{res.resourceType}</span>
+                </div>
+                <h2 className="font-bricolage text-xl font-bold text-ink">{res.title}</h2>
+                <p className="text-sm text-neutral-600 line-clamp-3">{res.summary}</p>
+              </SmartLink>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}

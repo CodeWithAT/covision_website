@@ -1,0 +1,51 @@
+{
+	admin off
+	auto_https off
+}
+
+# TanStack Start Public Web Application Proxy
+# Security header ownership split cleanly:
+# - Edge (Caddy) owns X-Content-Type-Options, Permissions-Policy, Content-Security-Policy, X-Frame-Options (non-preview), and default Referrer-Policy.
+# - App (TanStack Start) owns dynamic Cache-Control, X-Robots-Tag on private/preview responses, and preview Referrer-Policy (no-referrer).
+http://:8080 {
+	encode gzip zstd
+
+	header X-Content-Type-Options "nosniff"
+	header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+	@preview path /preview/* /api/preview/*
+	header @preview -X-Frame-Options
+	header @preview Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: http://localhost:8081 http://localhost:9000 https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self'; frame-ancestors 'self' http://localhost:8081 http://localhost:3001; base-uri 'self'; form-action 'self' http://localhost:8080"
+
+	@public not path /preview/* /api/preview/*
+	header @public X-Frame-Options "SAMEORIGIN"
+	header @public Referrer-Policy "strict-origin-when-cross-origin"
+	header @public Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: http://localhost:8081 http://localhost:9000 https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+
+	reverse_proxy web:3000 {
+		header_up X-Real-IP {remote_host}
+	}
+}
+
+# Isolated Payload CMS 3 Admin & API Proxy
+http://:8081 {
+	encode gzip zstd
+
+	@mediaUpload {
+		method POST PATCH PUT
+		path /api/media*
+	}
+	request_body @mediaUpload {
+		max_size 6MB
+	}
+
+	header X-Content-Type-Options "nosniff"
+	header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+	@nonLaunch not path /preview-auth/*
+	header @nonLaunch Referrer-Policy "strict-origin-when-cross-origin"
+
+	reverse_proxy cms:3001 {
+		header_up X-Real-IP {remote_host}
+	}
+}

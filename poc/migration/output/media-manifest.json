@@ -1,0 +1,606 @@
+{
+  "mode": "import",
+  "dryRun": false,
+  "timestamp": "2026-12-04T07:06:02.895Z",
+  "totalPlannedCanonicalSpecs": 56,
+  "created": 0,
+  "updated": 0,
+  "skippedExisting": 56,
+  "deduplicatedByHash": 3,
+  "verifiedFetchCount": 56,
+  "failedCount": 0,
+  "excludedCount": 3,
+  "entries": [
+    {
+      "sourcePath": "/images/hero/architectural_light_backdrop_2k.webp",
+      "sha256": "086a43c47ee62c0a9be850fbe38dfbf4e8449d79c1f0e5a3b88006fd00531212",
+      "sizeBytes": 211118,
+      "mediaId": 28,
+      "cmsUrl": "/api/media/file/images_hero_architectural_light_backdrop_2k.webp",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/globe_poster.webp",
+      "sha256": "a2e52db658cef9e6dd3e846535ee41d9fc83c8de538c89d6fef19aa29b192a7a",
+      "sizeBytes": 91558,
+      "mediaId": 29,
+      "cmsUrl": "/api/media/file/globe_poster.webp",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/banners/services_banner_4k.webp",
+      "sha256": "2bed44233298fcb157e870a4853e476bfa0f07d32ed2a72e3c5e9d8583dafdd6",
+      "sizeBytes": 589924,
+      "mediaId": 30,
+      "cmsUrl": "/api/media/file/images_banners_services_banner_4k.webp",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/banners/services_banner_4k.jpg",
+      "sha256": "11595d9656f3bff2251cd5c526cbec056a1019a457a62e524ca343f972238393",
+      "sizeBytes": 1182822,
+      "mediaId": 31,
+      "cmsUrl": "/api/media/file/images_banners_services_banner_4k.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/banners/saas_banner_4k.webp",
+      "sha256": "9d4f2cc3bad6174fbfcabc287c4d3afb656dd58a3e50d9991a2956b66e9cd41b",
+      "sizeBytes": 1071782,
+      "mediaId": 32,
+      "cmsUrl": "/api/media/file/images_banners_saas_banner_4k.webp",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/banners/ai_banner_master_4k.webp",
+      "sha256": "1c25587077f1beb49384b362516a660f7c29ed024327e2cf5fc04a592d0ad739",
+      "sizeBytes": 963082,
+      "mediaId": 33,
+      "cmsUrl": "/api/media/file/images_banners_ai_banner_master_4k.webp",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/banners/living_tech_banner_4k.webp",
+      "sha256": "be2fe5a3853a7195198f9d9a00ba47300ada8f25a3faad0f7be94c19fc2912cc",
+      "sizeBytes": 1061754,
+      "mediaId": 34,
+      "cmsUrl": "/api/media/file/images_banners_living_tech_banner_4k.webp",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/banners/case_studies_banner_4k.webp",
+      "sha256": "86564c4a59f8be6076070bfc052ac4f17d0c0d4d885e2e5c4b45d92a5225e6f1",
+      "sizeBytes": 2915284,
+      "mediaId": 35,
+      "cmsUrl": "/api/media/file/images_banners_case_studies_banner_4k.webp",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/banners/about_banner_4k.webp",
+      "sha256": "832f79c33d90765192c6485849fc244dde550762112866e14e0c2f487fd13213",
+      "sizeBytes": 1261104,
+      "mediaId": 36,
+      "cmsUrl": "/api/media/file/images_banners_about_banner_4k.webp",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/banners/contact_banner_4k.webp",
+      "sha256": "54a61ee8d3cc10c9e37f60b23dd73288799bfb8c94833da714212762318e2770",
+      "sizeBytes": 1555018,
+      "mediaId": 37,
+      "cmsUrl": "/api/media/file/images_banners_contact_banner_4k.webp",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/living/ai_engineering_lifecycle.webp",
+      "sha256": "09a471dc033a8b9c7ef61d80edc7ccc37371a05227a3844465aad520247abb04",
+      "sizeBytes": 359398,
+      "mediaId": 38,
+      "cmsUrl": "/api/media/file/images_living_ai_engineering_lifecycle.webp",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/disciplines/software_engineering.webp",
+      "sha256": "5f30624d80687074e73e88ffbf3b94676f0dc5491f5e51b2a47b0d5d4a3be7c3",
+      "sizeBytes": 340196,
+      "mediaId": 39,
+      "cmsUrl": "/api/media/file/images_disciplines_software_engineering.webp",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/disciplines/saas_development.webp",
+      "sha256": "e18267255694674cb103117444e8512fa31ec479238739c80e412a61362e0bc2",
+      "sizeBytes": 218460,
+      "mediaId": 40,
+      "cmsUrl": "/api/media/file/images_disciplines_saas_development.webp",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/services/software_engineering.jpg",
+      "sha256": "a23bb14b4f5b7b2999e3a6c3b491bfcd71c9848064a2f9c840868cf98582a1b7",
+      "sizeBytes": 202455,
+      "mediaId": 41,
+      "cmsUrl": "/api/media/file/images_services_software_engineering.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": [
+        "/senior_image_catalog/02_Software_Engineering_and_Code/01_clean_dark_mode_workstation.jpg"
+      ]
+    },
+    {
+      "sourcePath": "/images/services/mobile_app_development.webp",
+      "sha256": "21cf9019e7d48fdf98b08eb61c66ab9a2db4e3a8a536015aec9fd5e981a76d2a",
+      "sizeBytes": 175146,
+      "mediaId": 42,
+      "cmsUrl": "/api/media/file/images_services_mobile_app_development.webp",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/services/data_analytics_hud.webp",
+      "sha256": "f46cfb299f6b4aabde959f75e1346565f264fc1a0225bad38326ebd3cd446500",
+      "sizeBytes": 437934,
+      "mediaId": 43,
+      "cmsUrl": "/api/media/file/images_services_data_analytics_hud.webp",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/services/data_analytics.jpg",
+      "sha256": "e15d4e0d3afe68b5548a262beb06bdc40009727e0bef9316d0ff868b850e052d",
+      "sizeBytes": 125959,
+      "mediaId": 44,
+      "cmsUrl": "/api/media/file/images_services_data_analytics.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/services/cloud_infrastructure_isometric.webp",
+      "sha256": "62a485724e88e42fa6f219191a6654e09b067bc103dc67c53a78ea46b3dee6c1",
+      "sizeBytes": 220636,
+      "mediaId": 45,
+      "cmsUrl": "/api/media/file/images_services_cloud_infrastructure_isometric.webp",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/services/cloud_infrastructure.jpg",
+      "sha256": "a464531df164e1d567c151bb29369ceda9496599140dbb31a5ee313205cef188",
+      "sizeBytes": 128370,
+      "mediaId": 46,
+      "cmsUrl": "/api/media/file/images_services_cloud_infrastructure.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/services/ai_robot_puzzle.webp",
+      "sha256": "016617bc13593c9b93a654940a8d0e6b366f45591692178ad4014ff6c09311be",
+      "sizeBytes": 164620,
+      "mediaId": 47,
+      "cmsUrl": "/api/media/file/images_services_ai_robot_puzzle.webp",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/services/ai_ml.jpg",
+      "sha256": "4759f13c21c7e31eb9268817020ba147d284fb06168faddfd940d971648a7aeb",
+      "sizeBytes": 96385,
+      "mediaId": 48,
+      "cmsUrl": "/api/media/file/images_services_ai_ml.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/services/ux_ui_design_modern.jpg",
+      "sha256": "1424067b1914721c42919e49c32c7646ca79c9731ad30be3ca34bbbae0e112b3",
+      "sizeBytes": 201085,
+      "mediaId": 49,
+      "cmsUrl": "/api/media/file/images_services_ux_ui_design_modern.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": [
+        "/senior_image_catalog/08_UX_UI_Design_Systems/01_design_studio_ui_wireframing.jpg"
+      ]
+    },
+    {
+      "sourcePath": "/images/services/ux_ui_design.jpg",
+      "sha256": "fe758b349bbb10b3952e2a9ee531a876f8245a9f887c2fa07acb08c4d50facb8",
+      "sizeBytes": 143519,
+      "mediaId": 50,
+      "cmsUrl": "/api/media/file/images_services_ux_ui_design.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/saas/pulse_metrics.jpg",
+      "sha256": "2229666effc945948ff744893df204a85a63072979ec661dc426b2b675df15a2",
+      "sizeBytes": 91176,
+      "mediaId": 51,
+      "cmsUrl": "/api/media/file/images_saas_pulse_metrics.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/ai_automation/01_cognitive_media_creative_production.jpg",
+      "sha256": "b26947538139d2096f5144193b1527006b8e6e0581c3d56f2bee834b7dbccbf2",
+      "sizeBytes": 259402,
+      "mediaId": 52,
+      "cmsUrl": "/api/media/file/images_ai_automation_01_cognitive_media_creative_production.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/ai_automation/02_generative_3d_visuals_simulation.jpg",
+      "sha256": "b36e2a353f92ddb44b64b17f553deec11afa6c72cec4f88da93f919c4d86d81f",
+      "sizeBytes": 99571,
+      "mediaId": 53,
+      "cmsUrl": "/api/media/file/images_ai_automation_02_generative_3d_visuals_simulation.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/ai_automation/03_digital_experiences_interfaces.jpg",
+      "sha256": "df020afa64300f671c29c24cf915a35fbbc7fe27e5f82e000b7f069472e0fe2f",
+      "sizeBytes": 113486,
+      "mediaId": 54,
+      "cmsUrl": "/api/media/file/images_ai_automation_03_digital_experiences_interfaces.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/ai_automation/04_autonomous_agentic_workflow_mesh.jpg",
+      "sha256": "e36880fc9c06f81543faee104b35d4cba883fd04e348cd4f42531d0fdee51dab",
+      "sizeBytes": 91227,
+      "mediaId": 55,
+      "cmsUrl": "/api/media/file/images_ai_automation_04_autonomous_agentic_workflow_mesh.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/ai_automation/05_neural_knowledge_graph_context.jpg",
+      "sha256": "102a24790f0a37994a21f56288c85f2f436488c6c0cb6d810f4caeed8f000fef",
+      "sizeBytes": 59865,
+      "mediaId": 56,
+      "cmsUrl": "/api/media/file/images_ai_automation_05_neural_knowledge_graph_context.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/avatars/marcus_vance.jpg",
+      "sha256": "929002b467972692ffd9f5861c3f0e9bf95e88ff427cfa37104d17f0386aceee",
+      "sizeBytes": 25229,
+      "mediaId": 57,
+      "cmsUrl": "/api/media/file/images_avatars_marcus_vance.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/avatars/elena_rostova.jpg",
+      "sha256": "f2995dada7c882b8faf80596ddb906db69922f933f5be56d1f0f7d4f8b2b58c4",
+      "sizeBytes": 30980,
+      "mediaId": 58,
+      "cmsUrl": "/api/media/file/images_avatars_elena_rostova.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/avatars/siddharth_mehta.jpg",
+      "sha256": "66708505f330d8657a65d5639b262a7e3271eba17d4f87f699ad64ad85cc80fa",
+      "sizeBytes": 34451,
+      "mediaId": 59,
+      "cmsUrl": "/api/media/file/images_avatars_siddharth_mehta.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/ecommerce/enterprise_ecommerce.jpg",
+      "sha256": "a044a4027d3b8d19d7c693c750524ce42a9666770dae54c0d31bf1937d1b54cf",
+      "sizeBytes": 137252,
+      "mediaId": 60,
+      "cmsUrl": "/api/media/file/images_ecommerce_enterprise_ecommerce.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/images/ecommerce/marketplace_architecture.jpg",
+      "sha256": "dbbd0469fa97b386b27b79196055376f26d6fb632fbdc2c64fb78b74a37da9a7",
+      "sizeBytes": 137488,
+      "mediaId": 61,
+      "cmsUrl": "/api/media/file/images_ecommerce_marketplace_architecture.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/senior_image_catalog/01_Cloud_and_Datacenter/01_enterprise_datacenter_array.jpg",
+      "sha256": "6cb8e2708fde23aabb38557bd5967e3b5f8a2f9788ea00aa92b96c8fc3b8b428",
+      "sizeBytes": 24807,
+      "mediaId": 62,
+      "cmsUrl": "/api/media/file/senior_image_catalog_01_Cloud_and_Datacenter_01_enterprise_datacenter_array.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/senior_image_catalog/01_Cloud_and_Datacenter/02_optical_fiber_corridors.jpg",
+      "sha256": "68633fae464cc9ac0e1bf0dd86b85afb0f52d29f10c78a69f23195267900f519",
+      "sizeBytes": 52935,
+      "mediaId": 63,
+      "cmsUrl": "/api/media/file/senior_image_catalog_01_Cloud_and_Datacenter_02_optical_fiber_corridors.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/senior_image_catalog/01_Cloud_and_Datacenter/03_multi-cloud_rack_clusters.jpg",
+      "sha256": "b2d9c790f2e507d7f7b65f58ffb6f173d1f2e512af874f8db0aff01865ac0210",
+      "sizeBytes": 376794,
+      "mediaId": 64,
+      "cmsUrl": "/api/media/file/senior_image_catalog_01_Cloud_and_Datacenter_03_multi-cloud_rack_clusters.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": [
+        "/senior_image_catalog/01_Cloud_and_Datacenter/10_distributed_cloud_engineering_la.jpg"
+      ]
+    },
+    {
+      "sourcePath": "/senior_image_catalog/01_Cloud_and_Datacenter/05_global_anycast_edge_facility.jpg",
+      "sha256": "824dd9384400cf000a2d38941856a6c7829f6fb11ab0de4638f8cd243e79e877",
+      "sizeBytes": 152247,
+      "mediaId": 65,
+      "cmsUrl": "/api/media/file/senior_image_catalog_01_Cloud_and_Datacenter_05_global_anycast_edge_facility.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/senior_image_catalog/05_Enterprise_AI_and_Robotics/04_synthetic_intelligence_core_proc.jpg",
+      "sha256": "4e5d24c7665e58223789fcd087041d0427f49a2eb2de8387ae2466d040e4016c",
+      "sizeBytes": 34556,
+      "mediaId": 66,
+      "cmsUrl": "/api/media/file/senior_image_catalog_05_Enterprise_AI_and_Robotics_04_synthetic_intelligence_core_proc.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/senior_image_catalog/05_Enterprise_AI_and_Robotics/05_autonomous_workflow_robotic_stat.jpg",
+      "sha256": "667078426f59cbf157e6758b47ea89d5795dcaa33070b408bb05e06f18c39714",
+      "sizeBytes": 18595,
+      "mediaId": 67,
+      "cmsUrl": "/api/media/file/senior_image_catalog_05_Enterprise_AI_and_Robotics_05_autonomous_workflow_robotic_stat.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/senior_image_catalog/05_Enterprise_AI_and_Robotics/09_autonomous_document_intelligence.jpg",
+      "sha256": "bd09d5f5c3d7f2e000c0d25e66d39bfa3174057528b4524e859d720e8deec190",
+      "sizeBytes": 42205,
+      "mediaId": 68,
+      "cmsUrl": "/api/media/file/senior_image_catalog_05_Enterprise_AI_and_Robotics_09_autonomous_document_intelligence.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/senior_image_catalog/06_eCommerce_and_Retail/01_flagship_digital_retail_experien.jpg",
+      "sha256": "a001e8e13fc18476ecb5a5d98ba924f4cefcd95c5764e7003bfa132bd211b6e2",
+      "sizeBytes": 73284,
+      "mediaId": 69,
+      "cmsUrl": "/api/media/file/senior_image_catalog_06_eCommerce_and_Retail_01_flagship_digital_retail_experien.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/senior_image_catalog/06_eCommerce_and_Retail/02_sub-second_contactless_payment_p.jpg",
+      "sha256": "ddaba94defa4b97c863b6dfac6ae9f98c036928053b03361da25d6a065e9c056",
+      "sizeBytes": 72440,
+      "mediaId": 70,
+      "cmsUrl": "/api/media/file/senior_image_catalog_06_eCommerce_and_Retail_02_sub-second_contactless_payment_p.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/senior_image_catalog/06_eCommerce_and_Retail/06_zero-downtime_e-commerce_cutover.jpg",
+      "sha256": "6290dcc273a99a1f6b070b44d9b4ba6611ca136e6bb18248c30b5e6ddb68dd33",
+      "sizeBytes": 49518,
+      "mediaId": 71,
+      "cmsUrl": "/api/media/file/senior_image_catalog_06_eCommerce_and_Retail_06_zero-downtime_e-commerce_cutover.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/senior_image_catalog/06_eCommerce_and_Retail/09_peak_flash-sale_concurrency_hand.jpg",
+      "sha256": "12e3c7746ca410fc08cc367f6402ea505d2e5f66d975092b89a70a3f0f875fc6",
+      "sizeBytes": 22717,
+      "mediaId": 72,
+      "cmsUrl": "/api/media/file/senior_image_catalog_06_eCommerce_and_Retail_09_peak_flash-sale_concurrency_hand.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/senior_image_catalog/06_eCommerce_and_Retail/10_commerce_conversion_funnel_telem.jpg",
+      "sha256": "0fe5ff502bdddfd8f61383af3ab50635353489a6cfb2357cb1f84782091683f1",
+      "sizeBytes": 69012,
+      "mediaId": 73,
+      "cmsUrl": "/api/media/file/senior_image_catalog_06_eCommerce_and_Retail_10_commerce_conversion_funnel_telem.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/senior_image_catalog/07_Data_Analytics_and_BI/01_financial_bi_telemetry_hub.jpg",
+      "sha256": "a12610540dc61ce2e4ad296cb850cc18edfd7c7cda1c890fcf1bcd3fbcc70c25",
+      "sizeBytes": 580836,
+      "mediaId": 74,
+      "cmsUrl": "/api/media/file/senior_image_catalog_07_Data_Analytics_and_BI_01_financial_bi_telemetry_hub.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/senior_image_catalog/07_Data_Analytics_and_BI/06_predictive_statistical_forecast_.jpg",
+      "sha256": "f4735ae54e97c2c18cca02b270967da33f2433361f5780361e3cdc0689a40430",
+      "sizeBytes": 95045,
+      "mediaId": 75,
+      "cmsUrl": "/api/media/file/senior_image_catalog_07_Data_Analytics_and_BI_06_predictive_statistical_forecast_.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/senior_image_catalog/08_UX_UI_Design_Systems/02_coui_token_foundry_and_style_gu.jpg",
+      "sha256": "def2f220ec37059115b3b9490a1f457dca240d301de008e9b281b89de7df9e6b",
+      "sizeBytes": 37766,
+      "mediaId": 76,
+      "cmsUrl": "/api/media/file/senior_image_catalog_08_UX_UI_Design_Systems_02_coui_token_foundry_and_style_gu.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/senior_image_catalog/09_Agile_Synergy_and_Pods/01_cross-functional_pod_synergy_des.jpg",
+      "sha256": "fdd2408f14eca0df600b772c829719f94eae2e4f0c2e9a96fd2678739da098de",
+      "sizeBytes": 72154,
+      "mediaId": 77,
+      "cmsUrl": "/api/media/file/senior_image_catalog_09_Agile_Synergy_and_Pods_01_cross-functional_pod_synergy_des.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/senior_image_catalog/10_FinTech_and_Banking/01_wall_street_algorithmic_trading_.jpg",
+      "sha256": "c232bb82ccdf0aa89ec5bec0a2a569c0d4d6425a3a9c4eb6f207072517543487",
+      "sizeBytes": 51143,
+      "mediaId": 78,
+      "cmsUrl": "/api/media/file/senior_image_catalog_10_FinTech_and_Banking_01_wall_street_algorithmic_trading_.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/senior_image_catalog/11_Cybersecurity_and_SOC/01_enterprise_soc_operations_center.jpg",
+      "sha256": "b8d22574e2b8799b693af2f4f9646df2ebbbbfc1858b1674b9c8d960cccbe752",
+      "sizeBytes": 67356,
+      "mediaId": 79,
+      "cmsUrl": "/api/media/file/senior_image_catalog_11_Cybersecurity_and_SOC_01_enterprise_soc_operations_center.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/senior_image_catalog/15_Healthcare_IT_and_Medical/01_physician_clinical_diagnostic_ta.jpg",
+      "sha256": "85477236391c83cd52f5958c2ef021625f4ec695688cd6d6292d980b6bf73dd7",
+      "sizeBytes": 58605,
+      "mediaId": 80,
+      "cmsUrl": "/api/media/file/senior_image_catalog_15_Healthcare_IT_and_Medical_01_physician_clinical_diagnostic_ta.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/senior_image_catalog/16_Supply_Chain_and_Logistics/01_automated_high-bay_distribution_.jpg",
+      "sha256": "d85906afb0d8a4ed5e5a8f36e9e394e1a32def34804a0d29db21bbb53a9700a2",
+      "sizeBytes": 81410,
+      "mediaId": 81,
+      "cmsUrl": "/api/media/file/senior_image_catalog_16_Supply_Chain_and_Logistics_01_automated_high-bay_distribution_.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/senior_image_catalog/17_3D_WebGL_and_Virtual/03_photorealistic_real-time_webgl_v.jpg",
+      "sha256": "1efa955e2d0515636a7223dabbb32199e1d7ae5228b55d873d18e5af454d30d6",
+      "sizeBytes": 33933,
+      "mediaId": 82,
+      "cmsUrl": "/api/media/file/senior_image_catalog_17_3D_WebGL_and_Virtual_03_photorealistic_real-time_webgl_v.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    },
+    {
+      "sourcePath": "/senior_image_catalog/19_API_Gateways_and_Integration/04_bi-directional_sap_and_salesforc.jpg",
+      "sha256": "80f1a7f5ab57df83840a11e264dbcac7a9b0ba1545401a74133c4769b7520cd1",
+      "sizeBytes": 40991,
+      "mediaId": 83,
+      "cmsUrl": "/api/media/file/senior_image_catalog_19_API_Gateways_and_Integration_04_bi-directional_sap_and_salesforc.jpg",
+      "urlStatus": 200,
+      "action": "skipped_existing",
+      "aliases": []
+    }
+  ],
+  "excluded": [
+    {
+      "sourcePath": "/images/hero/architectural_light_backdrop.png",
+      "reasonCode": "EXCLUDED_EXTENSION_MISMATCH",
+      "detail": "File has .png extension but JPEG binary magic bytes (ff d8 ff); rejected by Phase 3A strict magic-byte upload gate. Superseded by primary WebP source /images/hero/architectural_light_backdrop_2k.webp.",
+      "remediation": "Either re-save cleanly as genuine PNG/JPG or remove legacy HTML fallback after Phase 5 cutover."
+    },
+    {
+      "sourcePath": "/globe.mp4",
+      "reasonCode": "EXCLUDED_SIZE_AND_MEDIA_POLICY",
+      "detail": "7.444 MiB MP4 video exceeds 5 MiB Media upload security cap and Media collection raster-only image policy (PNG/JPEG/WebP). Referenced only in archived Hero.tsx; poster frame /globe_poster.webp IS migrated.",
+      "remediation": "Host via dedicated object storage / video CDN prefix or increase video asset policy if Hero globe is reactivated."
+    },
+    {
+      "sourcePath": "/favicon.svg",
+      "reasonCode": "EXCLUDED_SVG_SECURITY_GATE",
+      "detail": "SVG markup is strictly prohibited in CMS Media uploads for stored-XSS defense (upload-security.ts). Remains static frontend icon at /favicon.svg.",
+      "remediation": "Keep served as static public build artifact in TanStack Start public/."
+    }
+  ],
+  "aliasToCanonicalPath": {
+    "/senior_image_catalog/02_Software_Engineering_and_Code/01_clean_dark_mode_workstation.jpg": "/images/services/software_engineering.jpg",
+    "/senior_image_catalog/08_UX_UI_Design_Systems/01_design_studio_ui_wireframing.jpg": "/images/services/ux_ui_design_modern.jpg",
+    "/senior_image_catalog/01_Cloud_and_Datacenter/10_distributed_cloud_engineering_la.jpg": "/senior_image_catalog/01_Cloud_and_Datacenter/03_multi-cloud_rack_clusters.jpg"
+  }
+}

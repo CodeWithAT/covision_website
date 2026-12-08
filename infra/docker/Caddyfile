@@ -1,0 +1,35 @@
+# Canonical Production Reverse Proxy Configuration
+{$PUBLIC_WEB_DOMAIN:covisioninfotech.com} {
+	encode gzip zstd
+
+	header X-Content-Type-Options "nosniff"
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+	header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+	@preview path /preview/* /api/preview/*
+	header @preview -X-Frame-Options
+	header @preview Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self'; frame-ancestors 'self' {$PUBLIC_CMS_ORIGIN:https://cms.covisioninfotech.com}; base-uri 'self'; form-action 'self'"
+
+	@public not path /preview/* /api/preview/*
+	header @public X-Frame-Options "SAMEORIGIN"
+	header @public Referrer-Policy "strict-origin-when-cross-origin"
+	header @public Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+
+	reverse_proxy web:3000 {
+		header_up X-Real-IP {remote_host}
+	}
+}
+
+{$PUBLIC_CMS_DOMAIN:cms.covisioninfotech.com} {
+	encode gzip zstd
+	@mediaUpload {
+		method POST PATCH PUT
+		path /api/media*
+	}
+	request_body @mediaUpload {
+		max_size 6MB
+	}
+	reverse_proxy cms:3001 {
+		header_up X-Real-IP {remote_host}
+	}
+}

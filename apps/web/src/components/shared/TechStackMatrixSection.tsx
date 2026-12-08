@@ -1,0 +1,95 @@
+import React, { useState } from 'react'
+import { motion } from 'framer-motion'
+import { Cpu } from 'lucide-react'
+import type { TechnologyDto } from '@covision/shared'
+import { SectionEyebrow } from '../ui/SectionEyebrow'
+
+interface TechStackMatrixSectionProps {
+  technologies: TechnologyDto[]
+  sectionNumber?: string
+}
+
+const CATEGORY_LABELS: Record<string, string> = {
+  all: 'All Technologies',
+  frontend: 'Frontend & Interactive UI',
+  backend: 'Backend & APIs',
+  cloud: 'Cloud & Distributed Systems',
+  ai_data: 'AI, ML & Data Pipelines',
+  database: 'Databases & Messaging',
+  devops: 'DevOps & Containers',
+}
+
+export const TechStackMatrixSection: React.FC<TechStackMatrixSectionProps> = ({
+  technologies,
+  sectionNumber = '02',
+}) => {
+  const [activeTechCat, setActiveTechCat] = useState<string>('all')
+
+  if (!technologies || technologies.length === 0) return null
+
+  const filteredTech =
+    activeTechCat === 'all'
+      ? technologies
+      : technologies.filter((t) => t.category === activeTechCat)
+
+  return (
+    <section id="tech-stack-matrix" className="py-20 bg-paper border-t border-ink-line font-inter-tight">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl bg-white stripe-card p-6 sm:p-10 space-y-6">
+          <div className="space-y-2">
+            <SectionEyebrow number={sectionNumber} label="Technology Stack Matrix" />
+            <h2 className="font-bricolage text-2xl sm:text-3xl font-extrabold text-ink">
+              Production Ecosystem ({technologies.length} Technologies)
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {Object.entries(CATEGORY_LABELS).map(([catKey, catLabel]) => {
+              const isSelected = activeTechCat === catKey
+              return (
+                <button
+                  key={catKey}
+                  type="button"
+                  onClick={() => setActiveTechCat(catKey)}
+                  className={`relative rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                    isSelected
+                      ? 'text-white'
+                      : 'bg-paper border border-ink-line text-[#425466] hover:border-[#0052cb]'
+                  }`}
+                >
+                  {isSelected ? (
+                    <motion.span
+                      layoutId="tech-cat-pill"
+                      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                      className="absolute inset-0 rounded-full bg-[#0052cb]"
+                    />
+                  ) : null}
+                  <span className="relative z-10">{catLabel}</span>
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+            {filteredTech.map((tech) => (
+              <div
+                key={tech.slug}
+                className="rounded-2xl bg-paper stripe-card p-3.5 flex items-center gap-2.5"
+              >
+                <Cpu className="size-3.5 text-[#0052cb] shrink-0" aria-hidden="true" />
+                <div className="min-w-0">
+                  <div className="font-bricolage text-xs sm:text-sm font-bold text-ink truncate">
+                    {tech.name}
+                  </div>
+                  <div className="font-mono text-[10px] text-neutral-500 uppercase">
+                    {tech.category}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

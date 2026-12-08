@@ -1,0 +1,110 @@
+import { createFileRoute, notFound } from '@tanstack/react-router'
+import { createServerFn } from '@tanstack/react-start'
+import { setResponseStatus } from '@tanstack/react-start/server'
+import { Download } from 'lucide-react'
+import { LexicalRenderer } from '../components/LexicalRenderer'
+import { PageHeroBanner } from '../components/layout/PageHeroBanner'
+import { CmsEmptyState } from '../components/ui/CmsStates'
+import { resolveMediaUrl } from '../lib/media-url'
+import { buildHeadMeta } from '../lib/seo'
+import { fetchPublishedResourceBySlug, fetchSiteChromeGlobals } from '../server/cms/content-api'
+
+const getResourceBySlugFn = createServerFn({ method: 'GET' })
+  .validator((input: { slug: string }) => input)
+  .handler(async ({ data }) => {
+    const [chrome, res] = await Promise.all([
+      fetchSiteChromeGlobals(),
+      fetchPublishedResourceBySlug(data.slug),
+    ])
+    if (!res.resource && !res.cmsUnavailable) {
+      setResponseStatus(404, 'Not Found')
+    }
+    return {
+      chrome,
+      resource: res.resource,
+      cmsUnavailable: chrome.cmsUnavailable || res.cmsUnavailable,
+    }
+  })
+
+export const Route = createFileRoute('/resources/$slug')({
+  loader: async ({ params }) => {
+    const data = await getResourceBySlugFn({ data: { slug: params.slug } })
+    if (!data.resource && !data.cmsUnavailable) {
+      throw notFound()
+    }
+    return data
+  },
+  head: ({ loaderData, params }) => {
+    const res = loaderData?.resource
+    const chrome = loaderData?.chrome
+    const seo = buildHeadMeta({
+      title: res?.seo?.metaTitle || res?.title || 'Resource',
+      description: res?.seo?.metaDescription || res?.summary,
+      pathname: `/resources/${res?.slug || params.slug}`,
+      seo: res?.seo,
+      globalSeo: chrome?.globalSeo ?? null,
+      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+      forceNoIndex: !res,
+    })
+    return { meta: seo.meta, links: seo.links }
+  },
+  component: ResourceDetailPage,
+})
+
+function ResourceDetailPage() {
+  const { chrome, resource } = Route.useLoaderData()
+  if (!resource) {
+    return (
+      <div className="mx-auto max-w-4xl px-4 py-16">
+        <CmsEmptyState
+          title="Resource Unavailable"
+          description="Unable to load requested resource right now."
+        />
+      </div>
+    )
+  }
+
+  const attachmentUrl = resolveMediaUrl(resource.attachment, chrome.publicMediaBaseUrl)
+
+  return (
+    <div className="w-full overflow-x-clip">
+      <PageHeroBanner
+        eyebrow={resource.resourceType}
+        headline={resource.title}
+        subheadline={resource.summary}
+        heroMedia={resource.coverImage}
+        publicMediaBaseUrl={chrome.publicMediaBaseUrl}
+        canonicalBaseUrl={chrome.globalSeo?.canonicalBaseUrl}
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Resources', href: '/insights' },
+          { label: 'Guides', href: '/resources' },
+          { label: resource.title },
+        ]}
+        backLabel="All Resources"
+        backHref="/resources"
+        tone="dark"
+        layoutVariant="hero-overlay-left"
+        actions={
+          attachmentUrl ? (
+            <a
+              href={attachmentUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-shimmer-cobalt inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white"
+            >
+              <Download className="size-4" aria-hidden="true" />
+              <span>Download Attachment</span>
+            </a>
+          ) : undefined
+        }
+      />
+
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12">
+        <div className="rounded-3xl bg-white border border-neutral-200 p-6 sm:p-10 shadow-xs">
+          <LexicalRenderer content={resource.body} />
+        </div>
+      </div>
+    </div>
+  )
+}

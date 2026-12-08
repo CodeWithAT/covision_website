@@ -1,0 +1,11 @@
+DROP TABLE IF EXISTS "notification_logs" CASCADE;
+DROP TABLE IF EXISTS "notification_outbox" CASCADE;
+DROP TABLE IF EXISTS "lead_status_history" CASCADE;
+DROP TABLE IF EXISTS "leads" CASCADE;
+DROP TABLE IF EXISTS "newsletter_subscriptions" CASCADE;
+DROP TABLE IF EXISTS "admin_sessions" CASCADE;
+DROP TABLE IF EXISTS "admin_users" CASCADE;
+DROP TABLE IF EXISTS "audit_logs" CASCADE;
+DROP TABLE IF EXISTS "idempotency_records" CASCADE;
+DROP TABLE IF EXISTS "rate_limit_buckets" CASCADE;
+DROP TABLE IF EXISTS "poc_audit_logs" CASCADE;

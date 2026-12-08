@@ -1,0 +1,122 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: covision_poc_postgres
+    restart: unless-stopped
+    env_file:
+      - .env.poc
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-54325}:5432"
+    volumes:
+      - poc_pg_data:/var/lib/postgresql/data
+      - ./infra/postgres/init-databases.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    networks:
+      - covision_poc_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  minio-prep:
+    image: alpine:3.21
+    container_name: covision_poc_minio_prep
+    command: ["sh", "-c", "mkdir -p /data && chown -R 65532:65532 /data"]
+    volumes:
+      - poc_minio_data:/data
+    restart: "no"
+
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    container_name: covision_poc_minio
+    restart: unless-stopped
+    env_file:
+      - .env.poc
+    command: ["server", "/data", "--console-address", ":9001"]
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    volumes:
+      - poc_minio_data:/data
+    depends_on:
+      minio-prep:
+        condition: service_completed_successfully
+    networks:
+      - covision_poc_net
+
+  cms:
+    build:
+      context: .
+      dockerfile: apps/cms/Dockerfile
+    container_name: covision_poc_cms
+    restart: unless-stopped
+    env_file:
+      - .env.poc
+    ports:
+      - "127.0.0.1:3001:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_started
+    networks:
+      - covision_poc_net
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 8s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    container_name: covision_poc_web
+    restart: unless-stopped
+    env_file:
+      - .env.poc
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      cms:
+        condition: service_healthy
+    networks:
+      - covision_poc_net
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 8s
+      timeout: 5s
+      retries: 15
+      start_period: 15s
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: covision_poc_caddy
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:8081:8081"
+    volumes:
+      - ./Caddyfile.poc:/etc/caddy/Caddyfile:ro
+      - poc_caddy_data:/data
+      - poc_caddy_config:/config
+    depends_on:
+      web:
+        condition: service_healthy
+      cms:
+        condition: service_healthy
+    networks:
+      - covision_poc_net
+
+volumes:
+  poc_pg_data:
+  poc_minio_data:
+  poc_caddy_data:
+  poc_caddy_config:
+
+networks:
+  covision_poc_net:
+    driver: bridge
