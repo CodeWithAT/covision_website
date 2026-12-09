@@ -82,10 +82,10 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
             />
 
             <h2 className="font-bricolage text-3xl sm:text-5xl lg:text-6xl font-medium text-ink tracking-tight leading-[1.02]">
-              Real Client Results &amp; Case Studies.
+              Representative Case Studies &amp; Scope.
             </h2>
             <p className="mt-4 text-base sm:text-lg text-neutral-600 max-w-2xl leading-relaxed">
-              Measurable business impact, faster customer experiences, and dependable systems delivered for global retail, finance, and enterprise leaders.
+              Architecture transformations, digital product builds, and engineering delivery across retail, finance, and enterprise operations (anonymised pending written disclosure approval).
             </p>
           </div>
 

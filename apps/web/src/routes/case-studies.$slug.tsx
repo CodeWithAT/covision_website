@@ -54,12 +54,12 @@ export const Route = createFileRoute('/case-studies/$slug')({
   },
   head: ({ loaderData, params }) => {
     const cs = loaderData?.caseStudy
+    const safe = cs ? anonymizePendingCaseStudy(cs) : null
     const chrome = loaderData?.chrome
     const seo = buildHeadMeta({
-      title: cs?.seo?.metaTitle || cs?.title || 'Case Study',
-      description: cs?.seo?.metaDescription || cs?.summary,
+      title: safe?.title || 'Case Study',
+      description: safe?.summary,
       pathname: `/case-studies/${cs?.slug || params.slug}`,
-      seo: cs?.seo,
       globalSeo: chrome?.globalSeo ?? null,
       publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
       forceNoIndex: !cs,
@@ -336,7 +336,7 @@ function CaseStudyDetailPage() {
               Planning a similar modernization initiative?
             </h2>
           </div>
-          <CtaPill href={`/contact?service=${encodeURIComponent(caseStudy.title)}`} variant="brand">
+          <CtaPill href={`/contact?service=${encodeURIComponent(safeStudy.title)}`} variant="brand">
             Speak With Our Team
           </CtaPill>
         </div>

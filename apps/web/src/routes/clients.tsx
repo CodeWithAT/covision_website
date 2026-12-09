@@ -60,9 +60,9 @@ export const Route = createFileRoute('/clients')({
   head: ({ loaderData }) => {
     const chrome = loaderData?.chrome
     const seo = buildHeadMeta({
-      title: 'Verified Enterprise Case Studies & Deployments',
+      title: 'Client Impact & Representative Case Studies',
       description:
-        'Enterprise client ecosystem, production deployments, and architecture case studies managed via verified CMS records.',
+        'Enterprise sector coverage, architecture case studies, and engineering delivery capabilities managed with explicit claim review.',
       pathname: '/clients',
       globalSeo: chrome?.globalSeo ?? null,
       publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
@@ -99,9 +99,9 @@ function ClientsPage() {
       ) : null}
 
       <PageHeroBanner
-        eyebrow="Global Clients & Impact"
-        headline="Verified Enterprise Case Studies & Deployments"
-        subheadline="Proven AI-assisted modernization, digital product launches, and trusted outcomes across retail, financial services, and global cloud operations."
+        eyebrow="Client Impact & Architecture Proof"
+        headline="Representative Case Studies & Engineering Scope"
+        subheadline="Representative AI-assisted modernization, digital product launches, and engineering architectures across retail, financial services, and cloud operations (client names anonymised pending written approval)."
         heroMedia={bannerAsset}
         publicMediaBaseUrl={publicMediaBaseUrl}
         canonicalBaseUrl={chrome.globalSeo?.canonicalBaseUrl}

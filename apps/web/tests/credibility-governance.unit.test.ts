@@ -39,7 +39,7 @@ describe('Phase 1 Credibility Governance & Claim Register Controls', () => {
     const saasCapSafe = sanitizePublicClaimText(saasCapRaw)
     expect(saasCapSafe).not.toMatch(/99\.8%|250 milliseconds|Full compliance with/i)
     expect(saasCapSafe).toContain('tuned for high cache hit efficiency')
-    expect(saasCapSafe).toContain('designed for rapid global invalidation')
+    expect(saasCapSafe).toContain('designed for rapid invalidation')
     // Idempotency + grammar: softening twice must not stack suffixes
     expect(sanitizePublicClaimText(saasCapSafe)).toBe(saasCapSafe)
     expect(saasCapSafe).not.toMatch(/controls-aligned|controls standards/i)
@@ -55,7 +55,7 @@ describe('Phase 1 Credibility Governance & Claim Register Controls', () => {
     expect(safe).toContain('Vendor Lock-In Avoidance')
     expect(safe).toContain('ENGAGEMENT PRINCIPLE')
     expect(safe).toContain('Designed to avoid external training')
-    expect(safe).toContain('WCAG-aligned')
+    expect(safe).toContain('WCAG 2.2 AA-aligned usability')
     expect(sanitizePublicClaimText(safe)).toBe(safe)
   })
 
@@ -127,10 +127,10 @@ describe('Phase 1 Credibility Governance & Claim Register Controls', () => {
       authorName: 'Dr. Elena Rostova',
       authorRole: 'CTO',
       companyName: 'Synapse AI Systems',
-      quote: 'Our global API latency dropped from 1.2s to under 15ms with 99.99% uptime.',
+      quote: 'Our global API latency dropped from 1.2s to under 15ms with 99.99% uptime and scale revenue by 38% in record time across 140 retail outlets.',
     })
     expect(testimonial.authorLabel).not.toContain('Elena Rostova')
-    expect(testimonial.quote).not.toMatch(/99\.99%/)
+    expect(testimonial.quote).not.toMatch(/99\.99%|38%|140 retail outlets|15ms/)
     expect(testimonial.isAnonymised).toBe(true)
   })
 

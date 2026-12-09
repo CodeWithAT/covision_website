@@ -72,7 +72,7 @@ const AUDIENCE_PATHWAYS = [
     icon: Code2,
     audience: 'CIO / CTO & Engineering',
     need: 'Architecture, integration & governance',
-    cta: 'Book technical consult',
+    cta: 'Book a technical consultation',
     href: '/contact?intent=technical',
   },
   {
@@ -86,7 +86,7 @@ const AUDIENCE_PATHWAYS = [
     icon: ShieldCheck,
     audience: 'Procurement & Security',
     need: 'Data handling, NDA & compliance notes',
-    cta: 'Request security info',
+    cta: 'Request security information',
     href: '/contact?intent=security',
   },
   {

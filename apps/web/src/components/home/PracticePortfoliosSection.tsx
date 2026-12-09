@@ -44,7 +44,7 @@ export const PracticePortfoliosSection: React.FC<PracticePortfoliosSectionProps>
             <span className="font-editorial italic font-normal text-[#0052cb]">measurable growth.</span>
           </h2>
           <p className="mt-4 text-base text-[#425466] leading-relaxed">
-            Six practices that take an idea from first concept to dependable, maintainable technology.
+            From the first product idea to modernising critical business systems, our teams combine product thinking and engineering discipline to deliver practical, maintainable technology.
           </p>
         </div>
 

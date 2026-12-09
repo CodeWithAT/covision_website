@@ -53,6 +53,9 @@ describe('Phase 7 Security & Legal Policy Governance (Roadmap Section 11)', () =
     const cookieDoc = getLegalPolicyTemplate('cookie-notice', companyContext)
     expect(cookieDoc?.sections.some((s) => s.showCookiePreferencesButton === true)).toBe(true)
 
+    const a11yDoc = getLegalPolicyTemplate('accessibility-statement', companyContext)
+    expect(JSON.stringify(a11yDoc)).toContain('WCAG) 2.2 Level AA')
+
     expect(getLegalPolicyTemplate('non-existent-policy-999', companyContext)).toBeNull()
   })
 })

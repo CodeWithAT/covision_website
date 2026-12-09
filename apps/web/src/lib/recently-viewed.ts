@@ -143,7 +143,7 @@ const ROUTE_CATALOG: Record<string, Omit<RecentlyViewedItem, 'path' | 'visitedAt
   },
   '/legal/accessibility-statement': {
     title: 'Accessibility Statement',
-    subtitle: 'WCAG 2.1 Level AA target alignment and accessibility contact.',
+    subtitle: 'WCAG 2.2 Level AA target alignment and accessibility contact.',
     category: 'company',
   },
 }

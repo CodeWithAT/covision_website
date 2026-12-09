@@ -190,7 +190,7 @@ function AboutPage() {
             </h2>
             <p className="mt-4 text-base sm:text-lg text-neutral-600 leading-relaxed max-w-2xl">
               {sanitizePublicClaimText(page?.summary) ||
-                'Full-cycle software engineering, modern cloud foundations, and practical AI platforms built to deliver measurable business value worldwide.'}
+                'Full-cycle software engineering, modern cloud foundations and practical AI platforms built to deliver measurable business value.'}
             </p>
           </div>
 

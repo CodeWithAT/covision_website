@@ -115,3 +115,16 @@ All content in [saas-product-dossiers.ts](file:///d:/office/days/covision_websit
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `CLM-078` | Engineering controls, website data handling, subprocessor categories & responsible disclosure (`1 business day` IST goal) on `/security` | Security / assurance expectation | `PUBLISHED_QUALIFIED_BASELINE` | Security Lead | Explicit transparency banner states these are internal engineering practices, not third-party compliance attestations. Confirm monitored vulnerability inbox handling. |
 | `CLM-079` | Engagement models (Discovery, Fixed-Milestone, Dedicated Pod, SaaS Pilot) & contracting workflow on `/about#commercial` | Commercial expectation | `DRAFT_PENDING_OWNER_REVIEW` | Delivery + Legal | Review post-enquiry workflow, NDA onboarding, currency confirmation, and SOW governance language with legal counsel. |
+
+---
+
+## 9. Homepage Trust Strip & Roadmap Re-Audit (Roadmap Sections 4, 7, 11, 17) — Added in Re-Audit
+
+| Claim ID | Item | Risk | Status | Owner | Action Required |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `CLM-080` | Homepage trust pillar "Direct Senior Leadership — work directly with architects and engineering leads" (`HeroEditorialLight.tsx`) | Delivery / staffing statement | `OWNER_TO_VERIFY` | Delivery Director | Confirm every engagement really has senior architect involvement; otherwise soften or remove. |
+| `CLM-081` | Homepage trust pillar "Security & NDA by Default — confidentiality and least-privilege controls from day one" | Security posture | `OWNER_TO_VERIFY` | Security Lead + Legal | Confirm NDA template is signed on every engagement and least-privilege practice is evidenced. Not a certification. |
+| `CLM-082` | Homepage trust pillar "Client-Owned IP, No Lock-In by Design — ownership agreed in your contract" | Contractual commitment | `OWNER_TO_VERIFY` | Legal | Confirm contract template wording. Related: `CLM-044`, `CLM-070`. |
+| `CLM-083` | Homepage trust pillar "Structured Agile Delivery — bi-weekly demos, time-zone-aware communication" (also `EngineeringSynergySection`, `EnterpriseDeliverySection`) | Delivery process statement | `OWNER_TO_VERIFY` | Delivery Director | Confirm bi-weekly demo cadence is the actual standard model. |
+| `CLM-084` | Regional wording "worldwide" removed from footer / About fallback copy; CMS phrase "sub-15ms worldwide loading times" softened by `sanitizePublicClaimText` | Roadmap §11: no regional coverage claims the company cannot evidence | `SOFTENED` | Business Owner | State actual cloud provider and regions once hosting is finalised; keep wording non-geographic until then. |
+| `CLM-085` | Case-study detail SEO `<title>` / `<meta description>`, `/clients` headline `"Verified..."`, and numeric metrics inside case-study/testimonial quotes (`1.4s`, `140 outlets`, `10 min`, `38% revenue`) | Customer & performance claim | `SOFTENED_PENDING_APPROVAL` | Business Owner + Dev | Evidence Link: `Pending (None on file)` \| Scope: `/case-studies/$slug` head + body, `/clients`, `TestimonialsAndProofSection` \| Review Date: `2027-03-08` |

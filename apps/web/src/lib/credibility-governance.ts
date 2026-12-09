@@ -92,9 +92,11 @@ export function sanitizePublicClaimText(raw: string | null | undefined): string 
     .replace(/\b99\.99\d*%(?:\s*(?:uptime|availability|SLA))?/gi, 'high-availability architecture')
     .replace(
       /(?:\bacross\s+)?\b120\+\s*(?:global\s+)?(?:edge\s+)?(?:Points\s+of\s+Presence|PoPs)\b/gi,
-      'across global cloud and CDN edge regions',
+      'across supported cloud and CDN edge regions',
     )
     .replace(/\bsub-(?:15|50|60|80|100|150|200)ms\b/gi, 'low-latency')
+    // Roadmap Section 11: do not imply regional coverage the company cannot evidence
+    .replace(/\blow-latency\s+worldwide\s+loading\s+times\b/gi, 'low-latency loading times')
     .replace(/\bSub-60fps\b/g, 'Fluid 60fps')
     .replace(/\bsub-60fps\b/gi, 'fluid 60fps')
     .replace(
@@ -107,7 +109,13 @@ export function sanitizePublicClaimText(raw: string | null | undefined): string 
     .replace(/\$250M\+/gi, 'high-volume enterprise commerce')
     .replace(/\$4\.2[MB]\+?/gi, 'enterprise transaction scale')
     .replace(/\bwith\s+99\.8%\s+cache\s+hit\s+ratio\b/gi, 'tuned for high cache hit efficiency')
-    .replace(/\bcompleted\s+in\s+under\s+250\s+milliseconds\b/gi, 'designed for rapid global invalidation')
+    .replace(/\bcompleted\s+in\s+under\s+250\s+milliseconds\b/gi, 'designed for rapid invalidation')
+    .replace(/\bcut\s+our\s+release\s+cycle\s+to\s+10\s+minutes\b/gi, 'streamlined our release cycle significantly')
+    .replace(/\bscale\s+revenue\s+by\s+38%\s+in\s+record\s+time\b/gi, 'scale digital commerce operations reliably')
+    .replace(/\bacross\s+140\s+retail\s+outlets\b/gi, 'across multi-location retail outlets')
+    .replace(/\b1\.4-second\s+checkout\s+latency\b/gi, 'slow checkout latency')
+    .replace(/\b4\.2\s+hours\s+daily\b/gi, 'several hours daily')
+    .replace(/\bglobal\s+edge\s+acceleration\b/gi, 'multi-region edge acceleration')
     .replace(
       /\bFull\s+compliance\s+with\s+GDPR,\s*CCPA,\s*and\s+SOC[\s-]*2(?:\s+data\s+standards)?\b/gi,
       'Designed to support GDPR, CCPA, and SOC 2-aligned data governance',
@@ -157,7 +165,7 @@ export function sanitizePublicClaimText(raw: string | null | undefined): string 
     .replace(/\bZero\s+external\s+training\b/g, 'Designed to avoid external training')
     .replace(/\bzero\s+external\s+training\b/g, 'designed to avoid external training')
     .replace(/\bzero\s+public\s+data\s+leaks\b/gi, 'designed to prevent public data exposure')
-    .replace(/\bWCAG\s*AAA\b/gi, 'WCAG-aligned')
+    .replace(/\bFull\s+WCAG\s+(?:2\.[012]\s+)?AAA\s+compliance\b|\bWCAG\s*(?:2\.[012]\s+)?AAA\b/gi, 'WCAG 2.2 AA-aligned usability')
     .replace(/\bair-gapped\b/gi, 'private')
     .replace(/\bGlobal\s+Edge\s+Network\b/gi, 'Cloud & Edge Architecture')
     // Plain-language pass (Roadmap Section 3: avoid jargon and combative metaphors)
@@ -409,8 +417,9 @@ export function anonymizePendingTestimonial(t: TestimonialDto): SafeTestimonialD
 
   // Remove specific unverified latency/uptime assertions from quote copy
   const safeQuote = sanitizePublicClaimText(t.quote)
-    .replace(/dropped\s+from\s+[\d.]+s\s+to\s+under\s+\d+ms/gi, 'improved dramatically across global regions')
-    .replace(/from\s+[\d.]+s\s+to\s+\d+ms/gi, 'to consistently low-latency responses')
+    .replace(/global\s+API\s+latency\s+dropped\s+from\s+[\d.]+ms\s+to\s+\d+ms/gi, 'API responsiveness improved across deployment regions')
+    .replace(/dropped\s+from\s+[\d.]+s\s+to\s+under\s+\d+ms/gi, 'improved across deployment regions')
+    .replace(/from\s+[\d.]+(?:s|ms)\s+to\s+\d+ms/gi, 'to consistently low-latency responses')
 
   if (mapped) {
     return {

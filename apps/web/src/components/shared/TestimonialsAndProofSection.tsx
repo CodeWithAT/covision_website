@@ -90,7 +90,7 @@ export const TestimonialsAndProofSection: React.FC<TestimonialsAndProofSectionPr
             <div className="text-2xl font-black text-[#0052cb]">Client-Owned</div>
             <div className="text-xs font-bold text-slate-800 mt-1">Full Ownership</div>
             <div className="text-[11px] text-[#425466] mt-0.5">
-              Every product and line of code belongs to you
+              Source code and IP ownership agreed in your written SOW
             </div>
           </div>
           <div className="p-5">

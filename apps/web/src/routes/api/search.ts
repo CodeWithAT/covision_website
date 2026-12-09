@@ -152,7 +152,7 @@ const STATIC_SEARCH_ITEMS: SearchIndexItem[] = [
   {
     id: 'static-legal-accessibility',
     title: 'Accessibility Statement',
-    description: 'WCAG 2.1 Level AA target conformance and barrier reporting process.',
+    description: 'WCAG 2.2 Level AA target conformance and barrier reporting process.',
     href: '/legal/accessibility-statement',
     category: 'FAQs',
     badge: 'Legal',

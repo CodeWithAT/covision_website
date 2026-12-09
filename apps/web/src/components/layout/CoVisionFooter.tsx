@@ -80,7 +80,7 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
     websiteSettings?.siteTagline || 'Living Technology • Enterprise Digital Engineering'
   const brandStatement =
     footer?.brandStatement ||
-    'Partnering with forward-thinking organizations worldwide to modernize their digital core, apply AI responsibly, and deliver measurable 360° business value.'
+    'Partnering with forward-thinking organisations to modernise their digital core, apply AI responsibly and deliver measurable business outcomes.'
   const rawColumns = footer?.columns || []
   const hasIndustriesLink = rawColumns.some((col) =>
     col.links.some((l) => sanitizeLinkUrl(l.href) === '/industries'),

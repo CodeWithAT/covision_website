@@ -37,7 +37,7 @@ const OWNERSHIP_STREAMS = [
   },
   {
     stream: 'Product Design & Accessibility',
-    scope: 'Workflow simplification, design systems, and WCAG 2.1 Level AA target usability.',
+    scope: 'Workflow simplification, design systems, and WCAG 2.2 Level AA target usability.',
     accountability: 'Validates keyboard flows, clear hierarchy, and responsive layout across viewports.',
   },
   {

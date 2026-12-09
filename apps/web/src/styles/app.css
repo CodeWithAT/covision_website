@@ -23,9 +23,11 @@
   --color-slate-surface: #F8FAFC;
   --color-dark-void: #071121;
   --color-dark-surface: #0F1D35;
-  --font-bricolage: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-inter-tight: 'Inter Tight', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-editorial: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, 'Times New Roman', serif;
+  /* Roadmap Section 7: one modern sans-serif family (Inter Tight) with a consistent type scale.
+     Legacy aliases below intentionally resolve to the same family. */
+  --font-inter-tight: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-bricolage: var(--font-inter-tight);
+  --font-editorial: var(--font-inter-tight);
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -71,6 +73,7 @@
 
 .font-editorial {
   font-family: var(--font-editorial);
+  font-style: normal !important;
 }
 
 .font-mono {

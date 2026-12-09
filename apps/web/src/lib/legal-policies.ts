@@ -72,7 +72,7 @@ export const LEGAL_POLICY_LINKS: ReadonlyArray<{
     slug: 'accessibility-statement',
     href: '/legal/accessibility-statement',
     label: 'Accessibility Statement',
-    shortSummary: 'Target alignment with WCAG 2.1 Level AA and how to report access barriers.',
+    shortSummary: 'Target alignment with WCAG 2.2 Level AA and how to report access barriers.',
   },
 ] as const
 
@@ -245,7 +245,7 @@ export function getLegalPolicyTemplate(
         id: 'conformance-target',
         heading: '1. Target Standard',
         paragraphs: [
-          `${legalEntity} designs and tests public web routes to target conformance with Web Content Accessibility Guidelines (WCAG) 2.1 Level AA. Accessibility review is an ongoing engineering practice rather than a one-time checkbox.`,
+          `${legalEntity} designs and tests public web routes to target conformance with Web Content Accessibility Guidelines (WCAG) 2.2 Level AA. Accessibility review is an ongoing engineering practice rather than a one-time checkbox.`,
         ],
       },
       {

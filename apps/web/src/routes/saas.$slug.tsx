@@ -387,7 +387,12 @@ function SaaSDetailPage() {
         {/* Section 02: Platform Capabilities Matrix */}
         {product.capabilities && product.capabilities.length > 0 ? (
           <section className="space-y-6">
-            <SectionEyebrow number="02" label="Platform Capabilities Matrix" />
+            <div className="space-y-2">
+              <SectionEyebrow number="02" label="Platform Capabilities Matrix" />
+              <h2 className="font-bricolage text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#0A1628]">
+                Core Capabilities &amp; Architecture Modules
+              </h2>
+            </div>
             <div className="rounded-3xl border border-slate-200 bg-slate-200/80 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden shadow-xs">
               {product.capabilities.map((cap, idx) => (
                 <div
