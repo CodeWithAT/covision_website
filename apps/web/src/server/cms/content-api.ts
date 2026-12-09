@@ -49,6 +49,17 @@ import {
   type VideoPostDto,
   type WebsiteSettingsGlobalDto,
 } from '@covision/shared'
+import {
+  sanitizeCaseStudyDtoForPublic,
+  sanitizeClientDtoForPublic,
+  sanitizeIndustryDtoForPublic,
+  sanitizePageDtoForPublic,
+  sanitizePublicClaimText,
+  sanitizeRichTextDoc,
+  sanitizeSectionBlocks,
+  sanitizeServiceDtoForPublic,
+  sanitizeTestimonialDtoForPublic,
+} from '../../lib/credibility-governance'
 import { BoundedTtlLruCache } from '../cache/bounded-cache'
 import {
   getCmsBaseUrl,
@@ -255,23 +266,14 @@ function sanitizeCompanyInfo(raw: CompanyInformationGlobalDto | null): CompanyIn
 }
 
 function sanitizeService(doc: ServiceDto): ServiceDto {
-  const isVerified = doc.verificationStatus === 'VERIFIED'
-  return {
-    ...doc,
-    sla: isVerified ? doc.sla : null,
-    metrics: isVerified ? doc.metrics : [],
-    relatedCaseStudies: (doc.relatedCaseStudies || []).filter(
-      (cs) => cs && typeof cs === 'object' && isPubliclyRenderable(cs, { requireVerified: true }),
-    ),
-  }
+  const filteredRelated = (doc.relatedCaseStudies || []).filter(
+    (cs) => cs && typeof cs === 'object' && isPubliclyRenderable(cs, { requireVerified: true }),
+  )
+  return sanitizeServiceDtoForPublic({ ...doc, relatedCaseStudies: filteredRelated }, true)
 }
 
 function sanitizeIndustry(doc: IndustryDto): IndustryDto {
-  const isVerified = doc.verificationStatus === 'VERIFIED'
-  return {
-    ...doc,
-    metrics: isVerified ? doc.metrics : [],
-  }
+  return sanitizeIndustryDtoForPublic(doc)
 }
 
 export async function fetchCmsRedirects(correlationId?: string): Promise<CmsRedirectRule[]> {
@@ -382,7 +384,29 @@ export async function fetchPublishedHomepageGlobal(
     })
     return { homepage: null, cmsUnavailable: false }
   }
-  return { homepage: parsed.data, cmsUnavailable: false }
+  const data = parsed.data
+  const cleanFeaturedServices = Array.isArray(data.featuredServices)
+    ? data.featuredServices.map((srv) =>
+        typeof srv === 'object' && srv !== null ? sanitizeService(srv) : srv,
+      )
+    : data.featuredServices
+  const cleanFeaturedStudies = Array.isArray(data.featuredCaseStudies)
+    ? data.featuredCaseStudies.map((item) =>
+        typeof item === 'object' && item !== null ? sanitizeCaseStudyDtoForPublic(item) : item,
+      )
+    : data.featuredCaseStudies
+  const cleanSections = Array.isArray(data.sections)
+    ? sanitizeSectionBlocks(data.sections as Array<Record<string, unknown>>)
+    : data.sections
+  return {
+    homepage: {
+      ...data,
+      featuredServices: cleanFeaturedServices,
+      featuredCaseStudies: cleanFeaturedStudies,
+      sections: cleanSections,
+    },
+    cmsUnavailable: false,
+  }
 }
 
 export async function fetchPublishedPageBySlug(
@@ -396,7 +420,7 @@ export async function fetchPublishedPageBySlug(
     correlationId,
   })
   const activePage = docs.find((p) => p.pageType !== 'archive') ?? null
-  return { page: activePage, cmsUnavailable }
+  return { page: activePage ? sanitizePageDtoForPublic(activePage) : null, cmsUnavailable }
 }
 
 export async function fetchPublishedServices(
@@ -435,7 +459,33 @@ export async function fetchPublishedSolutions(
     cacheKey: 'list:all',
     correlationId,
   })
-  return { solutions: docs, cmsUnavailable }
+  return {
+    solutions: docs.map((sol) => ({
+      ...sol,
+      tagline: sol.tagline ? sanitizePublicClaimText(sol.tagline) : sol.tagline,
+      summary: sanitizePublicClaimText(sol.summary),
+      services: Array.isArray(sol.services)
+        ? sol.services.map((srv) =>
+            typeof srv === 'object' && srv !== null ? sanitizeService(srv) : srv,
+          )
+        : sol.services,
+      industries: Array.isArray(sol.industries)
+        ? sol.industries.map((ind) =>
+            typeof ind === 'object' && ind !== null ? sanitizeIndustryDtoForPublic(ind) : ind,
+          )
+        : sol.industries,
+      seo: sol.seo
+        ? {
+            ...sol.seo,
+            metaTitle: sol.seo.metaTitle ? sanitizePublicClaimText(sol.seo.metaTitle) : sol.seo.metaTitle,
+            metaDescription: sol.seo.metaDescription
+              ? sanitizePublicClaimText(sol.seo.metaDescription)
+              : sol.seo.metaDescription,
+          }
+        : sol.seo,
+    })),
+    cmsUnavailable,
+  }
 }
 
 export async function fetchPublishedIndustries(
@@ -495,7 +545,7 @@ export async function fetchPublishedCaseStudies(
     requireVerified: true,
     correlationId,
   })
-  return { caseStudies: docs, cmsUnavailable }
+  return { caseStudies: docs.map(sanitizeCaseStudyDtoForPublic), cmsUnavailable }
 }
 
 export async function fetchPublishedCaseStudyBySlug(
@@ -509,7 +559,10 @@ export async function fetchPublishedCaseStudyBySlug(
     requireVerified: true,
     correlationId,
   })
-  return { caseStudy: docs[0] ?? null, cmsUnavailable }
+  return {
+    caseStudy: docs[0] ? sanitizeCaseStudyDtoForPublic(docs[0]) : null,
+    cmsUnavailable,
+  }
 }
 
 export async function fetchPublishedClients(
@@ -521,7 +574,7 @@ export async function fetchPublishedClients(
     requireVerified: true,
     correlationId,
   })
-  return { clients: docs, cmsUnavailable }
+  return { clients: docs.map(sanitizeClientDtoForPublic), cmsUnavailable }
 }
 
 export async function fetchPublishedTestimonials(
@@ -533,7 +586,7 @@ export async function fetchPublishedTestimonials(
     requireVerified: true,
     correlationId,
   })
-  return { testimonials: docs, cmsUnavailable }
+  return { testimonials: docs.map(sanitizeTestimonialDtoForPublic), cmsUnavailable }
 }
 
 export async function fetchPublishedStatistics(
@@ -558,7 +611,14 @@ export async function fetchPublishedFaqs(
     cacheKey: `list:${category || 'all'}`,
     correlationId,
   })
-  return { faqs: docs, cmsUnavailable }
+  return {
+    faqs: docs.map((faq) => ({
+      ...faq,
+      question: sanitizePublicClaimText(faq.question),
+      answer: sanitizeRichTextDoc(faq.answer),
+    })),
+    cmsUnavailable,
+  }
 }
 
 export async function fetchPublishedBlogPosts(

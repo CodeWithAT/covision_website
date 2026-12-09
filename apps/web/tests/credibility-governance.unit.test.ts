@@ -4,8 +4,11 @@ import {
   anonymizePendingClient,
   anonymizePendingTestimonial,
   getProductMaturity,
+  sanitizeCaseStudyDtoForPublic,
+  sanitizeClientDtoForPublic,
   sanitizePublicClaimText,
   sanitizeSaasMetrics,
+  sanitizeTestimonialDtoForPublic,
 } from '../src/lib/credibility-governance'
 
 describe('Phase 1 Credibility Governance & Claim Register Controls', () => {
@@ -145,5 +148,62 @@ describe('Phase 1 Credibility Governance & Claim Register Controls', () => {
     )
     const once = sanitizePublicClaimText('Zero-Downtime Deployment')
     expect(sanitizePublicClaimText(once)).toBe(once)
+  })
+
+  it('scrubs raw client names, seo metadata and metrics from server DTO payloads cleanly', () => {
+    const scrubbedClient = sanitizeClientDtoForPublic({
+      id: 1,
+      slug: 'puma',
+      name: 'Puma',
+      sector: 'Retail',
+      scale: '140 retail outlets',
+      impact: '$240M+ Annual GMV',
+      entityKind: 'enterprise_brand',
+      websiteUrl: 'https://puma.example.com',
+    })
+    const visibleClientFields = JSON.stringify({
+      name: scrubbedClient.name,
+      sector: scrubbedClient.sector,
+      scale: scrubbedClient.scale,
+      impact: scrubbedClient.impact,
+    })
+    expect(visibleClientFields).not.toMatch(/Puma|\$240M|140 retail outlets/i)
+    expect(scrubbedClient.websiteUrl).toBeNull()
+
+    const scrubbedStudy = sanitizeCaseStudyDtoForPublic({
+      id: 2,
+      slug: 'puma-omnichannel',
+      title: 'Sub-60fps mobile catalog',
+      summary: 'Built across 140 retail outlets.',
+      metricValue: '38%',
+      metricLabel: 'Conversion Lift',
+      client: { id: 1, slug: 'puma', name: 'Puma', sector: 'Retail', entityKind: 'enterprise_brand' },
+      seo: {
+        metaTitle: 'Puma Retail Suite: Sub-60fps mobile catalog',
+        metaDescription: 'Puma $240M+ summary',
+      },
+      challenge: {
+        root: { type: 'root', children: [{ type: 'text', text: 'Desync across 140 retail outlets.' }] },
+      },
+    })
+    const studyCopy = JSON.stringify({
+      title: scrubbedStudy.title,
+      summary: scrubbedStudy.summary,
+      seo: scrubbedStudy.seo,
+      challenge: scrubbedStudy.challenge,
+      clientName: typeof scrubbedStudy.client === 'object' ? scrubbedStudy.client?.name : '',
+    })
+    expect(studyCopy).not.toMatch(/Puma|140 retail outlets|\$240M|Sub-60fps/i)
+
+    const scrubbedT = sanitizeTestimonialDtoForPublic({
+      id: 3,
+      authorName: 'Marcus Vance',
+      authorRole: 'CTO',
+      companyName: 'FinGlobal Technologies (London)',
+      quote: 'Helped scale revenue by 38% in record time.',
+    })
+    expect(JSON.stringify(scrubbedT)).not.toMatch(/Marcus Vance|FinGlobal|38%/i)
+    // Idempotency: calling UI helper on scrubbed DTO keeps domain initials
+    expect(anonymizePendingTestimonial(scrubbedT).initials).toBe('FT')
   })
 })

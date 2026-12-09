@@ -1,4 +1,13 @@
-import type { CaseStudyDto, ClientDto, SaaSProductDto, TestimonialDto } from '@covision/shared'
+import type {
+  CaseStudyDto,
+  ClientDto,
+  IndustryDto,
+  LexicalAstNode,
+  PageDto,
+  SaaSProductDto,
+  ServiceDto,
+  TestimonialDto,
+} from '@covision/shared'
 
 export type ProductMaturityStatus = 'Available' | 'Early Access' | 'Pilot' | 'Planned'
 
@@ -112,7 +121,7 @@ export function sanitizePublicClaimText(raw: string | null | undefined): string 
     .replace(/\bcompleted\s+in\s+under\s+250\s+milliseconds\b/gi, 'designed for rapid invalidation')
     .replace(/\bcut\s+our\s+release\s+cycle\s+to\s+10\s+minutes\b/gi, 'streamlined our release cycle significantly')
     .replace(/\bscale\s+revenue\s+by\s+38%\s+in\s+record\s+time\b/gi, 'scale digital commerce operations reliably')
-    .replace(/\bacross\s+140\s+retail\s+outlets\b/gi, 'across multi-location retail outlets')
+    .replace(/\b140\s+retail\s+outlets\b/gi, 'multi-location retail outlets')
     .replace(/\b1\.4-second\s+checkout\s+latency\b/gi, 'slow checkout latency')
     .replace(/\b4\.2\s+hours\s+daily\b/gi, 'several hours daily')
     .replace(/\bglobal\s+edge\s+acceleration\b/gi, 'multi-region edge acceleration')
@@ -149,6 +158,11 @@ export function sanitizePublicClaimText(raw: string | null | undefined): string 
       /\bfor\s+global\s+brands\s+like\s+puma,\s*fila,\s*and\s+mango\b/gi,
       'for global sportswear and apparel retailers',
     )
+    .replace(/\(\s*(?:Aura\s+Health\s+AI|NovaPay(?:\s+Global)?|Puma(?:\s+Retail\s+Suite)?)\s+case\s+study\s*\)/gi, '(representative case study)')
+    .replace(/\bAura\s+Health\s+AI\b/gi, 'Enterprise Clinical AI Healthcare Provider')
+    .replace(/\bNovaPay\s+Global\b/gi, 'Cross-Border Digital Payments Platform')
+    .replace(/\bNovaPay\b/gi, 'Cross-Border Payments Client')
+    .replace(/\bPuma\s+Retail\s+Suite\b/gi, 'Omnichannel Sportswear & Retail Suite')
     .replace(/\bGuarantees\s+visual\s+polish\b/gi, 'Built for consistent visual polish')
     .replace(/\bzero-downtime\b/gi, 'staged blue/green')
     .replace(/\bFortune\s*500\b/gi, 'global enterprise')
@@ -397,13 +411,31 @@ const ANONYMISED_TESTIMONIAL_ROLES: Record<string, { authorLabel: string; roleLa
     sectorLabel: 'European Financial Technology Client (Anonymised)',
     initials: 'FT',
   },
+  'engineering leadership': {
+    authorLabel: 'Engineering Leadership',
+    roleLabel: 'VP of Platform Engineering',
+    sectorLabel: 'European Financial Technology Client (Anonymised)',
+    initials: 'FT',
+  },
   'dr. elena rostova': {
     authorLabel: 'Digital Commerce Leadership',
     roleLabel: 'Head of Global Digital Platforms',
     sectorLabel: 'Enterprise Commerce & AI Client (Anonymised)',
     initials: 'DC',
   },
+  'digital commerce leadership': {
+    authorLabel: 'Digital Commerce Leadership',
+    roleLabel: 'Head of Global Digital Platforms',
+    sectorLabel: 'Enterprise Commerce & AI Client (Anonymised)',
+    initials: 'DC',
+  },
   'siddharth mehta': {
+    authorLabel: 'Product & Experience Leadership',
+    roleLabel: 'Chief Product Officer',
+    sectorLabel: 'APAC Logistics & Operations Client (Anonymised)',
+    initials: 'LP',
+  },
+  'product & experience leadership': {
     authorLabel: 'Product & Experience Leadership',
     roleLabel: 'Chief Product Officer',
     sectorLabel: 'APAC Logistics & Operations Client (Anonymised)',
@@ -436,5 +468,256 @@ export function anonymizePendingTestimonial(t: TestimonialDto): SafeTestimonialD
     quote: safeQuote,
     initials: 'CL',
     isAnonymised: true,
+  }
+}
+
+function sanitizeLexicalNodeTree(node: LexicalAstNode): LexicalAstNode {
+  return {
+    ...node,
+    text: typeof node.text === 'string' ? sanitizePublicClaimText(node.text) : node.text,
+    children: Array.isArray(node.children)
+      ? node.children.map((child) => sanitizeLexicalNodeTree(child))
+      : node.children,
+  }
+}
+
+export function sanitizeRichTextDoc<T extends { root?: LexicalAstNode } | null | undefined>(doc: T): T {
+  if (!doc || !doc.root) return doc
+  return {
+    ...doc,
+    root: sanitizeLexicalNodeTree(doc.root),
+  } as T
+}
+
+export function sanitizeClientDtoForPublic(client: ClientDto): ClientDto {
+  const safe = anonymizePendingClient(client)
+  const cleanLogo =
+    client.logo && typeof client.logo === 'object'
+      ? { ...client.logo, alt: safe.displayName }
+      : client.logo
+  const cleaned: ClientDto & { verificationNotes?: unknown } = {
+    ...client,
+    name: safe.displayName,
+    sector: safe.sectorLabel,
+    scale: client.scale ? sanitizePublicClaimText(client.scale) : client.scale,
+    impact: safe.highlight || null,
+    logo: cleanLogo,
+    websiteUrl: null,
+  }
+  delete cleaned.verificationNotes
+  return cleaned
+}
+
+export function sanitizeSectionBlocks(sections: Array<Record<string, unknown>>): Array<Record<string, unknown>> {
+  return sections.map((block) => {
+    const next: Record<string, unknown> = { ...block }
+    for (const textKey of ['heading', 'headline', 'subheadline', 'intro', 'summary', 'description'] as const) {
+      if (typeof next[textKey] === 'string') {
+        next[textKey] = sanitizePublicClaimText(next[textKey] as string)
+      }
+    }
+    for (const docKey of ['body', 'content', 'architectureSummary', 'detailedModalBody'] as const) {
+      if (next[docKey] && typeof next[docKey] === 'object') {
+        next[docKey] = sanitizeRichTextDoc(next[docKey] as { root?: LexicalAstNode })
+      }
+    }
+    if (Array.isArray(next.services)) {
+      next.services = next.services.map((srv) =>
+        typeof srv === 'object' && srv !== null ? sanitizeServiceDtoForPublic(srv as ServiceDto, false) : srv,
+      )
+    }
+    if (Array.isArray(next.caseStudies)) {
+      next.caseStudies = next.caseStudies.map((cs) =>
+        typeof cs === 'object' && cs !== null ? sanitizeCaseStudyDtoForPublic(cs as CaseStudyDto) : cs,
+      )
+    }
+    if (Array.isArray(next.clients)) {
+      next.clients = next.clients.map((cl) =>
+        typeof cl === 'object' && cl !== null ? sanitizeClientDtoForPublic(cl as ClientDto) : cl,
+      )
+    }
+    if (Array.isArray(next.industries)) {
+      next.industries = next.industries.map((ind) =>
+        typeof ind === 'object' && ind !== null ? sanitizeIndustryDtoForPublic(ind as IndustryDto) : ind,
+      )
+    }
+    if (Array.isArray(next.testimonials)) {
+      next.testimonials = next.testimonials.map((t) =>
+        typeof t === 'object' && t !== null ? sanitizeTestimonialDtoForPublic(t as TestimonialDto) : t,
+      )
+    }
+    return next
+  })
+}
+
+export function sanitizeServiceDtoForPublic(
+  doc: ServiceDto,
+  includeRelatedCaseStudies = false,
+): ServiceDto {
+  const isVerified = doc.verificationStatus === 'VERIFIED'
+  const cleanRelated = includeRelatedCaseStudies
+    ? (doc.relatedCaseStudies || [])
+        .filter((cs): cs is CaseStudyDto => Boolean(cs) && typeof cs === 'object')
+        .map((cs) => sanitizeCaseStudyDtoForPublic(cs))
+    : []
+  const cleanSections = Array.isArray(doc.sections)
+    ? sanitizeSectionBlocks(doc.sections as Array<Record<string, unknown>>)
+    : doc.sections
+  const cleaned: ServiceDto & { verificationNotes?: unknown } = {
+    ...doc,
+    tagline: doc.tagline ? sanitizePublicClaimText(doc.tagline) : doc.tagline,
+    summary: sanitizePublicClaimText(doc.summary),
+    sla: isVerified ? doc.sla : null,
+    metrics: isVerified ? doc.metrics : [],
+    deliverables: Array.isArray(doc.deliverables)
+      ? doc.deliverables.map((d) => ({
+          ...d,
+          label: sanitizePublicClaimText(d.label),
+          detail: d.detail ? sanitizePublicClaimText(d.detail) : d.detail,
+        }))
+      : doc.deliverables,
+    detailedModalBody: sanitizeRichTextDoc(doc.detailedModalBody),
+    relatedCaseStudies: cleanRelated,
+    sections: cleanSections,
+    seo: doc.seo
+      ? {
+          ...doc.seo,
+          metaTitle: doc.seo.metaTitle ? sanitizePublicClaimText(doc.seo.metaTitle) : doc.seo.metaTitle,
+          metaDescription: doc.seo.metaDescription
+            ? sanitizePublicClaimText(doc.seo.metaDescription)
+            : doc.seo.metaDescription,
+          ogImage: sanitizeMediaRef(doc.seo.ogImage, doc.title),
+        }
+      : doc.seo,
+  }
+  delete cleaned.verificationNotes
+  return cleaned
+}
+
+function sanitizeMediaRef<T extends { alt?: string | null; caption?: string | null } | number | string | null | undefined>(
+  media: T,
+  fallbackAlt?: string,
+): T {
+  if (!media || typeof media !== 'object') return media
+  return {
+    ...media,
+    alt: media.alt ? sanitizePublicClaimText(media.alt) : fallbackAlt ?? media.alt,
+    caption: media.caption ? sanitizePublicClaimText(media.caption) : media.caption,
+  }
+}
+
+export function sanitizeIndustryDtoForPublic(ind: IndustryDto): IndustryDto {
+  const isVerified = ind.verificationStatus === 'VERIFIED'
+  const cleaned: IndustryDto & { verificationNotes?: unknown } = {
+    ...ind,
+    title: sanitizePublicClaimText(ind.title),
+    subtitle: ind.subtitle ? sanitizePublicClaimText(ind.subtitle) : ind.subtitle,
+    overview: sanitizePublicClaimText(ind.overview),
+    heroImage: sanitizeMediaRef(ind.heroImage, ind.title),
+    specs: Array.isArray(ind.specs)
+      ? ind.specs.map((sp) => ({ ...sp, label: sanitizePublicClaimText(sp.label) }))
+      : ind.specs,
+    metrics: isVerified && Array.isArray(ind.metrics)
+      ? ind.metrics.map((m) => ({
+          ...m,
+          label: sanitizePublicClaimText(m.label),
+          value: sanitizePublicClaimText(m.value),
+        }))
+      : [],
+    body: sanitizeRichTextDoc(ind.body),
+    seo: ind.seo
+      ? {
+          ...ind.seo,
+          metaTitle: ind.seo.metaTitle ? sanitizePublicClaimText(ind.seo.metaTitle) : ind.seo.metaTitle,
+          metaDescription: ind.seo.metaDescription
+            ? sanitizePublicClaimText(ind.seo.metaDescription)
+            : ind.seo.metaDescription,
+          ogImage: sanitizeMediaRef(ind.seo.ogImage, sanitizePublicClaimText(ind.title)),
+        }
+      : ind.seo,
+  }
+  delete cleaned.verificationNotes
+  return cleaned
+}
+
+export function sanitizeCaseStudyDtoForPublic(cs: CaseStudyDto): CaseStudyDto {
+  const safe = anonymizePendingCaseStudy(cs)
+  const cleanClient =
+    cs.client && typeof cs.client === 'object' ? sanitizeClientDtoForPublic(cs.client) : cs.client
+  const cleanIndustry =
+    cs.industry && typeof cs.industry === 'object'
+      ? sanitizeIndustryDtoForPublic(cs.industry)
+      : cs.industry
+  const cleanServices = Array.isArray(cs.services)
+    ? cs.services.map((srv) =>
+        typeof srv === 'object' && srv !== null ? sanitizeServiceDtoForPublic(srv, false) : srv,
+      )
+    : cs.services
+  const cleanCoverImage = sanitizeMediaRef(cs.coverImage, safe.title)
+  const cleaned: CaseStudyDto & { verificationNotes?: unknown } = {
+    ...cs,
+    title: safe.title,
+    summary: safe.summary,
+    metricValue: safe.metricValue,
+    metricLabel: safe.metricLabel,
+    client: cleanClient,
+    industry: cleanIndustry,
+    services: cleanServices,
+    coverImage: cleanCoverImage,
+    challenge: sanitizeRichTextDoc(cs.challenge),
+    architecture: sanitizeRichTextDoc(cs.architecture),
+    seo: cs.seo
+      ? {
+          ...cs.seo,
+          metaTitle: safe.title,
+          metaDescription: safe.summary,
+          ogImage: sanitizeMediaRef(cs.seo.ogImage, safe.title),
+        }
+      : cs.seo,
+  }
+  delete cleaned.verificationNotes
+  return cleaned
+}
+
+export function sanitizeTestimonialDtoForPublic(t: TestimonialDto): TestimonialDto {
+  const safe = anonymizePendingTestimonial(t)
+  const cleanClient =
+    t.client && typeof t.client === 'object' ? sanitizeClientDtoForPublic(t.client) : t.client
+  const cleanService =
+    t.service && typeof t.service === 'object'
+      ? sanitizeServiceDtoForPublic(t.service, false)
+      : t.service
+  const cleaned: TestimonialDto & { verificationNotes?: unknown } = {
+    ...t,
+    quote: safe.quote,
+    authorName: safe.authorLabel,
+    authorRole: safe.roleLabel,
+    companyName: safe.sectorLabel,
+    avatar: null,
+    client: cleanClient,
+    service: cleanService,
+  }
+  delete cleaned.verificationNotes
+  return cleaned
+}
+
+export function sanitizePageDtoForPublic(page: PageDto): PageDto {
+  const cleanSections =
+    Array.isArray(page.sections) && page.sections.length > 0
+      ? (sanitizeSectionBlocks(page.sections as Array<Record<string, unknown>>) as PageDto['sections'])
+      : page.sections
+  return {
+    ...page,
+    sections: cleanSections,
+    seo: page.seo
+      ? {
+          ...page.seo,
+          metaTitle: page.seo.metaTitle ? sanitizePublicClaimText(page.seo.metaTitle) : page.seo.metaTitle,
+          metaDescription: page.seo.metaDescription
+            ? sanitizePublicClaimText(page.seo.metaDescription)
+            : page.seo.metaDescription,
+          ogImage: sanitizeMediaRef(page.seo.ogImage),
+        }
+      : page.seo,
   }
 }
