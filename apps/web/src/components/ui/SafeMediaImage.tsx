@@ -57,7 +57,7 @@ export const SafeMediaImage: React.FC<SafeMediaImageProps> = ({
       src={src}
       alt={alt}
       loading="eager"
-      decoding="sync"
+      decoding={priority ? 'sync' : 'async'}
       fetchPriority={priority ? 'high' : 'auto'}
       onError={() => startTransition(() => setFailed(true))}
       className={className}

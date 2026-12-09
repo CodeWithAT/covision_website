@@ -204,7 +204,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: -8 }}
             transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full max-w-2xl rounded-2xl bg-white border border-slate-200 shadow-[0_30px_80px_-16px_rgba(6,14,27,0.45)] overflow-hidden flex flex-col max-h-[80vh]"
+            className="w-full max-w-2xl rounded-2xl bg-white border border-slate-200 shadow-[0_30px_80px_-16px_rgba(6,14,27,0.45)] overflow-hidden flex flex-col max-h-[calc(100dvh-5rem)]"
           >
             {/* Search Input Bar */}
             <div className="px-4 py-3.5 border-b border-slate-200 flex items-center gap-3">
@@ -220,7 +220,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                 }}
                 placeholder="Search products, services, industries, case studies, or FAQs..."
                 aria-label="Search CoVision Infotech"
-                className="flex-1 bg-transparent text-sm sm:text-base text-[#0A1628] placeholder-slate-400 focus:outline-none"
+                className="flex-1 bg-transparent text-base text-[#0A1628] placeholder-slate-400 focus:outline-none"
               />
               {query ? (
                 <button

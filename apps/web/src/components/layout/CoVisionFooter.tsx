@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { Mail, Phone } from 'lucide-react'
@@ -7,9 +7,13 @@ import type {
   FooterGlobalDto,
   WebsiteSettingsGlobalDto,
 } from '@covision/shared'
-import { openCookiePreferences } from '../../lib/cookie-consent'
+import {
+  COOKIE_BANNER_VISIBILITY_EVENT,
+  openCookiePreferences,
+} from '../../lib/cookie-consent'
 import { sanitizePublicClaimText } from '../../lib/credibility-governance'
 import { LEGAL_POLICY_LINKS } from '../../lib/legal-policies'
+import { getLenisInstance } from '../../lib/lenis'
 import { sanitizeLinkUrl } from '../../lib/security'
 import { SmartLink } from '../ui/SmartLink'
 
@@ -49,6 +53,19 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
   websiteSettings,
 }) => {
   const footerRef = useRef<HTMLElement>(null)
+  const [cookieBarVisible, setCookieBarVisible] = useState(false)
+
+  useEffect(() => {
+    const syncCookieBar = () => {
+      setCookieBarVisible(document.body.dataset.cookieBarVisible === 'true')
+    }
+    const raf = window.requestAnimationFrame(syncCookieBar)
+    window.addEventListener(COOKIE_BANNER_VISIBILITY_EVENT, syncCookieBar)
+    return () => {
+      window.cancelAnimationFrame(raf)
+      window.removeEventListener(COOKIE_BANNER_VISIBILITY_EVENT, syncCookieBar)
+    }
+  }, [])
   const { scrollYProgress } = useScroll({
     target: footerRef,
     offset: ['start end', 'end end'],
@@ -91,7 +108,12 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
 
   const handleBackToTop = () => {
     if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      const lenis = getLenisInstance()
+      if (lenis) {
+        lenis.scrollTo(0)
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
     }
   }
 
@@ -190,7 +212,7 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
         {/* Contact routes (Roadmap Section 6: project enquiry, product demo, partnership and support routes) */}
         <nav
           aria-label="Contact routes"
-          className="mt-12 pt-8 border-t border-dashed border-slate-300/80 grid grid-cols-2 lg:grid-cols-4 gap-3"
+          className="mt-12 pt-8 border-t border-dashed border-slate-300/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
         >
           {[
             { label: 'Discuss a project', href: '/contact?intent=project' },
@@ -232,8 +254,12 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
         </motion.div>
       </div>
 
-      {/* Sub-Footer Copyright & Legal Row (Extra mobile bottom padding clears persistent quick-contact bar) */}
-      <div className="border-t border-ink/10 bg-white/40 pb-20 lg:pb-0">
+      {/* Sub-Footer Copyright & Legal Row (Clears cookie banner or mobile quick-contact bar) */}
+      <div
+        className={`border-t border-ink/10 bg-white/40 transition-all ${
+          cookieBarVisible ? 'pb-40 sm:pb-32 lg:pb-24' : 'pb-20 lg:pb-0'
+        }`}
+      >
         <div className="mx-auto max-w-7xl px-4 md:px-6 py-6">
           <div className="flex flex-col items-start justify-between gap-4 font-inter-tight lg:flex-row lg:items-center">
             {(() => {

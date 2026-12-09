@@ -72,7 +72,7 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
         className={
           isOverlayLeft
             ? 'relative w-full min-h-[78vh] md:min-h-[86vh] overflow-hidden bg-[#04081c] flex flex-col justify-between'
-            : 'sticky top-0 w-full h-[100dvh] overflow-hidden bg-[#04081c] flex flex-col justify-between'
+            : 'sticky top-0 w-full h-screen supports-[height:100dvh]:h-[100dvh] overflow-hidden bg-[#04081c] flex flex-col justify-between'
         }
       >
         {/* Full-Bleed Architectural Background with Parallax Zoom */}

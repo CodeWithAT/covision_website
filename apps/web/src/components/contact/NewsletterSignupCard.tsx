@@ -126,7 +126,7 @@ export const NewsletterSignupCard: React.FC<NewsletterSignupCardProps> = ({
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="Your name (optional)"
-            className={`stripe-input rounded-xl border px-3.5 py-2.5 text-sm ${
+            className={`stripe-input rounded-xl border px-3.5 py-2.5 text-base sm:text-sm ${
               isDark
                 ? 'border-white/15 bg-white/5 text-white placeholder:text-neutral-400 focus:bg-white/10'
                 : 'border-neutral-300 bg-[#F8FAFC] text-ink'
@@ -140,7 +140,7 @@ export const NewsletterSignupCard: React.FC<NewsletterSignupCardProps> = ({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@company.com *"
-            className={`stripe-input rounded-xl border px-3.5 py-2.5 text-sm ${
+            className={`stripe-input rounded-xl border px-3.5 py-2.5 text-base sm:text-sm ${
               isDark
                 ? 'border-white/15 bg-white/5 text-white placeholder:text-neutral-400 focus:bg-white/10'
                 : 'border-neutral-300 bg-[#F8FAFC] text-ink'

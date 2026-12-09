@@ -686,7 +686,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.18 }}
-              className="lg:hidden pb-6 pt-3 border-t border-slate-100 space-y-4 max-h-[80vh] overflow-y-auto"
+              className="lg:hidden pb-6 pt-3 border-t border-slate-100 space-y-4 max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain"
             >
               <nav aria-label="Mobile navigation" className="space-y-3">
                 {/* Services Group */}

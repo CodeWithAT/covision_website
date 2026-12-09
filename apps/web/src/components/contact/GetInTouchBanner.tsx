@@ -124,7 +124,7 @@ export const GetInTouchBanner: React.FC<GetInTouchBannerProps> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter work email for consultation"
-                className="flex-1 bg-transparent px-4 py-3 text-sm text-white placeholder-white/50 focus:outline-none min-w-0"
+                className="flex-1 bg-transparent px-4 py-3 text-base sm:text-sm text-white placeholder-white/50 focus:outline-none min-w-0"
               />
               <button
                 type="submit"

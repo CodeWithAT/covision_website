@@ -31,7 +31,7 @@ export const IndustryFootprintSection: React.FC<IndustryFootprintSectionProps> =
 
   return (
     <section id="industries" className="relative w-full scroll-mt-4 bg-ink text-white font-inter-tight">
-      <div className="relative overflow-hidden">
+      <div className="relative overflow-x-clip">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 md:py-36">
           <SectionEyebrow number={sectionNumber} label="Next-Gen Architecture" tone="light" />
 

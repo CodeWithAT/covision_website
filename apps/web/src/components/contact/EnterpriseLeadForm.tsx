@@ -479,7 +479,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                 handleFieldChange()
               }}
               placeholder="Aarav Mehta"
-              className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-sm text-ink"
+              className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-base sm:text-sm text-ink"
             />
           </div>
 
@@ -499,7 +499,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                 handleFieldChange()
               }}
               placeholder="name@company.com"
-              className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-sm text-ink"
+              className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-base sm:text-sm text-ink"
             />
           </div>
         </div>
@@ -520,7 +520,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                 handleFieldChange()
               }}
               placeholder="Organisation name"
-              className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-sm text-ink"
+              className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-base sm:text-sm text-ink"
             />
           </div>
 
@@ -539,7 +539,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                 handleFieldChange()
               }}
               placeholder="+91 / +1 / +44 ..."
-              className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-sm text-ink"
+              className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-base sm:text-sm text-ink"
             />
           </div>
         </div>
@@ -559,7 +559,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                   setServiceInterest(e.target.value)
                   handleFieldChange()
                 }}
-                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-ink"
+                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-3.5 py-2.5 text-base sm:text-sm text-ink"
               >
                 <option value="">Select primary area</option>
                 {serviceOptions.map((opt) => (
@@ -582,7 +582,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                   setTimeline(e.target.value)
                   handleFieldChange()
                 }}
-                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-ink"
+                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-3.5 py-2.5 text-base sm:text-sm text-ink"
               >
                 <option value="">Select timeline</option>
                 <option value="Immediate (< 1 month)">Immediate (&lt; 1 month)</option>
@@ -604,7 +604,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                   setBudgetRange(e.target.value)
                   handleFieldChange()
                 }}
-                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-ink"
+                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-3.5 py-2.5 text-base sm:text-sm text-ink"
               >
                 <option value="">Prefer not to specify yet</option>
                 <option value="Discovery / Scoping">Discovery / Scoping First</option>
@@ -631,7 +631,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                   setSelectedProduct(e.target.value)
                   handleFieldChange()
                 }}
-                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-sm text-ink"
+                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-base sm:text-sm text-ink"
               >
                 <option value="">Select a CoVision platform</option>
                 {productOptions.map((prod) => (
@@ -654,7 +654,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                   setMeetingWindow(e.target.value)
                   handleFieldChange()
                 }}
-                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-sm text-ink"
+                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-base sm:text-sm text-ink"
               >
                 <option value="">Select preferred time window</option>
                 <option value="Europe / UK Morning (08:00–12:00 UTC)">
@@ -688,7 +688,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                   setTechnicalTopic(e.target.value)
                   handleFieldChange()
                 }}
-                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-sm text-ink"
+                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-base sm:text-sm text-ink"
               >
                 <option value="">Select primary topic</option>
                 <option value="Architecture & Integration Specs">Architecture &amp; Integration Specs</option>
@@ -711,7 +711,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                   setRequestedDoc(e.target.value)
                   handleFieldChange()
                 }}
-                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-sm text-ink"
+                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-base sm:text-sm text-ink"
               >
                 <option value="">Select requested information</option>
                 <option value="Security & Architecture Overview">Security &amp; Architecture Overview</option>
@@ -737,7 +737,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                   setPartnerType(e.target.value)
                   handleFieldChange()
                 }}
-                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-sm text-ink"
+                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-base sm:text-sm text-ink"
               >
                 <option value="">Select partnership model</option>
                 <option value="Technology / ISV Partner">Technology / ISV Partner</option>
@@ -759,7 +759,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                   setGeography(e.target.value)
                   handleFieldChange()
                 }}
-                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-sm text-ink"
+                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-base sm:text-sm text-ink"
               >
                 <option value="">Select primary market</option>
                 <option value="North America">North America</option>
@@ -786,7 +786,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                   setSelectedProduct(e.target.value)
                   handleFieldChange()
                 }}
-                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-ink"
+                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-3.5 py-2.5 text-base sm:text-sm text-ink"
               >
                 <option value="">Select product or service</option>
                 {productOptions.map((prod) => (
@@ -812,7 +812,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                   setSupportCategory(e.target.value)
                   handleFieldChange()
                 }}
-                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-ink"
+                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-3.5 py-2.5 text-base sm:text-sm text-ink"
               >
                 <option value="">Select category</option>
                 <option value="Access / Account">Access / Account</option>
@@ -835,7 +835,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                   setSupportImpact(e.target.value)
                   handleFieldChange()
                 }}
-                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-ink"
+                className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-3.5 py-2.5 text-base sm:text-sm text-ink"
               >
                 <option value="">Select impact</option>
                 <option value="Low — General question">Low — General question</option>
@@ -864,7 +864,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
               handleFieldChange()
             }}
             placeholder={activeConfig.messagePlaceholder}
-            className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-sm text-ink focus:bg-white"
+            className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-base sm:text-sm text-ink focus:bg-white"
           />
         </div>
 

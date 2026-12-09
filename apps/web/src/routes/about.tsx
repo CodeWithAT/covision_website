@@ -324,7 +324,7 @@ function AboutPage() {
                   onChange={(e) => setFaqQuery(e.target.value)}
                   aria-label="Search frequently asked questions"
                   placeholder="Search questions by keyword..."
-                  className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0052cb] focus:bg-white transition-all"
+                  className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-base sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0052cb] focus:bg-white transition-all"
                 />
               </div>
 
