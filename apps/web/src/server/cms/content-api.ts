@@ -50,7 +50,13 @@ import {
   type WebsiteSettingsGlobalDto,
 } from '@covision/shared'
 import { BoundedTtlLruCache } from '../cache/bounded-cache'
-import { getCmsBaseUrl, getPublicCmsUrl, getPublicMediaBaseUrl } from '../cms-client'
+import {
+  getCmsBaseUrl,
+  getPublicCmsUrl,
+  getPublicMediaBaseUrl,
+  isStaticCmsFallbackEnabled,
+} from '../cms-client'
+import { resolveStaticCmsPath } from './static-snapshot'
 import { writeStructuredLog } from '../observability/logger'
 
 export interface CmsRedirectRule {
@@ -107,6 +113,18 @@ async function fetchCmsJson<T>(
   const hit = contentCache.get(cacheKey)
   if (hit.hit) {
     return { ok: true, data: hit.value as T, cmsUnavailable: false }
+  }
+
+  if (isStaticCmsFallbackEnabled()) {
+    const resolved = resolveStaticCmsPath(pathWithQuery)
+    if (resolved.ok && resolved.data !== null) {
+      contentCache.set(cacheKey, resolved.data)
+    }
+    return {
+      ok: resolved.ok,
+      data: resolved.data as T | null,
+      cmsUnavailable: false,
+    }
   }
 
   const headers: Record<string, string> = { Accept: 'application/json' }

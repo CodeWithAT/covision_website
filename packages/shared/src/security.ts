@@ -52,6 +52,9 @@ export function formatMediaUrl(
   }
   const normalizedBase = publicCmsOrigin.replace(/\/+$/, '')
   const normalizedPath = trimmed.startsWith('/') ? trimmed : `/${trimmed}`
+  if (!normalizedBase && normalizedPath.startsWith('/api/media/file/')) {
+    return `/cms-media/${normalizedPath.slice('/api/media/file/'.length)}`
+  }
   return `${normalizedBase}${normalizedPath}`
 }
 

@@ -61,9 +61,14 @@ export function buildHeadMeta(options: {
     seo?.canonicalUrl,
   )
 
-  const ogImage =
+  const rawOgImage =
     resolveMediaUrl(seo?.ogImage, publicMediaBaseUrl) ||
     resolveMediaUrl(globalSeo?.defaultOgImage, publicMediaBaseUrl)
+  const ogOriginBase = (globalSeo?.canonicalBaseUrl || 'https://covisioninfotech.com')
+    .trim()
+    .replace(/\/+$/, '')
+  const ogImage =
+    rawOgImage && rawOgImage.startsWith('/') ? `${ogOriginBase}${rawOgImage}` : rawOgImage
 
   const noIndex = Boolean(forceNoIndex || seo?.noIndex)
 

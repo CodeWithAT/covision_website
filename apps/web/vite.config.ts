@@ -16,6 +16,12 @@ export default defineConfig({
     tanstackStart(),
     viteReact(),
     tailwindcss(),
-    nitro(),
+    nitro({
+      vercel: {
+        functions: {
+          runtime: 'nodejs24.x',
+        },
+      },
+    }),
   ],
 })

@@ -59,3 +59,47 @@ export async function consumeRateLimit(options: {
     count,
   }
 }
+
+const memoryBuckets = new Map<string, { count: number; resetAtMs: number }>()
+const MAX_MEMORY_BUCKETS = 2000
+
+/** Best-effort per-instance rate limit when no database is configured. */
+export function consumeInMemoryRateLimit(options: {
+  bucketKey: string
+  limit: number
+  windowMs: number
+  nowMs?: number
+}): RateLimitResult {
+  const nowMs = options.nowMs ?? Date.now()
+  if (memoryBuckets.size >= MAX_MEMORY_BUCKETS) {
+    for (const [key, entry] of memoryBuckets) {
+      if (entry.resetAtMs <= nowMs) memoryBuckets.delete(key)
+    }
+    if (memoryBuckets.size >= MAX_MEMORY_BUCKETS) {
+      const oldestKey = memoryBuckets.keys().next().value
+      if (oldestKey) memoryBuckets.delete(oldestKey)
+    }
+  }
+
+  const existing = memoryBuckets.get(options.bucketKey)
+  if (!existing || existing.resetAtMs <= nowMs) {
+    const resetAtMs = nowMs + options.windowMs
+    memoryBuckets.set(options.bucketKey, { count: 1, resetAtMs })
+    return {
+      allowed: true,
+      limit: options.limit,
+      remaining: Math.max(0, options.limit - 1),
+      resetAt: new Date(resetAtMs),
+      count: 1,
+    }
+  }
+
+  existing.count += 1
+  return {
+    allowed: existing.count <= options.limit,
+    limit: options.limit,
+    remaining: Math.max(0, options.limit - existing.count),
+    resetAt: new Date(existing.resetAtMs),
+    count: existing.count,
+  }
+}

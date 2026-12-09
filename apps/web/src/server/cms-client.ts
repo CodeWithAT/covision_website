@@ -89,16 +89,25 @@ const cacheMetrics = {
 
 let cachedServiceToken: { token: string; expiresAt: number } | null = null
 
+export function isStaticCmsFallbackEnabled(): boolean {
+  return (
+    !process.env.CMS_INTERNAL_URL &&
+    (process.env.VERCEL === '1' || process.env.CMS_STATIC_FALLBACK === 'true')
+  )
+}
+
 export function getCmsBaseUrl(): string {
   return process.env.CMS_INTERNAL_URL || 'http://127.0.0.1:3001'
 }
 
 export function getPublicCmsUrl(): string {
-  return process.env.PUBLIC_CMS_URL || 'http://localhost:8081'
+  if (process.env.PUBLIC_CMS_URL) return process.env.PUBLIC_CMS_URL
+  return isStaticCmsFallbackEnabled() ? '/' : 'http://localhost:8081'
 }
 
 export function getPublicMediaBaseUrl(): string {
-  return process.env.PUBLIC_MEDIA_BASE_URL || getPublicCmsUrl()
+  if (process.env.PUBLIC_MEDIA_BASE_URL) return process.env.PUBLIC_MEDIA_BASE_URL
+  return isStaticCmsFallbackEnabled() ? '/' : getPublicCmsUrl()
 }
 
 export function resolvePublicMediaUrl(article: CmsArticle): string | null {

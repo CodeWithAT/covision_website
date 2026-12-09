@@ -1,6 +1,20 @@
+import crypto from 'node:crypto'
 import { createFileRoute } from '@tanstack/react-router'
+import { consumeInMemoryRateLimit } from '../../server/db/rate-limiter'
+import { hashIpAddress } from '../../server/db/security-helpers'
 import { jsonError, jsonSuccess, parseValidatedJson } from '../../server/http/api-helpers'
-import { LeadSubmissionSchema, submitLeadWithOutbox } from '../../server/leads/service'
+import {
+  generateLeadReferenceCode,
+  LeadSubmissionSchema,
+  submitLeadWithOutbox,
+} from '../../server/leads/service'
+import {
+  buildLeadNotificationEmail,
+  getMailTransport,
+  LoggingMailTransport,
+  resolveNotificationRecipient,
+} from '../../server/notifications/mailer'
+import { processNotificationOutboxBatch } from '../../server/notifications/outbox-worker'
 import { extractClientIp, resolveCorrelationId } from '../../server/observability/correlation'
 import { writeStructuredLog } from '../../server/observability/logger'
 import { ensureGracefulShutdownHooks } from '../../server/observability/shutdown'
@@ -21,6 +35,90 @@ export const Route = createFileRoute('/api/leads')({
         if (!parsed.ok) return parsed.response
 
         const rawIp = extractClientIp(request)
+        const hasDatabase = Boolean(process.env.DATABASE_URL || process.env.APP_DATABASE_URL)
+
+        if (!hasDatabase) {
+          const transport = getMailTransport()
+          if (transport instanceof LoggingMailTransport) {
+            return jsonError(
+              503,
+              'DATABASE_UNCONFIGURED',
+              'Online enquiry persistence is not yet connected in this deployment. Please email covisioninfotech@zohomail.in directly.',
+              { correlationId },
+            )
+          }
+
+          const ipHash = hashIpAddress(rawIp)
+          const rateLimit = consumeInMemoryRateLimit({
+            bucketKey: `lead_submit:${ipHash}`,
+            limit: 5,
+            windowMs: 15 * 60 * 1000,
+          })
+          if (!rateLimit.allowed) {
+            return jsonError(
+              429,
+              'RATE_LIMIT_EXCEEDED',
+              'Too many enquiries submitted recently. Please wait before retrying.',
+              { correlationId },
+            )
+          }
+
+          const referenceCode = generateLeadReferenceCode()
+          const createdAt = new Date().toISOString()
+          const emailPayload = buildLeadNotificationEmail({
+            referenceCode,
+            fullName: parsed.data.fullName,
+            workEmail: parsed.data.workEmail,
+            phone: parsed.data.phone,
+            company: parsed.data.company,
+            serviceInterest: parsed.data.serviceInterest,
+            budgetRange: parsed.data.budgetRange,
+            message: parsed.data.message,
+            sourcePath: parsed.data.sourcePath,
+          })
+
+          try {
+            const delivery = await transport.sendMail({
+              to: resolveNotificationRecipient(),
+              ...emailPayload,
+              correlationId,
+            })
+
+            writeStructuredLog('info', 'api.leads.emailed', {
+              correlationId,
+              referenceCode,
+              provider: delivery.provider,
+              providerMessageId: delivery.providerMessageId,
+            })
+
+            return jsonSuccess(
+              {
+                ok: true,
+                replayed: false,
+                lead: {
+                  id: crypto.randomUUID(),
+                  referenceCode,
+                  status: 'new',
+                  createdAt,
+                },
+              },
+              { status: 201, correlationId },
+            )
+          } catch (error) {
+            writeStructuredLog('error', 'api.leads.mail_failed', {
+              correlationId,
+              referenceCode,
+              error: error instanceof Error ? error.message : String(error),
+            })
+            return jsonError(
+              502,
+              'MAIL_DELIVERY_FAILED',
+              'Unable to deliver your enquiry right now. Please email covisioninfotech@zohomail.in directly.',
+              { correlationId },
+            )
+          }
+        }
+
         const idempotencyKey = request.headers.get('idempotency-key')
         const userAgent = request.headers.get('user-agent')
 
@@ -43,6 +141,15 @@ export const Route = createFileRoute('/api/leads')({
             result.error,
             { correlationId },
           )
+        }
+
+        if (!(getMailTransport() instanceof LoggingMailTransport) && !result.replayed) {
+          await processNotificationOutboxBatch({ limit: 5, correlationId }).catch((err) => {
+            writeStructuredLog('warn', 'api.leads.outbox_flush_failed', {
+              correlationId,
+              error: err instanceof Error ? err.message : String(err),
+            })
+          })
         }
 
         writeStructuredLog('info', 'api.leads.accepted', {

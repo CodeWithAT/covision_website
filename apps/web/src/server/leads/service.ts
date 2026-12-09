@@ -56,7 +56,7 @@ export type LeadSubmissionResult =
       error: string
     }
 
-function generateLeadReferenceCode(): string {
+export function generateLeadReferenceCode(): string {
   const year = new Date().getUTCFullYear()
   const suffix = crypto.randomBytes(3).toString('hex').toUpperCase()
   return `COV-${year}-${suffix}`
