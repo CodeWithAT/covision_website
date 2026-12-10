@@ -125,7 +125,7 @@ export const GetInTouchBanner: React.FC<GetInTouchBannerProps> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter work email for consultation"
-                className="flex-1 bg-transparent px-4 py-3 text-base sm:text-sm text-white placeholder-white/50 focus:outline-none min-w-0"
+                className="flex-1 bg-transparent px-4 py-3 text-base sm:text-sm text-white placeholder-white/75 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8] min-w-0"
               />
               <button
                 type="submit"
@@ -135,7 +135,7 @@ export const GetInTouchBanner: React.FC<GetInTouchBannerProps> = ({
                 <ArrowUpRight className="size-4 text-ink" aria-hidden="true" />
               </button>
             </form>
-            <p className="mt-3 text-[11px] text-white/45 text-center lg:text-left px-2">
+            <p className="mt-3 text-[11px] text-slate-300 text-center lg:text-left px-2">
               Direct access to senior architects • Open cloud portable delivery
             </p>
           </div>

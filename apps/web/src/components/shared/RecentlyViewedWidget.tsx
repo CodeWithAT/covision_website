@@ -191,7 +191,7 @@ export const RecentlyViewedWidget: React.FC = () => {
                   type="button"
                   onClick={() => setIsOpen(false)}
                   aria-label="Minimize Recently Viewed panel"
-                  className="size-6 rounded-lg text-slate-400 hover:text-[#0A1628] hover:bg-slate-100 flex items-center justify-center cursor-pointer transition-colors"
+                  className="size-6 rounded-lg text-slate-600 hover:text-[#0A1628] hover:bg-slate-100 flex items-center justify-center cursor-pointer transition-colors"
                 >
                   <X className="size-3.5" aria-hidden="true" />
                 </button>
@@ -200,7 +200,7 @@ export const RecentlyViewedWidget: React.FC = () => {
 
             {/* Subtle subtitle when showing starter quick-explore items */}
             {!hasHistory ? (
-              <div className="px-4 pt-2.5 text-[11px] font-mono text-slate-400 uppercase tracking-wider">
+              <div className="px-4 pt-2.5 text-[11px] font-mono text-slate-600 uppercase tracking-wider">
                 Quick Explore Capabilities
               </div>
             ) : null}
@@ -235,7 +235,7 @@ export const RecentlyViewedWidget: React.FC = () => {
                       </div>
                     </div>
                     <ChevronRight
-                      className="size-4 text-slate-400 group-hover:text-[#0052cb] group-hover:translate-x-0.5 transition-all shrink-0"
+                      className="size-4 text-slate-600 group-hover:text-[#0052cb] group-hover:translate-x-0.5 transition-all shrink-0"
                       aria-hidden="true"
                     />
                   </SmartLink>

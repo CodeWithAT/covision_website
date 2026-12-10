@@ -220,7 +220,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                 }}
                 placeholder="Search products, services, industries, case studies, or FAQs..."
                 aria-label="Search CoVision Infotech"
-                className="flex-1 bg-transparent text-base text-[#0A1628] placeholder-slate-400 focus:outline-none"
+                className="flex-1 bg-transparent text-base text-[#0A1628] placeholder-slate-500 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb]"
               />
               {query ? (
                 <button
@@ -239,7 +239,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                 type="button"
                 onClick={onClose}
                 aria-label="Close global search"
-                className="size-8 rounded-lg text-slate-400 hover:text-[#0A1628] hover:bg-slate-100 flex items-center justify-center cursor-pointer transition-colors"
+                className="size-8 rounded-lg text-slate-600 hover:text-[#0A1628] hover:bg-slate-100 flex items-center justify-center cursor-pointer transition-colors"
               >
                 <X className="size-4" aria-hidden="true" />
               </button>
@@ -327,7 +327,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                           </p>
                         </div>
                       </div>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400 shrink-0 mt-1">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-slate-600 shrink-0 mt-1">
                         {item.category}
                       </span>
                     </button>

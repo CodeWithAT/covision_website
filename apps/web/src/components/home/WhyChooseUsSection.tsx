@@ -61,7 +61,7 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({
                   <div className="grid size-11 place-items-center rounded-xl bg-blue-50 border border-blue-100 text-[#0052cb]">
                     <Icon className="size-5" aria-hidden="true" />
                   </div>
-                  <span className="font-mono text-[11px] font-bold text-slate-400">
+                  <span className="font-mono text-[11px] font-bold text-slate-600">
                     0{idx + 1}
                   </span>
                 </div>

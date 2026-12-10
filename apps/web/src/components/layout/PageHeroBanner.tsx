@@ -153,7 +153,7 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-white/90 shadow-sm mb-4 sm:mb-5">
                 <span className="size-2 rounded-full bg-[#38bdf8]" />
                 <span>{eyebrow}</span>
-                <span className="text-white/30">•</span>
+                <span className="text-white/75" aria-hidden="true">•</span>
                 <span className="text-neutral-300 font-normal">Enterprise AI &amp; Digital Innovation</span>
               </div>
 

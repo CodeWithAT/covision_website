@@ -622,7 +622,7 @@ function SaaSDetailPage() {
                         {faq.question}
                       </span>
                       <ChevronDown
-                        className={`size-4 text-slate-400 shrink-0 transition-transform duration-200 ${
+                        className={`size-4 text-slate-600 shrink-0 transition-transform duration-200 ${
                           isOpen ? 'rotate-180 text-[#0052cb]' : ''
                         }`}
                         aria-hidden="true"
@@ -818,7 +818,7 @@ function SaaSDetailPage() {
                           <span className={`size-1.5 rounded-full ${sibMaturity.dotClass}`} />
                           <span>{sibMaturity.status}</span>
                         </span>
-                        <span className="font-mono text-[10px] text-slate-400">saas/{sib.slug}</span>
+                        <span className="font-mono text-[10px] text-slate-600">saas/{sib.slug}</span>
                       </div>
                       <h3 className="font-bricolage text-lg font-bold text-[#0A1628] group-hover:text-[#0052cb] transition-colors">
                         {sib.name}

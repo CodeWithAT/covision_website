@@ -2,11 +2,13 @@ import { describe, expect, it } from 'vitest'
 import { LeadSubmissionSchema, generateLeadReferenceCode } from '../src/server/leads/service'
 import { consumeInMemoryRateLimit } from '../src/server/db/rate-limiter'
 import {
+  buildLeadConfirmationAutoReplyEmail,
   buildLeadNotificationEmail,
   escapeMailHtml,
   readSmtpEnvConfig,
   resolveNotificationRecipient,
   sanitizeMailHeader,
+  shouldSendVisitorAutoReply,
 } from '../src/server/notifications/mailer'
 
 describe('Contact & Zoho Mail Unit Tests', () => {
@@ -95,5 +97,27 @@ describe('Contact & Zoho Mail Unit Tests', () => {
     const sixth = consumeInMemoryRateLimit({ bucketKey: key, limit: 5, windowMs: 60_000, nowMs: now })
     expect(sixth.allowed).toBe(false)
     expect(sixth.remaining).toBe(0)
+  })
+
+  it('builds XSS-safe visitor confirmation auto-reply emails and guards against bounce loops', () => {
+    expect(shouldSendVisitorAutoReply('buyer@acme-corp.com', 'covisioninfotech@zohomail.in')).toBe(true)
+    expect(shouldSendVisitorAutoReply('covisioninfotech@zohomail.in', 'covisioninfotech@zohomail.in')).toBe(false)
+    expect(shouldSendVisitorAutoReply('test@company.example', 'covisioninfotech@zohomail.in')).toBe(false)
+    expect(shouldSendVisitorAutoReply('noreply@vendor.com', 'covisioninfotech@zohomail.in')).toBe(false)
+
+    const reply = buildLeadConfirmationAutoReplyEmail({
+      referenceCode: 'COV-2026-XYZ999',
+      fullName: 'Ananya <CTO>',
+      serviceInterest: '[Project] AI & Automation Practice',
+      supportEmail: 'covisioninfotech@zohomail.in',
+    })
+
+    expect(reply.subject).toBe('[CoVision Infotech] Enquiry Received — Reference COV-2026-XYZ999')
+    expect(reply.replyTo).toBe('covisioninfotech@zohomail.in')
+    expect(reply.headers?.['Auto-Submitted']).toBe('auto-replied')
+    expect(reply.headers?.['X-Auto-Response-Suppress']).toBe('All')
+    expect(reply.html).toContain('Dear Ananya')
+    expect(reply.html).toContain('COV-2026-XYZ999')
+    expect(reply.text).toContain('Within 1 business day')
   })
 })

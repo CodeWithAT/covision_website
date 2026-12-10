@@ -7,7 +7,7 @@ import {
   useNavigate,
   useRouterState,
 } from '@tanstack/react-router'
-import { motion, useScroll } from 'framer-motion'
+import { MotionConfig, motion, useScroll } from 'framer-motion'
 import { resolveLegacyHashRedirect } from '@covision/shared'
 import appCss from '../styles/app.css?url'
 import { CoVisionFooter } from '../components/layout/CoVisionFooter'
@@ -147,43 +147,45 @@ function RootLayout() {
         <HeadContent />
       </head>
       <body className="min-h-screen bg-paper text-ink flex flex-col font-inter-tight antialiased selection:bg-[#0052cb] selection:text-white">
-        {!isPreviewRoute ? (
-          <>
-            <motion.div
-              aria-hidden="true"
-              className="fixed top-0 left-0 right-0 h-[2.5px] bg-[#0052cb] origin-left z-[100] shadow-sm shadow-blue-500/50 pointer-events-none"
-              style={{ scaleX: scrollYProgress }}
-            />
-            <a
-              href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-[#0052cb] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
-            >
-              Skip to main content
-            </a>
-            <CoVisionNavbar
-              navigation={chrome?.navigation ?? null}
-              websiteSettings={chrome?.websiteSettings ?? null}
-              saasProducts={chrome?.saasProducts ?? []}
-            />
-          </>
-        ) : null}
+        <MotionConfig reducedMotion="user">
+          {!isPreviewRoute ? (
+            <>
+              <motion.div
+                aria-hidden="true"
+                className="fixed top-0 left-0 right-0 h-[2.5px] bg-[#0052cb] origin-left z-[100] shadow-sm shadow-blue-500/50 pointer-events-none"
+                style={{ scaleX: scrollYProgress }}
+              />
+              <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-full focus:bg-[#0052cb] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-lg"
+              >
+                Skip to main content
+              </a>
+              <CoVisionNavbar
+                navigation={chrome?.navigation ?? null}
+                websiteSettings={chrome?.websiteSettings ?? null}
+                saasProducts={chrome?.saasProducts ?? []}
+              />
+            </>
+          ) : null}
 
-        <main id="main-content" className="flex-1 w-full bg-paper text-ink">
-          <Outlet />
-        </main>
+          <main id="main-content" tabIndex={-1} className="flex-1 w-full bg-paper text-ink focus:outline-none">
+            <Outlet />
+          </main>
 
-        {!isPreviewRoute ? (
-          <>
-            <CoVisionFooter
-              footer={chrome?.footer ?? null}
-              companyInfo={chrome?.companyInfo ?? null}
-              websiteSettings={chrome?.websiteSettings ?? null}
-            />
-            <RecentlyViewedWidget />
-            <MobileQuickContactBar />
-            <CookieConsentBanner />
-          </>
-        ) : null}
+          {!isPreviewRoute ? (
+            <>
+              <CoVisionFooter
+                footer={chrome?.footer ?? null}
+                companyInfo={chrome?.companyInfo ?? null}
+                websiteSettings={chrome?.websiteSettings ?? null}
+              />
+              <RecentlyViewedWidget />
+              <MobileQuickContactBar />
+              <CookieConsentBanner />
+            </>
+          ) : null}
+        </MotionConfig>
         <Scripts />
       </body>
     </html>

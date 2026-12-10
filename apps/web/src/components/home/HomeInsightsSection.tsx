@@ -165,7 +165,7 @@ export const HomeInsightsSection: React.FC<HomeInsightsSectionProps> = ({
                       <Icon className="size-3 text-[#0052cb]" aria-hidden="true" />
                       <span>{card.eyebrow}</span>
                     </span>
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-slate-600">
                       Resource
                     </span>
                   </div>

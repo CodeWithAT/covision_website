@@ -147,7 +147,7 @@ export const PillarClientsSection: React.FC<PillarClientsSectionProps> = ({
                   <div className="size-10 rounded-xl bg-blue-50 border border-blue-100 text-[#0052cb] flex items-center justify-center shrink-0">
                     <IconComponent className="size-4.5" aria-hidden="true" />
                   </div>
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-600">
                     0{idx + 1}
                   </span>
                 </div>
@@ -165,12 +165,12 @@ export const PillarClientsSection: React.FC<PillarClientsSectionProps> = ({
         {/* Clean Enterprise Consultation Callout */}
         <div className="p-7 sm:p-9 rounded-3xl bg-[#0A1628] text-white flex flex-col md:flex-row items-center justify-between gap-6 border border-slate-800">
           <div className="space-y-1.5 text-center md:text-left">
-            <h4 className="font-bricolage text-xl sm:text-2xl font-bold">
+            <h3 className="font-bricolage text-xl sm:text-2xl font-bold">
               Need references relevant to your{' '}
               <span className="font-editorial italic font-normal text-sky-300">
                 industry &amp; compliance scope?
               </span>
-            </h4>
+            </h3>
             <p className="text-xs sm:text-sm text-slate-300">
               Request a private NDA briefing with our delivery leadership to review relevant architectures and references.
             </p>

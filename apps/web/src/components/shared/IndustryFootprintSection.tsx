@@ -66,7 +66,7 @@ export const IndustryFootprintSection: React.FC<IndustryFootprintSectionProps> =
                     ) : null}
                     <span
                       className={`relative font-inter-tight text-xs tabular-nums transition-colors duration-300 ${
-                        isSelected ? 'text-[#38bdf8] font-bold' : 'text-white/35 group-hover:text-white/60'
+                        isSelected ? 'text-[#38bdf8] font-bold' : 'text-slate-300 group-hover:text-white'
                       }`}
                     >
                       0{idx + 1}
@@ -75,7 +75,7 @@ export const IndustryFootprintSection: React.FC<IndustryFootprintSectionProps> =
                       className={`relative font-bricolage text-xl lg:text-2xl font-medium tracking-tight transition-all duration-300 ease-premium ${
                         isSelected
                           ? 'translate-x-2 text-white font-semibold'
-                          : 'text-white/45 group-hover:text-white/80'
+                          : 'text-slate-200 group-hover:text-white'
                       }`}
                     >
                       {ind.title}
@@ -110,7 +110,7 @@ export const IndustryFootprintSection: React.FC<IndustryFootprintSectionProps> =
 
                   {active.specs && active.specs.length > 0 ? (
                     <div className="border-t border-white/10 pt-6">
-                      <div className="text-xs uppercase tracking-wider text-white/50 mb-3 font-semibold">
+                      <div className="text-xs uppercase tracking-wider text-slate-300 mb-3 font-semibold">
                         Core Technical Specifications
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -131,7 +131,7 @@ export const IndustryFootprintSection: React.FC<IndustryFootprintSectionProps> =
                           <div className="font-bricolage text-xl font-bold text-[#38bdf8]">
                             {sanitizePublicClaimText(m.value)}
                           </div>
-                          <div className="text-[11px] text-white/55 mt-0.5">
+                          <div className="text-[11px] text-slate-300 mt-0.5">
                             {sanitizePublicClaimText(m.label)}
                           </div>
                         </div>

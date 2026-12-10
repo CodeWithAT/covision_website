@@ -202,7 +202,7 @@ function ServiceDetailPage() {
                   href={`#${part.id}`}
                   className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-lg hover:bg-blue-50 hover:text-[#0052cb] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb]"
                 >
-                  <span className="font-mono text-[10px] text-slate-400">0{idx + 1}</span>
+                  <span className="font-mono text-[10px] text-slate-600">0{idx + 1}</span>
                   <span>{part.label}</span>
                 </a>
               </li>

@@ -415,12 +415,12 @@ function CareersPage() {
                         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0052cb] text-[11px] font-mono font-semibold">
                           {role.department}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-xs text-slate-500">
-                          <MapPin className="size-3.5 text-slate-400" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1 text-xs text-slate-600">
+                          <MapPin className="size-3.5 text-slate-500" aria-hidden="true" />
                           {role.location}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-xs text-slate-500">
-                          <Clock className="size-3.5 text-slate-400" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1 text-xs text-slate-600">
+                          <Clock className="size-3.5 text-slate-500" aria-hidden="true" />
                           {role.employmentType} • {role.experience}
                         </span>
                       </div>
@@ -434,7 +434,7 @@ function CareersPage() {
                         {isOpen ? 'Hide Role Specs' : 'View Role Specs'}
                       </span>
                       <ChevronDown
-                        className={`size-5 text-slate-400 transition-transform duration-200 ${
+                        className={`size-5 text-slate-600 transition-transform duration-200 ${
                           isOpen ? 'rotate-180 text-[#0052cb]' : ''
                         }`}
                         aria-hidden="true"

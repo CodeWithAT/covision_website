@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   CheckCircle2,
@@ -34,6 +34,15 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [architectureModalOpen, setArchitectureModalOpen] = useState(false)
+
+  useEffect(() => {
+    if (!architectureModalOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setArchitectureModalOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [architectureModalOpen])
 
   if (!caseStudies || caseStudies.length === 0) return null
 
@@ -335,12 +344,15 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
             <div
               role="dialog"
               aria-modal="true"
+              aria-labelledby="case-study-arch-title"
+              onClick={() => setArchitectureModalOpen(false)}
               className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
             >
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
+                onClick={(e) => e.stopPropagation()}
                 className="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 border border-ink-line shadow-2xl relative max-h-[90vh] overflow-y-auto"
               >
                 <div className="flex items-center justify-between pb-4 border-b border-ink-line">
@@ -348,7 +360,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                     <span className="text-xs font-mono uppercase text-[#0052cb] font-bold">
                       System Topology Blueprint
                     </span>
-                    <h3 className="font-bricolage text-xl font-bold text-ink">
+                    <h3 id="case-study-arch-title" className="font-bricolage text-xl font-bold text-ink">
                       {clientName} Production Topology
                     </h3>
                   </div>

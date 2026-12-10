@@ -9,10 +9,12 @@ import {
   submitLeadWithOutbox,
 } from '../../server/leads/service'
 import {
+  buildLeadConfirmationAutoReplyEmail,
   buildLeadNotificationEmail,
   getMailTransport,
   LoggingMailTransport,
   resolveNotificationRecipient,
+  shouldSendVisitorAutoReply,
 } from '../../server/notifications/mailer'
 import { processNotificationOutboxBatch } from '../../server/notifications/outbox-worker'
 import { extractClientIp, resolveCorrelationId } from '../../server/observability/correlation'
@@ -91,8 +93,9 @@ export const Route = createFileRoute('/api/leads')({
           })
 
           try {
+            const internalRecipient = resolveNotificationRecipient()
             const delivery = await transport.sendMail({
-              to: resolveNotificationRecipient(),
+              to: internalRecipient,
               ...emailPayload,
               correlationId,
             })
@@ -103,6 +106,40 @@ export const Route = createFileRoute('/api/leads')({
               provider: delivery.provider,
               providerMessageId: delivery.providerMessageId,
             })
+
+            if (shouldSendVisitorAutoReply(parsed.data.workEmail, internalRecipient)) {
+              const autoReply = buildLeadConfirmationAutoReplyEmail({
+                referenceCode,
+                fullName: parsed.data.fullName,
+                serviceInterest: parsed.data.serviceInterest,
+                supportEmail: internalRecipient,
+              })
+              await transport
+                .sendMail({
+                  to: parsed.data.workEmail,
+                  ...autoReply,
+                  correlationId,
+                })
+                .then((replyDelivery) => {
+                  writeStructuredLog('info', 'api.leads.autoreply_sent', {
+                    correlationId,
+                    referenceCode,
+                    providerMessageId: replyDelivery.providerMessageId,
+                  })
+                })
+                .catch((replyErr) => {
+                  writeStructuredLog('warn', 'api.leads.autoreply_failed', {
+                    correlationId,
+                    referenceCode,
+                    error: replyErr instanceof Error ? replyErr.message : String(replyErr),
+                  })
+                })
+            } else {
+              writeStructuredLog('info', 'api.leads.autoreply_skipped', {
+                correlationId,
+                referenceCode,
+              })
+            }
 
             return jsonSuccess(
               {
@@ -156,13 +193,36 @@ export const Route = createFileRoute('/api/leads')({
           )
         }
 
-        if (!(getMailTransport() instanceof LoggingMailTransport) && !result.replayed) {
+        const activeTransport = getMailTransport()
+        if (!(activeTransport instanceof LoggingMailTransport) && !result.replayed) {
           await processNotificationOutboxBatch({ limit: 5, correlationId }).catch((err) => {
             writeStructuredLog('warn', 'api.leads.outbox_flush_failed', {
               correlationId,
               error: err instanceof Error ? err.message : String(err),
             })
           })
+          const internalRecipient = resolveNotificationRecipient()
+          if (shouldSendVisitorAutoReply(parsed.data.workEmail, internalRecipient)) {
+            const autoReply = buildLeadConfirmationAutoReplyEmail({
+              referenceCode: result.lead.referenceCode,
+              fullName: parsed.data.fullName,
+              serviceInterest: parsed.data.serviceInterest,
+              supportEmail: internalRecipient,
+            })
+            await activeTransport
+              .sendMail({
+                to: parsed.data.workEmail,
+                ...autoReply,
+                correlationId,
+              })
+              .catch((replyErr) => {
+                writeStructuredLog('warn', 'api.leads.autoreply_failed', {
+                  correlationId,
+                  referenceCode: result.lead.referenceCode,
+                  error: replyErr instanceof Error ? replyErr.message : String(replyErr),
+                })
+              })
+          }
         }
 
         writeStructuredLog('info', 'api.leads.accepted', {

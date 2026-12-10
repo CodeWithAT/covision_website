@@ -80,7 +80,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
         {/* Scrollable Body */}
         <div className="p-6 sm:p-8 space-y-6 max-h-[64vh] overflow-y-auto font-inter-tight">
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 font-mono">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2 font-mono">
               Executive Overview &amp; Philosophy
             </h3>
             <p className="text-slate-700 leading-relaxed text-sm sm:text-base">
@@ -123,7 +123,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
 
           {techs.length > 0 ? (
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 font-mono">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2 font-mono">
                 Core Technologies &amp; Frameworks
               </h3>
               <div className="flex flex-wrap gap-1.5">

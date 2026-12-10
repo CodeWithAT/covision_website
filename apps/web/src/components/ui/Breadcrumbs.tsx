@@ -78,7 +78,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
                 {idx > 0 ? (
                   <ChevronRight
                     className={`size-3 shrink-0 ${
-                      isDark ? 'text-white/40' : 'text-slate-400'
+                      isDark ? 'text-white/75' : 'text-slate-500'
                     }`}
                     aria-hidden="true"
                   />

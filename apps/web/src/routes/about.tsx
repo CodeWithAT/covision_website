@@ -317,14 +317,14 @@ function AboutPage() {
                 </p>
 
               <div className="mt-8 relative max-w-xl mx-auto">
-                <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                <Search className="w-5 h-5 text-slate-500 absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
                 <input
                   type="text"
                   value={faqQuery}
                   onChange={(e) => setFaqQuery(e.target.value)}
                   aria-label="Search frequently asked questions"
                   placeholder="Search questions by keyword..."
-                  className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-base sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0052cb] focus:bg-white transition-all"
+                  className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-base sm:text-sm text-slate-800 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0052cb] focus:bg-white transition-all"
                 />
               </div>
 

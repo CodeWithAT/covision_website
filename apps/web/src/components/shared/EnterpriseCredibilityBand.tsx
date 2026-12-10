@@ -233,7 +233,7 @@ export const EnterpriseCredibilityBand: React.FC<EnterpriseCredibilityBandProps>
                       <ActiveIcon className="size-3.5" aria-hidden="true" />
                       <span>{active.category}</span>
                     </span>
-                    <span className="font-mono text-xs text-white/40">{active.number} / 04</span>
+                    <span className="font-mono text-xs text-slate-300">{active.number} / 04</span>
                   </div>
 
                   <div className="space-y-3">
