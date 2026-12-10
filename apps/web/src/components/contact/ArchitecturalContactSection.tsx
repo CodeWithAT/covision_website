@@ -30,16 +30,16 @@ export const ArchitecturalContactSection: React.FC<ArchitecturalContactSectionPr
   return (
     <section
       id="contact"
-      className={`relative w-full bg-[#F9FAFB] font-inter-tight scroll-mt-24 ${
-        compactHeader ? 'pt-6 pb-16 sm:pt-10 sm:pb-24' : 'border-t border-slate-200/80 py-16 sm:py-24'
+      className={`relative w-full bg-[#F9FAFB] font-inter-tight scroll-mt-20 ${
+        compactHeader ? 'pt-3 pb-10 sm:pt-4 sm:pb-12' : 'border-t border-slate-200/80 py-10 sm:py-14'
       }`}
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column: Pure Editorial Calmness matching reference minimal style */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left Column: Balanced Editorial Context fitting in single viewport */}
           <aside
             aria-label="Direct contact information"
-            className="lg:col-span-6 lg:pt-4 space-y-6"
+            className="lg:col-span-5 space-y-5"
           >
             <div className="inline-flex items-center gap-3">
               <span className="size-1.5 rounded-[2px] bg-[#0052cb]" aria-hidden="true" />
@@ -49,26 +49,22 @@ export const ArchitecturalContactSection: React.FC<ArchitecturalContactSectionPr
               </span>
             </div>
 
-            <HeadingTag className="font-bricolage text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-[#0A1628] leading-[1.08] max-w-lg">
+            <HeadingTag className="font-bricolage text-3xl sm:text-4xl lg:text-[2.6rem] font-bold tracking-[-0.03em] text-[#0A1628] leading-[1.08]">
               Let&apos;s Build What&apos;s Next Together
             </HeadingTag>
 
-            <p className="text-base sm:text-[17px] text-slate-700 leading-relaxed max-w-xl">
-              Tell us about your product goals, operations, and what you want to build. Whether it is
-              a focused software launch, an AI workflow, or platform modernisation, we will shape
-              the right engineering team around it.
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-md">
+              Tell us about your software goals, AI workflow, or product timeline. We&apos;ll shape
+              the right engineering team and practical next steps around it.
             </p>
 
-            <hr className="border-t border-slate-200 my-6" />
+            <hr className="border-t border-slate-200 my-4" />
 
-            <div className="space-y-4 text-sm text-slate-600 leading-relaxed max-w-lg">
+            <div className="space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md">
               <p>
-                Share as much context as you can around timelines, integrations, and scope. The
-                clearer the brief, the more practical our first conversation will be.
-              </p>
-              <p>
-                We reply within one business day (Mon–Fri, IST) with clear next steps, relevant
-                case studies, or demo scheduling. Mutual NDA available on request.
+                We reply within <strong className="font-semibold text-[#0A1628]">1 business day</strong>{' '}
+                (Mon–Fri, IST) with practical next steps or demo scheduling. Mutual NDA available on
+                request.
               </p>
               <p>
                 Prefer email? Write to us at{' '}
@@ -83,8 +79,8 @@ export const ArchitecturalContactSection: React.FC<ArchitecturalContactSectionPr
             </div>
           </aside>
 
-          {/* Right Column: Clean Editorial Form Card */}
-          <div className="lg:col-span-6">
+          {/* Right Column: Compact Single-View Form Card */}
+          <div className="lg:col-span-7">
             <EnterpriseLeadForm
               services={services}
               products={products}

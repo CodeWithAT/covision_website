@@ -60,14 +60,14 @@ function ContactPage() {
   const resolvedIntent = normalizeLeadIntent(search.intent)
 
   return (
-    <div className="w-full overflow-x-clip bg-[#F9FAFB] text-ink pt-24 sm:pt-28 pb-10">
+    <div className="w-full overflow-x-clip bg-[#F9FAFB] text-ink pt-20 sm:pt-24 pb-6">
       {cmsUnavailable ? (
-        <div className="mx-auto max-w-6xl px-4 pb-6">
+        <div className="mx-auto max-w-7xl px-4 pb-4">
           <CmsErrorBanner />
         </div>
       ) : null}
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pb-2">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-1">
         <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} tone="light" />
       </div>
 

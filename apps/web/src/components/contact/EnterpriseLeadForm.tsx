@@ -83,9 +83,9 @@ function generateIdempotencyKey(): string {
   return `lead-${Date.now()}-${Math.random().toString(16).slice(2)}`
 }
 
-const LABEL_CLASS = 'block text-[11px] font-medium uppercase tracking-[0.12em] text-slate-600'
+const LABEL_CLASS = 'block text-[10.5px] font-medium uppercase tracking-[0.12em] text-slate-600'
 const INPUT_BASE =
-  'w-full rounded-xl border bg-white px-3.5 py-2.5 text-base sm:text-sm text-[#0A1628] placeholder:text-slate-500 transition-colors focus:border-[#0052cb] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb]/20'
+  'w-full rounded-xl border bg-white px-3 py-2 text-base sm:text-sm text-[#0A1628] placeholder:text-slate-500 transition-colors focus:border-[#0052cb] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb]/20'
 
 export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
   services = [],
@@ -110,14 +110,10 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
   const [company, setCompany] = useState('')
 
   const [serviceInterest, setServiceInterest] = useState(defaultService)
-  const [timeline, setTimeline] = useState('')
   const [selectedProduct, setSelectedProduct] = useState(resolvedDefaultProduct)
   const [meetingWindow, setMeetingWindow] = useState('')
   const [technicalTopic, setTechnicalTopic] = useState('')
-  const [requestedDoc, setRequestedDoc] = useState('')
   const [partnerType, setPartnerType] = useState('')
-  const [geography, setGeography] = useState('')
-  const [supportCategory, setSupportCategory] = useState('')
   const [supportImpact, setSupportImpact] = useState('')
 
   const [message, setMessage] = useState('')
@@ -217,11 +213,10 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
 
     const metaPairs: string[] = [`Intent: ${activeConfig.optionLabel}`]
     let computedServiceInterest = serviceInterest.trim()
-    let computedBudgetSlot = timeline.trim()
+    let computedBudgetSlot = ''
 
     if (intent === 'project') {
       computedServiceInterest = `[Project] ${serviceInterest.trim() || 'General Software / AI Project'}`
-      if (timeline) metaPairs.push(`Timeline: ${timeline}`)
     } else if (intent === 'demo') {
       const prod = selectedProduct.trim() || serviceInterest.trim() || 'Full CoVision SaaS Suite'
       computedServiceInterest = `[Demo] ${prod}`
@@ -231,21 +226,16 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
     } else if (intent === 'technical') {
       const topic = technicalTopic.trim() || 'Architecture & Security Overview'
       computedServiceInterest = `[Technical Review] ${topic}`
-      computedBudgetSlot = requestedDoc.trim() || 'Technical Q&A'
       metaPairs.push(`Topic: ${topic}`)
-      if (requestedDoc) metaPairs.push(`Document: ${requestedDoc}`)
     } else if (intent === 'partner') {
       const pType = partnerType.trim() || 'Ecosystem Partnership'
       computedServiceInterest = `[Partnership] ${pType}`
-      computedBudgetSlot = geography.trim() || 'Multi-Region'
       metaPairs.push(`Partner Type: ${pType}`)
-      if (geography) metaPairs.push(`Geography: ${geography}`)
     } else if (intent === 'support') {
       const prod = selectedProduct.trim() || serviceInterest.trim() || 'Existing Platform / Service'
-      computedServiceInterest = `[Support] ${prod}${supportCategory ? ` — ${supportCategory}` : ''}`
+      computedServiceInterest = `[Support] ${prod}`
       computedBudgetSlot = supportImpact.trim() || 'Standard Priority'
       metaPairs.push(`Product/Service: ${prod}`)
-      if (supportCategory) metaPairs.push(`Category: ${supportCategory}`)
       if (supportImpact) metaPairs.push(`Impact: ${supportImpact}`)
     }
 
@@ -328,13 +318,9 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
       setWorkEmail('')
       setPhone('')
       setCompany('')
-      setTimeline('')
       setMeetingWindow('')
       setTechnicalTopic('')
-      setRequestedDoc('')
       setPartnerType('')
-      setGeography('')
-      setSupportCategory('')
       setSupportImpact('')
       setMessage('')
       setHoneypotWebsite('')
@@ -349,8 +335,8 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
   }
 
   return (
-    <div className="rounded-3xl bg-white border border-slate-200/80 shadow-[0_8px_36px_-18px_rgba(10,22,40,0.08)] p-7 sm:p-9 space-y-6">
-      <FormHeading className="font-bricolage text-2xl sm:text-[1.75rem] font-bold tracking-tight text-[#0A1628]">
+    <div className="rounded-3xl bg-white border border-slate-200/80 shadow-[0_8px_36px_-18px_rgba(10,22,40,0.08)] p-6 sm:p-7 space-y-4">
+      <FormHeading className="font-bricolage text-xl sm:text-2xl font-bold tracking-tight text-[#0A1628]">
         Get in touch
       </FormHeading>
 
@@ -359,11 +345,11 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
           ref={statusBannerRef}
           role="status"
           aria-live="polite"
-          className="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-1.5 text-emerald-950"
+          className="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 space-y-1 text-emerald-950"
         >
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2 font-bricolage font-bold text-sm sm:text-base">
-              <CheckCircle2 className="size-4.5 text-emerald-600 shrink-0" aria-hidden="true" />
+            <div className="flex items-center gap-2 font-bricolage font-bold text-sm">
+              <CheckCircle2 className="size-4 text-emerald-600 shrink-0" aria-hidden="true" />
               <span>Message sent — {successData.referenceCode}</span>
             </div>
             <button
@@ -374,7 +360,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
               Send another
             </button>
           </div>
-          <p className="text-xs sm:text-sm text-emerald-900 leading-relaxed">
+          <p className="text-xs text-emerald-900 leading-relaxed">
             Routed to <strong className="font-semibold">{successData.deskName}</strong>. Expected
             response: <strong className="font-semibold">{successData.responseSla}</strong>.
           </p>
@@ -386,14 +372,14 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
           ref={alertBannerRef}
           role="alert"
           aria-live="assertive"
-          className="rounded-2xl bg-rose-50 border border-rose-200 p-3.5 flex items-start gap-2.5 text-rose-900 text-xs sm:text-sm"
+          className="rounded-2xl bg-rose-50 border border-rose-200 p-3 flex items-start gap-2 text-rose-900 text-xs"
         >
           <AlertCircle className="size-4 text-rose-600 shrink-0 mt-0.5" aria-hidden="true" />
           <span>{errorMsg}</span>
         </div>
       ) : null}
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-4">
+      <form onSubmit={handleSubmit} noValidate className="space-y-3">
         {/* Silent anti-spam honeypot field */}
         <div aria-hidden="true" className="hidden">
           <label htmlFor="lead-website-url">Website</label>
@@ -408,36 +394,63 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
           />
         </div>
 
-        {/* Row 1: Full-width Name */}
-        <div className="space-y-1.5">
-          <label htmlFor="lead-fullName" className={LABEL_CLASS}>
-            Name *
-          </label>
-          <input
-            id="lead-fullName"
-            name="fullName"
-            type="text"
-            required
-            minLength={2}
-            maxLength={160}
-            aria-invalid={invalidField === 'fullName'}
-            value={fullName}
-            onChange={(e) => {
-              setFullName(e.target.value)
-              handleFieldChange()
-            }}
-            placeholder="Enter your name"
-            className={`${INPUT_BASE} ${
-              invalidField === 'fullName'
-                ? 'border-rose-500 ring-2 ring-rose-200'
-                : 'border-slate-200'
-            }`}
-          />
+        {/* Row 1: Name * | Company (or Organisation *) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="space-y-1">
+            <label htmlFor="lead-fullName" className={LABEL_CLASS}>
+              Name *
+            </label>
+            <input
+              id="lead-fullName"
+              name="fullName"
+              type="text"
+              required
+              minLength={2}
+              maxLength={160}
+              aria-invalid={invalidField === 'fullName'}
+              value={fullName}
+              onChange={(e) => {
+                setFullName(e.target.value)
+                handleFieldChange()
+              }}
+              placeholder="Enter your name"
+              className={`${INPUT_BASE} ${
+                invalidField === 'fullName'
+                  ? 'border-rose-500 ring-2 ring-rose-200'
+                  : 'border-slate-200'
+              }`}
+            />
+          </div>
+
+          <div className="space-y-1">
+            <label htmlFor="lead-company" className={LABEL_CLASS}>
+              {intent === 'partner' ? 'Organisation *' : 'Company'}
+            </label>
+            <input
+              id="lead-company"
+              name="company"
+              type="text"
+              required={intent === 'partner'}
+              aria-invalid={invalidField === 'company'}
+              maxLength={200}
+              value={company}
+              onChange={(e) => {
+                setCompany(e.target.value)
+                handleFieldChange()
+              }}
+              placeholder={intent === 'partner' ? 'Organisation name' : 'Company name'}
+              className={`${INPUT_BASE} ${
+                invalidField === 'company'
+                  ? 'border-rose-500 ring-2 ring-rose-200'
+                  : 'border-slate-200'
+              }`}
+            />
+          </div>
         </div>
 
-        {/* Row 2: Email | Phone Number */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="space-y-1.5">
+        {/* Row 2: Email * | Phone Number */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="space-y-1">
             <label htmlFor="lead-workEmail" className={LABEL_CLASS}>
               Email *
             </label>
@@ -462,7 +475,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
             />
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-1">
             <label htmlFor="lead-phone" className={LABEL_CLASS}>
               Phone Number
             </label>
@@ -482,49 +495,29 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
           </div>
         </div>
 
-        {/* Row 3: Inquiry Type Selector (Covers all 5 Roadmap Section 14 routes cleanly) */}
-        <div className="space-y-1.5">
-          <label htmlFor="lead-intent" className={LABEL_CLASS}>
-            Inquiry Type
-          </label>
-          <select
-            id="lead-intent"
-            name="intent"
-            value={intent}
-            onChange={(e) => handleIntentChange(normalizeLeadIntent(e.target.value))}
-            className={`${INPUT_BASE} border-slate-200`}
-          >
-            {INTENT_CONFIGS.map((cfg) => (
-              <option key={cfg.id} value={cfg.id}>
-                {cfg.optionLabel}
-              </option>
-            ))}
-          </select>
-        </div>
+        {/* Row 3: Inquiry Type | Intent Context (Compact single row keeps entire form in 1 viewport!) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="space-y-1">
+            <label htmlFor="lead-intent" className={LABEL_CLASS}>
+              Inquiry Type
+            </label>
+            <select
+              id="lead-intent"
+              name="intent"
+              value={intent}
+              onChange={(e) => handleIntentChange(normalizeLeadIntent(e.target.value))}
+              className={`${INPUT_BASE} border-slate-200`}
+            >
+              {INTENT_CONFIGS.map((cfg) => (
+                <option key={cfg.id} value={cfg.id}>
+                  {cfg.optionLabel}
+                </option>
+              ))}
+            </select>
+          </div>
 
-        {/* Dynamic Intent-Specific Row (Only shown cleanly per selected Inquiry Type) */}
-        {intent === 'project' ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <label htmlFor="lead-company" className={LABEL_CLASS}>
-                Company
-              </label>
-              <input
-                id="lead-company"
-                name="company"
-                type="text"
-                maxLength={200}
-                value={company}
-                onChange={(e) => {
-                  setCompany(e.target.value)
-                  handleFieldChange()
-                }}
-                placeholder="Company name"
-                className={`${INPUT_BASE} border-slate-200`}
-              />
-            </div>
-
-            <div className="space-y-1.5">
+          {intent === 'project' ? (
+            <div className="space-y-1">
               <label htmlFor="lead-serviceInterest" className={LABEL_CLASS}>
                 Service Area
               </label>
@@ -546,12 +539,10 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                 ))}
               </select>
             </div>
-          </div>
-        ) : null}
+          ) : null}
 
-        {intent === 'demo' ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
+          {intent === 'demo' ? (
+            <div className="space-y-1">
               <label htmlFor="lead-product" className={LABEL_CLASS}>
                 Product
               </label>
@@ -573,39 +564,10 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                 ))}
               </select>
             </div>
+          ) : null}
 
-            <div className="space-y-1.5">
-              <label htmlFor="lead-meetingWindow" className={LABEL_CLASS}>
-                Preferred Time
-              </label>
-              <select
-                id="lead-meetingWindow"
-                name="meetingWindow"
-                value={meetingWindow}
-                onChange={(e) => {
-                  setMeetingWindow(e.target.value)
-                  handleFieldChange()
-                }}
-                className={`${INPUT_BASE} border-slate-200`}
-              >
-                <option value="">Flexible calendar slots</option>
-                <option value="Europe / UK Morning (08:00–12:00 UTC)">
-                  Europe / UK Morning (08:00–12:00 UTC)
-                </option>
-                <option value="Europe Afternoon / US East Morning (12:00–16:00 UTC)">
-                  EU Afternoon / US East Morning
-                </option>
-                <option value="India / APAC Business Hours (10:00–18:00 IST)">
-                  India / APAC Hours (IST)
-                </option>
-              </select>
-            </div>
-          </div>
-        ) : null}
-
-        {intent === 'technical' ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
+          {intent === 'technical' ? (
+            <div className="space-y-1">
               <label htmlFor="lead-technicalTopic" className={LABEL_CLASS}>
                 Review Topic
               </label>
@@ -626,59 +588,10 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                 <option value="Cloud Hosting & Private VPC">Cloud Hosting &amp; VPC</option>
               </select>
             </div>
+          ) : null}
 
-            <div className="space-y-1.5">
-              <label htmlFor="lead-requestedDoc" className={LABEL_CLASS}>
-                Requested Document
-              </label>
-              <select
-                id="lead-requestedDoc"
-                name="requestedDoc"
-                value={requestedDoc}
-                onChange={(e) => {
-                  setRequestedDoc(e.target.value)
-                  handleFieldChange()
-                }}
-                className={`${INPUT_BASE} border-slate-200`}
-              >
-                <option value="">Select document</option>
-                <option value="Security & Architecture Overview">Security &amp; Architecture Pack</option>
-                <option value="Mutual NDA Pack">Mutual NDA</option>
-                <option value="Product Integration Specification">Integration Specification</option>
-                <option value="Lead Architect Consultation">1:1 Technical Review</option>
-              </select>
-            </div>
-          </div>
-        ) : null}
-
-        {intent === 'partner' ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <label htmlFor="lead-company" className={LABEL_CLASS}>
-                Organisation *
-              </label>
-              <input
-                id="lead-company"
-                name="company"
-                type="text"
-                required
-                aria-invalid={invalidField === 'company'}
-                maxLength={200}
-                value={company}
-                onChange={(e) => {
-                  setCompany(e.target.value)
-                  handleFieldChange()
-                }}
-                placeholder="Organisation name"
-                className={`${INPUT_BASE} ${
-                  invalidField === 'company'
-                    ? 'border-rose-500 ring-2 ring-rose-200'
-                    : 'border-slate-200'
-                }`}
-              />
-            </div>
-
-            <div className="space-y-1.5">
+          {intent === 'partner' ? (
+            <div className="space-y-1">
               <label htmlFor="lead-partnerType" className={LABEL_CLASS}>
                 Partner Type
               </label>
@@ -699,40 +612,12 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                 <option value="Cloud / Infrastructure Ecosystem">Cloud Ecosystem</option>
               </select>
             </div>
-          </div>
-        ) : null}
+          ) : null}
 
-        {intent === 'support' ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <label htmlFor="lead-supportProduct" className={LABEL_CLASS}>
-                Product / Service
-              </label>
-              <select
-                id="lead-supportProduct"
-                name="supportProduct"
-                value={selectedProduct}
-                onChange={(e) => {
-                  setSelectedProduct(e.target.value)
-                  handleFieldChange()
-                }}
-                className={`${INPUT_BASE} border-slate-200`}
-              >
-                <option value="">Select product or service</option>
-                {productOptions.map((prod) => (
-                  <option key={prod} value={prod}>
-                    {prod}
-                  </option>
-                ))}
-                <option value="Custom Software / Managed Service">
-                  Custom Software / Managed Service
-                </option>
-              </select>
-            </div>
-
-            <div className="space-y-1.5">
+          {intent === 'support' ? (
+            <div className="space-y-1">
               <label htmlFor="lead-supportImpact" className={LABEL_CLASS}>
-                Impact
+                Impact Level
               </label>
               <select
                 id="lead-supportImpact"
@@ -751,11 +636,11 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                 <option value="Urgent — Production disruption">Urgent — Production issue</option>
               </select>
             </div>
-          </div>
-        ) : null}
+          ) : null}
+        </div>
 
-        {/* Row 4: Clean Message Box */}
-        <div className="space-y-1.5">
+        {/* Row 4: Compact Message Box */}
+        <div className="space-y-1">
           <label htmlFor="lead-message" className={LABEL_CLASS}>
             Message *
           </label>
@@ -766,7 +651,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
             minLength={10}
             maxLength={5000}
             aria-invalid={invalidField === 'message'}
-            rows={4}
+            rows={3}
             value={message}
             onChange={(e) => {
               setMessage(e.target.value)
@@ -780,7 +665,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
         </div>
 
         {/* Consent Checkbox */}
-        <label className="flex items-start gap-2.5 cursor-pointer text-xs text-slate-600 leading-relaxed">
+        <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-600">
           <input
             type="checkbox"
             name="consentAccepted"
@@ -790,7 +675,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
               setConsentAccepted(e.target.checked)
               handleFieldChange()
             }}
-            className={`mt-0.5 size-4 rounded text-[#0052cb] focus:ring-[#0052cb] ${
+            className={`size-4 rounded text-[#0052cb] focus:ring-[#0052cb] ${
               invalidField === 'consentAccepted'
                 ? 'border-rose-500 ring-2 ring-rose-200'
                 : 'border-slate-300'
@@ -805,12 +690,12 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
           </span>
         </label>
 
-        {/* Full-width Pill Submit CTA matching reference screenshot */}
-        <div className="pt-2">
+        {/* Full-width Pill Submit CTA fitting comfortably inside 1 viewport */}
+        <div className="pt-1">
           <button
             type="submit"
             disabled={submitting}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#0F1117] hover:bg-[#0052cb] px-6 py-3.5 text-sm font-semibold text-white transition-colors disabled:opacity-60 cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#0F1117] hover:bg-[#0052cb] px-6 py-3 text-sm font-semibold text-white transition-colors disabled:opacity-60 cursor-pointer"
           >
             {submitting ? (
               <>
