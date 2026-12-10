@@ -1,8 +1,14 @@
 import React, { useMemo, useRef, useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
-import { AlertCircle, CheckCircle2, Loader2 } from 'lucide-react'
+import { AlertCircle, Calendar, CheckCircle2, ExternalLink, Loader2 } from 'lucide-react'
 import type { SaaSProductDto, ServiceDto } from '@covision/shared'
 import { trackAnalyticsEvent } from '../../lib/analytics'
+import {
+  CALL_TIME_SLOTS,
+  formatSelectedCallSlot,
+  getConfiguredCalendarBookingUrl,
+  getUpcomingBusinessDays,
+} from '../../lib/booking-slots'
 import { SmartLink } from '../ui/SmartLink'
 
 export type LeadIntent = 'project' | 'demo' | 'technical' | 'partner' | 'support'
@@ -115,6 +121,9 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
   const [technicalTopic, setTechnicalTopic] = useState('')
   const [partnerType, setPartnerType] = useState('')
   const [supportImpact, setSupportImpact] = useState('')
+  const [showSlotPicker, setShowSlotPicker] = useState(false)
+  const [selectedDayIso, setSelectedDayIso] = useState('')
+  const [selectedTimeSlotId, setSelectedTimeSlotId] = useState('')
 
   const [message, setMessage] = useState('')
   const [honeypotWebsite, setHoneypotWebsite] = useState('')
@@ -152,6 +161,17 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
     const defaults = Object.values(PRODUCT_SLUG_TO_NAME)
     return Array.from(new Set([...cmsNames, ...defaults, 'Full CoVision SaaS Suite']))
   }, [products])
+
+  const upcomingDays = useMemo(() => getUpcomingBusinessDays(5), [])
+  const externalCalendarUrl = getConfiguredCalendarBookingUrl()
+  const visitorTz =
+    typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone : 'UTC'
+  const selectedDayObj = upcomingDays.find((d) => d.isoDate === selectedDayIso)
+  const selectedSlotObj = CALL_TIME_SLOTS.find((s) => s.id === selectedTimeSlotId)
+  const formattedCallSlot =
+    selectedDayObj && selectedSlotObj
+      ? formatSelectedCallSlot(selectedDayObj, selectedSlotObj, visitorTz)
+      : ''
 
   const handleFieldChange = () => {
     if (errorMsg) setErrorMsg(null)
@@ -238,6 +258,10 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
       metaPairs.push(`Product/Service: ${prod}`)
       if (supportImpact) metaPairs.push(`Impact: ${supportImpact}`)
     }
+    if (formattedCallSlot) {
+      metaPairs.push(`Requested Call Slot: ${formattedCallSlot}`)
+      if (!computedBudgetSlot) computedBudgetSlot = formattedCallSlot
+    }
 
     const structuredMessage = `[${metaPairs.join(' | ')}]\n\n${message.trim()}`.slice(0, 5000)
 
@@ -322,6 +346,9 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
       setTechnicalTopic('')
       setPartnerType('')
       setSupportImpact('')
+      setShowSlotPicker(false)
+      setSelectedDayIso('')
+      setSelectedTimeSlotId('')
       setMessage('')
       setHoneypotWebsite('')
       setConsentAccepted(false)
@@ -364,6 +391,20 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
             Routed to <strong className="font-semibold">{successData.deskName}</strong>. Expected
             response: <strong className="font-semibold">{successData.responseSla}</strong>.
           </p>
+          {externalCalendarUrl ? (
+            <div className="pt-1">
+              <a
+                href={externalCalendarUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] hover:underline"
+              >
+                <Calendar className="size-3.5" aria-hidden="true" />
+                <span>Lock in an instant calendar slot</span>
+                <ExternalLink className="size-3" aria-hidden="true" />
+              </a>
+            </div>
+          ) : null}
         </div>
       ) : null}
 
@@ -662,6 +703,107 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
               invalidField === 'message' ? 'border-rose-500 ring-2 ring-rose-200' : 'border-slate-200'
             }`}
           />
+        </div>
+
+        {/* Optional Interactive Call Slot Scheduler (#019 — zero bloat when collapsed) */}
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => setShowSlotPicker((prev) => !prev)}
+              aria-expanded={showSlotPicker}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-[#0052cb] transition-colors cursor-pointer"
+            >
+              <Calendar className="size-3.5 text-[#0052cb]" aria-hidden="true" />
+              <span>
+                {formattedCallSlot
+                  ? `Call slot: ${selectedDayObj?.dayShort}, ${selectedDayObj?.dateLabel} at ${selectedSlotObj?.label}`
+                  : showSlotPicker
+                    ? 'Hide call slot scheduler'
+                    : 'Schedule a call slot (optional)'}
+              </span>
+            </button>
+            {formattedCallSlot ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedDayIso('')
+                  setSelectedTimeSlotId('')
+                }}
+                className="text-[11px] font-medium text-slate-500 hover:text-rose-600 cursor-pointer"
+              >
+                Clear slot
+              </button>
+            ) : null}
+          </div>
+
+          {showSlotPicker ? (
+            <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-3 space-y-2.5">
+              <div className="flex items-center justify-between gap-2 text-[11px] text-slate-600">
+                <span className="font-semibold text-[#0A1628]">Select preferred day &amp; time</span>
+                <span className="font-mono text-[10px]">TZ: {visitorTz}</span>
+              </div>
+              <div className="grid grid-cols-5 gap-1.5">
+                {upcomingDays.map((day) => {
+                  const active = selectedDayIso === day.isoDate
+                  return (
+                    <button
+                      key={day.isoDate}
+                      type="button"
+                      onClick={() => {
+                        setSelectedDayIso(day.isoDate)
+                        if (!selectedTimeSlotId) setSelectedTimeSlotId(CALL_TIME_SLOTS[1].id)
+                      }}
+                      className={`rounded-lg border px-1.5 py-1.5 text-center transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-[#0052cb] border-[#0052cb] text-white'
+                          : 'bg-white border-slate-200 text-[#0A1628] hover:border-[#0052cb]/50'
+                      }`}
+                    >
+                      <div className="text-[10px] font-mono uppercase">{day.dayShort}</div>
+                      <div className="text-[11px] font-semibold">{day.dateLabel}</div>
+                    </button>
+                  )
+                })}
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                {CALL_TIME_SLOTS.map((slot) => {
+                  const active = selectedTimeSlotId === slot.id
+                  return (
+                    <button
+                      key={slot.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedTimeSlotId(slot.id)
+                        if (!selectedDayIso && upcomingDays[0]) setSelectedDayIso(upcomingDays[0].isoDate)
+                      }}
+                      className={`rounded-lg border px-2 py-1.5 text-left transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-[#0A1628] border-[#0A1628] text-white'
+                          : 'bg-white border-slate-200 text-[#0A1628] hover:border-[#0052cb]/50'
+                      }`}
+                    >
+                      <div className="text-[11px] font-semibold">{slot.label}</div>
+                      <div className={`text-[10px] ${active ? 'text-slate-300' : 'text-slate-600'}`}>
+                        {slot.detail}
+                      </div>
+                    </button>
+                  )
+                })}
+              </div>
+              {externalCalendarUrl ? (
+                <a
+                  href={externalCalendarUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0052cb] hover:underline"
+                >
+                  <span>Prefer instant calendar booking? Open Cal link</span>
+                  <ExternalLink className="size-3" aria-hidden="true" />
+                </a>
+              ) : null}
+            </div>
+          ) : null}
         </div>
 
         {/* Consent Checkbox */}

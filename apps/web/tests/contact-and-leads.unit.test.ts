@@ -1,4 +1,9 @@
 import { describe, expect, it } from 'vitest'
+import {
+  CALL_TIME_SLOTS,
+  formatSelectedCallSlot,
+  getUpcomingBusinessDays,
+} from '../src/lib/booking-slots'
 import { LeadSubmissionSchema, generateLeadReferenceCode } from '../src/server/leads/service'
 import { consumeInMemoryRateLimit } from '../src/server/db/rate-limiter'
 import {
@@ -122,5 +127,17 @@ describe('Contact & Zoho Mail Unit Tests', () => {
     expect(reply.html).toContain('What Happens Next')
     expect(reply.html).toContain('COV-2026-XYZ999')
     expect(reply.text).toContain('Within 1 business day')
+  })
+
+  it('generates 5 Mon-Fri upcoming business days for call scheduling and formats selected slots', () => {
+    // Friday 2026-12-11 UTC -> must skip Sat Dec 12 and Sun Dec 13 cleanly
+    const fri = new Date('2026-12-11T10:00:00Z')
+    const days = getUpcomingBusinessDays(5, fri)
+    expect(days).toHaveLength(5)
+    expect(days[0]).toEqual({ isoDate: '2026-12-14', dayShort: 'Mon', dateLabel: '14 Dec' })
+    expect(days.every((d) => d.dayShort !== 'Sat' && d.dayShort !== 'Sun')).toBe(true)
+
+    const formatted = formatSelectedCallSlot(days[0], CALL_TIME_SLOTS[1], 'Asia/Kolkata')
+    expect(formatted).toBe('Mon, 14 Dec (2026-12-14) at 14:00 IST (Visitor TZ: Asia/Kolkata)')
   })
 })
