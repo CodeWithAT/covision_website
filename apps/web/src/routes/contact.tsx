@@ -1,11 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
-import { PageBuilderBlockSchema } from '@covision/shared'
 import { ArchitecturalContactSection } from '../components/contact/ArchitecturalContactSection'
 import { normalizeLeadIntent } from '../components/contact/EnterpriseLeadForm'
-import { GetInTouchBanner } from '../components/contact/GetInTouchBanner'
 import { NewsletterSignupCard } from '../components/contact/NewsletterSignupCard'
-import { PageHeroBanner } from '../components/layout/PageHeroBanner'
+import { Breadcrumbs } from '../components/ui/Breadcrumbs'
 import { CmsErrorBanner } from '../components/ui/CmsStates'
 import { buildHeadMeta } from '../lib/seo'
 import {
@@ -61,42 +59,34 @@ function ContactPage() {
   const { chrome, page, services, products, cmsUnavailable } = Route.useLoaderData()
   const search = Route.useSearch()
   const resolvedIntent = normalizeLeadIntent(search.intent)
-  const publicMediaBaseUrl = chrome.publicMediaBaseUrl
-
-  const firstHeroParsed =
-    Array.isArray(page?.sections) && page.sections[0]
-      ? PageBuilderBlockSchema.safeParse(page.sections[0])
-      : null
-  const heroBlock =
-    firstHeroParsed?.success && firstHeroParsed.data.blockType === 'hero'
-      ? firstHeroParsed.data
-      : null
 
   return (
-    <div className="w-full overflow-x-clip bg-paper text-ink">
+    <div className="w-full overflow-x-clip bg-[#F8FAFC] text-ink">
       {cmsUnavailable ? (
         <div className="mx-auto max-w-7xl px-4 pt-24">
           <CmsErrorBanner />
         </div>
       ) : null}
 
-      <PageHeroBanner
-        eyebrow={heroBlock?.eyebrow || 'Start Your Digital Innovation Initiative'}
-        headline={heroBlock?.headline || 'Scope Your AI, Cloud or Software Initiative'}
-        subheadline={
-          heroBlock?.subheadline ||
-          page?.summary ||
-          'Connect directly with senior engineers and innovation studio leads for a clear scope, delivery pod structure, and milestone roadmap.'
-        }
-        heroMedia={heroBlock?.media}
-        publicMediaBaseUrl={publicMediaBaseUrl}
-        canonicalBaseUrl={chrome.globalSeo?.canonicalBaseUrl}
-        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
-        tone="dark"
-        layoutVariant="hero-overlay-left"
-      />
+      {/* Compact Executive Contact Header (Puts the workspace immediately above/near the fold) */}
+      <section className="relative bg-[#0A1628] text-white pt-28 pb-12 sm:pt-32 sm:pb-14 border-b border-slate-800">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-5">
+          <Breadcrumbs
+            items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
+            tone="dark"
+          />
 
-      <GetInTouchBanner />
+          <div className="max-w-3xl space-y-3">
+            <h1 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-white leading-[1.08]">
+              Contact CoVision Infotech
+            </h1>
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+              {page?.summary ||
+                'Connect directly with our engineering and product teams to scope a software initiative, request a product demo, review security posture, or explore partnerships.'}
+            </p>
+          </div>
+        </div>
+      </section>
 
       <ArchitecturalContactSection
         key={`${resolvedIntent}-${search.product || ''}-${search.service || ''}-${search.email || ''}`}
@@ -108,6 +98,7 @@ function ContactPage() {
         defaultService={search.service || ''}
         defaultEmail={search.email || ''}
         sectionNumber="01"
+        compactHeader
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-16">

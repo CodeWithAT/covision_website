@@ -1,6 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
-import { motion } from 'framer-motion'
 import {
   AlertCircle,
   Briefcase,
@@ -15,6 +14,7 @@ import {
 } from 'lucide-react'
 import type { SaaSProductDto, ServiceDto } from '@covision/shared'
 import { trackAnalyticsEvent } from '../../lib/analytics'
+import { SmartLink } from '../ui/SmartLink'
 
 export type LeadIntent = 'project' | 'demo' | 'technical' | 'partner' | 'support'
 type InvalidLeadField = 'fullName' | 'workEmail' | 'company' | 'message' | 'consentAccepted' | null
@@ -40,6 +40,7 @@ const PRODUCT_SLUG_TO_NAME: Record<string, string> = {
 interface IntentConfig {
   id: LeadIntent
   shortLabel: string
+  tabLabel: string
   heading: string
   deskName: string
   responseSla: string
@@ -53,10 +54,11 @@ const INTENT_CONFIGS: IntentConfig[] = [
   {
     id: 'project',
     shortLabel: 'Discuss a project',
+    tabLabel: 'Project',
     heading: 'Discuss a Software or AI Project',
     deskName: 'Solutions Engineering Desk',
     responseSla: 'Within 1 business day (Mon–Fri, 09:00–18:00 IST / UTC+5:30; EU & US overlap)',
-    submitLabel: 'Submit Engineering Inquiry',
+    submitLabel: 'Submit Project Enquiry',
     messageLabel: 'Project Summary & Objectives *',
     messagePlaceholder:
       'Describe the business problem, target systems, key milestones, or technical goals you want to discuss...',
@@ -65,6 +67,7 @@ const INTENT_CONFIGS: IntentConfig[] = [
   {
     id: 'demo',
     shortLabel: 'Request a demo',
+    tabLabel: 'Product demo',
     heading: 'Request a Guided Product Demo',
     deskName: 'Product Specialists Desk',
     responseSla: 'Within 1 business day with tailored walkthrough agenda & calendar invite',
@@ -77,6 +80,7 @@ const INTENT_CONFIGS: IntentConfig[] = [
   {
     id: 'technical',
     shortLabel: 'Technical / security',
+    tabLabel: 'Security / Tech',
     heading: 'Request Technical & Security Information',
     deskName: 'Architecture & Security Desk',
     responseSla: 'Within 1 business day with requested specifications or mutual NDA options',
@@ -89,6 +93,7 @@ const INTENT_CONFIGS: IntentConfig[] = [
   {
     id: 'partner',
     shortLabel: 'Partner with us',
+    tabLabel: 'Partnership',
     heading: 'Explore a CoVision Partnership',
     deskName: 'Partnerships & Ecosystem Desk',
     responseSla: 'Within 2 business days for initial partner alignment conversation',
@@ -101,6 +106,7 @@ const INTENT_CONFIGS: IntentConfig[] = [
   {
     id: 'support',
     shortLabel: 'Get support',
+    tabLabel: 'Support',
     heading: 'Contact Product & Client Support',
     deskName: 'Client Support Queue',
     responseSla: 'Within 1 business day; production-impacting issues are flagged for priority triage',
@@ -381,14 +387,6 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
         })
       }
 
-      import('canvas-confetti')
-        .then(({ default: confetti }) => {
-          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            confetti({ particleCount: 40, spread: 55, origin: { y: 0.7 } })
-          }
-        })
-        .catch(() => {})
-
       setFullName('')
       setWorkEmail('')
       setPhone('')
@@ -415,28 +413,28 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
   }
 
   return (
-    <div className="rounded-3xl bg-white stripe-card p-6 sm:p-8 md:p-10 space-y-6">
-      <div className="space-y-3">
+    <div className="rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-[0_16px_48px_-24px_rgba(10,22,40,0.14)] p-6 sm:p-8 md:p-9 space-y-6 h-full flex flex-col justify-between">
+      <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#0052cb] font-bold">
-            <ShieldCheck className="size-4" aria-hidden="true" />
-            <span>Confidential • Routed by Intent</span>
-          </div>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-slate-500">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb]">
+            <ShieldCheck className="size-3.5" aria-hidden="true" />
+            <span>Confidentiality protected</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-xs text-slate-600">
             <Clock className="size-3.5 text-[#0052cb]" aria-hidden="true" />
             <span>Reply within 1 business day</span>
           </span>
         </div>
 
-        <h2 className="font-bricolage text-2xl sm:text-3xl font-extrabold text-ink">
+        <h2 className="font-bricolage text-2xl sm:text-[1.65rem] font-bold tracking-tight text-ink">
           {intent === 'project' && heading ? heading : activeConfig.heading}
         </h2>
 
-        {/* 5-Intent Visitor Route Switcher (Roadmap Section 14) */}
+        {/* Compact Single-Row Segmented Intent Tabs (Roadmap Section 14) */}
         <div
           role="tablist"
           aria-label="Select enquiry intent"
-          className="flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-[#F8FAFC] border border-slate-200/90"
+          className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 p-1 rounded-xl bg-slate-100/90 border border-slate-200/80"
         >
           {INTENT_CONFIGS.map((cfg) => {
             const Icon = cfg.icon
@@ -447,57 +445,50 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
+                aria-label={cfg.shortLabel}
                 onClick={() => handleIntentChange(cfg.id)}
-                className={`relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
-                  isSelected ? 'text-white' : 'text-slate-600 hover:text-[#0A1628]'
+                className={`inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                  isSelected
+                    ? 'bg-white text-[#0052cb] shadow-xs border border-slate-200/80'
+                    : 'text-slate-600 hover:text-[#0A1628]'
                 }`}
               >
-                {isSelected ? (
-                  <motion.span
-                    layoutId="lead-intent-pill"
-                    transition={{ duration: 0.18 }}
-                    className="absolute inset-0 rounded-xl bg-[#0052cb] shadow-xs"
-                  />
-                ) : null}
-                <Icon className="relative z-10 size-3.5 shrink-0" aria-hidden="true" />
-                <span className="relative z-10">{cfg.shortLabel}</span>
+                <Icon className="size-3.5 shrink-0" aria-hidden="true" />
+                <span>{cfg.tabLabel}</span>
               </button>
             )
           })}
         </div>
       </div>
 
-      {/* Signature subtle divider */}
-      <div
-        aria-hidden="true"
-        className="w-full h-2 opacity-60"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle, rgba(14, 17, 22, 0.25) 0.9px, transparent 0.9px)',
-          backgroundSize: '6px 100%',
-          maskImage:
-            'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%)',
-          WebkitMaskImage:
-            'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%)',
-        }}
-      />
-
       {successData ? (
         <div
           ref={statusBannerRef}
           role="status"
           aria-live="polite"
-          className="rounded-2xl bg-emerald-50 border border-emerald-200 p-5 space-y-2 text-emerald-950"
+          className="rounded-2xl bg-emerald-50/90 border border-emerald-200 p-5 space-y-3 text-emerald-950"
         >
-          <div className="flex items-center gap-2 font-bricolage font-bold text-base">
-            <CheckCircle2 className="size-5 text-emerald-600 shrink-0" aria-hidden="true" />
-            <span>Enquiry Received — Reference {successData.referenceCode}</span>
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-center gap-2.5 font-bricolage font-bold text-base">
+              <CheckCircle2 className="size-5 text-emerald-600 shrink-0" aria-hidden="true" />
+              <span>Enquiry Received — {successData.referenceCode}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSuccessData(null)}
+              className="text-xs font-semibold text-emerald-800 hover:underline cursor-pointer shrink-0"
+            >
+              Send another
+            </button>
           </div>
           <p className="text-xs sm:text-sm text-emerald-900 leading-relaxed">
-            Routed to <strong className="font-semibold">{successData.deskName}</strong>. Please keep
-            reference code{' '}
-            <code className="font-mono font-semibold">{successData.referenceCode}</code> for follow-up.{' '}
-            Expected response: <strong className="font-semibold">{successData.responseSla}</strong>.
+            Routed to <strong className="font-semibold">{successData.deskName}</strong>. Please save
+            reference{' '}
+            <code className="font-mono font-semibold bg-white px-1.5 py-0.5 rounded border border-emerald-200">
+              {successData.referenceCode}
+            </code>{' '}
+            for your records. Expected response:{' '}
+            <strong className="font-semibold">{successData.responseSla}</strong>.
           </p>
         </div>
       ) : null}
@@ -965,12 +956,16 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
             }`}
           />
           <span>
-            I authorise CoVision Infotech to store my enquiry securely and respond via the{' '}
-            <strong className="font-semibold text-[#0A1628]">{activeConfig.deskName}</strong>.
+            I authorise CoVision Infotech to process my enquiry in accordance with the{' '}
+            <SmartLink href="/legal/privacy-policy" className="text-[#0052cb] font-semibold hover:underline">
+              Privacy Policy
+            </SmartLink>{' '}
+            so the <strong className="font-semibold text-[#0A1628]">{activeConfig.deskName}</strong>{' '}
+            can respond.
           </span>
         </label>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
           <button
             type="submit"
             disabled={submitting}
@@ -979,7 +974,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
             {submitting ? (
               <>
                 <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-                <span>Submitting Request...</span>
+                <span>Sending enquiry...</span>
               </>
             ) : (
               <>
@@ -989,8 +984,8 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
             )}
           </button>
 
-          <span className="text-[11px] font-mono text-slate-500">
-            Queue: {activeConfig.deskName}
+          <span className="text-xs text-slate-600">
+            Routed to {activeConfig.deskName}
           </span>
         </div>
       </form>
