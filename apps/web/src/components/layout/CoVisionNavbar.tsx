@@ -29,13 +29,27 @@ interface CoVisionNavbarProps {
 }
 
 const FALLBACK_SERVICES = [
-  { label: 'AI & Automation', href: '/ai', desc: 'Workflow automation, private RAG & practical AI' },
-  { label: 'Custom Software', href: '/services/software-engineering', desc: 'Core business systems & APIs' },
-  { label: 'Web & Mobile Applications', href: '/services/app-development', desc: 'iOS, Android & modern web apps' },
-  { label: 'Cloud & DevOps', href: '/services/cloud-infrastructure', desc: 'Portable, resilient cloud platforms' },
-  { label: 'Data & Analytics', href: '/services/data-analytics', desc: 'Pipelines, warehouses & BI' },
-  { label: 'Product Design & UX', href: '/services/ux-ui-design', desc: 'Design systems & user research' },
+  { label: 'Software Engineering', href: '/services/software-engineering', desc: 'Core business systems, ERP & APIs' },
+  { label: 'Application Development', href: '/services/app-development', desc: 'iOS, Android, cross-platform & web apps' },
+  { label: 'Data & Analytics', href: '/services/data-analytics', desc: 'Pipelines, warehouses, BI & telemetry' },
+  { label: 'Cloud & Infrastructure', href: '/services/cloud-infrastructure', desc: 'Portable cloud architecture & DevOps' },
+  { label: 'AI & ML Integration', href: '/services/ai-ml-integration', desc: 'Workflow agents & private RAG' },
+  { label: 'Product Design & UX/UI', href: '/services/ux-ui-design', desc: 'Design systems & UX research' },
 ]
+
+const SERVICE_META_BY_HREF = new Map(FALLBACK_SERVICES.map((s) => [s.href, s]))
+
+function normalizeNavServiceItem(rawLabel: string, rawHref: string, rawSummary?: string | null) {
+  const safeHref = sanitizeLinkUrl(rawHref) || '/services'
+  const canonical = SERVICE_META_BY_HREF.get(safeHref)
+  const strippedLabel = rawLabel.replace(/^\d+\.\s*/, '').trim()
+  const cleanSummary = rawSummary && !/monolith|cognitive science/i.test(rawSummary) ? rawSummary.trim() : ''
+  return {
+    label: canonical?.label || strippedLabel,
+    href: safeHref,
+    desc: canonical?.desc || cleanSummary || 'Enterprise engineering capability & delivery',
+  }
+}
 
 const OUR_WORK_LINKS = [
   { label: 'Case Studies', href: '/case-studies', desc: 'Selected projects & measurable outcomes' },
@@ -142,14 +156,20 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
   const serviceLinks =
     cmsServicesNav?.children && cmsServicesNav.children.length > 0
       ? cmsServicesNav.children.map((child) => {
-          const safeHref = sanitizeLinkUrl(child.href) || '/services'
-          return {
-            label: child.label,
-            href: safeHref,
-            desc: '',
-          }
+          const summaryVal =
+            'summary' in child && typeof (child as { summary?: unknown }).summary === 'string'
+              ? ((child as { summary?: string }).summary ?? '')
+              : ''
+          return normalizeNavServiceItem(child.label, child.href, summaryVal)
         })
       : FALLBACK_SERVICES
+
+  const closeMenuOnBlur = (e: React.FocusEvent<HTMLDivElement>) => {
+    const nextTarget = e.relatedTarget as Node | null
+    if (!nextTarget || !e.currentTarget.contains(nextTarget)) {
+      setDropdown(null)
+    }
+  }
 
   const ctaHref = sanitizeLinkUrl(navigation?.headerCtaHref) || '/contact'
 
@@ -222,20 +242,22 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
           {/* 6 Top-Level Enterprise Navigation Choices (Roadmap Section 6) */}
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 text-[14px] font-medium text-slate-700"
+            className="hidden lg:flex items-center gap-0.5 xl:gap-1 text-[14px] font-medium text-slate-700"
           >
             {/* 1. Services Mega Menu */}
             <div
               className="relative"
               onMouseEnter={() => setDropdown('services')}
               onMouseLeave={() => setDropdown(null)}
+              onFocus={() => setDropdown('services')}
+              onBlur={closeMenuOnBlur}
             >
               <SmartLink
                 href="/services"
                 onClick={() => setDropdown(null)}
                 aria-expanded={activeDropdown === 'services'}
                 aria-haspopup="true"
-                className={`flex items-center gap-1 px-3 py-2 rounded-lg transition-colors whitespace-nowrap ${
+                className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                   isServicesActive
                     ? 'text-[#0052cb] font-semibold bg-blue-50/70'
                     : 'hover:text-[#0A1628] hover:bg-slate-100/70'
@@ -253,14 +275,14 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
               <AnimatePresence>
                 {activeDropdown === 'services' ? (
                   <motion.div
-                    initial={{ opacity: 0.95, y: 6 }}
+                    initial={{ opacity: 0.95, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 4 }}
                     transition={{ duration: 0.12, ease: 'easeOut' }}
-                    className="absolute left-0 top-full pt-2.5 w-[500px] z-50"
+                    className="absolute left-0 top-full pt-1.5 w-[500px] z-50"
                   >
-                    <div className="bg-white rounded-2xl shadow-[0_30px_60px_-15px_rgba(10,22,40,0.2),0_18px_36px_-18px_rgba(0,82,203,0.16)] border border-slate-200/90 p-4 space-y-3">
-                      <div className="flex items-center justify-between px-2.5 pb-2 border-b border-dashed border-slate-200">
+                    <div className="bg-white rounded-xl shadow-[0_24px_48px_-14px_rgba(10,22,40,0.2),0_12px_28px_-16px_rgba(0,82,203,0.16)] border border-slate-200/90 p-2.5 space-y-2">
+                      <div className="flex items-center justify-between px-2 pb-1.5 border-b border-dashed border-slate-200">
                         <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#0052cb]">
                           <Layers className="size-3.5" aria-hidden="true" />
                           Engineering Services
@@ -280,11 +302,14 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                             key={`${child.href}-${idx}`}
                             href={child.href}
                             onClick={() => setDropdown(null)}
-                            className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg hover:bg-blue-50/70 transition-colors group"
+                            className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg hover:bg-blue-50/70 transition-colors group"
                           >
-                            <span className="text-[13px] font-medium text-[#0A1628] group-hover:text-[#0052cb] transition-colors truncate">
-                              {child.label}
-                            </span>
+                            <div className="min-w-0">
+                              <div className="text-[13px] font-semibold text-[#0A1628] group-hover:text-[#0052cb] transition-colors truncate">
+                                {child.label}
+                              </div>
+                              <div className="text-[11px] text-slate-500 truncate">{child.desc}</div>
+                            </div>
                             <ChevronRight
                               className="size-3.5 text-slate-300 group-hover:text-[#0052cb] group-hover:translate-x-0.5 transition-all shrink-0"
                               aria-hidden="true"
@@ -293,15 +318,15 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                         ))}
                       </div>
 
-                      <div className="pt-2 border-t border-slate-100">
+                      <div className="pt-1.5 border-t border-slate-100">
                         <SmartLink
                           href="/ai"
                           onClick={() => setDropdown(null)}
-                          className="group flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/80 border border-slate-200/80 transition-colors"
+                          className="group flex items-center justify-between gap-2.5 px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50/80 border border-slate-200/80 transition-colors"
                         >
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            <span className="size-7 rounded-lg bg-[#0052cb]/10 text-[#0052cb] flex items-center justify-center shrink-0">
-                              <Cpu className="size-4" aria-hidden="true" />
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span className="size-6 rounded-md bg-[#0052cb]/10 text-[#0052cb] flex items-center justify-center shrink-0">
+                              <Cpu className="size-3.5" aria-hidden="true" />
                             </span>
                             <div className="min-w-0">
                               <div className="text-xs font-bold text-[#0A1628] group-hover:text-[#0052cb]">
@@ -326,13 +351,15 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
               className="relative"
               onMouseEnter={() => setDropdown('products')}
               onMouseLeave={() => setDropdown(null)}
+              onFocus={() => setDropdown('products')}
+              onBlur={closeMenuOnBlur}
             >
               <SmartLink
                 href="/saas"
                 onClick={() => setDropdown(null)}
                 aria-expanded={activeDropdown === 'products'}
                 aria-haspopup="true"
-                className={`flex items-center gap-1 px-3 py-2 rounded-lg transition-colors whitespace-nowrap ${
+                className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                   isProductsActive
                     ? 'text-[#0052cb] font-semibold bg-blue-50/70'
                     : 'hover:text-[#0A1628] hover:bg-slate-100/70'
@@ -350,14 +377,14 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
               <AnimatePresence>
                 {activeDropdown === 'products' ? (
                   <motion.div
-                    initial={{ opacity: 0.95, y: 6 }}
+                    initial={{ opacity: 0.95, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 4 }}
                     transition={{ duration: 0.12, ease: 'easeOut' }}
-                    className="absolute left-1/2 -translate-x-1/2 top-full pt-2.5 w-[420px] z-50"
+                    className="absolute left-1/2 -translate-x-1/2 top-full pt-1.5 w-[396px] z-50"
                   >
-                    <div className="bg-white rounded-2xl shadow-[0_30px_60px_-15px_rgba(10,22,40,0.2),0_18px_36px_-18px_rgba(0,82,203,0.16)] border border-slate-200/90 p-4 space-y-3">
-                      <div className="flex items-center justify-between px-2 pb-2 border-b border-dashed border-slate-200">
+                    <div className="bg-white rounded-xl shadow-[0_24px_48px_-14px_rgba(10,22,40,0.2),0_12px_28px_-16px_rgba(0,82,203,0.16)] border border-slate-200/90 p-2.5 space-y-2">
+                      <div className="flex items-center justify-between px-2 pb-1.5 border-b border-dashed border-slate-200">
                         <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#0A1628]">
                           <Sparkles className="size-3.5 text-[#0052cb]" aria-hidden="true" />
                           SaaS Portfolio
@@ -371,7 +398,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                         </SmartLink>
                       </div>
 
-                      <div className="space-y-1">
+                      <div className="space-y-0.5">
                         {saasProducts.length > 0 ? (
                           saasProducts.slice(0, 5).map((prod) => {
                             const maturity = getProductMaturity(prod.slug)
@@ -380,7 +407,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                                 key={prod.slug}
                                 href={`/saas/${prod.slug}`}
                                 onClick={() => setDropdown(null)}
-                                className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg hover:bg-slate-50 transition-colors group border border-transparent hover:border-slate-200/70"
+                                className="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-50 transition-colors group border border-transparent hover:border-slate-200/70"
                               >
                                 <div className="min-w-0">
                                   <div className="text-[13px] font-semibold text-[#0A1628] group-hover:text-[#0052cb] transition-colors truncate">
@@ -392,7 +419,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                                 </div>
                                 <div className="flex items-center gap-1.5 shrink-0">
                                   <span
-                                    className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-mono font-semibold ${maturity.badgeClasses}`}
+                                    className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full border text-[10px] font-mono font-semibold ${maturity.badgeClasses}`}
                                   >
                                     <span className={`size-1.5 rounded-full ${maturity.dotClass}`} />
                                     {maturity.status}
@@ -409,7 +436,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                           <SmartLink
                             href="/saas"
                             onClick={() => setDropdown(null)}
-                            className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg hover:bg-slate-50 transition-colors group"
+                            className="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-50 transition-colors group"
                           >
                             <span className="text-[13px] font-medium text-[#0A1628] group-hover:text-[#0052cb]">
                               Explore SaaS Products
@@ -422,7 +449,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                       <SmartLink
                         href="/saas"
                         onClick={() => setDropdown(null)}
-                        className="group flex items-center justify-between px-3 py-2 rounded-lg bg-slate-50 hover:bg-blue-50 text-xs font-semibold text-[#0052cb] border border-slate-200/80 transition-colors"
+                        className="group flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 text-xs font-semibold text-[#0052cb] border border-slate-200/80 transition-colors"
                       >
                         <span>Explore All Products</span>
                         <HoverArrow />
@@ -437,7 +464,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
             <SmartLink
               href="/industries"
               aria-current={isIndustriesActive ? 'page' : undefined}
-              className={`px-3 py-2 rounded-lg transition-colors whitespace-nowrap ${
+              className={`px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                 isIndustriesActive
                   ? 'text-[#0052cb] font-semibold bg-blue-50/70'
                   : 'hover:text-[#0A1628] hover:bg-slate-100/70'
@@ -451,13 +478,15 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
               className="relative"
               onMouseEnter={() => setDropdown('work')}
               onMouseLeave={() => setDropdown(null)}
+              onFocus={() => setDropdown('work')}
+              onBlur={closeMenuOnBlur}
             >
               <SmartLink
                 href="/case-studies"
                 onClick={() => setDropdown(null)}
                 aria-expanded={activeDropdown === 'work'}
                 aria-haspopup="true"
-                className={`flex items-center gap-1 px-3 py-2 rounded-lg transition-colors whitespace-nowrap ${
+                className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                   isWorkActive
                     ? 'text-[#0052cb] font-semibold bg-blue-50/70'
                     : 'hover:text-[#0A1628] hover:bg-slate-100/70'
@@ -475,19 +504,19 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
               <AnimatePresence>
                 {activeDropdown === 'work' ? (
                   <motion.div
-                    initial={{ opacity: 0.95, y: 6 }}
+                    initial={{ opacity: 0.95, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 4 }}
                     transition={{ duration: 0.12, ease: 'easeOut' }}
-                    className="absolute left-0 top-full pt-2.5 w-64 z-50"
+                    className="absolute left-0 top-full pt-1.5 w-60 z-50"
                   >
-                    <div className="bg-white rounded-2xl shadow-[0_30px_60px_-15px_rgba(10,22,40,0.2),0_18px_36px_-18px_rgba(0,82,203,0.16)] border border-slate-200/90 p-2 space-y-0.5">
+                    <div className="bg-white rounded-xl shadow-[0_24px_48px_-14px_rgba(10,22,40,0.2),0_12px_28px_-16px_rgba(0,82,203,0.16)] border border-slate-200/90 p-1.5 space-y-0.5">
                       {OUR_WORK_LINKS.map((item) => (
                         <SmartLink
                           key={item.href}
                           href={item.href}
                           onClick={() => setDropdown(null)}
-                          className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl hover:bg-blue-50/70 transition-colors group"
+                          className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg hover:bg-blue-50/70 transition-colors group"
                         >
                           <div className="min-w-0">
                             <div className="text-[13px] font-semibold text-[#0A1628] group-hover:text-[#0052cb] transition-colors">
@@ -512,13 +541,15 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
               className="relative"
               onMouseEnter={() => setDropdown('resources')}
               onMouseLeave={() => setDropdown(null)}
+              onFocus={() => setDropdown('resources')}
+              onBlur={closeMenuOnBlur}
             >
               <SmartLink
                 href="/insights"
                 onClick={() => setDropdown(null)}
                 aria-expanded={activeDropdown === 'resources'}
                 aria-haspopup="true"
-                className={`flex items-center gap-1 px-3 py-2 rounded-lg transition-colors whitespace-nowrap ${
+                className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                   isResourcesActive
                     ? 'text-[#0052cb] font-semibold bg-blue-50/70'
                     : 'hover:text-[#0A1628] hover:bg-slate-100/70'
@@ -536,19 +567,19 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
               <AnimatePresence>
                 {activeDropdown === 'resources' ? (
                   <motion.div
-                    initial={{ opacity: 0.95, y: 6 }}
+                    initial={{ opacity: 0.95, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 4 }}
                     transition={{ duration: 0.12, ease: 'easeOut' }}
-                    className="absolute right-0 top-full pt-2.5 w-68 z-50"
+                    className="absolute right-0 top-full pt-1.5 w-64 z-50"
                   >
-                    <div className="bg-white rounded-2xl shadow-[0_30px_60px_-15px_rgba(10,22,40,0.2),0_18px_36px_-18px_rgba(0,82,203,0.16)] border border-slate-200/90 p-2 space-y-0.5">
+                    <div className="bg-white rounded-xl shadow-[0_24px_48px_-14px_rgba(10,22,40,0.2),0_12px_28px_-16px_rgba(0,82,203,0.16)] border border-slate-200/90 p-1.5 space-y-0.5">
                       {RESOURCES_LINKS.map((item) => (
                         <SmartLink
                           key={item.href}
                           href={item.href}
                           onClick={() => setDropdown(null)}
-                          className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl hover:bg-blue-50/70 transition-colors group"
+                          className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg hover:bg-blue-50/70 transition-colors group"
                         >
                           <div className="min-w-0">
                             <div className="text-[13px] font-semibold text-[#0A1628] group-hover:text-[#0052cb] transition-colors">
@@ -573,13 +604,15 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
               className="relative"
               onMouseEnter={() => setDropdown('company')}
               onMouseLeave={() => setDropdown(null)}
+              onFocus={() => setDropdown('company')}
+              onBlur={closeMenuOnBlur}
             >
               <SmartLink
                 href="/about"
                 onClick={() => setDropdown(null)}
                 aria-expanded={activeDropdown === 'company'}
                 aria-haspopup="true"
-                className={`flex items-center gap-1 px-3 py-2 rounded-lg transition-colors whitespace-nowrap ${
+                className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                   isCompanyActive
                     ? 'text-[#0052cb] font-semibold bg-blue-50/70'
                     : 'hover:text-[#0A1628] hover:bg-slate-100/70'
@@ -597,19 +630,19 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
               <AnimatePresence>
                 {activeDropdown === 'company' ? (
                   <motion.div
-                    initial={{ opacity: 0.95, y: 6 }}
+                    initial={{ opacity: 0.95, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 4 }}
                     transition={{ duration: 0.12, ease: 'easeOut' }}
-                    className="absolute right-0 top-full pt-2.5 w-64 z-50"
+                    className="absolute right-0 top-full pt-1.5 w-60 z-50"
                   >
-                    <div className="bg-white rounded-2xl shadow-[0_30px_60px_-15px_rgba(10,22,40,0.2),0_18px_36px_-18px_rgba(0,82,203,0.16)] border border-slate-200/90 p-2 space-y-0.5">
+                    <div className="bg-white rounded-xl shadow-[0_24px_48px_-14px_rgba(10,22,40,0.2),0_12px_28px_-16px_rgba(0,82,203,0.16)] border border-slate-200/90 p-1.5 space-y-0.5">
                       {COMPANY_LINKS.map((item) => (
                         <SmartLink
                           key={item.href}
                           href={item.href}
                           onClick={() => setDropdown(null)}
-                          className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl hover:bg-blue-50/70 transition-colors group"
+                          className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg hover:bg-blue-50/70 transition-colors group"
                         >
                           <div className="min-w-0">
                             <div className="text-[13px] font-semibold text-[#0A1628] group-hover:text-[#0052cb] transition-colors">
@@ -677,7 +710,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
           </div>
         </div>
 
-        {/* Mobile / Tablet Navigation Drawer with Large Tap Targets (>= 44px) */}
+        {/* Mobile / Tablet Navigation Drawer with Compact Spacing & Parity Across All Groups */}
         <AnimatePresence>
           {mobileOpen ? (
             <motion.div
@@ -685,32 +718,35 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.18 }}
-              className="lg:hidden pb-6 pt-3 border-t border-slate-100 space-y-4 max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain"
+              transition={{ duration: 0.16 }}
+              className="lg:hidden pb-4 pt-2 border-t border-slate-100 space-y-2.5 max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain"
             >
-              <nav aria-label="Mobile navigation" className="space-y-3">
+              <nav aria-label="Mobile navigation" className="space-y-2.5">
                 {/* Services Group */}
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   <SmartLink
                     href="/services"
-                    className="flex items-center justify-between min-h-[44px] rounded-lg px-3 py-2.5 text-sm font-bold text-[#0A1628] hover:bg-slate-50"
+                    className="flex items-center justify-between min-h-[40px] rounded-lg px-2.5 py-1.5 text-sm font-bold text-[#0A1628] hover:bg-slate-50"
                   >
                     <span>Services</span>
                     <ChevronRight className="size-4 text-slate-400" aria-hidden="true" />
                   </SmartLink>
-                  <div className="pl-3 ml-3 border-l border-slate-200 space-y-0.5">
+                  <div className="pl-2.5 ml-2.5 border-l border-slate-200 space-y-0.5">
                     {serviceLinks.map((child, idx) => (
                       <SmartLink
                         key={`m-srv-${idx}`}
                         href={child.href}
-                        className="flex items-center min-h-[40px] rounded-lg px-3 py-2 text-xs font-medium text-slate-600 hover:bg-blue-50/70 hover:text-[#0052cb]"
+                        className="flex flex-col justify-center min-h-[40px] rounded-lg px-2.5 py-1.5 hover:bg-blue-50/70 group"
                       >
-                        {child.label}
+                        <span className="text-xs font-semibold text-[#0A1628] group-hover:text-[#0052cb]">
+                          {child.label}
+                        </span>
+                        <span className="text-[11px] text-slate-500 truncate">{child.desc}</span>
                       </SmartLink>
                     ))}
                     <SmartLink
                       href="/ai"
-                      className="flex items-center min-h-[40px] rounded-lg px-3 py-2 text-xs font-semibold text-[#0052cb] hover:bg-blue-50/70"
+                      className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#0052cb] hover:bg-blue-50/70"
                     >
                       AI &amp; Automation Practice &rarr;
                     </SmartLink>
@@ -718,23 +754,23 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                 </div>
 
                 {/* Products Group */}
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   <SmartLink
                     href="/saas"
-                    className="flex items-center justify-between min-h-[44px] rounded-lg px-3 py-2.5 text-sm font-bold text-[#0A1628] hover:bg-slate-50"
+                    className="flex items-center justify-between min-h-[40px] rounded-lg px-2.5 py-1.5 text-sm font-bold text-[#0A1628] hover:bg-slate-50"
                   >
                     <span>Products</span>
                     <ChevronRight className="size-4 text-slate-400" aria-hidden="true" />
                   </SmartLink>
-                  <div className="pl-3 ml-3 border-l border-slate-200 space-y-0.5">
+                  <div className="pl-2.5 ml-2.5 border-l border-slate-200 space-y-0.5">
                     {saasProducts.slice(0, 5).map((prod) => (
                       <SmartLink
                         key={`m-prod-${prod.slug}`}
                         href={`/saas/${prod.slug}`}
-                        className="flex items-center justify-between min-h-[40px] rounded-lg px-3 py-2 text-xs font-medium text-slate-600 hover:bg-blue-50/70 hover:text-[#0052cb]"
+                        className="flex items-center justify-between min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-blue-50/70 hover:text-[#0052cb]"
                       >
                         <span>{prod.name}</span>
-                        <span className="font-mono text-[10px] text-slate-400">
+                        <span className="font-mono text-[10px] text-slate-500">
                           {getProductMaturity(prod.slug).status}
                         </span>
                       </SmartLink>
@@ -742,57 +778,97 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                   </div>
                 </div>
 
-                {/* Direct Links & Secondary Groups */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 pt-1 border-t border-slate-100">
+                {/* Our Work & Industries */}
+                <div className="grid grid-cols-2 gap-1 pt-1.5 border-t border-slate-100">
                   <SmartLink
                     href="/industries"
-                    className="flex items-center min-h-[44px] rounded-lg px-3 py-2.5 text-sm font-bold text-[#0A1628] hover:bg-slate-50"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-bold text-[#0A1628] hover:bg-slate-50"
                   >
                     Industries
                   </SmartLink>
                   <SmartLink
                     href="/case-studies"
-                    className="flex items-center min-h-[44px] rounded-lg px-3 py-2.5 text-sm font-bold text-[#0A1628] hover:bg-slate-50"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-bold text-[#0A1628] hover:bg-slate-50"
                   >
-                    Our Work &amp; Case Studies
+                    Case Studies
                   </SmartLink>
                   <SmartLink
-                    href="/insights"
-                    className="flex items-center min-h-[44px] rounded-lg px-3 py-2.5 text-sm font-bold text-[#0A1628] hover:bg-slate-50"
+                    href="/clients"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
                   >
-                    Resources &amp; Insights
+                    Client Impact
+                  </SmartLink>
+                  <SmartLink
+                    href="/living-tech"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                  >
+                    Living Technology
+                  </SmartLink>
+                </div>
+
+                {/* Resources & Company */}
+                <div className="grid grid-cols-2 gap-1 pt-1.5 border-t border-slate-100">
+                  <SmartLink
+                    href="/insights"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  >
+                    Insights Hub
+                  </SmartLink>
+                  <SmartLink
+                    href="/blog"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  >
+                    Technical Articles
+                  </SmartLink>
+                  <SmartLink
+                    href="/resources"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  >
+                    Guides &amp; Playbooks
+                  </SmartLink>
+                  <SmartLink
+                    href="/videos"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  >
+                    Video Briefings
+                  </SmartLink>
+                  <SmartLink
+                    href="/about#faq"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  >
+                    FAQs
                   </SmartLink>
                   <SmartLink
                     href="/about"
-                    className="flex items-center min-h-[44px] rounded-lg px-3 py-2.5 text-sm font-bold text-[#0A1628] hover:bg-slate-50"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                   >
                     About Company
                   </SmartLink>
                   <SmartLink
                     href="/security"
-                    className="flex items-center min-h-[44px] rounded-lg px-3 py-2.5 text-sm font-bold text-[#0A1628] hover:bg-slate-50"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                   >
                     Security &amp; Trust
                   </SmartLink>
                   <SmartLink
                     href="/careers"
-                    className="flex items-center min-h-[44px] rounded-lg px-3 py-2.5 text-sm font-bold text-[#0A1628] hover:bg-slate-50"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                   >
                     Careers
                   </SmartLink>
                   <SmartLink
-                    href="/clients"
-                    className="flex items-center min-h-[44px] rounded-lg px-3 py-2.5 text-sm font-bold text-[#0A1628] hover:bg-slate-50"
+                    href="/contact?intent=partner"
+                    className="col-span-2 flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                   >
-                    Client Impact
+                    Partner With Us
                   </SmartLink>
                 </div>
               </nav>
 
-              <div className="pt-3 border-t border-slate-100">
+              <div className="pt-2 border-t border-slate-100">
                 <SmartLink
                   href={ctaHref}
-                  className="group w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-lg bg-[#0052cb] px-4 py-3 text-sm font-semibold text-white hover:bg-[#003da8]"
+                  className="group w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-lg bg-[#0052cb] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#003da8]"
                 >
                   <span>Let&apos;s talk</span>
                   <HoverArrow />

@@ -22,7 +22,7 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({
   return (
     <section
       id="why-choose-us"
-      className="relative w-full bg-paper text-[#0A1628] border-t border-slate-200/80 section-y font-inter-tight"
+      className="scroll-mt-24 relative w-full bg-paper text-[#0A1628] border-t border-slate-200/80 section-y font-inter-tight"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
         {/* Left Sticky Headline Column (Roadmap Section 17 Plain-Language Copy) */}

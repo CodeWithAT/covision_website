@@ -301,7 +301,7 @@ function AboutPage() {
 
       {/* Searchable & Filterable FAQ Accordion matching Original FaqSection */}
       {faqs.length > 0 ? (
-        <section id="faq" className="py-20 md:py-24 bg-white border-b border-ink-line">
+        <section id="faq" className="scroll-mt-24 py-20 md:py-24 bg-white border-b border-ink-line">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold uppercase tracking-wider text-[#0052cb] mb-4">

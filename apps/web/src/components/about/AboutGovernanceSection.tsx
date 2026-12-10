@@ -169,7 +169,7 @@ export function AboutGovernanceSection({ companyInfo }: AboutGovernanceSectionPr
 
       <section
         id="ownership"
-        className="py-16 md:py-24 px-6 md:px-12 bg-white border-t border-slate-200/80"
+        className="scroll-mt-24 py-16 md:py-24 px-6 md:px-12 bg-white border-t border-slate-200/80"
       >
         <div className="max-w-7xl mx-auto">
           <SectionEyebrow number="03" label="Leadership & Delivery Ownership" />

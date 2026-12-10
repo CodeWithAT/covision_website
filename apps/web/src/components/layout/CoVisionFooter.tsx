@@ -44,7 +44,22 @@ function normalizeFooterHref(rawHref: string, rawLabel: string): string {
   if (lowerLabel.includes('executive team')) {
     return '/about#ownership'
   }
+  if (lowerLabel.includes('global edge') || lowerLabel.includes('edge network')) {
+    return '/saas/coedge-fabric'
+  }
+  if (lowerLabel.includes('why choose')) {
+    return '/#why-choose-us'
+  }
+  if (lowerLabel.includes('case stud')) {
+    return '/case-studies'
+  }
   return rawHref
+}
+
+function normalizeFooterColumnLabel(rawLabel: string): string {
+  const cleaned = cleanPublicFooterLabel(rawLabel)
+  if (/global\s+edge\s+network/i.test(cleaned)) return 'CoEdge Fabric™ (Cloud & Edge)'
+  return sanitizePublicClaimText(cleaned)
 }
 
 export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
@@ -82,23 +97,43 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
     footer?.brandStatement ||
     'Partnering with forward-thinking organisations to modernise their digital core, apply AI responsibly and deliver measurable business outcomes.'
   const rawColumns = footer?.columns || []
-  const hasIndustriesLink = rawColumns.some((col) =>
-    col.links.some((l) => sanitizeLinkUrl(l.href) === '/industries'),
-  )
-  const columns = hasIndustriesLink
-    ? rawColumns
-    : rawColumns.map((col, idx) =>
-        idx === 1
-          ? {
-              ...col,
-              links: [
-                ...col.links.slice(0, 2),
-                { label: 'Industries We Serve', href: '/industries' },
-                ...col.links.slice(2),
-              ],
-            }
-          : col,
-      )
+  const columns = [
+    rawColumns[0] || {
+      heading: 'Services',
+      links: [
+        { label: 'Software Engineering', href: '/services/software-engineering' },
+        { label: 'App Development', href: '/services/app-development' },
+        { label: 'Cloud & Infrastructure', href: '/services/cloud-infrastructure' },
+        { label: 'AI & Automation Practice', href: '/ai' },
+        { label: 'Data Analytics & BI', href: '/services/data-analytics' },
+        { label: 'UX/UI & CoVision Lattice™', href: '/services/ux-ui-design' },
+      ],
+    },
+    {
+      heading: 'Ecosystem & Work',
+      links: [
+        { label: 'Case Studies', href: '/case-studies' },
+        { label: 'Client Impact', href: '/clients' },
+        { label: 'Living Technology', href: '/living-tech' },
+        { label: 'Industries We Serve', href: '/industries' },
+        { label: 'Product Comparison', href: '/saas#compare' },
+        { label: 'Why CoVision', href: '/#why-choose-us' },
+        { label: 'Ownership & Governance', href: '/about#ownership' },
+      ],
+    },
+    {
+      heading: 'Explore',
+      links: [
+        { label: 'Home', href: '/' },
+        { label: 'All Services', href: '/services' },
+        { label: 'SaaS Platforms', href: '/saas' },
+        { label: 'Insights & Guides', href: '/insights' },
+        { label: 'About Us', href: '/about' },
+        { label: 'FAQs', href: '/about#faq' },
+        { label: 'Contact & Consultation', href: '/contact' },
+      ],
+    },
+  ]
   const verifiedPhones = (companyInfo?.phones || []).filter(
     (p) => p.verificationStatus === 'VERIFIED',
   )
@@ -122,18 +157,18 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
       ref={footerRef}
       className="relative overflow-hidden border-t border-ink-line bg-paper-deep text-ink"
     >
-      <div className="mx-auto max-w-7xl px-4 md:px-6 pt-20 md:pt-24 pb-10">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+      <div className="mx-auto max-w-7xl px-4 md:px-6 pt-10 md:pt-12 pb-6">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Brand Info (5 cols matching original Footer.tsx) */}
           <div className="lg:col-span-5">
-            <Link to="/" className="mb-6 inline-flex items-center gap-2.5 group">
+            <Link to="/" className="mb-3 inline-flex items-center gap-2.5 group">
               <div className="size-5 rounded-full bg-[#0052cb] transition-transform group-hover:scale-110" />
               <span className="font-bricolage text-2xl font-bold tracking-tight text-ink">
                 {siteName}
               </span>
             </Link>
 
-            <p className="mb-8 max-w-sm font-inter-tight text-base md:text-lg leading-relaxed text-neutral-600">
+            <p className="mb-5 max-w-sm font-inter-tight text-sm md:text-base leading-relaxed text-neutral-600">
               {brandStatement}
             </p>
 
@@ -180,14 +215,14 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
             </div>
           </div>
 
-          {/* 3 Link Columns (matching original 12-col offset) */}
-          <div className="lg:col-span-6 lg:col-start-7 grid grid-cols-1 sm:grid-cols-3 gap-10">
+          {/* 3 Non-Overlapping Link Columns (compact spacing) */}
+          <div className="lg:col-span-7 lg:col-start-6 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
             {columns.map((column, colIdx) => (
               <div key={`${column.heading}-${colIdx}`}>
-                <h2 className="mb-6 font-inter-tight text-xs uppercase tracking-[0.2em] text-neutral-400">
+                <h2 className="mb-3 font-inter-tight text-xs font-bold uppercase tracking-[0.18em] text-neutral-500">
                   {column.heading}
                 </h2>
-                <ul className="grid grid-cols-1 gap-3 font-inter-tight text-sm md:text-[15px]">
+                <ul className="grid grid-cols-1 gap-2 font-inter-tight text-sm">
                   {column.links.map((linkItem, linkIdx) => {
                     const normalizedHref = normalizeFooterHref(linkItem.href, linkItem.label)
                     const safeHref = sanitizeLinkUrl(normalizedHref)
@@ -196,9 +231,9 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
                       <li key={`${safeHref}-${linkIdx}`}>
                         <SmartLink
                           href={safeHref}
-                          className="inline-block text-neutral-600 transition-all duration-300 ease-premium hover:translate-x-1 hover:text-ink"
+                          className="inline-block text-neutral-600 transition-all duration-200 hover:translate-x-1 hover:text-[#0052cb]"
                         >
-                          {sanitizePublicClaimText(cleanPublicFooterLabel(linkItem.label))}
+                          {normalizeFooterColumnLabel(linkItem.label)}
                         </SmartLink>
                       </li>
                     )
@@ -209,31 +244,38 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
           </div>
         </div>
 
-        {/* Contact routes (Roadmap Section 6: project enquiry, product demo, partnership and support routes) */}
+        {/* Direct Enquiry Routes with concise sub-details & compact spacing */}
         <nav
           aria-label="Contact routes"
-          className="mt-12 pt-8 border-t border-dashed border-slate-300/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
+          className="mt-7 pt-5 border-t border-dashed border-slate-300/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"
         >
           {[
-            { label: 'Discuss a project', href: '/contact?intent=project' },
-            { label: 'Request a demo', href: '/contact?intent=demo' },
-            { label: 'Partner with us', href: '/contact?intent=partner' },
-            { label: 'Get support', href: '/contact?intent=support' },
+            { label: 'Discuss a project', detail: 'Custom software, AI & cloud scope', href: '/contact?intent=project' },
+            { label: 'Request a demo', detail: 'Walkthrough of our 5 SaaS platforms', href: '/contact?intent=demo' },
+            { label: 'Partner with us', detail: 'Co-delivery & channel alliances', href: '/contact?intent=partner' },
+            { label: 'Get support', detail: 'Existing client support desk', href: '/contact?intent=support' },
           ].map((route) => (
             <SmartLink
               key={route.href}
               href={route.href}
-              className="inline-flex items-center justify-between gap-2 min-h-[44px] rounded-xl border border-ink-line bg-white px-4 py-2.5 text-sm font-semibold text-[#0A1628] hover:border-[#0052cb] hover:text-[#0052cb] transition-colors"
+              className="group flex items-center justify-between gap-2 rounded-xl border border-ink-line bg-white px-3.5 py-2 hover:border-[#0052cb] hover:bg-blue-50/40 transition-colors"
             >
-              <span>{route.label}</span>
-              <span aria-hidden="true">&rarr;</span>
+              <div className="min-w-0">
+                <div className="text-[13px] font-semibold text-[#0A1628] group-hover:text-[#0052cb]">
+                  {route.label}
+                </div>
+                <div className="text-[11px] text-slate-500 truncate">{route.detail}</div>
+              </div>
+              <span className="text-sm text-slate-400 group-hover:text-[#0052cb] shrink-0" aria-hidden="true">
+                &rarr;
+              </span>
             </SmartLink>
           ))}
         </nav>
       </div>
 
-      {/* Signature Giant Brand Watermark matching Live site */}
-      <div className="relative overflow-hidden py-8 sm:py-12 px-4 border-t border-dashed border-slate-200/80">
+      {/* Compact Subtle Brand Strip (no large empty space) */}
+      <div className="relative overflow-hidden py-4 sm:py-5 px-4 border-t border-dashed border-slate-200/80">
         <motion.div
           style={{
             scale: watermarkScale,
@@ -244,11 +286,11 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
         >
           <p
             aria-hidden="true"
-            className="whitespace-nowrap bg-gradient-to-b from-ink/30 via-ink/12 to-transparent bg-clip-text font-bricolage text-[clamp(2.5rem,9.2vw,8.75rem)] font-black leading-[0.88] tracking-[-0.03em] text-transparent"
+            className="whitespace-nowrap font-bricolage text-[clamp(1.75rem,5.4vw,4.5rem)] font-black leading-[0.95] tracking-[-0.03em] text-ink/[0.10]"
           >
             {siteName}
           </p>
-          <div className="text-[clamp(0.65rem,1.2vw,0.9rem)] font-mono tracking-[0.16em] sm:tracking-[0.26em] uppercase text-neutral-400 mt-1 sm:mt-2 mb-4">
+          <div className="text-[11px] sm:text-xs font-mono tracking-[0.16em] sm:tracking-[0.22em] uppercase text-neutral-500 mt-1">
             {tagline}
           </div>
         </motion.div>
@@ -257,10 +299,10 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
       {/* Sub-Footer Copyright & Legal Row (Clears cookie banner or mobile quick-contact bar) */}
       <div
         className={`border-t border-ink/10 bg-white/40 transition-all ${
-          cookieBarVisible ? 'pb-40 sm:pb-32 lg:pb-24' : 'pb-20 lg:pb-0'
+          cookieBarVisible ? 'pb-36 sm:pb-28 lg:pb-20' : 'pb-16 lg:pb-0'
         }`}
       >
-        <div className="mx-auto max-w-7xl px-4 md:px-6 py-6">
+        <div className="mx-auto max-w-7xl px-4 md:px-6 py-4">
           <div className="flex flex-col items-start justify-between gap-4 font-inter-tight lg:flex-row lg:items-center">
             {(() => {
               const legalEntity = companyInfo?.legalEntityName?.trim() || 'CoVision Infotech Private Limited'
@@ -280,7 +322,7 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
                 </div>
               )
             })()}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-[13px]">
               <SmartLink
                 href="/industries"
                 className="text-neutral-500 transition-colors duration-300 hover:text-ink"
