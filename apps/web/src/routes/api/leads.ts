@@ -34,6 +34,19 @@ export const Route = createFileRoute('/api/leads')({
         const parsed = await parseValidatedJson(request, LeadSubmissionSchema, correlationId)
         if (!parsed.ok) return parsed.response
 
+        if (parsed.data.websiteUrl && parsed.data.websiteUrl.trim().length > 0) {
+          writeStructuredLog('warn', 'api.leads.spam_blocked', {
+            correlationId,
+            sourcePath: parsed.data.sourcePath,
+          })
+          return jsonError(
+            400,
+            'SPAM_DETECTED',
+            'Unable to process automated submission. Please contact us directly by email.',
+            { correlationId },
+          )
+        }
+
         const rawIp = extractClientIp(request)
         const hasDatabase = Boolean(process.env.DATABASE_URL || process.env.APP_DATABASE_URL)
 

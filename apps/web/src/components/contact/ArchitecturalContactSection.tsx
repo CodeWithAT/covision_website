@@ -49,7 +49,7 @@ export const ArchitecturalContactSection: React.FC<ArchitecturalContactSectionPr
   return (
     <section
       id="contact"
-      className="relative w-full bg-paper section-y overflow-hidden border-t border-slate-200/60 font-inter-tight"
+      className="relative w-full bg-paper section-y overflow-hidden border-t border-slate-200/60 font-inter-tight scroll-mt-24"
     >
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-10 sm:mb-12">
@@ -216,19 +216,6 @@ export const ArchitecturalContactSection: React.FC<ArchitecturalContactSectionPr
               <div className="w-full mt-4 flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-white/10">
                 <span className="font-mono text-[11px] text-slate-400">Open Cloud Standard</span>
                 <span className="text-[11px] text-slate-400 font-medium">Confidential &amp; Secure</span>
-                <div className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
-                  <div className="size-10 rounded-xl bg-blue-500/20 border border-blue-400/30 text-[#38bdf8] flex items-center justify-center shrink-0">
-                    <Clock className="size-4.5" aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <span className="text-xs sm:text-sm font-bold text-white block">
-                      Response Window: Within 1 Business Day
-                    </span>
-                    <p className="text-[11px] text-slate-400 mt-0.5">
-                      Mon–Fri, 09:00–18:00 IST (UTC+5:30) • Overlapping EU &amp; US morning hours
-                    </p>
-                  </div>
-                </div>
               </div>
             </div>
           </motion.div>

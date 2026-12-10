@@ -24,6 +24,7 @@ export const GetInTouchBanner: React.FC<GetInTouchBannerProps> = ({
     void navigate({
       to: '/contact',
       search: { service: '', email: clean },
+      hash: 'contact',
     })
   }
 

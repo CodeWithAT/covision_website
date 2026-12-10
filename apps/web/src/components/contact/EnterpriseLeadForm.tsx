@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useMemo, useRef, useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
 import { motion } from 'framer-motion'
 import {
@@ -16,6 +16,8 @@ import {
 import type { SaaSProductDto, ServiceDto } from '@covision/shared'
 
 export type LeadIntent = 'project' | 'demo' | 'technical' | 'partner' | 'support'
+type InvalidLeadField = 'fullName' | 'workEmail' | 'company' | 'message' | 'consentAccepted' | null
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 export function normalizeLeadIntent(raw?: string | null): LeadIntent {
   const clean = (raw || '').trim().toLowerCase()
@@ -168,6 +170,9 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
 
   const [submitting, setSubmitting] = useState(false)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
+  const [invalidField, setInvalidField] = useState<InvalidLeadField>(null)
+  const alertBannerRef = useRef<HTMLDivElement | null>(null)
+  const statusBannerRef = useRef<HTMLDivElement | null>(null)
   const [successData, setSuccessData] = useState<{
     referenceCode: string
     status: string
@@ -198,39 +203,62 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
 
   const handleFieldChange = () => {
     if (errorMsg) setErrorMsg(null)
+    if (invalidField) setInvalidField(null)
     if (successData) setSuccessData(null)
   }
 
   const handleIntentChange = (nextIntent: LeadIntent) => {
     setIntent(nextIntent)
     if (errorMsg) setErrorMsg(null)
+    if (invalidField) setInvalidField(null)
     if (successData) setSuccessData(null)
+  }
+
+  const failValidation = (messageText: string, field: InvalidLeadField = null) => {
+    setErrorMsg(messageText)
+    setInvalidField(field)
+    if (typeof window !== 'undefined') {
+      requestAnimationFrame(() => {
+        alertBannerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      })
+    }
   }
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setErrorMsg(null)
+    setInvalidField(null)
 
     // Silent anti-spam honeypot check
     if (honeypotWebsite.trim().length > 0) {
-      setErrorMsg('Unable to process automated submission. Please contact us directly by email.')
+      failValidation('Unable to process automated submission. Please contact us directly by email.')
       return
     }
 
     if (fullName.trim().length < 2) {
-      setErrorMsg('Please enter your full name (at least 2 characters).')
+      failValidation('Please enter your full name (at least 2 characters).', 'fullName')
       return
     }
-    if (!workEmail.includes('@') || !workEmail.includes('.')) {
-      setErrorMsg('Please enter a valid business email address.')
+    if (!EMAIL_REGEX.test(workEmail.trim())) {
+      failValidation('Please enter a valid business email address.', 'workEmail')
+      return
+    }
+    if (intent === 'partner' && company.trim().length < 2) {
+      failValidation('Please enter your organisation name for partnership enquiries.', 'company')
       return
     }
     if (message.trim().length < 10) {
-      setErrorMsg('Please provide at least 10 characters so our team can route your request accurately.')
+      failValidation(
+        'Please provide at least 10 characters so our team can route your request accurately.',
+        'message',
+      )
       return
     }
     if (!consentAccepted) {
-      setErrorMsg('Please confirm consent so our team can store and respond to your enquiry.')
+      failValidation(
+        'Please confirm consent so our team can store and respond to your enquiry.',
+        'consentAccepted',
+      )
       return
     }
 
@@ -304,19 +332,23 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
       const json = (await response.json().catch(() => null)) as {
         ok?: boolean
         replayed?: boolean
-        error?: { message?: string } | string
+        error?: { message?: string; details?: Array<{ path?: string; message?: string }> } | string
         lead?: { referenceCode: string; status: string }
       } | null
 
       if (!response.ok || !json?.ok || !json.lead) {
-        const msg =
+        const firstDetail =
+          typeof json?.error === 'object' && Array.isArray(json.error?.details)
+            ? json.error.details[0]?.message
+            : null
+        const baseMsg =
           typeof json?.error === 'string'
             ? json.error
             : json?.error?.message ||
               (response.status === 429
                 ? 'Too many enquiries submitted recently. Please wait before retrying.'
                 : 'Unable to submit enquiry. Please verify your entries and try again.')
-        setErrorMsg(msg)
+        failValidation(firstDetail ? `${baseMsg} (${firstDetail})` : baseMsg)
         return
       }
 
@@ -327,6 +359,12 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
         deskName: activeConfig.deskName,
         responseSla: activeConfig.responseSla,
       })
+
+      if (typeof window !== 'undefined') {
+        requestAnimationFrame(() => {
+          statusBannerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+        })
+      }
 
       import('canvas-confetti')
         .then(({ default: confetti }) => {
@@ -340,11 +378,22 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
       setWorkEmail('')
       setPhone('')
       setCompany('')
+      setTimeline('')
+      setBudgetRange('')
+      setMeetingWindow('')
+      setTechnicalTopic('')
+      setRequestedDoc('')
+      setPartnerType('')
+      setGeography('')
+      setSupportCategory('')
+      setSupportImpact('')
       setMessage('')
+      setHoneypotWebsite('')
       setConsentAccepted(false)
+      setInvalidField(null)
       setIdempotencyKey(generateIdempotencyKey())
     } catch {
-      setErrorMsg('Network error submitting enquiry. Your input has been preserved for retry.')
+      failValidation('Network error submitting enquiry. Your input has been preserved for retry.')
     } finally {
       setSubmitting(false)
     }
@@ -420,24 +469,29 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
 
       {successData ? (
         <div
+          ref={statusBannerRef}
           role="status"
-          className="rounded-2xl bg-emerald-50 border border-emerald-200 p-5 space-y-2.5 text-emerald-950"
+          aria-live="polite"
+          className="rounded-2xl bg-emerald-50 border border-emerald-200 p-5 space-y-2 text-emerald-950"
         >
           <div className="flex items-center gap-2 font-bricolage font-bold text-base">
             <CheckCircle2 className="size-5 text-emerald-600 shrink-0" aria-hidden="true" />
-            <span>Inquiry Persisted — Reference {successData.referenceCode}</span>
+            <span>Enquiry Received — Reference {successData.referenceCode}</span>
           </div>
           <p className="text-xs sm:text-sm text-emerald-900 leading-relaxed">
-            Routed to <strong className="font-semibold">{successData.deskName}</strong> with status{' '}
-            <code className="font-mono font-semibold">{successData.status}</code>. Expected response:{' '}
-            <strong className="font-semibold">{successData.responseSla}</strong>.
+            Routed to <strong className="font-semibold">{successData.deskName}</strong>. Please keep
+            reference code{' '}
+            <code className="font-mono font-semibold">{successData.referenceCode}</code> for follow-up.{' '}
+            Expected response: <strong className="font-semibold">{successData.responseSla}</strong>.
           </p>
         </div>
       ) : null}
 
       {errorMsg ? (
         <div
+          ref={alertBannerRef}
           role="alert"
+          aria-live="assertive"
           className="rounded-2xl bg-rose-50 border border-rose-200 p-4 flex items-start gap-2.5 text-rose-900 text-xs sm:text-sm"
         >
           <AlertCircle className="size-4 text-rose-600 shrink-0 mt-0.5" aria-hidden="true" />
@@ -473,13 +527,16 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
               required
               minLength={2}
               maxLength={160}
+              aria-invalid={invalidField === 'fullName'}
               value={fullName}
               onChange={(e) => {
                 setFullName(e.target.value)
                 handleFieldChange()
               }}
               placeholder="Aarav Mehta"
-              className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-base sm:text-sm text-ink"
+              className={`stripe-input w-full rounded-xl border bg-[#F8FAFC] px-4 py-2.5 text-base sm:text-sm text-ink ${
+                invalidField === 'fullName' ? 'border-rose-500 ring-2 ring-rose-200' : 'border-neutral-300'
+              }`}
             />
           </div>
 
@@ -493,13 +550,16 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
               type="email"
               required
               maxLength={320}
+              aria-invalid={invalidField === 'workEmail'}
               value={workEmail}
               onChange={(e) => {
                 setWorkEmail(e.target.value)
                 handleFieldChange()
               }}
               placeholder="name@company.com"
-              className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-base sm:text-sm text-ink"
+              className={`stripe-input w-full rounded-xl border bg-[#F8FAFC] px-4 py-2.5 text-base sm:text-sm text-ink ${
+                invalidField === 'workEmail' ? 'border-rose-500 ring-2 ring-rose-200' : 'border-neutral-300'
+              }`}
             />
           </div>
         </div>
@@ -513,6 +573,8 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
               id="lead-company"
               name="company"
               type="text"
+              required={intent === 'partner'}
+              aria-invalid={invalidField === 'company'}
               maxLength={200}
               value={company}
               onChange={(e) => {
@@ -520,7 +582,9 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                 handleFieldChange()
               }}
               placeholder="Organisation name"
-              className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-base sm:text-sm text-ink"
+              className={`stripe-input w-full rounded-xl border bg-[#F8FAFC] px-4 py-2.5 text-base sm:text-sm text-ink ${
+                invalidField === 'company' ? 'border-rose-500 ring-2 ring-rose-200' : 'border-neutral-300'
+              }`}
             />
           </div>
 
@@ -857,6 +921,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
             required
             minLength={10}
             maxLength={5000}
+            aria-invalid={invalidField === 'message'}
             rows={4}
             value={message}
             onChange={(e) => {
@@ -864,7 +929,9 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
               handleFieldChange()
             }}
             placeholder={activeConfig.messagePlaceholder}
-            className="stripe-input w-full rounded-xl border border-neutral-300 bg-[#F8FAFC] px-4 py-2.5 text-base sm:text-sm text-ink focus:bg-white"
+            className={`stripe-input w-full rounded-xl border bg-[#F8FAFC] px-4 py-2.5 text-base sm:text-sm text-ink focus:bg-white ${
+              invalidField === 'message' ? 'border-rose-500 ring-2 ring-rose-200' : 'border-neutral-300'
+            }`}
           />
         </div>
 
@@ -872,12 +939,15 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
           <input
             type="checkbox"
             name="consentAccepted"
+            aria-invalid={invalidField === 'consentAccepted'}
             checked={consentAccepted}
             onChange={(e) => {
               setConsentAccepted(e.target.checked)
               handleFieldChange()
             }}
-            className="mt-0.5 size-4 rounded border-neutral-300 text-[#0052cb] focus:ring-[#0052cb]"
+            className={`mt-0.5 size-4 rounded text-[#0052cb] focus:ring-[#0052cb] ${
+              invalidField === 'consentAccepted' ? 'border-rose-500 ring-2 ring-rose-200' : 'border-neutral-300'
+            }`}
           />
           <span>
             I authorise CoVision Infotech to store my enquiry securely and respond via the{' '}

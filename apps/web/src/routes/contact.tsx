@@ -99,7 +99,7 @@ function ContactPage() {
       <GetInTouchBanner />
 
       <ArchitecturalContactSection
-        key={`${resolvedIntent}-${search.product || ''}-${search.service || ''}`}
+        key={`${resolvedIntent}-${search.product || ''}-${search.service || ''}-${search.email || ''}`}
         companyInfo={chrome.companyInfo}
         services={services}
         products={products}

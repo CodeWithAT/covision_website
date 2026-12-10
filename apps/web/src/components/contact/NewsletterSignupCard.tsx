@@ -7,6 +7,8 @@ interface NewsletterSignupCardProps {
   tone?: 'light' | 'dark'
 }
 
+const NEWSLETTER_EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+
 export const NewsletterSignupCard: React.FC<NewsletterSignupCardProps> = ({
   tone = 'dark',
 }) => {
@@ -24,8 +26,8 @@ export const NewsletterSignupCard: React.FC<NewsletterSignupCardProps> = ({
     e.preventDefault()
     setErrorMsg(null)
 
-    if (!email.includes('@')) {
-      setErrorMsg('Please enter a valid email address.')
+    if (!NEWSLETTER_EMAIL_REGEX.test(email.trim())) {
+      setErrorMsg('Please enter a valid business email address.')
       return
     }
     if (!consentAccepted) {

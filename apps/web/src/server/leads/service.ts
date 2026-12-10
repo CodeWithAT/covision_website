@@ -33,6 +33,7 @@ export const LeadSubmissionSchema = z.object({
   utmSource: z.string().trim().max(120).optional().nullable(),
   utmMedium: z.string().trim().max(120).optional().nullable(),
   utmCampaign: z.string().trim().max(120).optional().nullable(),
+  websiteUrl: z.string().max(500).optional().nullable(),
   consentAccepted: z.literal(true),
 })
 

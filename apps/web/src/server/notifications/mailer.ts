@@ -222,7 +222,7 @@ export function buildLeadNotificationEmail(input: {
     ['Phone', input.phone || 'Not provided'],
     ['Company', input.company || 'Not provided'],
     ['Service / Topic', input.serviceInterest || 'General'],
-    ['Budget / Scope', input.budgetRange || 'Not specified'],
+    ['Budget / Scope / Window', input.budgetRange || 'Not specified'],
     ['Source Page', input.sourcePath || '/'],
   ]
 
