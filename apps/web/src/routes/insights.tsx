@@ -43,7 +43,7 @@ const INSIGHTS_AUTHORITY_PILLARS = [
     id: 'ai-automation',
     title: 'AI & Automation',
     topics: 'Workflow automation vs AI agents, human-approval checkpoints, secure enterprise knowledge search.',
-    href: '/services/ai-automation',
+    href: '/services/ai-ml-integration',
     cta: 'Explore AI practice',
   },
   {
@@ -57,7 +57,7 @@ const INSIGHTS_AUTHORITY_PILLARS = [
     id: 'cloud-engineering',
     title: 'Cloud & Engineering',
     topics: 'Cloud migration planning, observability fundamentals, resilient design, cost control.',
-    href: '/services/cloud-solutions',
+    href: '/services/cloud-infrastructure',
     cta: 'View cloud practice',
   },
   {

@@ -24,7 +24,8 @@ jobs:
             const paths = [
               "/",
               "/services",
-              "/services/ai-automation",
+              "/services/ai-ml-integration",
+              "/services/cloud-infrastructure",
               "/services/ux-ui-design",
               "/saas",
               "/saas/cocommerce",
