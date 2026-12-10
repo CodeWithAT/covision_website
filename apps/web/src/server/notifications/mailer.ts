@@ -202,6 +202,61 @@ export function resolveNotificationRecipient(
   )
 }
 
+const EMAIL_FONT_STACK =
+  "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+
+interface ParsedLeadRouteMeta {
+  intentLabel: string
+  topic: string
+  deskName: string
+  responseSla: string
+}
+
+function parseLeadRouteMeta(serviceInterest?: string | null): ParsedLeadRouteMeta {
+  const raw = (serviceInterest || '').trim()
+  if (raw.startsWith('[Demo]')) {
+    return {
+      intentLabel: 'Guided Product Demo',
+      topic: raw.slice('[Demo]'.length).trim() || 'CoVision SaaS Platform Suite',
+      deskName: 'Product Specialists Desk',
+      responseSla: 'Within 1 business day (with tailored agenda & calendar slots)',
+    }
+  }
+  if (raw.startsWith('[Technical Review]')) {
+    return {
+      intentLabel: 'Technical & Security Review',
+      topic: raw.slice('[Technical Review]'.length).trim() || 'Architecture & Security Overview',
+      deskName: 'Architecture & Security Desk',
+      responseSla: 'Within 1 business day (Mon–Fri, 09:00–18:00 IST / UTC+5:30)',
+    }
+  }
+  if (raw.startsWith('[Partnership]')) {
+    return {
+      intentLabel: 'Partnership & Ecosystem Inquiry',
+      topic: raw.slice('[Partnership]'.length).trim() || 'Co-Delivery & Channel Alliance',
+      deskName: 'Partnerships & Ecosystem Desk',
+      responseSla: 'Within 2 business days for initial partner alignment',
+    }
+  }
+  if (raw.startsWith('[Support]')) {
+    return {
+      intentLabel: 'Client & Product Support',
+      topic: raw.slice('[Support]'.length).trim() || 'Existing Platform / Managed Service',
+      deskName: 'Client Support Queue',
+      responseSla: 'Within 1 business day (priority triage for active production impact)',
+    }
+  }
+  const cleanTopic = raw.startsWith('[Project]')
+    ? raw.slice('[Project]'.length).trim()
+    : raw
+  return {
+    intentLabel: 'Project Consultation',
+    topic: cleanTopic || 'Custom Software & AI Architecture',
+    deskName: 'Solutions Engineering Desk',
+    responseSla: 'Within 1 business day (Mon–Fri, 09:00–18:00 IST / UTC+5:30)',
+  }
+}
+
 export function buildLeadNotificationEmail(input: {
   referenceCode: string
   fullName: string
@@ -215,14 +270,16 @@ export function buildLeadNotificationEmail(input: {
 }): Omit<OutboundMailMessage, 'to' | 'correlationId'> {
   const companySuffix = input.company ? ` (${sanitizeMailHeader(input.company)})` : ''
   const subject = `[CoVision Lead ${input.referenceCode}] New enquiry${companySuffix}`
+  const meta = parseLeadRouteMeta(input.serviceInterest)
   const rows: [string, string][] = [
     ['Reference', input.referenceCode],
+    ['Route / Desk', `${meta.intentLabel} — ${meta.deskName}`],
     ['Full Name', input.fullName],
     ['Work Email', input.workEmail],
     ['Phone', input.phone || 'Not provided'],
-    ['Company', input.company || 'Not provided'],
-    ['Service / Topic', input.serviceInterest || 'General'],
-    ['Budget / Scope / Window', input.budgetRange || 'Not specified'],
+    ['Organisation', input.company || 'Not provided'],
+    ['Topic / Product', meta.topic],
+    ['Timeline / Scope', input.budgetRange || 'Not specified'],
     ['Source Page', input.sourcePath || '/'],
   ]
 
@@ -230,17 +287,31 @@ export function buildLeadNotificationEmail(input: {
   const htmlRows = rows
     .map(
       ([label, value]) =>
-        `<tr><td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;color:#64748b;font-size:12px;font-weight:600;width:150px;">${escapeMailHtml(label)}</td><td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;color:#0f172a;font-size:13px;">${escapeMailHtml(value)}</td></tr>`,
+        `<tr><td style="padding:10px 16px;border-bottom:1px solid #e2e8f0;color:#64748b;font-size:12px;font-weight:600;width:160px;vertical-align:top;">${escapeMailHtml(label)}</td><td style="padding:10px 16px;border-bottom:1px solid #e2e8f0;color:#0f172a;font-size:13px;font-weight:500;">${escapeMailHtml(value)}</td></tr>`,
     )
     .join('')
 
   const html = [
-    '<div style="font-family:Arial,Helvetica,sans-serif;max-width:620px;margin:0 auto;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;">',
-    '<div style="background:#0052cb;color:#ffffff;padding:18px 22px;"><h2 style="margin:0;font-size:18px;">New Website Enquiry</h2>',
-    `<p style="margin:4px 0 0;font-size:12px;opacity:0.9;">Reference: ${escapeMailHtml(input.referenceCode)}</p></div>`,
-    `<table style="width:100%;border-collapse:collapse;">${htmlRows}</table>`,
-    `<div style="padding:16px 22px;background:#f8fafc;"><div style="font-size:12px;font-weight:700;color:#475569;margin-bottom:6px;">MESSAGE</div><div style="font-size:14px;line-height:1.55;color:#0f172a;white-space:pre-wrap;">${escapeMailHtml(input.message)}</div></div>`,
+    '<!DOCTYPE html><html><body style="margin:0;padding:0;background-color:#f4f7fb;">',
+    `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f4f7fb;padding:28px 16px;font-family:${EMAIL_FONT_STACK};">`,
+    '<tr><td align="center">',
+    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">',
+    '<tr><td style="height:4px;background-color:#0052cb;font-size:0;line-height:0;">&nbsp;</td></tr>',
+    '<tr><td style="background-color:#0A1628;padding:22px 26px;">',
+    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr>',
+    '<td><div style="font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#38bdf8;">CoVision Infotech • Lead Intake</div><div style="margin-top:6px;font-size:19px;font-weight:700;color:#ffffff;">New Website Enquiry Received</div></td>',
+    `<td align="right" valign="middle"><span style="display:inline-block;padding:6px 12px;border-radius:999px;background-color:#152540;border:1px solid #2b446e;font-family:monospace;font-size:12px;font-weight:700;color:#ffffff;">${escapeMailHtml(input.referenceCode)}</span></td>`,
+    '</tr></table>',
+    '</td></tr>',
+    `<tr><td style="padding:8px 10px 0;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">${htmlRows}</table></td></tr>`,
+    '<tr><td style="padding:20px 26px 26px;">',
+    '<div style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px 18px;">',
+    '<div style="font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#475569;margin-bottom:8px;">Enquiry Details</div>',
+    `<div style="font-size:14px;line-height:1.6;color:#0f172a;white-space:pre-wrap;">${escapeMailHtml(input.message)}</div>`,
     '</div>',
+    '</td></tr>',
+    '</table>',
+    '</td></tr></table></body></html>',
   ].join('')
 
   return { subject, text, html, replyTo: input.workEmail }
@@ -281,43 +352,91 @@ export function buildLeadConfirmationAutoReplyEmail(input: {
 }): Omit<OutboundMailMessage, 'to' | 'correlationId'> {
   const supportEmail = sanitizeMailHeader(input.supportEmail || resolveNotificationRecipient())
   const safeRef = sanitizeMailHeader(input.referenceCode)
-  const firstName = sanitizeMailHeader(input.fullName).split(/\s+/)[0] || 'there'
-  const topic = input.serviceInterest?.trim() || 'Enterprise Consultation'
+  const fullNameClean = sanitizeMailHeader(input.fullName) || 'there'
+  const firstName = fullNameClean.split(/\s+/)[0] || 'there'
+  const meta = parseLeadRouteMeta(input.serviceInterest)
+  const preheader = `Reference ${safeRef} confirmed — routed to CoVision Infotech ${meta.deskName}. Expected response ${meta.responseSla}.`
 
-  const subject = `[CoVision Infotech] Enquiry Received — Reference ${safeRef}`
+  const subject = `Thank you for contacting CoVision Infotech — Reference ${safeRef}`
   const text = [
     `Dear ${firstName},`,
     '',
-    `Thank you for contacting CoVision Infotech. Your enquiry has been received and logged under reference ${safeRef}.`,
+    `Thank you for reaching out to CoVision Infotech. We have received your ${meta.intentLabel.toLowerCase()} and assigned it to our ${meta.deskName} for review.`,
     '',
-    `Topic / Route: ${topic}`,
-    `Expected Response: Within 1 business day (Mon-Fri, 09:00-18:00 IST / UTC+5:30; EU & US morning overlap)`,
+    `Reference Number: ${safeRef}`,
+    `Enquiry Type: ${meta.intentLabel}`,
+    `Topic / Focus: ${meta.topic}`,
+    `Assigned Desk: ${meta.deskName}`,
+    `Expected Response: ${meta.responseSla}`,
     '',
-    `If you have additional context, architectural notes, or NDA requirements to share before we respond, simply reply to this email or write to ${supportEmail} referencing ${safeRef}.`,
+    'What happens next:',
+    '1. Initial Triage — A senior specialist reviews your goals, scope, and technical requirements.',
+    '2. Tailored Response — You will hear back within 1 business day with clear next steps or proposed meeting times.',
+    '3. Confidentiality Ready — Mutual Non-Disclosure (MNDA) terms are available upon request prior to technical deep dives.',
     '',
-    'Best regards,',
-    'CoVision Infotech',
-    supportEmail,
+    `Need to add context, architectural notes, or request an MNDA right away? Simply reply directly to this email (${supportEmail}) keeping ${safeRef} in the subject line.`,
+    '',
+    'Useful Links:',
+    '- Security & Trust Center: https://covisioninfotech.com/security',
+    '- Software & AI Platforms: https://covisioninfotech.com/saas',
+    '- Engineering Case Studies: https://covisioninfotech.com/case-studies',
+    '',
+    'Warm regards,',
+    'CoVision Infotech Team',
+    'Solutions Engineering & Enterprise Delivery',
+    'https://covisioninfotech.com',
   ].join('\n')
 
+  const nextStepsHtml = [
+    ['1', 'Initial Triage', 'A senior specialist reviews your objectives, timeline, and technical context.'],
+    ['2', 'Personal Response', 'We reply within 1 business day with practical recommendations or proposed calendar slots.'],
+    ['3', 'MNDA Ready', 'Mutual Non-Disclosure protection is available prior to sharing sensitive specifications.'],
+  ]
+    .map(
+      ([step, title, desc]) =>
+        `<tr><td width="34" valign="top" style="padding:6px 0;"><div style="width:24px;height:24px;border-radius:999px;background-color:#eff6ff;border:1px solid #bfdbfe;color:#0052cb;font-size:12px;font-weight:700;line-height:24px;text-align:center;">${step}</div></td><td valign="top" style="padding:6px 0 6px 10px;"><div style="font-size:13px;font-weight:700;color:#0f172a;">${title}</div><div style="font-size:12.5px;line-height:1.5;color:#475569;margin-top:2px;">${desc}</div></td></tr>`,
+    )
+    .join('')
+
   const html = [
-    '<div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;background:#ffffff;">',
-    '<div style="background:#0A1628;color:#ffffff;padding:20px 24px;">',
-    '<div style="font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#38bdf8;font-weight:700;">CoVision Infotech</div>',
-    '<h2 style="margin:6px 0 0;font-size:18px;font-weight:700;color:#ffffff;">Thank you — we have received your enquiry</h2>',
+    '<!DOCTYPE html><html lang="en"><body style="margin:0;padding:0;background-color:#f4f7fb;">',
+    `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${escapeMailHtml(preheader)}</div>`,
+    `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f4f7fb;padding:32px 16px;font-family:${EMAIL_FONT_STACK};">`,
+    '<tr><td align="center">',
+    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;">',
+    '<tr><td style="height:4px;background-color:#0052cb;font-size:0;line-height:0;">&nbsp;</td></tr>',
+    '<tr><td style="background-color:#0A1628;padding:24px 28px;">',
+    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr>',
+    '<td><div style="font-size:15px;font-weight:800;letter-spacing:-0.02em;color:#ffffff;">CoVision Infotech<span style="color:#38bdf8;">.</span></div><div style="margin-top:3px;font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:#94a3b8;font-weight:600;">Enterprise Engineering &amp; Applied AI</div></td>',
+    `<td align="right" valign="middle"><span style="display:inline-block;padding:6px 12px;border-radius:999px;background-color:#152540;border:1px solid #2b446e;font-family:monospace;font-size:11.5px;font-weight:700;color:#e2e8f0;">${escapeMailHtml(safeRef)}</span></td>`,
+    '</tr></table>',
+    '</td></tr>',
+    '<tr><td style="padding:28px 28px 12px;">',
+    `<h1 style="margin:0 0 12px;font-size:20px;line-height:1.3;font-weight:700;color:#0A1628;">We&rsquo;ve received your enquiry, ${escapeMailHtml(firstName)}</h1>`,
+    `<p style="margin:0 0 20px;font-size:14px;line-height:1.65;color:#334155;">Thank you for contacting CoVision Infotech. Your request has been routed to our <strong style="color:#0A1628;">${escapeMailHtml(meta.deskName)}</strong> and is now queued for specialist review.</p>`,
+    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;border-collapse:separate;">',
+    `<tr><td style="padding:10px 16px;border-bottom:1px solid #e2e8f0;font-size:12px;color:#64748b;font-weight:600;width:155px;">Reference Number</td><td style="padding:10px 16px;border-bottom:1px solid #e2e8f0;font-family:monospace;font-size:13px;font-weight:700;color:#0052cb;">${escapeMailHtml(safeRef)}</td></tr>`,
+    `<tr><td style="padding:10px 16px;border-bottom:1px solid #e2e8f0;font-size:12px;color:#64748b;font-weight:600;">Enquiry Route</td><td style="padding:10px 16px;border-bottom:1px solid #e2e8f0;font-size:13px;font-weight:600;color:#0f172a;">${escapeMailHtml(meta.intentLabel)}</td></tr>`,
+    `<tr><td style="padding:10px 16px;border-bottom:1px solid #e2e8f0;font-size:12px;color:#64748b;font-weight:600;">Topic / Focus</td><td style="padding:10px 16px;border-bottom:1px solid #e2e8f0;font-size:13px;color:#0f172a;">${escapeMailHtml(meta.topic)}</td></tr>`,
+    `<tr><td style="padding:10px 16px;font-size:12px;color:#64748b;font-weight:600;">Response Window</td><td style="padding:10px 16px;font-size:13px;color:#0f172a;">${escapeMailHtml(meta.responseSla)}</td></tr>`,
+    '</table>',
+    '<div style="margin-top:22px;padding-top:18px;border-top:1px solid #e2e8f0;">',
+    '<div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#64748b;margin-bottom:10px;">What Happens Next</div>',
+    `<table role="presentation" width="100%" cellspacing="0" cellpadding="0">${nextStepsHtml}</table>`,
     '</div>',
-    '<div style="padding:22px 24px;color:#0f172a;font-size:14px;line-height:1.6;">',
-    `<p style="margin:0 0 12px;">Dear ${escapeMailHtml(firstName)},</p>`,
-    `<p style="margin:0 0 16px;">Your request has been logged cleanly and routed to our team for review.</p>`,
-    '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;margin-bottom:16px;">',
-    `<div style="font-size:12px;color:#475569;margin-bottom:4px;"><strong>Reference Number:</strong> <span style="font-family:monospace;color:#0052cb;font-weight:700;">${escapeMailHtml(safeRef)}</span></div>`,
-    `<div style="font-size:12px;color:#475569;margin-bottom:4px;"><strong>Topic / Queue:</strong> ${escapeMailHtml(topic)}</div>`,
-    '<div style="font-size:12px;color:#475569;"><strong>Expected Response Window:</strong> Within 1 business day (Mon–Fri, 09:00–18:00 IST / UTC+5:30)</div>',
+    '<div style="margin-top:20px;padding:14px 16px;border-radius:10px;background-color:#f8fafc;border-left:3px solid #0052cb;">',
+    `<p style="margin:0;font-size:13px;line-height:1.55;color:#334155;">Need to add specifications, RFP files, or request a Mutual NDA before our call? Reply directly to this message or write to <a href="mailto:${escapeMailHtml(supportEmail)}?subject=${encodeURIComponent(`Re: Enquiry ${safeRef}`)}" style="color:#0052cb;font-weight:600;text-decoration:none;">${escapeMailHtml(supportEmail)}</a>.</p>`,
     '</div>',
-    `<p style="margin:0 0 16px;font-size:13px;color:#475569;">Need to share additional files or an NDA? Reply directly to <a href="mailto:${escapeMailHtml(supportEmail)}" style="color:#0052cb;font-weight:600;">${escapeMailHtml(supportEmail)}</a> with reference <strong>${escapeMailHtml(safeRef)}</strong>.</p>`,
-    '<p style="margin:0;font-size:13px;color:#0f172a;">Best regards,<br/><strong>CoVision Infotech</strong></p>',
+    '<div style="margin-top:22px;padding-top:18px;border-top:1px solid #e2e8f0;">',
+    '<p style="margin:0;font-size:13.5px;line-height:1.6;color:#0f172a;">Warm regards,<br/><strong>CoVision Infotech Team</strong><br/><span style="font-size:12px;color:#64748b;">Solutions Engineering &amp; Enterprise Delivery</span></p>',
     '</div>',
-    '</div>',
+    '</td></tr>',
+    '<tr><td style="background-color:#f8fafc;border-top:1px solid #e2e8f0;padding:16px 28px;">',
+    '<div style="font-size:12px;margin-bottom:8px;"><a href="https://covisioninfotech.com/security" style="color:#0052cb;text-decoration:none;font-weight:600;">Security &amp; Trust Center</a> &nbsp;&bull;&nbsp; <a href="https://covisioninfotech.com/saas" style="color:#0052cb;text-decoration:none;font-weight:600;">Platforms</a> &nbsp;&bull;&nbsp; <a href="https://covisioninfotech.com/case-studies" style="color:#0052cb;text-decoration:none;font-weight:600;">Case Studies</a></div>',
+    '<div style="font-size:11px;line-height:1.5;color:#64748b;">CoVision Infotech Private Limited &bull; <a href="https://covisioninfotech.com" style="color:#64748b;text-decoration:none;">covisioninfotech.com</a><br/>You received this confirmation because an enquiry was submitted on covisioninfotech.com using this address.</div>',
+    '</td></tr>',
+    '</table>',
+    '</td></tr></table></body></html>',
   ].join('')
 
   return {

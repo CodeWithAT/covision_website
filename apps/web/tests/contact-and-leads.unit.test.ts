@@ -56,7 +56,8 @@ describe('Contact & Zoho Mail Unit Tests', () => {
     expect(mail.subject).toBe('[CoVision Lead COV-2026-ABC123] New enquiry (Acme Injected)')
     expect(mail.replyTo).toBe('rohan@company.example')
     expect(mail.html).toContain('&lt;b&gt;CoCommerce&lt;/b&gt;')
-    expect(mail.html).toContain('Budget / Scope / Window')
+    expect(mail.html).toContain('Guided Product Demo — Product Specialists Desk')
+    expect(mail.html).toContain('Timeline / Scope')
     expect(mail.text).toContain('COV-2026-ABC123')
   })
 
@@ -112,11 +113,13 @@ describe('Contact & Zoho Mail Unit Tests', () => {
       supportEmail: 'covisioninfotech@zohomail.in',
     })
 
-    expect(reply.subject).toBe('[CoVision Infotech] Enquiry Received — Reference COV-2026-XYZ999')
+    expect(reply.subject).toBe('Thank you for contacting CoVision Infotech — Reference COV-2026-XYZ999')
     expect(reply.replyTo).toBe('covisioninfotech@zohomail.in')
     expect(reply.headers?.['Auto-Submitted']).toBe('auto-replied')
     expect(reply.headers?.['X-Auto-Response-Suppress']).toBe('All')
-    expect(reply.html).toContain('Dear Ananya')
+    expect(reply.html).toContain('Ananya')
+    expect(reply.html).toContain('Solutions Engineering Desk')
+    expect(reply.html).toContain('What Happens Next')
     expect(reply.html).toContain('COV-2026-XYZ999')
     expect(reply.text).toContain('Within 1 business day')
   })
