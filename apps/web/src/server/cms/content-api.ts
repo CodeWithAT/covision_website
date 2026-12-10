@@ -253,6 +253,20 @@ async function fetchCollectionList<TOut>(
   return { docs: parsedDocs, cmsUnavailable: false }
 }
 
+function sanitizeNavigationGlobal(raw: NavigationGlobalDto | null): NavigationGlobalDto | null {
+  if (!raw) return null
+  return {
+    ...raw,
+    primaryItems: (raw.primaryItems || []).map((item) => ({
+      ...item,
+      children: (item.children || []).map((child) => ({
+        ...child,
+        summary: child.summary ? sanitizePublicClaimText(child.summary) : child.summary,
+      })),
+    })),
+  }
+}
+
 function sanitizeCompanyInfo(raw: CompanyInformationGlobalDto | null): CompanyInformationGlobalDto | null {
   if (!raw) return null
   return {
@@ -352,7 +366,7 @@ export async function fetchSiteChromeGlobals(correlationId?: string): Promise<Si
 
   return {
     websiteSettings: wsParsed?.success ? wsParsed.data : null,
-    navigation: navParsed?.success ? navParsed.data : null,
+    navigation: navParsed?.success ? sanitizeNavigationGlobal(navParsed.data) : null,
     footer: footerParsed?.success ? footerParsed.data : null,
     companyInfo: companyParsed?.success ? sanitizeCompanyInfo(companyParsed.data) : null,
     globalSeo: seoParsed?.success ? seoParsed.data : null,
