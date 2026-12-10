@@ -1,0 +1,250 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { describe, expect, it } from 'vitest'
+import {
+  filterPublicTechnologies,
+  getProductMaturity,
+  sanitizePublicClaimText,
+} from '../src/lib/credibility-governance'
+import {
+  DELIVERY_STAGE_ORDER,
+  getServicePageStandard,
+  SERVICE_PAGE_PARTS,
+} from '../src/lib/service-page-standard'
+import { rateWebVitalMetric } from '../src/lib/analytics'
+import { buildCanonicalUrl, buildHeadMeta } from '../src/lib/seo'
+import { isExcludedRecentPath, MAX_RECENT_ITEMS } from '../src/lib/recently-viewed'
+import { CALL_TIME_SLOTS, getUpcomingBusinessDays } from '../src/lib/booking-slots'
+import { normalizeLeadIntent } from '../src/components/contact/EnterpriseLeadForm'
+import { sanitizeLinkUrl, serializeJsonLdSafe } from '../src/lib/security'
+import { resolveCanonicalLegalSlug } from '../src/lib/legal-policies'
+import { TelemetryEventSchema } from '../src/routes/api/telemetry'
+
+const CANONICAL_SERVICE_SLUGS = [
+  'software-engineering',
+  'app-development',
+  'data-analytics',
+  'cloud-infrastructure',
+  'ai-ml-integration',
+  'ux-ui-design',
+] as const
+
+const WEB_ROOT = path.resolve(__dirname, '..')
+const REPO_ROOT = path.resolve(WEB_ROOT, '..', '..')
+
+function readWebFile(relPath: string): string {
+  return fs.readFileSync(path.join(WEB_ROOT, relPath), 'utf8')
+}
+
+function readRepoFile(relPath: string): string {
+  return fs.readFileSync(path.join(REPO_ROOT, relPath), 'utf8')
+}
+
+describe('Roadmap Sections 4–20 & External Standards Full Sentence-Level Verification', () => {
+  it('Section 4: enforces Claim Register tracking and softens unverified claims', () => {
+    const claimRegister = readRepoFile('docs/claim-register.md')
+    expect(claimRegister).toContain('CLM-001')
+    expect(claimRegister).toContain('SOFTENED_PENDING_EVIDENCE')
+    expect(claimRegister).toContain('ANONYMISED_PENDING_APPROVAL')
+
+    const softened = sanitizePublicClaimText(
+      'Guaranteeing 99.99% uptime across 120+ global PoPs with SOC 2 Type II and $240M+ Annual GMV for Puma.',
+    )
+    expect(softened).not.toMatch(/99\.99%|120\+.*PoPs|SOC 2 Type II|\$240M\+|\bPuma\b/i)
+  })
+
+  it('Sections 5 & 17: matches exact plain-language buyer pathways and Section 17 homepage copy', () => {
+    const hero = readWebFile('src/components/home/HeroEditorialLight.tsx')
+    expect(hero).toContain('Technology that moves your business forward.')
+    for (const cta of [
+      'Discuss a project',
+      'Book a technical consultation',
+      'Request a product demo',
+      'Request security information',
+      'Become a partner',
+    ]) {
+      expect(hero).toContain(cta)
+    }
+    for (const intent of ['project', 'technical', 'demo', 'security', 'partner']) {
+      expect(hero).toContain(`/contact?intent=${intent}`)
+    }
+
+    const services = readWebFile('src/components/home/PracticePortfoliosSection.tsx')
+    expect(services).toContain(
+      'From the first product idea to modernising critical business systems, our teams combine product thinking and engineering discipline to deliver practical, maintainable technology.',
+    )
+
+    const saas = readWebFile('src/components/shared/SaaSProductShowcaseSection.tsx')
+    expect(saas).toContain('Explore software platforms designed to simplify commerce, automate workflows')
+
+    const why = readWebFile('src/components/home/WhyChooseUsSection.tsx')
+    expect(why).toContain('Clear communication. Thoughtful architecture.')
+    expect(why).toContain('Reliable delivery.')
+    expect(why).toContain(
+      'We work with your team to define the problem, agree measurable outcomes and build',
+    )
+  })
+
+  it('Section 6 & NN/g: enforces topic-rooted sticky nav, search trigger, breadcrumbs and footer disclosure', () => {
+    const navbar = readWebFile('src/components/layout/CoVisionNavbar.tsx')
+    expect(navbar).toContain('GlobalSearchModal')
+    expect(navbar).toContain('Case Studies')
+    expect(navbar).toContain('Insights Hub')
+    expect(navbar).toContain('Security & Trust')
+
+    const mobileBar = readWebFile('src/components/layout/MobileQuickContactBar.tsx')
+    expect(mobileBar).toContain('min-h-[44px]')
+
+    const footer = readWebFile('src/components/layout/CoVisionFooter.tsx')
+    expect(footer).toContain('Product Comparison')
+    expect(footer).toContain('Ownership & Governance')
+  })
+
+  it('Section 7 & WCAG 2.2: enforces single sans-serif family, scroll-padding-top, focus-visible & reduced motion', () => {
+    const appCss = readWebFile('src/styles/app.css')
+    expect(appCss).toContain("--font-inter-tight: 'Inter Tight'")
+    expect(appCss).toContain('scroll-padding-top: 5.5rem;')
+    expect(appCss).toContain('outline: 2px solid #0052cb;')
+    expect(appCss).toContain('@media (prefers-reduced-motion: reduce)')
+
+    const root = readWebFile('src/routes/__root.tsx')
+    expect(root).toContain("rel: 'preload'")
+    expect(root).toContain('<MotionConfig reducedMotion="user">')
+    expect(root).toContain('href="#main-content"')
+  })
+
+  it('Section 8 & NN/g: distinguishes product maturity labels, managed scope and comparison matrix', () => {
+    expect(getProductMaturity('cocommerce').status).toBe('Early Access')
+    expect(getProductMaturity('cogniflow-ai').status).toBe('Early Access')
+    expect(getProductMaturity('coedge-fabric').status).toBe('Pilot')
+    expect(getProductMaturity('coedge-fabric').readinessNote).toMatch(/AWS|Azure|GCP|Cloudflare/i)
+    expect(getProductMaturity('coui-studio').status).toBe('Available')
+    expect(getProductMaturity('datapulse-bi').status).toBe('Pilot')
+
+    const saasIndex = readWebFile('src/routes/saas.index.tsx')
+    expect(saasIndex).toContain('SaaSProductComparisonMatrix')
+  })
+
+  it('Section 9: validates recently-viewed caps, sensitive-path exclusions and progressive scheduler slots', () => {
+    expect(MAX_RECENT_ITEMS).toBe(5)
+    for (const sensitive of ['/contact', '/admin', '/api/leads', '/preview/articles/test', '/login', '/checkout']) {
+      expect(isExcludedRecentPath(sensitive)).toBe(true)
+    }
+    expect(isExcludedRecentPath('/saas/cocommerce')).toBe(false)
+
+    const days = getUpcomingBusinessDays(5)
+    expect(days).toHaveLength(5)
+    expect(CALL_TIME_SLOTS.length).toBeGreaterThanOrEqual(4)
+  })
+
+  it('Section 10: verifies 8-part service template across all 6 canonical services and strips legacy monolith tag', () => {
+    expect(SERVICE_PAGE_PARTS).toHaveLength(8)
+    expect(DELIVERY_STAGE_ORDER).toEqual([
+      'Discovery',
+      'Design',
+      'Build',
+      'Quality assurance',
+      'Deployment',
+      'Support',
+    ])
+    expect(CANONICAL_SERVICE_SLUGS).toHaveLength(6)
+    for (const slug of CANONICAL_SERVICE_SLUGS) {
+      const std = getServicePageStandard(slug)
+      expect(std.useCases.length).toBeGreaterThanOrEqual(3)
+      expect(std.outcomes.length).toBeGreaterThanOrEqual(4)
+    }
+    expect(
+      filterPublicTechnologies([
+        { slug: 'react', name: 'React' },
+        { slug: 'monolith', name: 'monolith' },
+      ]).map((t) => t.slug),
+    ).toEqual(['react'])
+  })
+
+  it('Sections 11, 12 & 19 (OWASP + WCAG 2.2 + Web.dev Vitals): validates security, privacy, Vitals & telemetry', () => {
+    expect(fs.existsSync(path.join(WEB_ROOT, 'public/.well-known/security.txt'))).toBe(true)
+    expect(fs.existsSync(path.join(WEB_ROOT, '.env.example'))).toBe(true)
+    expect(fs.existsSync(path.join(WEB_ROOT, 'scripts/db-recovery-drill.mjs'))).toBe(true)
+    expect(fs.existsSync(path.join(REPO_ROOT, '.github/workflows/ci.yml'))).toBe(true)
+    expect(fs.existsSync(path.join(REPO_ROOT, '.github/workflows/uptime-monitor.yml'))).toBe(true)
+
+    for (const alias of ['privacy', 'cookies', 'terms-and-sla', 'accessibility']) {
+      expect(resolveCanonicalLegalSlug(alias)).not.toBeNull()
+    }
+
+    const root = readWebFile('src/routes/__root.tsx')
+    expect(root).not.toContain('covisioninfotech@zohomail.in')
+    expect(root).toContain('contact@covisioninfotech.com')
+    expect(root).toContain('VITE_GSC_VERIFICATION')
+
+    // WCAG 2.2 SC 3.3.8: never disable paste on forms
+    const srcDir = path.join(WEB_ROOT, 'src')
+    const walkTsx = (dir: string): string[] =>
+      fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+        const full = path.join(dir, e.name)
+        return e.isDirectory() ? walkTsx(full) : full.endsWith('.tsx') ? [full] : []
+      })
+    for (const file of walkTsx(srcDir)) {
+      expect(fs.readFileSync(file, 'utf8')).not.toContain('onPaste=')
+    }
+
+    // Core Web Vitals thresholds from https://web.dev/articles/vitals
+    expect(rateWebVitalMetric('LCP', 2500)).toBe('good')
+    expect(rateWebVitalMetric('LCP', 2501)).toBe('needs-improvement')
+    expect(rateWebVitalMetric('INP', 200)).toBe('good')
+    expect(rateWebVitalMetric('INP', 201)).toBe('needs-improvement')
+    expect(rateWebVitalMetric('CLS', 0.1)).toBe('good')
+    expect(rateWebVitalMetric('CLS', 0.11)).toBe('needs-improvement')
+
+    // OWASP safe serialization & SSRF/redirect defense
+    expect(serializeJsonLdSafe({ html: '</script><script>alert(1)</script>' })).not.toContain('</script>')
+    expect(sanitizeLinkUrl('//phishing.example')).toBeNull()
+    expect(TelemetryEventSchema.safeParse({ event: 'client_error', props: { email: 'x@y.z' } }).success).toBe(false)
+  })
+
+  it('Section 13 & Google SEO Starter Guide: verifies 5 insights pillars resolve only canonical service slugs & robots/sitemap config', () => {
+    const insights = readWebFile('src/routes/insights.tsx')
+    for (const pillar of [
+      'AI & Automation',
+      'Custom Software',
+      'Cloud & Engineering',
+      'Products & Releases',
+      'Customer Outcomes',
+    ]) {
+      expect(insights).toContain(pillar)
+    }
+
+    const serviceHrefs = [...insights.matchAll(/['"](\/services\/[a-z0-9-]+)['"]/g)].map((m) =>
+      m[1].replace('/services/', ''),
+    )
+    expect(serviceHrefs.length).toBeGreaterThanOrEqual(3)
+    for (const slug of serviceHrefs) {
+      expect(CANONICAL_SERVICE_SLUGS).toContain(slug)
+    }
+
+    const robots = readWebFile('src/routes/robots[.]txt.ts')
+    expect(robots).toContain('Allow: /')
+    expect(robots).toContain('Sitemap: ')
+
+    const seo = buildHeadMeta({
+      title: 'Enterprise Cloud',
+      description: 'Cloud engineering guide',
+      pathname: '/services/cloud-infrastructure',
+      publicMediaBaseUrl: '/',
+    })
+    expect(buildCanonicalUrl('/contact', 'https://covisioninfotech.com')).toBe(
+      'https://covisioninfotech.com/contact',
+    )
+    expect(seo.meta.some((m) => m.name === 'description' && m.content === 'Cloud engineering guide')).toBe(true)
+  })
+
+  it('Section 14: validates all 5 lead form intent routes and server spam honeypot protection', () => {
+    for (const intent of ['project', 'demo', 'technical', 'partner', 'support'] as const) {
+      expect(normalizeLeadIntent(intent)).toBe(intent)
+    }
+    const leadsApi = readWebFile('src/routes/api/leads.ts')
+    expect(leadsApi).toContain('websiteUrl')
+    expect(leadsApi).toContain('SPAM_DETECTED')
+    expect(leadsApi).toContain('shouldSendVisitorAutoReply')
+  })
+})

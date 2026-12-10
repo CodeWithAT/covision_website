@@ -189,6 +189,7 @@ export function sanitizePublicClaimText(raw: string | null | undefined): string 
     .replace(/\bNovaPay\s+Global\b/gi, 'Cross-Border Digital Payments Platform')
     .replace(/\bNovaPay\b/gi, 'Cross-Border Payments Client')
     .replace(/\bPuma\s+Retail\s+Suite\b/gi, 'Omnichannel Sportswear & Retail Suite')
+    .replace(/\bPuma\b/gi, 'Global Sportswear Retailer')
     .replace(/\bGuarantees\s+visual\s+polish\b/gi, 'Built for consistent visual polish')
     .replace(/\bzero-downtime\b/gi, 'staged blue/green')
     .replace(/\bFortune\s*500\b/gi, 'global enterprise')
