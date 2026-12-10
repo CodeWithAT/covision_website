@@ -51,8 +51,52 @@ export const Route = createRootRoute({
     ],
   }),
   notFoundComponent: NotFoundView,
+  errorComponent: GlobalErrorView,
   component: RootLayout,
 })
+
+function GlobalErrorView() {
+  return (
+    <html lang="en">
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Something Went Wrong | CoVision Infotech</title>
+      </head>
+      <body className="min-h-screen bg-[#F8FAFC] text-[#0A1628] flex items-center justify-center px-4 font-sans antialiased">
+        <main className="mx-auto max-w-lg rounded-3xl bg-white border border-slate-200 p-8 text-center space-y-5 shadow-sm">
+          <div className="inline-flex rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1 text-xs font-mono uppercase tracking-[0.18em] text-[#0052cb]">
+            Temporary Service Interruption
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0A1628]">
+            We hit an unexpected issue
+          </h1>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            Please refresh this page or return to the homepage. If the problem persists, contact us at{' '}
+            <a href="mailto:covisioninfotech@zohomail.in" className="font-semibold text-[#0052cb] hover:underline">
+              covisioninfotech@zohomail.in
+            </a>
+            .
+          </p>
+          <div className="flex flex-wrap justify-center gap-3 pt-1">
+            <a
+              href="/"
+              className="inline-flex items-center justify-center rounded-full bg-[#0A1628] hover:bg-[#0052cb] px-5 py-2.5 text-xs font-semibold text-white transition-colors"
+            >
+              Return Home
+            </a>
+            <a
+              href="/contact"
+              className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white hover:bg-slate-50 px-5 py-2.5 text-xs font-semibold text-[#0A1628] transition-colors"
+            >
+              Contact Support
+            </a>
+          </div>
+        </main>
+      </body>
+    </html>
+  )
+}
 
 function NotFoundView() {
   return (

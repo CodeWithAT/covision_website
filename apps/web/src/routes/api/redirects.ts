@@ -10,8 +10,8 @@ export const Route = createFileRoute('/api/redirects')({
         const correlationId = resolveCorrelationId(request)
         const url = new URL(request.url)
         const rawPath = url.searchParams.get('path') || '/'
-        if (!rawPath.startsWith('/')) {
-          return jsonError(400, 'INVALID_PATH', 'Redirect lookup path must start with /.', {
+        if (!rawPath.startsWith('/') || rawPath.startsWith('//')) {
+          return jsonError(400, 'INVALID_PATH', 'Redirect lookup path must be a single-slash internal path.', {
             correlationId,
           })
         }

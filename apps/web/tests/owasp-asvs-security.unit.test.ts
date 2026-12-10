@@ -1,0 +1,68 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { sanitizeLinkUrl, serializeJsonLdSafe } from '../src/lib/security'
+
+const WEB_ROOT = path.resolve(__dirname, '..')
+
+describe('OWASP ASVS Pre-Launch Security Invariants (#112 / L10)', () => {
+  it('prevents script-tag breakout and HTML injection in JSON-LD serialization', () => {
+    const payload = {
+      name: '</script><script>alert(1)</script><!--comment-->',
+      note: 'line\u2028break\u2029',
+    }
+    const serialized = serializeJsonLdSafe(payload)
+    expect(serialized).not.toContain('</script>')
+    expect(serialized).not.toContain('<script>')
+    expect(serialized).not.toContain('<!--')
+    expect(serialized).not.toContain('\u2028')
+    expect(serialized).not.toContain('\u2029')
+  })
+
+  it('blocks unsafe javascript/data schemes and protocol-relative open redirects', () => {
+    expect(sanitizeLinkUrl('javascript:alert(1)')).toBeNull()
+    expect(sanitizeLinkUrl('data:text/html,<script>alert(1)</script>')).toBeNull()
+    expect(sanitizeLinkUrl('vbscript:msgbox(1)')).toBeNull()
+    expect(sanitizeLinkUrl('//evil.example/phish')).toBeNull()
+    expect(sanitizeLinkUrl('/contact?intent=demo')).toBe('/contact?intent=demo')
+    expect(sanitizeLinkUrl('https://covisioninfotech.com/security')).toBe(
+      'https://covisioninfotech.com/security',
+    )
+  })
+
+  it('enforces strict Vercel HTTP security headers and non-leaky global error boundary', () => {
+    const vercelConfig = JSON.parse(
+      fs.readFileSync(path.join(WEB_ROOT, 'vercel.json'), 'utf8'),
+    ) as {
+      headers: Array<{ source: string; headers: Array<{ key: string; value: string }> }>
+    }
+
+    const globalRule = vercelConfig.headers.find((h) => h.source === '/(.*)')
+    expect(globalRule).toBeDefined()
+    const map = Object.fromEntries((globalRule?.headers || []).map((h) => [h.key, h.value]))
+
+    expect(map['Strict-Transport-Security']).toContain('max-age=63072000')
+    expect(map['X-Content-Type-Options']).toBe('nosniff')
+    expect(map['Referrer-Policy']).toBe('strict-origin-when-cross-origin')
+    expect(map['Content-Security-Policy']).toContain("object-src 'none'")
+    expect(map['Content-Security-Policy']).toContain("frame-ancestors 'self'")
+    expect(map['Content-Security-Policy']).toContain("base-uri 'self'")
+    expect(map['Content-Security-Policy']).not.toContain('unsafe-eval')
+
+    const rootTsx = fs.readFileSync(path.join(WEB_ROOT, 'src/routes/__root.tsx'), 'utf8')
+    expect(rootTsx).toContain('errorComponent: GlobalErrorView')
+  })
+
+  it('protects every admin data API route with requireAdminApiAuth', () => {
+    const leadsAdmin = fs.readFileSync(
+      path.join(WEB_ROOT, 'src/routes/api/admin/leads.ts'),
+      'utf8',
+    )
+    const outboxAdmin = fs.readFileSync(
+      path.join(WEB_ROOT, 'src/routes/api/admin/outbox.ts'),
+      'utf8',
+    )
+    expect(leadsAdmin).toContain('requireAdminApiAuth')
+    expect(outboxAdmin).toContain('requireAdminApiAuth')
+  })
+})

@@ -1,0 +1,35 @@
+name: Production Uptime & Security Monitor
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+jobs:
+  health-and-security-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check production health, routes, and security headers
+        run: |
+          node -e '
+          (async () => {
+            const base = "https://covisioninfotech.com";
+            const healthRes = await fetch(base + "/api/health");
+            if (healthRes.status !== 200) throw new Error("Health status " + healthRes.status);
+            const health = await healthRes.json();
+            if (health.status !== "healthy") throw new Error("Unhealthy status: " + JSON.stringify(health));
+            if (health.dependencies?.mail !== "zoho-smtp") throw new Error("Unexpected mail transport: " + health.dependencies?.mail);
+
+            for (const path of ["/", "/contact", "/security", "/sitemap.xml", "/robots.txt"]) {
+              const res = await fetch(base + path);
+              if (res.status !== 200) throw new Error(path + " returned HTTP " + res.status);
+              if (path === "/") {
+                for (const h of ["strict-transport-security", "x-content-type-options", "x-frame-options", "content-security-policy", "referrer-policy"]) {
+                  if (!res.headers.get(h)) throw new Error("Missing security header: " + h);
+                }
+              }
+            }
+            console.log("UPTIME_MONITOR_PASS:", JSON.stringify({ status: health.status, mail: health.dependencies.mail }));
+          })().catch((e) => { console.error(e); process.exit(1); });
+          '
