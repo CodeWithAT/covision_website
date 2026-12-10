@@ -73,8 +73,8 @@ function GlobalErrorView() {
           </h1>
           <p className="text-sm text-slate-600 leading-relaxed">
             Please refresh this page or return to the homepage. If the problem persists, contact us at{' '}
-            <a href="mailto:covisioninfotech@zohomail.in" className="font-semibold text-[#0052cb] hover:underline">
-              covisioninfotech@zohomail.in
+            <a href="mailto:contact@covisioninfotech.com" className="font-semibold text-[#0052cb] hover:underline">
+              contact@covisioninfotech.com
             </a>
             .
           </p>

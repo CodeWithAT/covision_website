@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check production health, routes, and security headers
+      - name: Check production health, routes, headers, and SSR integrity
         run: |
           node -e '
           (async () => {
@@ -21,15 +21,56 @@ jobs:
             if (health.status !== "healthy") throw new Error("Unhealthy status: " + JSON.stringify(health));
             if (health.dependencies?.mail !== "zoho-smtp") throw new Error("Unexpected mail transport: " + health.dependencies?.mail);
 
-            for (const path of ["/", "/contact", "/security", "/sitemap.xml", "/robots.txt"]) {
+            const paths = [
+              "/",
+              "/services",
+              "/services/ai-automation",
+              "/services/ux-ui-design",
+              "/saas",
+              "/saas/cocommerce",
+              "/industries",
+              "/case-studies",
+              "/insights",
+              "/about",
+              "/security",
+              "/contact",
+              "/legal/privacy-policy",
+              "/sitemap.xml",
+              "/robots.txt",
+              "/.well-known/security.txt",
+            ];
+
+            for (const path of paths) {
               const res = await fetch(base + path);
               if (res.status !== 200) throw new Error(path + " returned HTTP " + res.status);
-              if (path === "/") {
-                for (const h of ["strict-transport-security", "x-content-type-options", "x-frame-options", "content-security-policy", "referrer-policy"]) {
-                  if (!res.headers.get(h)) throw new Error("Missing security header: " + h);
+              const body = await res.text();
+
+              if (path === "/" || path === "/contact") {
+                for (const h of [
+                  "strict-transport-security",
+                  "x-content-type-options",
+                  "x-frame-options",
+                  "content-security-policy",
+                  "referrer-policy",
+                  "permissions-policy",
+                ]) {
+                  if (!res.headers.get(h)) throw new Error("Missing header " + h + " on " + path);
                 }
               }
+
+              if (path === "/sitemap.xml" && !body.includes("<urlset")) {
+                throw new Error("Invalid sitemap XML payload");
+              }
+              if (path === "/robots.txt" && !body.includes("Sitemap: https://covisioninfotech.com/sitemap.xml")) {
+                throw new Error("robots.txt missing Sitemap directive");
+              }
+              if (path === "/.well-known/security.txt" && !body.includes("Contact:")) {
+                throw new Error("security.txt missing Contact field");
+              }
+              if (!path.startsWith("/legal") && (body.includes("localhost:8081") || />monolith</i.test(body) || /Lattice\s*\/\s*monolith/i.test(body))) {
+                throw new Error("Regression detected in " + path);
+              }
             }
-            console.log("UPTIME_MONITOR_PASS:", JSON.stringify({ status: health.status, mail: health.dependencies.mail }));
+            console.log("UPTIME_MONITOR_PASS:", JSON.stringify({ checked: paths.length, status: health.status, mail: health.dependencies.mail }));
           })().catch((e) => { console.error(e); process.exit(1); });
           '

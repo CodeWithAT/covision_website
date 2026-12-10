@@ -128,6 +128,12 @@ export function trackAnalyticsEvent(
     if (typeof window.plausible === 'function') {
       window.plausible(event, { props: safeProps })
     }
+    if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function' && typeof Blob !== 'undefined') {
+      const payload = new Blob([JSON.stringify({ event, props: safeProps })], {
+        type: 'application/json',
+      })
+      navigator.sendBeacon('/api/telemetry', payload)
+    }
     window.dispatchEvent(new CustomEvent(ANALYTICS_EVENT_DISPATCHED, { detail: record }))
     return true
   } catch {

@@ -412,6 +412,12 @@ function SecurityTrustPage() {
               >
                 <span>Verified Company Identity</span>
               </SmartLink>
+              <a
+                href="/.well-known/security.txt"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-semibold text-[#0A1628] hover:border-[#0052cb] hover:text-[#0052cb] transition-colors"
+              >
+                <span>security.txt (RFC 9116)</span>
+              </a>
             </div>
           </div>
         </div>

@@ -1,0 +1,6 @@
+Contact: mailto:contact@covisioninfotech.com
+Contact: https://covisioninfotech.com/security
+Expires: 2027-12-10T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://covisioninfotech.com/.well-known/security.txt
+Policy: https://covisioninfotech.com/security

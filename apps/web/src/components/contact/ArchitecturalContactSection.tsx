@@ -24,7 +24,7 @@ export const ArchitecturalContactSection: React.FC<ArchitecturalContactSectionPr
   defaultEmail = '',
   compactHeader = false,
 }) => {
-  const contactEmail = companyInfo?.primaryContactEmail || 'covisioninfotech@zohomail.in'
+  const contactEmail = companyInfo?.primaryContactEmail || 'contact@covisioninfotech.com'
   const HeadingTag = compactHeader ? 'h1' : 'h2'
 
   return (

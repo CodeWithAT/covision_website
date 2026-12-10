@@ -5,6 +5,7 @@ import {
   sanitizeAnalyticsProperties,
   trackAnalyticsEvent,
 } from '../src/lib/analytics'
+import { TelemetryEventSchema } from '../src/routes/api/telemetry'
 
 describe('Consent-Gated Analytics & Real-Device CWV Helpers (Roadmap Sec 12, 16, 18.14)', () => {
   afterEach(() => {
@@ -74,5 +75,54 @@ describe('Consent-Gated Analytics & Real-Device CWV Helpers (Roadmap Sec 12, 16,
 
     expect(isAnalyticsAllowed()).toBe(false)
     expect(trackAnalyticsEvent('page_view', { page_path: '/' })).toBe(false)
+  })
+
+  it('forwards zero-PII events via sendBeacon when analytics consent is granted and validates telemetry schema', () => {
+    const sendBeacon = vi.fn().mockReturnValue(true)
+    vi.stubGlobal('window', {
+      localStorage: {
+        getItem: (k: string) =>
+          k === 'covision_cookie_consent_v1'
+            ? JSON.stringify({
+                version: '2026.1',
+                functional: true,
+                analytics: true,
+                marketing: false,
+              })
+            : null,
+        setItem: vi.fn(),
+      },
+      location: { protocol: 'https:', pathname: '/contact' },
+      dispatchEvent: vi.fn(),
+    })
+    vi.stubGlobal('navigator', {
+      globalPrivacyControl: false,
+      doNotTrack: null,
+      sendBeacon,
+    })
+
+    const tracked = trackAnalyticsEvent('web_vital_reported', {
+      metric_name: 'INP',
+      metric_value: 84,
+      metric_rating: 'good',
+      page_path: '/contact',
+      email: 'should-be-stripped@example.com',
+    })
+    expect(tracked).toBe(true)
+    expect(sendBeacon).toHaveBeenCalledTimes(1)
+    expect(sendBeacon.mock.calls[0]?.[0]).toBe('/api/telemetry')
+
+    expect(
+      TelemetryEventSchema.safeParse({
+        event: 'web_vital_reported',
+        props: { metric_name: 'INP', metric_value: 84, metric_rating: 'good', page_path: '/contact' },
+      }).success,
+    ).toBe(true)
+    expect(
+      TelemetryEventSchema.safeParse({
+        event: 'web_vital_reported',
+        props: { email: 'leak@example.com' },
+      }).success,
+    ).toBe(false)
   })
 })

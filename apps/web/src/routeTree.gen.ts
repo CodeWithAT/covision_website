@@ -28,6 +28,7 @@ import { Route as ApiNewsletterRouteImport } from './routes/api/newsletter'
 import { Route as ApiReadyRouteImport } from './routes/api/ready'
 import { Route as ApiRedirectsRouteImport } from './routes/api/redirects'
 import { Route as ApiSearchRouteImport } from './routes/api/search'
+import { Route as ApiTelemetryRouteImport } from './routes/api/telemetry'
 import { Route as AuthorsSlugRouteImport } from './routes/authors.$slug'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -151,6 +152,11 @@ const ApiRedirectsRoute = ApiRedirectsRouteImport.update({
 const ApiSearchRoute = ApiSearchRouteImport.update({
   id: '/api/search',
   path: '/api/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTelemetryRoute = ApiTelemetryRouteImport.update({
+  id: '/api/telemetry',
+  path: '/api/telemetry',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthorsSlugRoute = AuthorsSlugRouteImport.update({
@@ -321,6 +327,7 @@ export interface FileRoutesByFullPath {
   '/api/ready': typeof ApiReadyRoute
   '/api/redirects': typeof ApiRedirectsRoute
   '/api/search': typeof ApiSearchRoute
+  '/api/telemetry': typeof ApiTelemetryRoute
   '/authors/$slug': typeof AuthorsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
@@ -371,6 +378,7 @@ export interface FileRoutesByTo {
   '/api/ready': typeof ApiReadyRoute
   '/api/redirects': typeof ApiRedirectsRoute
   '/api/search': typeof ApiSearchRoute
+  '/api/telemetry': typeof ApiTelemetryRoute
   '/authors/$slug': typeof AuthorsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
@@ -422,6 +430,7 @@ export interface FileRoutesById {
   '/api/ready': typeof ApiReadyRoute
   '/api/redirects': typeof ApiRedirectsRoute
   '/api/search': typeof ApiSearchRoute
+  '/api/telemetry': typeof ApiTelemetryRoute
   '/authors/$slug': typeof AuthorsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
@@ -474,6 +483,7 @@ export interface FileRouteTypes {
     | '/api/ready'
     | '/api/redirects'
     | '/api/search'
+    | '/api/telemetry'
     | '/authors/$slug'
     | '/blog/$slug'
     | '/case-studies/$slug'
@@ -524,6 +534,7 @@ export interface FileRouteTypes {
     | '/api/ready'
     | '/api/redirects'
     | '/api/search'
+    | '/api/telemetry'
     | '/authors/$slug'
     | '/blog/$slug'
     | '/case-studies/$slug'
@@ -574,6 +585,7 @@ export interface FileRouteTypes {
     | '/api/ready'
     | '/api/redirects'
     | '/api/search'
+    | '/api/telemetry'
     | '/authors/$slug'
     | '/blog/$slug'
     | '/case-studies/$slug'
@@ -625,6 +637,7 @@ export interface RootRouteChildren {
   ApiReadyRoute: typeof ApiReadyRoute
   ApiRedirectsRoute: typeof ApiRedirectsRoute
   ApiSearchRoute: typeof ApiSearchRoute
+  ApiTelemetryRoute: typeof ApiTelemetryRoute
   AuthorsSlugRoute: typeof AuthorsSlugRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CaseStudiesSlugRoute: typeof CaseStudiesSlugRoute
@@ -789,6 +802,13 @@ declare module '@tanstack/react-router' {
       path: '/api/search'
       fullPath: '/api/search'
       preLoaderRoute: typeof ApiSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/telemetry': {
+      id: '/api/telemetry'
+      path: '/api/telemetry'
+      fullPath: '/api/telemetry'
+      preLoaderRoute: typeof ApiTelemetryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/authors/$slug': {
@@ -1017,6 +1037,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiReadyRoute: ApiReadyRoute,
   ApiRedirectsRoute: ApiRedirectsRoute,
   ApiSearchRoute: ApiSearchRoute,
+  ApiTelemetryRoute: ApiTelemetryRoute,
   AuthorsSlugRoute: AuthorsSlugRoute,
   BlogSlugRoute: BlogSlugRoute,
   CaseStudiesSlugRoute: CaseStudiesSlugRoute,
