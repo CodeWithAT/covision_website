@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react'
 import type { SearchIndexItem } from '../../routes/api/search'
+import { trackAnalyticsEvent } from '../../lib/analytics'
 
 interface GlobalSearchModalProps {
   open: boolean
@@ -139,6 +140,11 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
 
   const handleSelectItem = useCallback(
     (item: SearchIndexItem) => {
+      trackAnalyticsEvent('global_search_selected', {
+        category: item.category,
+        page_path: item.href,
+        result_count: filteredItems.length,
+      })
       onClose()
       setQuery('')
       setCategory('All')
@@ -150,7 +156,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
       }
       void navigate({ to: item.href as never })
     },
-    [navigate, onClose],
+    [filteredItems.length, navigate, onClose],
   )
 
   useEffect(() => {

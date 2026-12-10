@@ -18,6 +18,7 @@ import {
   COOKIE_CONSENT_UPDATED_EVENT,
   readCookieConsent,
 } from '../../lib/cookie-consent'
+import { trackAnalyticsEvent } from '../../lib/analytics'
 import { MOBILE_CONTACT_BAR_EVENT } from '../layout/MobileQuickContactBar'
 import {
   clearRecentlyViewed,
@@ -214,7 +215,13 @@ export const RecentlyViewedWidget: React.FC = () => {
                   <SmartLink
                     key={item.path}
                     href={item.path}
-                    onClick={() => setIsOpen(false)}
+                    onClick={() => {
+                      trackAnalyticsEvent('recently_viewed_clicked', {
+                        category: item.category,
+                        page_path: item.path,
+                      })
+                      setIsOpen(false)
+                    }}
                     className={`flex items-center gap-3 p-2.5 rounded-xl border transition-all group ${
                       isCurrent
                         ? 'bg-blue-50/70 border-blue-200'
@@ -270,7 +277,10 @@ export const RecentlyViewedWidget: React.FC = () => {
           <motion.button
             key="recent-pill"
             type="button"
-            onClick={() => setIsOpen(true)}
+            onClick={() => {
+              trackAnalyticsEvent('recently_viewed_opened', { result_count: visibleItems.length })
+              setIsOpen(true)
+            }}
             aria-label="Open Recently Viewed panel"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}

@@ -1,0 +1,78 @@
+import { describe, expect, it, vi, afterEach } from 'vitest'
+import {
+  isAnalyticsAllowed,
+  rateWebVitalMetric,
+  sanitizeAnalyticsProperties,
+  trackAnalyticsEvent,
+} from '../src/lib/analytics'
+
+describe('Consent-Gated Analytics & Real-Device CWV Helpers (Roadmap Sec 12, 16, 18.14)', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('scrubs PII keys and enforces whitelisted scalar properties only', () => {
+    const clean = sanitizeAnalyticsProperties({
+      intent: 'demo',
+      product_slug: 'cocommerce',
+      metric_value: 1420.123456,
+      // PII fields that must NEVER be forwarded
+      email: 'buyer@secret.example',
+      workEmail: 'buyer@secret.example',
+      fullName: 'Confidential Name',
+      phone: '+91-9999999999',
+      message: 'Private project notes',
+      ip: '203.0.113.10',
+      arbitraryExtraKey: 'should-drop',
+    })
+
+    expect(clean).toEqual({
+      intent: 'demo',
+      product_slug: 'cocommerce',
+      metric_value: 1420.1235,
+    })
+    expect(Object.keys(clean)).not.toContain('email')
+    expect(Object.keys(clean)).not.toContain('fullName')
+    expect(Object.keys(clean)).not.toContain('phone')
+    expect(Object.keys(clean)).not.toContain('message')
+    expect(Object.keys(clean)).not.toContain('arbitraryExtraKey')
+  })
+
+  it('classifies LCP, INP, and CLS metrics against Roadmap Section 12 good thresholds', () => {
+    expect(rateWebVitalMetric('LCP', 2200)).toBe('good')
+    expect(rateWebVitalMetric('LCP', 2800)).toBe('needs-improvement')
+    expect(rateWebVitalMetric('LCP', 4500)).toBe('poor')
+
+    expect(rateWebVitalMetric('INP', 120)).toBe('good')
+    expect(rateWebVitalMetric('INP', 250)).toBe('needs-improvement')
+    expect(rateWebVitalMetric('INP', 600)).toBe('poor')
+
+    expect(rateWebVitalMetric('CLS', 0.05)).toBe('good')
+    expect(rateWebVitalMetric('CLS', 0.15)).toBe('needs-improvement')
+    expect(rateWebVitalMetric('CLS', 0.3)).toBe('poor')
+  })
+
+  it('blocks analytics when running without browser window consent or when GPC/DNT is enabled', () => {
+    expect(isAnalyticsAllowed()).toBe(false)
+    expect(trackAnalyticsEvent('lead_form_submitted', { intent: 'project' })).toBe(false)
+
+    // Mock window + navigator with GPC=true and granted storage: must still block
+    vi.stubGlobal('window', {
+      localStorage: {
+        getItem: () =>
+          JSON.stringify({
+            version: '2026.1',
+            functional: true,
+            analytics: true,
+            marketing: false,
+          }),
+      },
+      location: { protocol: 'https:', pathname: '/' },
+      dispatchEvent: vi.fn(),
+    })
+    vi.stubGlobal('navigator', { globalPrivacyControl: true, doNotTrack: null })
+
+    expect(isAnalyticsAllowed()).toBe(false)
+    expect(trackAnalyticsEvent('page_view', { page_path: '/' })).toBe(false)
+  })
+})

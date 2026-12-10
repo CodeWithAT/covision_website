@@ -16,6 +16,7 @@ import { MobileQuickContactBar } from '../components/layout/MobileQuickContactBa
 import { CookieConsentBanner } from '../components/shared/CookieConsentBanner'
 import { RecentlyViewedWidget } from '../components/shared/RecentlyViewedWidget'
 import { CtaPill } from '../components/ui/CtaPill'
+import { initCoreWebVitalsObserver, trackAnalyticsEvent } from '../lib/analytics'
 import { setLenisInstance } from '../lib/lenis'
 import { getSiteChromeFn } from '../server/cms/chrome-fn'
 
@@ -100,6 +101,16 @@ function RootLayout() {
       window.removeEventListener('hashchange', checkLegacyHash)
     }
   }, [navigate, pathname])
+
+  useEffect(() => {
+    if (isPreviewRoute) return
+    return initCoreWebVitalsObserver()
+  }, [isPreviewRoute])
+
+  useEffect(() => {
+    if (isPreviewRoute) return
+    trackAnalyticsEvent('page_view', { page_path: pathname || '/' })
+  }, [isPreviewRoute, pathname])
 
   useEffect(() => {
     if (isPreviewRoute) return

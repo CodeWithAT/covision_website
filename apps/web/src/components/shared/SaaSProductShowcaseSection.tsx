@@ -11,6 +11,7 @@ import {
   Terminal,
 } from 'lucide-react'
 import { isPubliclyRenderable, type SaaSProductDto } from '@covision/shared'
+import { trackAnalyticsEvent } from '../../lib/analytics'
 import {
   getProductMaturity,
   sanitizePublicClaimText,
@@ -245,6 +246,12 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
 
                   <SmartLink
                     href={`/contact?intent=demo&product=${encodeURIComponent(activeProduct.slug)}&service=${encodeURIComponent(activeProduct.name)}`}
+                    onClick={() =>
+                      trackAnalyticsEvent('product_demo_cta_clicked', {
+                        product_slug: activeProduct.slug,
+                        cta_location: 'home_showcase',
+                      })
+                    }
                     className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A1628] hover:text-[#0052cb] transition-colors"
                   >
                     <span>{maturity.tailoredCta}</span>

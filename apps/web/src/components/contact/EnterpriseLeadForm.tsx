@@ -14,6 +14,7 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import type { SaaSProductDto, ServiceDto } from '@covision/shared'
+import { trackAnalyticsEvent } from '../../lib/analytics'
 
 export type LeadIntent = 'project' | 'demo' | 'technical' | 'partner' | 'support'
 type InvalidLeadField = 'fullName' | 'workEmail' | 'company' | 'message' | 'consentAccepted' | null
@@ -209,6 +210,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
 
   const handleIntentChange = (nextIntent: LeadIntent) => {
     setIntent(nextIntent)
+    trackAnalyticsEvent('lead_intent_selected', { intent: nextIntent })
     if (errorMsg) setErrorMsg(null)
     if (invalidField) setInvalidField(null)
     if (successData) setSuccessData(null)
@@ -217,6 +219,10 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
   const failValidation = (messageText: string, field: InvalidLeadField = null) => {
     setErrorMsg(messageText)
     setInvalidField(field)
+    trackAnalyticsEvent('lead_form_validation_error', {
+      intent,
+      field: field || 'server_rejected',
+    })
     if (typeof window !== 'undefined') {
       requestAnimationFrame(() => {
         alertBannerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
@@ -358,6 +364,15 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
         replayed: Boolean(json.replayed),
         deskName: activeConfig.deskName,
         responseSla: activeConfig.responseSla,
+      })
+
+      trackAnalyticsEvent('lead_form_submitted', {
+        intent,
+        product_slug:
+          (intent === 'demo' || intent === 'support') && selectedProduct
+            ? selectedProduct
+            : undefined,
+        replayed: Boolean(json.replayed),
       })
 
       if (typeof window !== 'undefined') {
