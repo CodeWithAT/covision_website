@@ -6,7 +6,7 @@ import { CmsEmptyState, CmsErrorBanner } from '../components/ui/CmsStates'
 import { HoverArrow } from '../components/ui/HoverArrow'
 import { SafeMediaImage } from '../components/ui/SafeMediaImage'
 import { SmartLink } from '../components/ui/SmartLink'
-import { resolveMediaUrl } from '../lib/media-url'
+import { resolveMediaUrl, resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import {
   fetchPublishedBlogPosts,
@@ -37,7 +37,7 @@ export const Route = createFileRoute('/blog/')({
       description: 'Articles on resilient software engineering, cloud-native systems, and autonomous AI.',
       pathname: '/blog',
       globalSeo: chrome?.globalSeo ?? null,
-      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+      publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
     })
     return { meta: seo.meta, links: seo.links }
   },

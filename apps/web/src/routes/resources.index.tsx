@@ -5,6 +5,7 @@ import { FileText } from 'lucide-react'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { CmsEmptyState, CmsErrorBanner } from '../components/ui/CmsStates'
 import { SmartLink } from '../components/ui/SmartLink'
+import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import { fetchPublishedResources, fetchSiteChromeGlobals } from '../server/cms/content-api'
 
@@ -30,7 +31,7 @@ export const Route = createFileRoute('/resources/')({
         'Enterprise playbooks, implementation checklists, and transformation guides curated by CoVision Infotech.',
       pathname: '/resources',
       globalSeo: chrome?.globalSeo ?? null,
-      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+      publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
     })
     return { meta: seo.meta, links: seo.links }
   },

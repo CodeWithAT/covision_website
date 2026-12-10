@@ -3,11 +3,13 @@ import {
   anonymizePendingCaseStudy,
   anonymizePendingClient,
   anonymizePendingTestimonial,
+  filterPublicTechnologies,
   getProductMaturity,
   sanitizeCaseStudyDtoForPublic,
   sanitizeClientDtoForPublic,
   sanitizePublicClaimText,
   sanitizeSaasMetrics,
+  sanitizeServiceDtoForPublic,
   sanitizeTestimonialDtoForPublic,
 } from '../src/lib/credibility-governance'
 
@@ -205,5 +207,35 @@ describe('Phase 1 Credibility Governance & Claim Register Controls', () => {
     expect(JSON.stringify(scrubbedT)).not.toMatch(/Marcus Vance|FinGlobal|38%/i)
     // Idempotency: calling UI helper on scrubbed DTO keeps domain initials
     expect(anonymizePendingTestimonial(scrubbedT).initials).toBe('FT')
+  })
+
+  it('removes legacy unverified monolith technology tags and normalizes Lattice phrasing (#091)', () => {
+    const visible = filterPublicTechnologies([
+      { id: 1, name: 'React', slug: 'react', category: 'frontend' as const },
+      { id: 2, name: 'monolith', slug: 'monolith', category: 'frontend' as const },
+      { id: 3, name: 'CoVision Lattice', slug: 'covision-lattice', category: 'frontend' as const },
+    ])
+    expect(visible.map((t) => t.slug)).toEqual(['react', 'covision-lattice'])
+
+    const sanitizedService = sanitizeServiceDtoForPublic({
+      id: 1,
+      slug: 'ux-ui-design',
+      title: 'UI/UX & Product Design',
+      summary: 'Powered by CoVision Lattice / Monolith™ for enterprise products.',
+      technologies: [
+        { id: 1, name: 'React', slug: 'react', category: 'frontend' },
+        { id: 2, name: 'monolith', slug: 'monolith', category: 'frontend' },
+      ],
+    })
+    expect(sanitizedService.summary).toBe('Powered by CoVision Lattice™ for enterprise products.')
+    expect(
+      (sanitizedService.technologies || []).map((t) =>
+        typeof t === 'object' && t ? t.slug : String(t),
+      ),
+    ).toEqual(['react'])
+    // Technical architecture descriptions remain untouched
+    expect(sanitizePublicClaimText('Re-architected monolithic banking rails')).toBe(
+      'Re-architected monolithic banking rails',
+    )
   })
 })

@@ -5,7 +5,7 @@ import { extractAllowedVideoEmbedUrl, serializeJsonLdSafe } from '@covision/shar
 import { LexicalRenderer } from '../components/LexicalRenderer'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { CmsEmptyState } from '../components/ui/CmsStates'
-import { resolveMediaUrl } from '../lib/media-url'
+import { resolveMediaUrl, resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import { fetchPublishedVideoBySlug, fetchSiteChromeGlobals } from '../server/cms/content-api'
 
@@ -43,7 +43,7 @@ export const Route = createFileRoute('/videos/$slug')({
       pathname: `/videos/${vid?.slug || params.slug}`,
       seo: vid?.seo,
       globalSeo: chrome?.globalSeo ?? null,
-      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+      publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
       ogType: 'video.other',
       forceNoIndex: !vid,
     })

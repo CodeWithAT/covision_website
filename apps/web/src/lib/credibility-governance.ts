@@ -6,8 +6,34 @@ import type {
   PageDto,
   SaaSProductDto,
   ServiceDto,
+  TechnologyDto,
   TestimonialDto,
 } from '@covision/shared'
+
+const LEGACY_UNVERIFIED_TECH_SLUGS = new Set(['monolith'])
+
+export function isPublicTechnologyVisible(tech: unknown): tech is TechnologyDto {
+  if (!tech || typeof tech !== 'object') return false
+  const candidate = tech as { slug?: unknown; name?: unknown }
+  const slug = typeof candidate.slug === 'string' ? candidate.slug.trim().toLowerCase() : ''
+  const name = typeof candidate.name === 'string' ? candidate.name.trim().toLowerCase() : ''
+  if (slug && LEGACY_UNVERIFIED_TECH_SLUGS.has(slug)) return false
+  if (name && LEGACY_UNVERIFIED_TECH_SLUGS.has(name)) return false
+  return true
+}
+
+export function filterPublicTechnologies<T>(technologies: T[] | null | undefined): T[] {
+  if (!Array.isArray(technologies)) return []
+  return technologies.filter((tech) => {
+    if (!tech || typeof tech !== 'object') return false
+    const candidate = tech as { slug?: unknown; name?: unknown }
+    const slug = typeof candidate.slug === 'string' ? candidate.slug.trim().toLowerCase() : ''
+    const name = typeof candidate.name === 'string' ? candidate.name.trim().toLowerCase() : ''
+    if (slug && LEGACY_UNVERIFIED_TECH_SLUGS.has(slug)) return false
+    if (name && LEGACY_UNVERIFIED_TECH_SLUGS.has(name)) return false
+    return true
+  })
+}
 
 export type ProductMaturityStatus = 'Available' | 'Early Access' | 'Pilot' | 'Planned'
 
@@ -183,6 +209,9 @@ export function sanitizePublicClaimText(raw: string | null | undefined): string 
     .replace(/\bair-gapped\b/gi, 'private')
     .replace(/\bGlobal\s+Edge\s+Network\b/gi, 'Cloud & Edge Architecture')
     // Plain-language pass (Roadmap Section 3: avoid jargon and combative metaphors)
+    .replace(/\bCoVision\s+Lattice\s*\/\s*Monolith(™)?\b/gi, (_m, tm) =>
+      tm ? 'CoVision Lattice™' : 'CoVision Lattice',
+    )
     .replace(/\bThe\s+Divine\s+Weapon\s+of\s+E-Business\b/gi, 'Turning Data Into Decisions')
     .replace(/\bweapon\b/gi, 'capability')
     .replace(/\bArsenal\b/g, 'Toolkit')
@@ -577,6 +606,9 @@ export function sanitizeServiceDtoForPublic(
         }))
       : doc.deliverables,
     detailedModalBody: sanitizeRichTextDoc(doc.detailedModalBody),
+    technologies: Array.isArray(doc.technologies)
+      ? filterPublicTechnologies(doc.technologies)
+      : doc.technologies,
     relatedCaseStudies: cleanRelated,
     sections: cleanSections,
     seo: doc.seo

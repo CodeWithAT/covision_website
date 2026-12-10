@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 import { ArrowRight, CheckCircle2, Layers, X } from 'lucide-react'
 import type { ServiceDto } from '@covision/shared'
 import { LexicalRenderer } from '../LexicalRenderer'
-import { sanitizePublicClaimText } from '../../lib/credibility-governance'
+import { filterPublicTechnologies, sanitizePublicClaimText } from '../../lib/credibility-governance'
 import { getServicePageStandard } from '../../lib/service-page-standard'
 import { SmartLink } from '../ui/SmartLink'
 
@@ -32,7 +32,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
 
   if (!service) return null
 
-  const techs = (service.technologies || []).filter(
+  const techs = filterPublicTechnologies(service.technologies).filter(
     (t): t is Exclude<typeof t, string | number> => Boolean(t) && typeof t === 'object',
   )
 

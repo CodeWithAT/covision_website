@@ -14,6 +14,7 @@ import { SafeMediaImage } from '../components/ui/SafeMediaImage'
 import { SectionEyebrow } from '../components/ui/SectionEyebrow'
 import { SmartLink } from '../components/ui/SmartLink'
 import { anonymizePendingCaseStudy } from '../lib/credibility-governance'
+import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import {
   fetchMediaAssetByFilename,
@@ -51,7 +52,7 @@ export const Route = createFileRoute('/case-studies/')({
         'Explore real business transformations, faster customer experiences, and measurable outcomes delivered by CoVision Infotech.',
       pathname: '/case-studies',
       globalSeo: chrome?.globalSeo ?? null,
-      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+      publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
     })
     return { meta: seo.meta, links: seo.links }
   },

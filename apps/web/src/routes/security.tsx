@@ -18,6 +18,7 @@ import { SectionEyebrow } from '../components/ui/SectionEyebrow'
 import { SmartLink } from '../components/ui/SmartLink'
 import { openCookiePreferences } from '../lib/cookie-consent'
 import { LEGAL_POLICY_LINKS } from '../lib/legal-policies'
+import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import { fetchMediaAssetByFilename, fetchPublishedServices, fetchSiteChromeGlobals } from '../server/cms/content-api'
 
@@ -107,7 +108,7 @@ export const Route = createFileRoute('/security')({
         'Review CoVision Infotech engineering security practices, website cookie and consent controls, infrastructure categories, and responsible vulnerability disclosure.',
       pathname: '/security',
       globalSeo: chrome?.globalSeo ?? null,
-      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+      publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
     })
     return { meta: seo.meta, links: seo.links }
   },
@@ -120,7 +121,7 @@ function SecurityTrustPage() {
   const legalEntity = companyInfo?.legalEntityName?.trim() || 'CoVision Infotech Private Limited'
   const contactEmail = companyInfo?.primaryContactEmail?.trim() || 'contact@covisioninfotech.com'
   const canonicalBase = chrome.globalSeo?.canonicalBaseUrl || undefined
-  const publicMediaBase = chrome.publicMediaBaseUrl || 'http://localhost:8081'
+  const publicMediaBase = resolvePublicMediaBaseUrl(chrome.publicMediaBaseUrl)
 
   const webPageSchema = {
     '@context': 'https://schema.org',

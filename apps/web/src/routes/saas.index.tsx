@@ -21,6 +21,7 @@ import {
   sanitizePublicClaimText,
   sanitizeSaasMetrics,
 } from '../lib/credibility-governance'
+import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import {
   fetchPublishedPageBySlug,
@@ -56,7 +57,7 @@ export const Route = createFileRoute('/saas/')({
       pathname: '/saas',
       seo: page?.seo,
       globalSeo: chrome?.globalSeo ?? null,
-      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+      publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
     })
     return { meta: seo.meta, links: seo.links }
   },

@@ -29,6 +29,7 @@ import {
   parseAboutVisionMissionValues,
 } from '../lib/cms-section-adapters'
 import { sanitizePublicClaimText } from '../lib/credibility-governance'
+import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import {
   fetchPublishedCaseStudies,
@@ -73,7 +74,7 @@ export const Route = createFileRoute('/about')({
       pathname: '/about',
       seo: page?.seo,
       globalSeo: chrome?.globalSeo ?? null,
-      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+      publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
     })
     return { meta: seo.meta, links: seo.links }
   },

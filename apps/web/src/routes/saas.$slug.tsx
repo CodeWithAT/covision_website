@@ -30,6 +30,7 @@ import {
   sanitizeSaasMetrics,
 } from '../lib/credibility-governance'
 import { getSaasProductDossier } from '../lib/saas-product-dossiers'
+import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import {
   fetchPublishedSaaSProductBySlug,
@@ -76,7 +77,7 @@ export const Route = createFileRoute('/saas/$slug')({
       pathname: `/saas/${prod?.slug || params.slug}`,
       seo: prod?.seo,
       globalSeo: chrome?.globalSeo ?? null,
-      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+      publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
       forceNoIndex: !prod,
     })
     return { meta: seo.meta, links: seo.links }

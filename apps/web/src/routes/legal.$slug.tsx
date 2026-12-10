@@ -13,6 +13,7 @@ import {
   LEGAL_POLICY_LINKS,
   resolveCanonicalLegalSlug,
 } from '../lib/legal-policies'
+import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import {
   fetchPublishedPageBySlug,
@@ -73,7 +74,7 @@ export const Route = createFileRoute('/legal/$slug')({
       pathname: fallbackPolicy ? `/legal/${fallbackPolicy.slug}` : `/legal/${params.slug}`,
       seo: page?.seo,
       globalSeo: chrome?.globalSeo ?? null,
-      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+      publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
       forceNoIndex: !page,
     })
     return { meta: seo.meta, links: seo.links }
@@ -83,7 +84,7 @@ export const Route = createFileRoute('/legal/$slug')({
 
 function LegalPage() {
   const { chrome, page, fallbackPolicy } = Route.useLoaderData()
-  const publicMediaBaseUrl = chrome.publicMediaBaseUrl || 'http://localhost:8081'
+  const publicMediaBaseUrl = resolvePublicMediaBaseUrl(chrome.publicMediaBaseUrl)
   const canonicalBaseUrl = chrome.globalSeo?.canonicalBaseUrl || undefined
   const contactEmail = chrome.companyInfo?.primaryContactEmail?.trim() || 'contact@covisioninfotech.com'
 

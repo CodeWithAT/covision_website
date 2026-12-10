@@ -17,6 +17,7 @@ import {
   parseSynergyFromSections,
   parseWhyChooseUsFromSections,
 } from '../lib/cms-section-adapters'
+import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import {
   fetchPublishedHomepageGlobal,
@@ -58,7 +59,7 @@ export const Route = createFileRoute('/living-tech')({
       pathname: '/living-tech',
       seo: page?.seo,
       globalSeo: chrome?.globalSeo ?? null,
-      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+      publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
     })
     return { meta: seo.meta, links: seo.links }
   },

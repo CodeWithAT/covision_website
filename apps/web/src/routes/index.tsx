@@ -15,7 +15,7 @@ import {
   parseSynergyFromSections,
   parseWhyChooseUsFromSections,
 } from '../lib/cms-section-adapters'
-import { resolveMediaUrl } from '../lib/media-url'
+import { resolveMediaUrl, resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import { getHomepageBundleFn } from '../server/cms/chrome-fn'
 
@@ -30,7 +30,7 @@ export const Route = createFileRoute('/')({
       pathname: '/',
       seo: homepage?.seo,
       globalSeo: chrome?.globalSeo ?? null,
-      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+      publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
     })
     return {
       meta: seoResult.meta,

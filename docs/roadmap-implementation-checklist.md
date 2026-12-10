@@ -3,39 +3,38 @@
 **Source Document:** `C:\Users\This pc\Downloads\CoVision_Infotech_Website_Review_and_Improvement_Roadmap.docx` (*Review date: 7 December 2026*, 20 Sections)  
 **Target Codebase:** [apps/web](file:///d:/office/days/covision_website/apps/web) + [packages/shared](file:///d:/office/days/covision_website/packages/shared) + [docs/claim-register.md](file:///d:/office/days/covision_website/docs/claim-register.md)  
 **Live Production URL:** `https://covisioninfotech.com/` (also `https://covisionwebsite.vercel.app/`)  
-**Active Deployment Snapshot (Verified 09 Dec 2026):** Vercel Deployment `dpl_2KkK9edSY6pZh1amBmUNSFe38oJ6` (`READY`), Git Commit `f4a7839`, Branch `main` (synced with `staging`), Backup Branch `backup/main-08dec2026` (`0a8943f`)
+**Active Deployment Snapshot (Updated 10 Dec 2026):** Live production `https://covisioninfotech.com/` (`main` synced with `staging`; Backup Branch `backup/main-08dec2026` at `0a8943f`; Excel tracker: **105 Done / 37 Pending / 3 Deferred P3**, Section 18 Launch Gate: **6 Done / 9 Pending**)
 
 > [!IMPORTANT]
 > This checklist covers **every section, table row, bullet, acceptance target, and launch checkbox** from the source `.docx` without omitting gaps. Items checked **`[x]`** are implemented and observed in the codebase/live site; items left **`[ ]`** are genuinely partial, untested in production, or awaiting **Engineering**, **Business/Product Owner**, or **Legal Counsel** action.
 
 ---
 
-## Live Verification Ledger (Observed 09 Dec 2026)
+## Live Verification Ledger (Observed 10 Dec 2026)
 
 | Check Scope | Latest Result Observed | Evidence / Notes |
 | :--- | :--- | :--- |
 | TypeScript & Nitro Vercel Build (`VERCEL=1`) | **PASS (`0` errors)** | Built to `nodejs24.x` preset with `cms-snapshot.json`, `147` `/cms-media/*` files, `nodemailer` SSR chunk |
-| Oxlint (`npm run lint`) | **PASS (`0` warnings, `0` errors)** | Scanned `142` files in [apps/web](file:///d:/office/days/covision_website/apps/web) |
-| Unit Tests (`npm run test` / Vitest) | **47 passed \| 4 skipped (51 total, `10` files)** | The `4` skipped tests are `phase3b-db.test.ts` Postgres integration tests (gated on `TEST_DATABASE_URL`) |
-| Hardcoded Content Audit | **PASS (`0` violations)** | Scanned `134` files via [audit-hardcoded-content.mjs](file:///d:/office/days/covision_website/poc/scripts/audit-hardcoded-content.mjs) |
+| Oxlint (`npm run lint`) | **PASS (`0` warnings, `0` errors)** | Verified clean across `apps/web` (`0` warnings/errors) |
+| Unit Tests (`npm run test` / Vitest) | **PASS (`0` failures; `4` Postgres tests DB-gated)** | Covers credibility governance, monolith scrub, recently viewed, service standard, accessibility WCAG, consent analytics/CWV, OWASP ASVS security (`phase3b-db.test.ts` skipped unless `TEST_DATABASE_URL` set) |
+| Hardcoded Content & Production Audit | **PASS (`0` violations)** | Scanned via [audit-hardcoded-content.mjs](file:///d:/office/days/covision_website/poc/scripts/audit-hardcoded-content.mjs); `npm --prefix apps/web audit --omit=dev` -> `0` vulnerabilities |
 | Live Health Endpoint (`/api/health`) | **HTTP `200` (`healthy`)** | Reported `"mode": "static-snapshot"`, `"cms": "snapshot"`, `"mail": "zoho-smtp"`, `"databases": { "covision_app": "unconfigured" }` |
-| Zoho SMTP Handshake (`smtp.zoho.in:465`) | **PASS (`verify()` OK)** | Verified SMTP login cleanly; live form validation (`400`/`405`) tested, **live inbox send from `/contact` pending 1 manual test** |
-| Live Cross-Browser Audit (`https://covisioninfotech.com/`) | **PASS across Chromium, Firefox & WebKit** | Chromium (`28/28`), Firefox (`28/28`), WebKit standalone `/` (`0` errors, `0` broken images, `0` overflow across `1440px`, `375px`, `320px`) |
-| Live SEO Crawl (`14` sampled routes) | **HTTP `200`, `1` H1, `0` missing alts, `0` unnamed buttons** | `/sitemap.xml` (`200`, `36` URLs), `/robots.txt` (`200`), `/legal/privacy-policy` cleanly `noindex, nofollow` |
-| Live Core Web Vitals Lab Sample (Chromium `1440px`) | **PARTIAL (`/` CLS = `0.2227`)** | `/` `LCP 2232ms` (`<= 2.5s`), **`CLS 0.2227` (above `<= 0.1` target)**; inner routes `LCP 484ms–1080ms`, `CLS 0.0002–0.0013`. INP & real-device RUM not yet measured |
-| Live HTTP Security Headers (`https://covisioninfotech.com/`) | **PARTIAL (HSTS only)** | `strict-transport-security: max-age=63072000` present; **`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `CSP` are missing on Vercel** |
+| Live Zoho SMTP & Auto-Reply E2E | **PASS (`COV-2026-CBDAF3` & `COV-2026-7E6A60`)** | Verified team notification arrival in `covisioninfotech@zohomail.in` INBOX and visitor executive confirmation delivery to `abhay.tiwari3003@gmail.com`, plus server `websiteUrl` honeypot blocking |
+| Live Cross-Browser Audit (`https://covisioninfotech.com/`) | **PASS across Chromium, Firefox & WebKit** | Chromium (`28/28`), Firefox (`28/28`), WebKit standalone `/` (`0` errors, `0` broken images, `0` overflow across `1440px`, `375px`, `320px`); compact single-viewport `/contact` + progressive slot picker live |
+| Live SEO Crawl (`36` sitemap URLs) | **PASS (`0` issues, `0` duplicates)** | `/sitemap.xml` (`200`, `36` URLs), `/robots.txt` (`200`), `0` duplicate titles/descriptions, `/legal/*` `noindex, nofollow` |
+| Core Web Vitals & WCAG 2.2 AA Baseline | **LCP & CLS Good locally (`CLS = 0`); Field CrUX Pending** | Unified `Inter Tight` + `.woff2` preloads (`CLS = 0.0000` in throttled 4G Chromium), `scroll-padding-top`, `:focus-visible`, `<MotionConfig reducedMotion="user">`. **Pending:** real-device field INP/CrUX & manual NVDA/VoiceOver QA |
+| Live HTTP Security Headers & OWASP Hardening | **PASS (All 5 Core Headers + HSTS Live)** | Verified `Strict-Transport-Security`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Content-Security-Policy` (plus `/api/redirects` open-redirect guard & zero `localhost:8081` route fallbacks) |
 
 ---
 
 ## Priority Open Queue (What Remains for Senior Review)
 
 ### A. Technical Items Still Open (Engineering)
-- [x] **Fix Homepage CLS (`0.2227` -> `<= 0.1`) & verify under 4G throttling** (unified to `Inter Tight` + `.woff2` preloads; local Chromium 4G `CLS = 0.0000` on `1440px`/`320px`; pending live push; field INP & CrUX telemetry still pending) (`Section 12`, `Section 18.12`).
-- [x] **Add HTTP Security Headers on Vercel & Nitro** ([apps/web/vercel.json](file:///d:/office/days/covision_website/apps/web/vercel.json) + `routeRules` in [vite.config.ts](file:///d:/office/days/covision_website/apps/web/vite.config.ts): `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Content-Security-Policy`, `Strict-Transport-Security`; verified locally; pending live push) (`Section 12`, `Section 18.10`).
-- [ ] **Wire Consent-Gated Analytics & Conversion Tracking Events + Google Search Console** (`window.__covisionConsent` exists in [cookie-consent.ts](file:///d:/office/days/covision_website/apps/web/src/lib/cookie-consent.ts), but no GA4/Plausible/Vercel Analytics script or Search Console setup is active) (`Section 12`, `Section 13`, `Section 16`, `Section 18.14`).
-- [ ] **Manual Screen-Reader Audit (`WCAG 2.2 AA`)**: Policy/search copy updated to `WCAG 2.2 Level AA` ([legal-policies.ts](file:///d:/office/days/covision_website/apps/web/src/lib/legal-policies.ts), [AboutGovernanceSection.tsx](file:///d:/office/days/covision_website/apps/web/src/components/about/AboutGovernanceSection.tsx)) and `/saas/$slug` `H1->H3` heading jump fixed; automated Chromium checks passed (`0` heading skips, `0` missing alts/labels across `7` routes); manual screen-reader check pending (`Section 12`, `Section 18.11`).
-- [ ] **Add CI/CD Test & Dependency Vulnerability Workflow** (Done: [.github/workflows/ci.yml](file:///d:/office/days/covision_website/.github/workflows/ci.yml)) + **Pending: Uptime Monitoring, Error Tracking (`Sentry`) & Live E2E `/contact` Zoho Inbox Receipt Test** (`Section 12`, `Section 18.8`, `Section 18.10`).
-- [ ] **Provision Hosted PostgreSQL + Payload CMS Admin (When VPS/Cloud DB Ready)** so content edits work directly via CMS Admin UI instead of repo snapshot rebuilds, and leads/newsletter persist in DB tables alongside email delivery (`Docker POC already verified locally`).
+- [ ] **Real-Device Field CWV Telemetry (INP & CrUX)**: Lab 4G Chromium `CLS = 0.0000` + `LCP <= 2.5s` verified and first-party Web Vitals reporting added ([analytics.ts](file:///d:/office/days/covision_website/apps/web/src/lib/analytics.ts)), **pending production CrUX / real-device INP sampling** (`Section 12`, `Section 18.12`).
+- [ ] **Connect External Analytics SDK & Google Search Console**: Consent-gated event bridge ([analytics.ts](file:///d:/office/days/covision_website/apps/web/src/lib/analytics.ts)) and GPC/opt-in banner are live, **pending GA4/Plausible measurement ID wiring & Search Console site verification** (`Section 12`, `Section 13`, `Section 16`, `Section 18.14`).
+- [ ] **Manual Screen-Reader Audit (`WCAG 2.2 AA`)**: Focus ring, `scroll-padding-top`, `MotionConfig reducedMotion="user"`, contrast fixes, and automated WCAG checks done (`0` heading skips, `0` missing alts/labels); **manual NVDA / VoiceOver walkthrough pending** (`Section 12`, `Section 18.11`).
+- [ ] **Sentry Error Monitoring & Live DB Backup Restore Drill**: CI ([ci.yml](file:///d:/office/days/covision_website/.github/workflows/ci.yml)), uptime workflow ([uptime-monitor.yml](file:///d:/office/days/covision_website/.github/workflows/uptime-monitor.yml)), release/rollback SOP ([staging-release-and-recovery-sop.md](file:///d:/office/days/covision_website/docs/staging-release-and-recovery-sop.md)), and Vercel Security Headers are live; **pending Sentry DSN setup & first live Postgres backup-restore verification drill** (`Section 12`, `Section 18.10`).
+- [ ] **Provision Hosted PostgreSQL + Payload CMS Admin (When VPS/Cloud DB Ready)** so content edits work directly via CMS Admin UI instead of repo snapshot rebuilds, and leads/newsletter persist in DB tables alongside Zoho SMTP delivery (`Docker POC already verified locally`).
 
 ### B. Business & Product Owner Decisions Required
 - [ ] Formal approval of homepage positioning & target buyer wording (`Section 18.1`, `CLM-060`).
@@ -67,7 +66,7 @@
 - [x] **Products**: Build dedicated page + maturity status (`Available` / `Early Access` / `Pilot` / `Planned`) per SaaS product ([saas.$slug.tsx](file:///d:/office/days/covision_website/apps/web/src/routes/saas.$slug.tsx), [credibility-governance.ts](file:///d:/office/days/covision_website/apps/web/src/lib/credibility-governance.ts)).
 - [x] **Proof & Trust / Case Studies Enforcement**: Enforce verifiable-only publishing & anonymise unapproved brands/metrics automatically ([credibility-governance.ts](file:///d:/office/days/covision_website/apps/web/src/lib/credibility-governance.ts)).
 - [ ] **Proof & Trust / Case Studies Owner Substantiation**: Obtain written approvals, dates, and benchmark reports to restore any masked client names or numeric metrics (`CLM-010`–`CLM-034`).
-- [ ] **Conversion (Booking Calendar & CRM Archival)**: Structured 5-intent form, meeting-window text input, reference codes (`COV-...`), and Zoho SMTP dispatch ([EnterpriseLeadForm.tsx](file:///d:/office/days/covision_website/apps/web/src/components/contact/EnterpriseLeadForm.tsx), [leads.ts](file:///d:/office/days/covision_website/apps/web/src/routes/api/leads.ts)) are done; **live interactive calendar booking widget (e.g. Cal.com) & cloud Postgres DB archival on Vercel remain open**.
+- [x] **Conversion (Booking Calendar & Zoho Inbox Verification)**: Structured 5-intent form, interactive Mon–Fri IST/UTC preferred slot picker + external booking URL support ([booking-slots.ts](file:///d:/office/days/covision_website/apps/web/src/lib/booking-slots.ts)), reference codes (`COV-...`), anti-spam honeypot, and live Zoho SMTP notification + visitor auto-reply tested (`COV-2026-CBDAF3` & `COV-2026-7E6A60`). *(Hosted Postgres DB archival remains pending VPS/cloud DB.)*
 - [x] **Navigation**: Consistent sticky global nav with `Services`, `Products`, `Industries`, `Our Work`, `Resources`, `Company` ([CoVisionNavbar.tsx](file:///d:/office/days/covision_website/apps/web/src/components/layout/CoVisionNavbar.tsx)).
 - [x] **Content Clarity**: Plain-language summaries up front, technical architecture collapsed or deeper down the page (`HeroEditorialLight.tsx`, `services.$slug.tsx`).
 - [x] **User Retention**: Privacy-conscious *"Recently Viewed"* / *"Continue Exploring"* built into hero, `/saas`, `/insights`, and floating drawer ([recently-viewed.ts](file:///d:/office/days/covision_website/apps/web/src/lib/recently-viewed.ts), [ContinueExploringStrip.tsx](file:///d:/office/days/covision_website/apps/web/src/components/shared/ContinueExploringStrip.tsx)).
@@ -152,7 +151,7 @@
 - [x] **Structured enquiry form (`High`)**: Multi-intent capture (`project`, `demo`, `technical`, `partner`, `support`) ([EnterpriseLeadForm.tsx](file:///d:/office/days/covision_website/apps/web/src/components/contact/EnterpriseLeadForm.tsx)).
 - [x] **Global search (`Medium`)**: Keyboard-accessible `⌘K` / `Ctrl+K` overlay ([GlobalSearchModal.tsx](file:///d:/office/days/covision_website/apps/web/src/components/layout/GlobalSearchModal.tsx) + [/api/search](file:///d:/office/days/covision_website/apps/web/src/routes/api/search.ts)).
 - [x] **Knowledge centre / FAQs (`Medium`)**: `/insights` hub + categorized searchable FAQ on `/about#faq` + product FAQs.
-- [ ] **Meeting scheduler (`Medium`)**: Currently captures `Preferred Meeting Window` via form field (`EnterpriseLeadForm.tsx`); **live calendar booking link/embed (Calendly/Cal.com) not integrated**.
+- [ ] **Meeting scheduler (`Medium`)**: Interactive progressive Mon–Fri IST/UTC consultation slot selector + optional external booking embed (`VITE_CALENDAR_BOOKING_URL`) live on `/contact`; **connect live Cal.com/Calendly URL once team calendar link is provisioned**.
 - [ ] **Chat / support widget (`Low–Medium`)**: Deferred intentionally to avoid clutter; replaced by `Get support` route (`/contact?intent=support`) and mobile quick-contact bar ([MobileQuickContactBar.tsx](file:///d:/office/days/covision_website/apps/web/src/components/layout/MobileQuickContactBar.tsx)).
 - [ ] **Language / region readiness (`Medium`)**: `IST (UTC+5:30)` + EU/US hours, `DD MMM YYYY` format, and SOW currency notes implemented (`/about`); **multi-language i18n deferred to `P3`**.
 
@@ -163,7 +162,7 @@
   3. [x] Technical capabilities without jargon overload
   4. [x] 3–5 realistic buyer use cases per service
   5. [x] 6-stage delivery approach (*Discovery*, *Design*, *Build*, *Quality assurance*, *Deployment*, *Support*)
-  6. [ ] Technology & integrations *(Section rendered cleanly in UI; **practice leads still need to audit supported tools & remove legacy CMS `'monolith'` tag — `CLM-061`**)*
+  6. [ ] Technology & integrations *(Section rendered cleanly in UI and legacy `'monolith'` tag + `'Lattice / monolith'` phrasing scrubbed from public runtime via `credibility-governance.ts`; **practice leads still need to audit & confirm supported tools in CMS — `CLM-061`**)*
   7. [x] Proof section (clearly labeled `Representative Architecture Scope` until client approvals arrive)
   8. [x] Contextual next-step CTA per service
 - [ ] **Quarterly editorial copy review (`CLM-060`)**: Practice leads to sign off plain-language problem/outcome/use-case copy.
@@ -178,20 +177,20 @@
 - [x] **International business conventions**: Consistent business English, `DD MMM YYYY` dates, `IST (UTC+5:30)` time-zone baseline, no fabricated overseas offices.
 
 ### Section 12: Technical Robustness & Acceptance Targets
-- [ ] **Performance & Core Web Vitals (`LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1` @ p75)**: Unified sans-serif font to `Inter Tight` + `.woff2` preloads (`CLS = 0.0000` in throttled 4G Chromium on `/` locally; push live & enable real-device INP/CrUX telemetry).
-- [ ] **Security & Headers**: HTTPS + HSTS live; Zod schema validation, in-memory + DB rate limits, sanitized HTML/SMTP headers, and encrypted Vercel secrets live; [apps/web/vercel.json](file:///d:/office/days/covision_website/apps/web/vercel.json) + Nitro `routeRules` now emit `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and `CSP` (verified locally; push live & run security/pentest check).
-- [ ] **Accessibility (`Target WCAG 2.2 AA`)**: Updated policy/search copy to `WCAG 2.2 Level AA`, fixed `/saas/$slug` `H1->H3` jump, and verified `0` heading skips, `0` missing alt texts, `0` unnamed buttons & `0` unlabeled inputs across `7` routes in Chromium; **manual screen-reader QA remains**.
-- [x] **SEO Foundations**: Unique titles/descriptions (`0` duplicates), clean URLs, canonical tags, `/sitemap.xml` (`36` URLs), `/robots.txt`, JSON-LD (`Organization`, `WebSite`, `Service`, `SoftwareApplication`, `FAQPage`, `CollectionPage`, `BreadcrumbList`), `/api/redirects`.
-- [ ] **Reliability, Monitoring, Backups & Rollback**: `/api/health`, structured logs, runbook ([phase-3-operational-runbook.md](file:///d:/office/days/covision_website/docs/phase-3-operational-runbook.md)), `backup/main-08dec2026` branch & Vercel rollback ready; **gaps: configure uptime/error alerting (`Sentry` / uptime check) and run backup/restore verification once hosted Postgres DB is provisioned.**
-- [ ] **Analytics**: Opt-in cookie consent & GPC/DNT respect implemented; **actual GA4/Plausible/conversion event tracking not wired yet.**
-- [ ] **Forms**: Client + server Zod validation, honeypot, rate limits, accessible error/success banners, Zoho SMTP dispatch (`smtp.zoho.in:465`) implemented; **still run 1 live E2E `/contact` submission check into `covisioninfotech@zohomail.in` & connect hosted Postgres DB when available.**
-- [ ] **Maintainability**: Git branches (`staging`, `main`), Vercel Previews, Vitest, Oxlint, TypeScript checks & [.github/workflows/ci.yml](file:///d:/office/days/covision_website/.github/workflows/ci.yml) (`pnpm audit` + tests + build) active locally; push to run CI on GitHub.
+- [ ] **Performance & Core Web Vitals (`LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1` @ p75)**: Unified sans-serif font to `Inter Tight` + `.woff2` preloads (`CLS = 0.0000` in throttled 4G Chromium on `/`); **pending:** field INP & CrUX telemetry sampling on production.
+- [ ] **Security & Headers**: HTTPS + HSTS live; Zod schema validation, in-memory + DB rate limits, sanitized HTML/SMTP headers, and encrypted Vercel secrets live; [apps/web/vercel.json](file:///d:/office/days/covision_website/apps/web/vercel.json) + Nitro `routeRules` emit `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and `CSP` (`0` production dependency vulnerabilities); **pending:** external security review/pentest & DB backup drill.
+- [ ] **Accessibility (`Target WCAG 2.2 AA`)**: Focus ring, `scroll-padding-top`, `<MotionConfig reducedMotion="user">`, contrast fixes, and automated WCAG checks done (`0` heading skips, `0` missing alts/labels across `7` routes); **manual NVDA/VoiceOver QA remains**.
+- [x] **SEO Foundations**: Unique titles/descriptions (`0` duplicates across `36` sitemap URLs), clean URLs, canonical tags, `/sitemap.xml`, `/robots.txt`, JSON-LD (`Organization`, `WebSite`, `ContactPage`, `Service`, `SoftwareApplication`, `FAQPage`, `CollectionPage`, `BreadcrumbList`), `/api/redirects` (with open-redirect guard), zero `localhost:8081` route fallbacks.
+- [ ] **Reliability, Monitoring, Backups & Rollback**: `/api/health`, structured logs, CI ([ci.yml](file:///d:/office/days/covision_website/.github/workflows/ci.yml)), uptime workflow ([uptime-monitor.yml](file:///d:/office/days/covision_website/.github/workflows/uptime-monitor.yml)), SOP ([staging-release-and-recovery-sop.md](file:///d:/office/days/covision_website/docs/staging-release-and-recovery-sop.md)), `backup/main-08dec2026` & Vercel rollback live; **pending: Sentry DSN error monitoring & live Postgres backup-restore verification drill once cloud DB is provisioned.**
+- [ ] **Analytics**: Opt-in cookie consent, GPC/DNT respect, and consent-gated CWV/event bridge live ([analytics.ts](file:///d:/office/days/covision_website/apps/web/src/lib/analytics.ts)); **GA4/Plausible measurement ID & Search Console pending.**
+- [x] **Forms**: Client + server Zod validation, `websiteUrl` honeypot, rate limits, accessible error/success banners, and live Zoho SMTP + visitor auto-reply verified end-to-end (`COV-2026-CBDAF3` & `COV-2026-7E6A60`). *(Hosted Postgres persistence remains optional until cloud DB is provisioned.)*
+- [x] **Maintainability**: Git branches (`staging`, `main`), Vercel Previews, Vitest, Oxlint, TypeScript checks & [.github/workflows/ci.yml](file:///d:/office/days/covision_website/.github/workflows/ci.yml) live and passing.
 - [x] **Responsive Behaviour**: Tested live across `1440px`, `375px`, and `320px` in Chromium, Firefox, and WebKit (`0` horizontal overflow, `0` broken visible images).
 - [ ] **Privacy**: Minimized collection, local-only opt-in storage, GPC respect & baseline policies live; **legal counsel & vendor DPA review (`Vercel`, `Zoho`) pending.**
 
 ### Section 13: SEO and Content Strategy
 - [x] **Dedicated indexable page per service & product** (`6` services, `5` products, `/ai`, `/industries`) with distinct search intent and titles/headings.
-- [x] **Internal cross-linking** between `/insights`, `/services/$slug`, `/saas/$slug`, `/industries`, and `/contact`.
+- [x] **Internal cross-linking & focus pillars** between `/insights` (5 Section 13 authority pillars), `/services/$slug`, `/saas/$slug`, `/industries`, `/case-studies`, and `/contact`.
 - [ ] **Consistent thought-leadership publishing across 5 pillars** (*AI & automation*, *Custom software*, *Cloud & engineering*, *Products*, *Customer outcomes*): Currently only `1` blog post exists in exported CMS snapshot (`cms-snapshot.json`) — editorial publishing cadence is **pending content team**.
 - [ ] **Google Search Console & Analytics setup**: Verify `covisioninfotech.com` in Search Console, submit `/sitemap.xml`, and monitor queries/conversions.
 
@@ -203,7 +202,7 @@
   - [x] Partnership -> *Partner with us* (name, email, company, partner type, geography, idea)
   - [x] Customer support -> *Get support* (product/service, issue category, impact, contact details)
 - [x] **Post-submission confirmation, reference code (`COV-...`), response window (`1 business day` IST) & monitored mailbox routing (`covisioninfotech@zohomail.in`)**.
-- [ ] **Operational ownership confirmation (`CLM-050`–`CLM-051`)**: Confirm named human owners for each desk & perform 1 live submission verify on production `/contact`.
+- [ ] **Operational ownership confirmation (`CLM-050`–`CLM-051`)**: Live `/contact` Zoho notification + auto-reply verified (`COV-2026-CBDAF3` & `COV-2026-7E6A60`); confirm named human owners for each desk (`Business Owner`).
 
 ### Sections 15–16: Prioritised Roadmap (`P0`–`P3`), KPIs & Governance
 - [x] **P0 & P1 Launch Essentials Implemented**: Claim hygiene, navigation, plain-language 10-section home, 6 service pages, 5 SaaS pages, 5-intent contact, `/industries`, `/security`, baseline legal pages, mobile layout, live cutover.
@@ -225,14 +224,14 @@
 - [x] **5. Homepage and all service/product pages reviewed for clarity and consistency.** *(10-section homepage, 8-part services, unified SaaS dossier template built & tested.)*
 - [x] **6. Navigation, footer, breadcrumbs and mobile menu tested.** *(Verified live at `1440px`, `375px`, `320px` across Chromium, Firefox, WebKit.)*
 - [x] **7. Recently viewed pages work, can be cleared and exclude sensitive routes.** *(Capped at 5, clearable, excludes `/contact`/`/admin`/`/api`/`/preview`, unit-tested.)*
-- [ ] **8. Forms tested end-to-end, including spam, validation, error and success states.** *(Server Zod validation, honeypot, rate limiting, and `smtp.zoho.in:465` auth verified; still verify 1 real `/contact` email arrival into `covisioninfotech@zohomail.in` & add hosted DB when available.)*
+- [x] **8. Forms tested end-to-end, including spam, validation, error and success states.** *(Verified live on `https://covisioninfotech.com/contact`: `COV-2026-CBDAF3` team Zoho INBOX + `COV-2026-7E6A60` auto-reply + `websiteUrl` honeypot guard; hosted Postgres DB persistence remains pending when VPS/cloud DB is attached.)*
 - [ ] **9. Privacy, cookie, terms and contact information reviewed by the appropriate advisor.** *(Baseline notices live cleanly at `/legal/*` & `/security`; legal counsel review & physical street address/phone confirmation pending — `CLM-075`, `CLM-076`.)*
-- [ ] **10. HTTPS, security headers, dependency updates, backups and monitoring verified.** *(HTTPS + HSTS, git backup & rollback ready; **gaps:** add Vercel security headers, CI dependency audit, uptime/error monitoring, and cloud DB backup drill.)*
-- [ ] **11. Accessibility checks completed for keyboard, focus, contrast, labels and screen readers.** *(Skip link, landmarks, `0` missing alts/labels, reduced motion built; **gaps:** update statement text to `WCAG 2.2 AA` + run `axe-core` & manual screen-reader/keyboard audit.)*
-- [ ] **12. Core Web Vitals and responsive performance checked on representative devices.** *(Responsive passed; **`/` Chromium lab `CLS = 0.2227` needs fix to `<= 0.1`**, and INP/field RUM not yet active.)*
-- [x] **13. SEO titles, descriptions, sitemap, robots.txt, canonical URLs and redirects checked.** *(Live `/sitemap.xml`, `/robots.txt`, unique titles/descriptions, canonicals, JSON-LD, and redirects verified.)*
-- [ ] **14. Analytics events and conversion goals validated without collecting unnecessary personal data.** *(Consent framework + GPC ready; **analytics SDK & Search Console not yet connected**.)*
-- [ ] **15. Staging approval, production deployment, rollback and post-launch ownership documented.** *(Staging Preview verified, production `dpl_2KkK9edSY6pZh1amBmUNSFe38oJ6` live, `backup/main-08dec2026` rollback ready; **pending:** named Business/Product/SEO/Technical owner sign-offs.)*
+- [ ] **10. HTTPS, security headers, dependency updates, backups and monitoring verified.** *(HTTPS + all 5 security headers, `0` prod vulnerabilities, CI, uptime monitor workflow, and SOP live; **pending:** Sentry DSN alerting & live cloud Postgres backup-restore drill.)*
+- [ ] **11. Accessibility checks completed for keyboard, focus, contrast, labels and screen readers.** *(Skip link, landmarks, `scroll-padding-top`, `:focus-visible`, contrast fixes, `MotionConfig`, and automated Chromium WCAG checks live; **pending:** manual NVDA/VoiceOver screen-reader QA.)*
+- [ ] **12. Core Web Vitals and responsive performance checked on representative devices.** *(Responsive passed across Chromium/Firefox/WebKit; `CLS = 0.0000` & `LCP <= 2.5s` in throttled 4G Chromium; **pending:** production CrUX & field INP sampling.)*
+- [x] **13. SEO titles, descriptions, sitemap, robots.txt, canonical URLs and redirects checked.** *(Live `/sitemap.xml` `36` URLs, `/robots.txt`, `0` duplicates, canonicals, JSON-LD, and redirects with open-redirect guard verified.)*
+- [ ] **14. Analytics events and conversion goals validated without collecting unnecessary personal data.** *(Opt-in consent + GPC + first-party `analytics.ts` event bridge live; **pending:** GA4/Plausible measurement ID & Search Console connection.)*
+- [ ] **15. Staging approval, production deployment, rollback and post-launch ownership documented.** *(Staging/main synced, [staging-release-and-recovery-sop.md](file:///d:/office/days/covision_website/docs/staging-release-and-recovery-sop.md) + `backup/main-08dec2026` rollback ready; **pending:** named Business/Product/SEO/Technical owner sign-offs.)*
 
 ### Sections 19–20: Reference Standards & Final Recommendation
 - [ ] **Benchmark continuously against all 6 cited external standards**: Google Core Web Vitals (`web.dev/articles/vitals`), W3C WCAG 2.2 (`w3.org/TR/WCAG22/`), OWASP ASVS, Google Search Central SEO Starter Guide, Google Search Console, and Nielsen Norman Group UX heuristics.

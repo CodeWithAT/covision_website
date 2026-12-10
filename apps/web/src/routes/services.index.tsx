@@ -12,6 +12,7 @@ import { SafeMediaImage } from '../components/ui/SafeMediaImage'
 import { SectionEyebrow } from '../components/ui/SectionEyebrow'
 import { SmartLink } from '../components/ui/SmartLink'
 import { getServicePageStandard } from '../lib/service-page-standard'
+import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import {
   fetchPublishedPageBySlug,
@@ -47,7 +48,7 @@ export const Route = createFileRoute('/services/')({
       pathname: '/services',
       seo: page?.seo,
       globalSeo: chrome?.globalSeo ?? null,
-      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+      publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
     })
     return { meta: seoResult.meta, links: seoResult.links }
   },

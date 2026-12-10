@@ -5,7 +5,7 @@ import { Download } from 'lucide-react'
 import { LexicalRenderer } from '../components/LexicalRenderer'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { CmsEmptyState } from '../components/ui/CmsStates'
-import { resolveMediaUrl } from '../lib/media-url'
+import { resolveMediaUrl, resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import { fetchPublishedResourceBySlug, fetchSiteChromeGlobals } from '../server/cms/content-api'
 
@@ -43,7 +43,7 @@ export const Route = createFileRoute('/resources/$slug')({
       pathname: `/resources/${res?.slug || params.slug}`,
       seo: res?.seo,
       globalSeo: chrome?.globalSeo ?? null,
-      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+      publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
       forceNoIndex: !res,
     })
     return { meta: seo.meta, links: seo.links }

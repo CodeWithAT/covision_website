@@ -5,6 +5,7 @@ import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { CmsEmptyState, CmsErrorBanner } from '../components/ui/CmsStates'
 import { SafeMediaImage } from '../components/ui/SafeMediaImage'
 import { SmartLink } from '../components/ui/SmartLink'
+import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import { fetchPublishedVideos, fetchSiteChromeGlobals } from '../server/cms/content-api'
 
@@ -29,7 +30,7 @@ export const Route = createFileRoute('/videos/')({
       description: 'Architecture walkthroughs and technical product sessions from CoVision Infotech.',
       pathname: '/videos',
       globalSeo: chrome?.globalSeo ?? null,
-      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+      publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
     })
     return { meta: seo.meta, links: seo.links }
   },

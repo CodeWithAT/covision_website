@@ -10,6 +10,7 @@ import {
   Users,
 } from 'lucide-react'
 import type { ServiceDto, TechnologyDto } from '@covision/shared'
+import { filterPublicTechnologies } from '../../lib/credibility-governance'
 import { HoverArrow } from '../ui/HoverArrow'
 import { SectionEyebrow } from '../ui/SectionEyebrow'
 import { SmartLink } from '../ui/SmartLink'
@@ -193,11 +194,12 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
       /(adobe|figma|sketch|photoshop|illustrator|after-effects|premiere|xd|canva|invision)/i.test(
         slug,
       )
-    const matched = technologies.filter(
+    const visibleTechs = filterPublicTechnologies(technologies)
+    const matched = visibleTechs.filter(
       (tech) =>
         activePillar.techCategories.includes(tech.category) && !isCreativeDesignTool(tech.slug),
     )
-    const pool = matched.length > 0 ? matched : technologies
+    const pool = matched.length > 0 ? matched : visibleTechs
     return [...pool].sort((a, b) => scoreTech(a.slug) - scoreTech(b.slug)).slice(0, 6)
   }, [technologies, activePillar])
 

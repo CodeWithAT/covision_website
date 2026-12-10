@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Cpu } from 'lucide-react'
 import type { TechnologyDto } from '@covision/shared'
+import { filterPublicTechnologies } from '../../lib/credibility-governance'
 import { SectionEyebrow } from '../ui/SectionEyebrow'
 
 interface TechStackMatrixSectionProps {
@@ -25,12 +26,13 @@ export const TechStackMatrixSection: React.FC<TechStackMatrixSectionProps> = ({
 }) => {
   const [activeTechCat, setActiveTechCat] = useState<string>('all')
 
-  if (!technologies || technologies.length === 0) return null
+  const visibleTechnologies = filterPublicTechnologies(technologies)
+  if (visibleTechnologies.length === 0) return null
 
   const filteredTech =
     activeTechCat === 'all'
-      ? technologies
-      : technologies.filter((t) => t.category === activeTechCat)
+      ? visibleTechnologies
+      : visibleTechnologies.filter((t) => t.category === activeTechCat)
 
   return (
     <section id="tech-stack-matrix" className="py-20 bg-paper border-t border-ink-line font-inter-tight">
@@ -39,7 +41,7 @@ export const TechStackMatrixSection: React.FC<TechStackMatrixSectionProps> = ({
           <div className="space-y-2">
             <SectionEyebrow number={sectionNumber} label="Technology Stack Matrix" />
             <h2 className="font-bricolage text-2xl sm:text-3xl font-extrabold text-ink">
-              Production Ecosystem ({technologies.length} Technologies)
+              Production Ecosystem ({visibleTechnologies.length} Technologies)
             </h2>
           </div>
 

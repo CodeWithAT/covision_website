@@ -2,6 +2,13 @@ import { formatMediaUrl, type CmsMedia } from '@covision/shared'
 
 export { formatMediaUrl }
 
+export const DEFAULT_PUBLIC_MEDIA_BASE_URL = '/'
+
+export function resolvePublicMediaBaseUrl(baseUrl?: string | null): string {
+  const trimmed = typeof baseUrl === 'string' ? baseUrl.trim() : ''
+  return trimmed || DEFAULT_PUBLIC_MEDIA_BASE_URL
+}
+
 export function resolveMediaObject(media: unknown): CmsMedia | null {
   if (!media || typeof media !== 'object') return null
   return media as CmsMedia

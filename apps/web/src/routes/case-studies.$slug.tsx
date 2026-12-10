@@ -15,6 +15,7 @@ import {
   anonymizePendingCaseStudy,
   sanitizePublicClaimText,
 } from '../lib/credibility-governance'
+import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import {
   fetchPublishedCaseStudies,
@@ -61,7 +62,7 @@ export const Route = createFileRoute('/case-studies/$slug')({
       description: safe?.summary,
       pathname: `/case-studies/${cs?.slug || params.slug}`,
       globalSeo: chrome?.globalSeo ?? null,
-      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+      publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
       forceNoIndex: !cs,
     })
     return { meta: seo.meta, links: seo.links }

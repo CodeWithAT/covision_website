@@ -23,9 +23,11 @@ import { SectionEyebrow } from '../components/ui/SectionEyebrow'
 import { SmartLink } from '../components/ui/SmartLink'
 import {
   anonymizePendingCaseStudy,
+  filterPublicTechnologies,
   getProductMaturity,
   sanitizePublicClaimText,
 } from '../lib/credibility-governance'
+import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import {
   DELIVERY_STAGE_ORDER,
   getServicePageStandard,
@@ -110,7 +112,7 @@ export const Route = createFileRoute('/services/$slug')({
       pathname: `/services/${pathSlug}`,
       seo: srv?.seo,
       globalSeo: chrome?.globalSeo ?? null,
-      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+      publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
       forceNoIndex: !srv,
     })
     return { meta: seo.meta, links: seo.links }
@@ -134,7 +136,7 @@ function ServiceDetailPage() {
 
   const publicMediaBaseUrl = chrome.publicMediaBaseUrl
   const standard = getServicePageStandard(service.slug)
-  const techs = (service.technologies || []).filter(
+  const techs = filterPublicTechnologies(service.technologies).filter(
     (t): t is Exclude<typeof t, string | number> => Boolean(t) && typeof t === 'object',
   )
   const relatedProduct = standard.relatedProduct

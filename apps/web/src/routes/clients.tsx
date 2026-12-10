@@ -10,6 +10,7 @@ import { PillarClientsSection } from '../components/shared/PillarClientsSection'
 import { TestimonialsAndProofSection } from '../components/shared/TestimonialsAndProofSection'
 import { CmsEmptyState, CmsErrorBanner } from '../components/ui/CmsStates'
 import { CtaPill } from '../components/ui/CtaPill'
+import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import {
   fetchMediaAssetByFilename,
@@ -65,7 +66,7 @@ export const Route = createFileRoute('/clients')({
         'Enterprise sector coverage, architecture case studies, and engineering delivery capabilities managed with explicit claim review.',
       pathname: '/clients',
       globalSeo: chrome?.globalSeo ?? null,
-      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+      publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
     })
     return { meta: seo.meta, links: seo.links }
   },

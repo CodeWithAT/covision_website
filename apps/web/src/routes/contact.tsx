@@ -4,7 +4,9 @@ import { ArchitecturalContactSection } from '../components/contact/Architectural
 import { normalizeLeadIntent } from '../components/contact/EnterpriseLeadForm'
 import { Breadcrumbs } from '../components/ui/Breadcrumbs'
 import { CmsErrorBanner } from '../components/ui/CmsStates'
-import { buildHeadMeta } from '../lib/seo'
+import { serializeJsonLdSafe } from '../lib/security'
+import { resolvePublicMediaBaseUrl } from '../lib/media-url'
+import { buildCanonicalUrl, buildHeadMeta } from '../lib/seo'
 import {
   fetchPublishedPageBySlug,
   fetchPublishedSaaSProducts,
@@ -47,7 +49,7 @@ export const Route = createFileRoute('/contact')({
       pathname: '/contact',
       seo: page?.seo,
       globalSeo: chrome?.globalSeo ?? null,
-      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+      publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
     })
     return { meta: seo.meta, links: seo.links }
   },
@@ -59,8 +61,26 @@ function ContactPage() {
   const search = Route.useSearch()
   const resolvedIntent = normalizeLeadIntent(search.intent)
 
+  const contactJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: 'Contact CoVision Infotech',
+    description:
+      'Discuss a software or AI project, request a product demo, book a technical review, explore partnerships, or get customer support.',
+    url: buildCanonicalUrl('/contact', chrome.globalSeo?.canonicalBaseUrl) || 'https://covisioninfotech.com/contact',
+    mainEntity: {
+      '@type': 'Organization',
+      name: chrome.websiteSettings?.siteName || 'CoVision Infotech Private Limited',
+      email: chrome.companyInfo?.primaryContactEmail || 'contact@covisioninfotech.com',
+    },
+  }
+
   return (
     <div className="w-full overflow-x-clip bg-[#F9FAFB] text-ink pt-20 sm:pt-24 pb-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLdSafe(contactJsonLd) }}
+      />
       {cmsUnavailable ? (
         <div className="mx-auto max-w-7xl px-4 pb-4">
           <CmsErrorBanner />

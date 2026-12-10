@@ -25,6 +25,7 @@ import {
   getProductMaturity,
   sanitizePublicClaimText,
 } from '../lib/credibility-governance'
+import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import {
   fetchMediaAssetByFilename,
@@ -67,7 +68,7 @@ export const Route = createFileRoute('/industries')({
         'Explore how CoVision Infotech delivers dependable software engineering, practical AI automation, and cloud modernization across commerce, financial services, healthcare, logistics, media, and manufacturing.',
       pathname: '/industries',
       globalSeo: chrome?.globalSeo ?? null,
-      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+      publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
     })
     return { meta: seo.meta, links: seo.links }
   },

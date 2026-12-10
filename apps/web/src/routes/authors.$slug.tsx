@@ -6,6 +6,7 @@ import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { CmsEmptyState } from '../components/ui/CmsStates'
 import { SectionEyebrow } from '../components/ui/SectionEyebrow'
 import { SmartLink } from '../components/ui/SmartLink'
+import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import {
   fetchPublishedAuthorBySlug,
@@ -51,7 +52,7 @@ export const Route = createFileRoute('/authors/$slug')({
       description: author?.roleTitle || 'CoVision editorial contributor',
       pathname: `/authors/${author?.slug || params.slug}`,
       globalSeo: chrome?.globalSeo ?? null,
-      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+      publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
       forceNoIndex: !author,
     })
     return { meta: seo.meta, links: seo.links }

@@ -10,7 +10,7 @@ import { HoverArrow } from '../components/ui/HoverArrow'
 import { SafeMediaImage } from '../components/ui/SafeMediaImage'
 import { SectionEyebrow } from '../components/ui/SectionEyebrow'
 import { SmartLink } from '../components/ui/SmartLink'
-import { resolveMediaUrl } from '../lib/media-url'
+import { resolveMediaUrl, resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import {
   fetchPublishedBlogPosts,
@@ -38,6 +38,44 @@ const getInsightsHubFn = createServerFn({ method: 'GET' }).handler(async () => {
   }
 })
 
+const INSIGHTS_AUTHORITY_PILLARS = [
+  {
+    id: 'ai-automation',
+    title: 'AI & Automation',
+    topics: 'Workflow automation vs AI agents, human-approval checkpoints, secure enterprise knowledge search.',
+    href: '/services/ai-automation',
+    cta: 'Explore AI practice',
+  },
+  {
+    id: 'custom-software',
+    title: 'Custom Software',
+    topics: 'Build vs buy decisions, legacy application modernisation, API-first delivery governance.',
+    href: '/services/software-engineering',
+    cta: 'View engineering',
+  },
+  {
+    id: 'cloud-engineering',
+    title: 'Cloud & Engineering',
+    topics: 'Cloud migration planning, observability fundamentals, resilient design, cost control.',
+    href: '/services/cloud-solutions',
+    cta: 'View cloud practice',
+  },
+  {
+    id: 'products',
+    title: 'Products & Releases',
+    topics: 'Platform use cases, integration guides, maturity milestones, and guided demos.',
+    href: '/saas',
+    cta: 'Explore SaaS suite',
+  },
+  {
+    id: 'customer-outcomes',
+    title: 'Customer Outcomes',
+    topics: 'Architecture blueprints, implementation lessons, and representative delivery outcomes.',
+    href: '/case-studies',
+    cta: 'Browse case studies',
+  },
+] as const
+
 export const Route = createFileRoute('/insights')({
   loader: () => getInsightsHubFn(),
   head: ({ loaderData }) => {
@@ -48,7 +86,7 @@ export const Route = createFileRoute('/insights')({
         'Enterprise insights, AI strategy notes, video briefings, and executive playbooks from CoVision Infotech.',
       pathname: '/insights',
       globalSeo: chrome?.globalSeo ?? null,
-      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+      publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
     })
     return { meta: seo.meta, links: seo.links }
   },
@@ -307,6 +345,43 @@ function InsightsHubPage() {
             ) : null}
           </div>
         )}
+
+        {/* Section 13 Topic Authority Pillars & Direct Service/Product Links */}
+        <section className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-8 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <SectionEyebrow number="04" label="Core Focus Pillars" />
+              <h2 className="font-bricolage text-xl sm:text-2xl font-bold text-ink">
+                Practical guidance mapped to our delivery practices
+              </h2>
+            </div>
+            <SmartLink
+              href="/about#faq"
+              className="text-xs font-semibold text-[#0052cb] hover:underline shrink-0"
+            >
+              Read Engineering FAQs →
+            </SmartLink>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {INSIGHTS_AUTHORITY_PILLARS.map((pillar) => (
+              <SmartLink
+                key={pillar.id}
+                href={pillar.href}
+                className="group rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-4 flex flex-col justify-between gap-3 hover:border-[#0052cb] hover:bg-white transition-all"
+              >
+                <div className="space-y-1.5">
+                  <h3 className="font-bricolage text-sm font-bold text-ink group-hover:text-[#0052cb] transition-colors">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-xs text-neutral-600 leading-relaxed">{pillar.topics}</p>
+                </div>
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0052cb]">
+                  {pillar.cta} <HoverArrow />
+                </span>
+              </SmartLink>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   )

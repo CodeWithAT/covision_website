@@ -65,4 +65,22 @@ describe('OWASP ASVS Pre-Launch Security Invariants (#112 / L10)', () => {
     expect(leadsAdmin).toContain('requireAdminApiAuth')
     expect(outboxAdmin).toContain('requireAdminApiAuth')
   })
+
+  it('never leaks http://localhost:8081 fallbacks inside public routes or client delivery bands', () => {
+    const routesDir = path.join(WEB_ROOT, 'src/routes')
+    const walk = (dir: string): string[] =>
+      fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+        const full = path.join(dir, entry.name)
+        return entry.isDirectory() ? walk(full) : full.endsWith('.tsx') || full.endsWith('.ts') ? [full] : []
+      })
+    for (const file of walk(routesDir)) {
+      const content = fs.readFileSync(file, 'utf8')
+      expect(content, `Unexpected localhost:8081 fallback in ${file}`).not.toContain('localhost:8081')
+    }
+    const deliveryBand = fs.readFileSync(
+      path.join(WEB_ROOT, 'src/components/services/EnterpriseDeliverySection.tsx'),
+      'utf8',
+    )
+    expect(deliveryBand).not.toContain('localhost:8081')
+  })
 })

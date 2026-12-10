@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Building2, Check, CheckCircle2, ShieldCheck, Sparkles } from 'lucide-react'
-import { formatMediaUrl } from '../../lib/media-url'
+import { DEFAULT_PUBLIC_MEDIA_BASE_URL, formatMediaUrl } from '../../lib/media-url'
 import { HoverArrow } from '../ui/HoverArrow'
 import { SectionEyebrow } from '../ui/SectionEyebrow'
 import { SmartLink } from '../ui/SmartLink'
@@ -194,7 +194,7 @@ interface EnterpriseDeliverySectionProps {
 
 export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps> = ({
   sectionNumber = '02',
-  publicMediaBaseUrl = 'http://localhost:8081',
+  publicMediaBaseUrl = DEFAULT_PUBLIC_MEDIA_BASE_URL,
 }) => {
   const [activeFilter, setActiveFilter] = useState<string>('all')
 

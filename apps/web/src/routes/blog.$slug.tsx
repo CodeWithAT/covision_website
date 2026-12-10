@@ -8,7 +8,7 @@ import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { CmsEmptyState } from '../components/ui/CmsStates'
 import { SafeMediaImage } from '../components/ui/SafeMediaImage'
 import { SmartLink } from '../components/ui/SmartLink'
-import { resolveMediaUrl } from '../lib/media-url'
+import { resolveMediaUrl, resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import { fetchPublishedBlogPostBySlug, fetchSiteChromeGlobals } from '../server/cms/content-api'
 
@@ -46,7 +46,7 @@ export const Route = createFileRoute('/blog/$slug')({
       pathname: `/blog/${post?.slug || params.slug}`,
       seo: post?.seo,
       globalSeo: chrome?.globalSeo ?? null,
-      publicMediaBaseUrl: chrome?.publicMediaBaseUrl || 'http://localhost:8081',
+      publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
       ogType: 'article',
       forceNoIndex: !post,
     })

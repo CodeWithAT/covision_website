@@ -50,6 +50,7 @@ import {
   type WebsiteSettingsGlobalDto,
 } from '@covision/shared'
 import {
+  filterPublicTechnologies,
   sanitizeCaseStudyDtoForPublic,
   sanitizeClientDtoForPublic,
   sanitizeIndustryDtoForPublic,
@@ -507,7 +508,7 @@ export async function fetchPublishedTechnologies(
     cacheKey: 'list:all',
     correlationId,
   })
-  return { technologies: docs, cmsUnavailable }
+  return { technologies: filterPublicTechnologies(docs), cmsUnavailable }
 }
 
 export async function fetchPublishedSaaSProducts(
