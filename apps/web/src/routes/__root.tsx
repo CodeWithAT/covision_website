@@ -16,20 +16,31 @@ import { MobileQuickContactBar } from '../components/layout/MobileQuickContactBa
 import { CookieConsentBanner } from '../components/shared/CookieConsentBanner'
 import { RecentlyViewedWidget } from '../components/shared/RecentlyViewedWidget'
 import { CtaPill } from '../components/ui/CtaPill'
-import { initCoreWebVitalsObserver, trackAnalyticsEvent } from '../lib/analytics'
+import {
+  initCoreWebVitalsObserver,
+  initExternalAnalyticsSdks,
+  reportRuntimeError,
+  trackAnalyticsEvent,
+} from '../lib/analytics'
 import { setLenisInstance } from '../lib/lenis'
 import { getSiteChromeFn } from '../server/cms/chrome-fn'
 
 export const Route = createRootRoute({
   loader: () => getSiteChromeFn(),
-  head: () => ({
-    meta: [
+  head: () => {
+    const gscToken = import.meta.env?.VITE_GSC_VERIFICATION?.trim()
+    const meta: Array<Record<string, string>> = [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
       { name: 'theme-color', content: '#0052cb' },
       { title: 'CoVision Infotech — Living Technology & Enterprise Engineering' },
-    ],
-    links: [
+    ]
+    if (gscToken) {
+      meta.push({ name: 'google-site-verification', content: gscToken })
+    }
+    return {
+      meta,
+      links: [
       { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
       { rel: 'manifest', href: '/manifest.json' },
       {
@@ -49,13 +60,18 @@ export const Route = createRootRoute({
       { rel: 'stylesheet', href: '/fonts/fonts.css' },
       { rel: 'stylesheet', href: appCss },
     ],
-  }),
+    }
+  },
   notFoundComponent: NotFoundView,
   errorComponent: GlobalErrorView,
   component: RootLayout,
 })
 
-function GlobalErrorView() {
+function GlobalErrorView({ error }: { error?: unknown }) {
+  useEffect(() => {
+    reportRuntimeError('error_boundary', error)
+  }, [error])
+
   return (
     <html lang="en">
       <head>
@@ -148,7 +164,22 @@ function RootLayout() {
 
   useEffect(() => {
     if (isPreviewRoute) return
-    return initCoreWebVitalsObserver()
+    const stopVitals = initCoreWebVitalsObserver()
+    const stopExternal = initExternalAnalyticsSdks()
+    const onError = (e: ErrorEvent) => {
+      reportRuntimeError('runtime_error', e.error || e.message)
+    }
+    const onRejection = (e: PromiseRejectionEvent) => {
+      reportRuntimeError('unhandledrejection', e.reason)
+    }
+    window.addEventListener('error', onError)
+    window.addEventListener('unhandledrejection', onRejection)
+    return () => {
+      stopVitals()
+      stopExternal()
+      window.removeEventListener('error', onError)
+      window.removeEventListener('unhandledrejection', onRejection)
+    }
   }, [isPreviewRoute])
 
   useEffect(() => {

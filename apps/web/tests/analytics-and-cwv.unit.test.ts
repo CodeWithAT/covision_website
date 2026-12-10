@@ -2,6 +2,7 @@ import { describe, expect, it, vi, afterEach } from 'vitest'
 import {
   isAnalyticsAllowed,
   rateWebVitalMetric,
+  reportRuntimeError,
   sanitizeAnalyticsProperties,
   trackAnalyticsEvent,
 } from '../src/lib/analytics'
@@ -124,5 +125,15 @@ describe('Consent-Gated Analytics & Real-Device CWV Helpers (Roadmap Sec 12, 16,
         props: { email: 'leak@example.com' },
       }).success,
     ).toBe(false)
+
+    expect(
+      TelemetryEventSchema.safeParse({
+        event: 'client_error',
+        props: { category: 'error_boundary', field: 'TypeError', page_path: '/contact' },
+      }).success,
+    ).toBe(true)
+
+    expect(reportRuntimeError('error_boundary', new TypeError('Secret email@test.com crashed'))).toBe(true)
+    expect(sendBeacon).toHaveBeenCalledTimes(2)
   })
 })

@@ -74,14 +74,15 @@ pg_restore --no-owner --dbname=covision_restore_check "backup_pre_release_$(date
 # 3. Verify all 10 application tables & non-zero critical rows
 psql covision_restore_check -c "SELECT table_name FROM information_schema.tables WHERE table_schema='public' ORDER BY table_name;"
 
-# 4. Run full PostgreSQL migration/rollback/outbox integration suite against isolated DB
+# 4. Run full PostgreSQL migration/rollback/outbox integration suite & automated table recovery drill
 TEST_DATABASE_URL="postgresql://localhost:5432/postgres" npm --prefix apps/web run test
+TEST_DATABASE_URL="postgresql://localhost:5432/postgres" npm --prefix apps/web run db:verify-recovery
 
 # 5. Drop temporary DB cleanly after recording evidence
 dropdb covision_restore_check
 ```
 
-*Note:* The local containerized PostgreSQL migration up/rollback + outbox persistence integration suite (`apps/web/tests/phase3b-db.test.ts`, 4 Postgres tests) has already passed against Docker PostgreSQL during Phase 3 verification; run the steps above against the managed cloud Postgres backup before enabling live DB persistence on Vercel.
+*Note:* Environment variable configuration is documented in [apps/web/.env.example](file:///d:/office/days/covision_website/apps/web/.env.example). The local containerized PostgreSQL migration up/rollback + outbox persistence integration suite ([phase3b-db.test.ts](file:///d:/office/days/covision_website/apps/web/tests/phase3b-db.test.ts), 4 Postgres tests) has already passed against Docker PostgreSQL during Phase 3 verification; run `db:verify-recovery` and the restore steps above against managed cloud Postgres before enabling live DB persistence on Vercel.
 
 ---
 

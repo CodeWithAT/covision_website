@@ -15,6 +15,7 @@ export type AnalyticsEventName =
   | 'recently_viewed_clicked'
   | 'global_search_selected'
   | 'web_vital_reported'
+  | 'client_error'
 
 export type WebVitalMetricName = 'LCP' | 'INP' | 'CLS' | 'FCP' | 'TTFB'
 export type WebVitalRating = 'good' | 'needs-improvement' | 'poor'
@@ -253,5 +254,80 @@ export function initCoreWebVitalsObserver(): () => void {
       obs.disconnect()
     }
     cwvsInitialized = false
+  }
+}
+
+/**
+ * Operational zero-PII client exception telemetry (no cookies, no user IDs, no raw stack text).
+ * Logs error type + pathname cleanly into Vercel runtime logs via /api/telemetry.
+ */
+export function reportRuntimeError(
+  category: 'error_boundary' | 'runtime_error' | 'unhandledrejection',
+  error: unknown,
+): boolean {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return false
+  const rawName =
+    error instanceof Error
+      ? error.name || 'Error'
+      : typeof error === 'string'
+        ? error.slice(0, 40)
+        : 'UnknownError'
+  const safeField = rawName.replace(/[^a-zA-Z0-9_.:-]/g, '_').slice(0, 56) || 'Error'
+  const pagePath = (window.location?.pathname || '/').slice(0, 120)
+
+  try {
+    if (typeof navigator.sendBeacon === 'function' && typeof Blob !== 'undefined') {
+      const body = JSON.stringify({
+        event: 'client_error',
+        props: { category, field: safeField, page_path: pagePath },
+      })
+      return navigator.sendBeacon('/api/telemetry', new Blob([body], { type: 'application/json' }))
+    }
+  } catch {
+    return false
+  }
+  return false
+}
+
+let externalSdksInitialized = false
+
+/** Optionally loads GA4 or Plausible scripts strictly when configured and analytics consent + GPC pass. */
+export function initExternalAnalyticsSdks(): () => void {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return () => {}
+
+  const maybeLoad = () => {
+    if (externalSdksInitialized || !isAnalyticsAllowed()) return
+    const plausibleDomain = import.meta.env?.VITE_PLAUSIBLE_DOMAIN?.trim()
+    const gaId = import.meta.env?.VITE_GA_MEASUREMENT_ID?.trim()
+    if (!plausibleDomain && !gaId) return
+
+    externalSdksInitialized = true
+    if (plausibleDomain && !document.querySelector('script[data-covision-plausible]')) {
+      const s = document.createElement('script')
+      s.defer = true
+      s.dataset.domain = plausibleDomain
+      s.dataset.covisionPlausible = 'true'
+      s.src = 'https://plausible.io/js/script.js'
+      document.head.appendChild(s)
+    }
+    if (gaId && /^G-[A-Z0-9]+$/i.test(gaId) && !document.querySelector('script[data-covision-ga]')) {
+      const s = document.createElement('script')
+      s.async = true
+      s.dataset.covisionGa = 'true'
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`
+      document.head.appendChild(s)
+      window.dataLayer = window.dataLayer || []
+      window.gtag = function gtag(...args: unknown[]) {
+        window.dataLayer?.push(args)
+      }
+      window.gtag('js', new Date())
+      window.gtag('config', gaId, { anonymize_ip: true })
+    }
+  }
+
+  maybeLoad()
+  window.addEventListener(COOKIE_CONSENT_UPDATED_EVENT, maybeLoad)
+  return () => {
+    window.removeEventListener(COOKIE_CONSENT_UPDATED_EVENT, maybeLoad)
   }
 }

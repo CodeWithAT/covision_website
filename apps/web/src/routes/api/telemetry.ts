@@ -18,6 +18,7 @@ export const TelemetryEventSchema = z
       'recently_viewed_clicked',
       'global_search_selected',
       'web_vital_reported',
+      'client_error',
     ]),
     props: z
       .object({

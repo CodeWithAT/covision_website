@@ -15,7 +15,8 @@
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node scripts/db-cli.mjs up",
-    "db:rollback": "node scripts/db-cli.mjs down"
+    "db:rollback": "node scripts/db-cli.mjs down",
+    "db:verify-recovery": "node scripts/db-recovery-drill.mjs"
   },
   "dependencies": {
     "@payloadcms/live-preview-react": "3.94.2",
