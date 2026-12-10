@@ -47,6 +47,7 @@ export const ArchitecturalContactSection: React.FC<ArchitecturalContactSectionPr
   compactHeader = false,
 }) => {
   const [copiedEmail, setCopiedEmail] = useState(false)
+  const AsideHeading = compactHeader ? 'h2' : 'h3'
 
   const verifiedOffices = (companyInfo?.offices || []).filter(
     (o) => o.verificationStatus === 'VERIFIED',
@@ -108,9 +109,9 @@ export const ArchitecturalContactSection: React.FC<ArchitecturalContactSectionPr
                 <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#38bdf8]">
                   Direct Channels
                 </span>
-                <h3 className="font-bricolage text-2xl font-bold tracking-tight text-white">
+                <AsideHeading className="font-bricolage text-2xl font-bold tracking-tight text-white">
                   Connect directly with our delivery team
-                </h3>
+                </AsideHeading>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   Work directly with solutions architects and product leads across software
                   engineering, applied AI, cloud, and SaaS.
