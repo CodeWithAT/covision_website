@@ -1,8 +1,6 @@
-import React, { useState } from 'react'
-import { ArrowUpRight, Check, Copy } from 'lucide-react'
+import React from 'react'
 import type { CompanyInformationGlobalDto, SaaSProductDto, ServiceDto } from '@covision/shared'
 import { EnterpriseLeadForm, type LeadIntent } from './EnterpriseLeadForm'
-import { SmartLink } from '../ui/SmartLink'
 
 interface ArchitecturalContactSectionProps {
   companyInfo: CompanyInformationGlobalDto | null
@@ -26,146 +24,67 @@ export const ArchitecturalContactSection: React.FC<ArchitecturalContactSectionPr
   defaultEmail = '',
   compactHeader = false,
 }) => {
-  const [copiedEmail, setCopiedEmail] = useState(false)
-
-  const verifiedOffices = (companyInfo?.offices || []).filter(
-    (o) => o.verificationStatus === 'VERIFIED',
-  )
-  const verifiedPhones = (companyInfo?.phones || []).filter(
-    (p) => p.verificationStatus === 'VERIFIED',
-  )
   const contactEmail = companyInfo?.primaryContactEmail || 'covisioninfotech@zohomail.in'
   const HeadingTag = compactHeader ? 'h1' : 'h2'
-
-  const handleCopyEmail = () => {
-    if (typeof navigator === 'undefined' || !navigator.clipboard) return
-    void navigator.clipboard
-      .writeText(contactEmail)
-      .then(() => {
-        setCopiedEmail(true)
-        window.setTimeout(() => setCopiedEmail(false), 2000)
-      })
-      .catch(() => {})
-  }
 
   return (
     <section
       id="contact"
-      className={`relative w-full bg-white font-inter-tight scroll-mt-24 ${
-        compactHeader ? 'py-6 sm:py-10' : 'border-t border-slate-200/80 section-y'
+      className={`relative w-full bg-[#F9FAFB] font-inter-tight scroll-mt-24 ${
+        compactHeader ? 'pt-6 pb-16 sm:pt-10 sm:pb-24' : 'border-t border-slate-200/80 py-16 sm:py-24'
       }`}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left Column: Minimal Editorial Context (No Heavy Dark Slab) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Column: Pure Editorial Calmness matching reference minimal style */}
           <aside
             aria-label="Direct contact information"
-            className="lg:col-span-5 lg:pt-2 space-y-8"
+            className="lg:col-span-6 lg:pt-4 space-y-6"
           >
-            <div className="space-y-4">
-              <div className="text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-[#0052cb]">
-                Contact
-              </div>
-
-              <HeadingTag className="font-bricolage text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#0A1628] leading-[1.08]">
-                Let&apos;s build what&apos;s next for your business.
-              </HeadingTag>
-
-              <p className="text-sm sm:text-base text-[#425466] leading-relaxed max-w-md">
-                Tell us what you&apos;re planning. A senior lead replies within one business day
-                with practical next steps.
-              </p>
+            <div className="inline-flex items-center gap-3">
+              <span className="size-1.5 rounded-[2px] bg-[#0052cb]" aria-hidden="true" />
+              <span className="h-px w-8 bg-slate-300" aria-hidden="true" />
+              <span className="text-[11px] font-mono font-medium uppercase tracking-[0.2em] text-slate-600">
+                Contact Us
+              </span>
             </div>
 
-            <dl className="divide-y divide-slate-200/80 border-y border-slate-200/80 text-sm">
-              <div className="py-4 flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <dt className="text-[11px] font-mono uppercase tracking-wider text-slate-500">
-                    Email
-                  </dt>
-                  <dd className="mt-0.5 truncate">
-                    <a
-                      href={`mailto:${contactEmail}`}
-                      className="font-semibold text-[#0A1628] hover:text-[#0052cb] transition-colors"
-                    >
-                      {contactEmail}
-                    </a>
-                  </dd>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  aria-label={copiedEmail ? 'Email copied to clipboard' : 'Copy email address'}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-[#F8FAFC] hover:border-slate-300 text-xs font-medium text-slate-700 transition-colors cursor-pointer shrink-0"
+            <HeadingTag className="font-bricolage text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-[#0A1628] leading-[1.08] max-w-lg">
+              Let&apos;s Build What&apos;s Next Together
+            </HeadingTag>
+
+            <p className="text-base sm:text-[17px] text-slate-700 leading-relaxed max-w-xl">
+              Tell us about your product goals, operations, and what you want to build. Whether it is
+              a focused software launch, an AI workflow, or platform modernisation, we will shape
+              the right engineering team around it.
+            </p>
+
+            <hr className="border-t border-slate-200 my-6" />
+
+            <div className="space-y-4 text-sm text-slate-600 leading-relaxed max-w-lg">
+              <p>
+                Share as much context as you can around timelines, integrations, and scope. The
+                clearer the brief, the more practical our first conversation will be.
+              </p>
+              <p>
+                We reply within one business day (Mon–Fri, IST) with clear next steps, relevant
+                case studies, or demo scheduling. Mutual NDA available on request.
+              </p>
+              <p>
+                Prefer email? Write to us at{' '}
+                <a
+                  href={`mailto:${contactEmail}`}
+                  className="font-semibold text-[#0A1628] hover:text-[#0052cb] transition-colors"
                 >
-                  {copiedEmail ? (
-                    <>
-                      <Check className="size-3.5 text-emerald-600" aria-hidden="true" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="size-3.5 text-slate-500" aria-hidden="true" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              <div className="py-4">
-                <dt className="text-[11px] font-mono uppercase tracking-wider text-slate-500">
-                  Response time
-                </dt>
-                <dd className="mt-0.5 text-sm font-medium text-[#0A1628]">
-                  Within 1 business day{' '}
-                  <span className="font-normal text-slate-600">(Mon–Fri, IST)</span>
-                </dd>
-              </div>
-
-              {verifiedPhones.length > 0 ? (
-                <div className="py-4">
-                  <dt className="text-[11px] font-mono uppercase tracking-wider text-slate-500">
-                    Phone
-                  </dt>
-                  <dd className="mt-0.5 text-sm font-medium text-[#0A1628]">
-                    {verifiedPhones.map((p) => p.phoneNumber).join(' • ')}
-                  </dd>
-                </div>
-              ) : null}
-
-              {verifiedOffices.length > 0 ? (
-                <div className="py-4">
-                  <dt className="text-[11px] font-mono uppercase tracking-wider text-slate-500">
-                    Offices
-                  </dt>
-                  <dd className="mt-0.5 text-sm font-medium text-[#0A1628]">
-                    {verifiedOffices.map((o) => `${o.city}, ${o.country}`).join(' • ')}
-                  </dd>
-                </div>
-              ) : null}
-
-              <div className="py-4 flex items-center justify-between gap-3">
-                <div>
-                  <dt className="text-[11px] font-mono uppercase tracking-wider text-slate-500">
-                    Confidentiality
-                  </dt>
-                  <dd className="mt-0.5 text-sm font-medium text-[#0A1628]">
-                    Mutual NDA available
-                  </dd>
-                </div>
-                <SmartLink
-                  href="/security"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#0052cb] hover:underline shrink-0"
-                >
-                  <span>Security</span>
-                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </SmartLink>
-              </div>
-            </dl>
+                  {contactEmail}
+                </a>
+                .
+              </p>
+            </div>
           </aside>
 
-          {/* Right Column: Clean Minimal Form Surface */}
-          <div className="lg:col-span-7">
+          {/* Right Column: Clean Editorial Form Card */}
+          <div className="lg:col-span-6">
             <EnterpriseLeadForm
               services={services}
               products={products}
