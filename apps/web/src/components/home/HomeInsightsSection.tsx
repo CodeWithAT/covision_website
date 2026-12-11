@@ -109,12 +109,12 @@ export const HomeInsightsSection: React.FC<HomeInsightsSectionProps> = ({
               >
                 <div>
                   {post.coverImage ? (
-                    <div className="relative h-44 bg-[#0A1628] overflow-hidden border-b border-slate-200/80">
+                    <div className="relative aspect-[16/9] bg-[#0A1628] overflow-hidden border-b border-slate-200/80">
                       <SafeMediaImage
                         media={post.coverImage}
                         publicMediaBaseUrl={publicMediaBaseUrl}
                         fallbackAlt={post.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
                       />
                     </div>
                   ) : null}

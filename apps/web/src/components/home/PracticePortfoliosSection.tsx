@@ -70,7 +70,7 @@ export const PracticePortfoliosSection: React.FC<PracticePortfoliosSectionProps>
                       media={srv.heroImage}
                       publicMediaBaseUrl={publicMediaBaseUrl}
                       fallbackAlt={srv.title}
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-6">

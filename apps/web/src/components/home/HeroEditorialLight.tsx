@@ -179,13 +179,13 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
               publicMediaBaseUrl={publicMediaBaseUrl}
               fallbackAlt={rawHeadline}
               priority
-              className="w-full h-full object-cover object-right opacity-15"
+              className="w-full h-full object-cover object-right opacity-10"
             />
           ) : null}
           <div className="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-[#F8FAFC]/85" />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             {/* Left Buyer-Focused Messaging Column (Roadmap Sections 5 & 17) */}
             <div className="lg:col-span-7 space-y-6">
@@ -283,8 +283,8 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
                         href={item.path}
                         className="flex items-center gap-3.5 p-2.5 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50/40 transition-all group"
                       >
-                        <div className="size-12 rounded-xl bg-gradient-to-br from-[#0A1628] via-[#0052cb] to-[#0284c7] text-white flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
-                          <Icon className="size-5 text-sky-200" aria-hidden="true" />
+                        <div className="size-10 rounded-xl bg-[#F8FAFC] border border-slate-200/90 text-[#0052cb] group-hover:bg-[#0052cb] group-hover:text-white group-hover:border-[#0052cb] flex items-center justify-center shrink-0 transition-colors">
+                          <Icon className="size-4.5" aria-hidden="true" />
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="font-bricolage text-[13.5px] font-bold text-[#0A1628] group-hover:text-[#0052cb] truncate transition-colors">
@@ -317,7 +317,7 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
           </div>
 
           {/* 5-Audience Buyer Pathways Strip (Roadmap Section 5) */}
-          <div className="mt-12 lg:mt-16 rounded-2xl bg-white vercel-grid-frame overflow-hidden">
+          <div className="mt-9 lg:mt-11 rounded-2xl bg-white vercel-grid-frame overflow-hidden">
             <div className="px-5 py-2.5 border-b border-slate-200/80 bg-[#F8FAFC] flex items-center justify-between text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">
               <span>Start by Role — Tailored Buying Paths</span>
               <span className="hidden sm:inline text-[#0052cb]">5 Dedicated Pathways</span>
@@ -355,9 +355,9 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
       </div>
 
       {/* Section 3: Verified Delivery Trust Strip (Roadmap Section 7) */}
-      <div className="bg-white py-12 sm:py-14 border-b border-slate-200/80">
+      <div className="bg-white py-8 sm:py-9 border-b border-slate-200/80">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-center font-bricolage text-lg sm:text-xl font-semibold text-[#0A1628] mb-8">
+          <p className="text-center font-bricolage text-base sm:text-lg font-semibold text-[#0A1628] mb-5">
             Built on clear accountability, clean engineering, and{' '}
             <span className="font-editorial italic font-normal text-[#0052cb]">
               undivided client ownership

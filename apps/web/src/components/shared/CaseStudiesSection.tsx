@@ -78,7 +78,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
   return (
     <section
       id="case-studies"
-      className="py-24 md:py-36 bg-paper relative border-t border-ink-line text-ink font-inter-tight"
+      className="section-y bg-paper relative border-t border-ink-line text-ink font-inter-tight"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">

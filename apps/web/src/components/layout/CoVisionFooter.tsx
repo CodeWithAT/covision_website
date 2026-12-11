@@ -231,7 +231,7 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
                       <li key={`${safeHref}-${linkIdx}`}>
                         <SmartLink
                           href={safeHref}
-                          className="inline-block text-neutral-600 transition-all duration-200 hover:translate-x-1 hover:text-[#0052cb]"
+                          className="inline-block text-neutral-600 transition-colors duration-200 hover:text-[#0052cb]"
                         >
                           {normalizeFooterColumnLabel(linkItem.label)}
                         </SmartLink>
@@ -274,8 +274,8 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
         </nav>
       </div>
 
-      {/* Compact Subtle Brand Strip (no large empty space) */}
-      <div className="relative overflow-hidden py-4 sm:py-5 px-4 border-t border-dashed border-slate-200/80">
+      {/* Subtle Architectural Brand Strip */}
+      <div className="relative overflow-hidden py-3 sm:py-4 px-4 border-t border-dashed border-slate-200/80">
         <motion.div
           style={{
             scale: watermarkScale,
@@ -286,7 +286,7 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
         >
           <p
             aria-hidden="true"
-            className="whitespace-nowrap font-bricolage text-[clamp(1.75rem,5.4vw,4.5rem)] font-black leading-[0.95] tracking-[-0.03em] text-ink/[0.10]"
+            className="whitespace-nowrap font-bricolage text-[clamp(1.5rem,4.4vw,3.6rem)] font-black leading-[0.95] tracking-[-0.03em] text-ink/[0.06]"
           >
             {siteName}
           </p>

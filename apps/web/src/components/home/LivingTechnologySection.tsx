@@ -19,7 +19,7 @@ export const LivingTechnologySection: React.FC<LivingTechnologySectionProps> = (
   return (
     <section
       id="living-tech"
-      className="relative w-full bg-[#F8FAFC] text-[#0A1628] section-y border-t border-slate-200/80 font-inter-tight"
+      className="relative w-full bg-[#F8FAFC] text-[#0A1628] py-10 sm:py-12 border-t border-slate-200/80 font-inter-tight"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16 lg:items-end">
         <div className="lg:col-span-8 space-y-4">

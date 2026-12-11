@@ -95,7 +95,7 @@ const INNOVATION_STUDIOS: StudioProfile[] = [
       'Using structured architecture blueprints and AI-assisted code mapping, we break complex legacy systems into clean, portable cloud services with zero lock-in.',
     capabilities: [
       'Safe step-by-step migration across AWS, Azure & Google Cloud',
-      'Zero-downtime release pipelines & automated health checks',
+      'Staged low-disruption release pipelines & automated health checks',
       'Built-in security controls and portable infrastructure scripts',
     ],
     outcomeHighlight: 'Modern systems that stay dependable during peak demand and stay under your full control.',

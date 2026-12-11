@@ -32,21 +32,21 @@ export const IndustryFootprintSection: React.FC<IndustryFootprintSectionProps> =
   return (
     <section id="industries" className="relative w-full scroll-mt-4 bg-ink text-white font-inter-tight">
       <div className="relative overflow-x-clip">
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 md:py-36">
-          <SectionEyebrow number={sectionNumber} label="Next-Gen Architecture" tone="light" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 section-y">
+          <SectionEyebrow number={sectionNumber} label="Industry Architecture" tone="light" />
 
-          <div className="relative mt-8 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
-            <h2 className="max-w-4xl font-bricolage text-4xl sm:text-5xl md:text-7xl font-semibold leading-[0.98] tracking-[-0.03em] text-white">
+          <div className="relative mt-6 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+            <h2 className="max-w-3xl font-bricolage text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.04] tracking-[-0.03em] text-white">
               Enterprise software built for your{' '}
               <span className="font-editorial italic font-normal text-sky-300">industry.</span>
             </h2>
-            <p className="max-w-md font-inter-tight text-base leading-relaxed text-white/70">
+            <p className="max-w-md font-inter-tight text-sm sm:text-base leading-relaxed text-white/75">
               Every sector operates under distinct compliance, performance, and customer expectations. We design dependable, purpose-built platforms aligned with how your industry moves.
             </p>
           </div>
 
-          {/* Desktop Split Two-Column Showcase matching Original IndustryFootprintSection */}
-          <div className="hidden md:grid w-full mt-20 grid-cols-12 gap-12 border-t border-white/15 pt-10">
+          {/* Desktop Split Two-Column Showcase */}
+          <div className="hidden md:grid w-full mt-12 grid-cols-12 gap-10 border-t border-white/15 pt-8">
             <div className="col-span-5 flex flex-col">
               {industries.map((ind, idx) => {
                 const isSelected = activeTab === idx
