@@ -24,6 +24,7 @@ import {
   getProductMaturity,
   sanitizePublicClaimText,
 } from '../lib/credibility-governance'
+import { getBalancedGridClass } from '../lib/layout-grid'
 import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import {
@@ -150,7 +151,7 @@ function IndustriesPage() {
               description="Our sector capabilities are refreshed from the content repository. Contact our team directly to review relevant domain experience."
             />
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className={`grid ${getBalancedGridClass(industries.length, 3)} gap-6`}>
               {industries.map((ind, idx) => {
                 const Icon = getIndustryIcon(ind.slug)
                 const safeSubtitle = sanitizePublicClaimText(ind.subtitle || ind.title)
@@ -273,7 +274,11 @@ function IndustriesPage() {
           </div>
 
           {caseStudies.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div
+              className={`grid ${getBalancedGridClass(Math.min(caseStudies.length, 3), 3)} ${
+                caseStudies.length === 1 ? 'max-w-2xl' : ''
+              } gap-6`}
+            >
               {caseStudies.slice(0, 3).map((cs) => {
                 const safe = anonymizePendingCaseStudy(cs)
                 return (

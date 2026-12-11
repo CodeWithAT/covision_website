@@ -39,6 +39,10 @@ describe('Adaptive Layout Grids & Service Proof Symmetry', () => {
       'src/routes/videos.index.tsx',
       'src/routes/resources.index.tsx',
       'src/routes/categories.$slug.tsx',
+      'src/routes/industries.tsx',
+      'src/routes/ai.tsx',
+      'src/components/home/OurWorkSpotlightSection.tsx',
+      'src/components/shared/TestimonialsAndProofSection.tsx',
     ]) {
       expect(readWebFile(relPath)).toContain('getBalancedGridClass(')
     }

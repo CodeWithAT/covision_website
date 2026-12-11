@@ -23,6 +23,7 @@ import { SafeMediaImage } from '../components/ui/SafeMediaImage'
 import { SectionEyebrow } from '../components/ui/SectionEyebrow'
 import { SmartLink } from '../components/ui/SmartLink'
 import { extractLexicalStructure, parseStructuredBulletItem } from '../lib/cms-section-adapters'
+import { getBalancedGridClass } from '../lib/layout-grid'
 import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import {
@@ -533,7 +534,11 @@ function AiAutomationPage() {
             ) : (
               <>
                 {gridCapabilities.length > 0 ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div
+                    className={`grid ${getBalancedGridClass(gridCapabilities.length, 3)} ${
+                      gridCapabilities.length === 1 ? 'max-w-2xl' : ''
+                    } gap-6`}
+                  >
                     {gridCapabilities.map((cap, idx) => {
                       const lex = extractLexicalStructure(cap.body)
                       const bullets = lex.lists.flatMap((l) => l.items).slice(0, 2)

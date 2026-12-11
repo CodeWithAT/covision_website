@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { Award } from 'lucide-react'
 import type { TestimonialDto } from '@covision/shared'
 import { anonymizePendingTestimonial } from '../../lib/credibility-governance'
+import { getBalancedGridClass } from '../../lib/layout-grid'
 
 interface TestimonialsAndProofSectionProps {
   testimonials: TestimonialDto[]
@@ -33,7 +34,11 @@ export const TestimonialsAndProofSection: React.FC<TestimonialsAndProofSectionPr
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div
+          className={`mt-10 grid ${getBalancedGridClass(Math.min(testimonials.length, 6), 3)} ${
+            testimonials.length === 1 ? 'max-w-2xl' : ''
+          } gap-6`}
+        >
           {testimonials.slice(0, 6).map((t, idx) => {
             const safe = anonymizePendingTestimonial(t)
             return (

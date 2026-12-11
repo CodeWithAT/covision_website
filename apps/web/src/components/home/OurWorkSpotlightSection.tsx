@@ -5,6 +5,7 @@ import {
   anonymizePendingCaseStudy,
   filterPublicTechnologies,
 } from '../../lib/credibility-governance'
+import { getBalancedGridClass } from '../../lib/layout-grid'
 import { HoverArrow } from '../ui/HoverArrow'
 import { SafeMediaImage } from '../ui/SafeMediaImage'
 import { SmartLink } from '../ui/SmartLink'
@@ -60,7 +61,11 @@ export const OurWorkSpotlightSection: React.FC<OurWorkSpotlightSectionProps> = (
         </div>
 
         {/* Clean Crisp Architectural White Case Study Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <div
+          className={`grid ${getBalancedGridClass(Math.min(caseStudies.length, 3), 3)} ${
+            caseStudies.length === 1 ? 'max-w-2xl' : ''
+          } gap-6 items-stretch`}
+        >
           {caseStudies.slice(0, 3).map((cs, idx) => {
             const Icon = CARD_ICONS[idx % CARD_ICONS.length]
             const safeStudy = anonymizePendingCaseStudy(cs)
