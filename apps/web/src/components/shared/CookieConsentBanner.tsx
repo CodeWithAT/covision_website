@@ -155,14 +155,14 @@ export const CookieConsentBanner: React.FC = () => {
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             className="fixed inset-x-0 bottom-0 z-[75] border-t border-slate-200/95 bg-white/98 backdrop-blur-xl shadow-[0_-14px_40px_-14px_rgba(10,22,40,0.14)] font-inter-tight"
           >
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 lg:gap-6">
-              <div className="flex items-start sm:items-center gap-3 min-w-0">
-                <div className="hidden sm:flex size-9 rounded-xl bg-blue-50 border border-blue-100 text-[#0052cb] items-center justify-center shrink-0">
-                  <Cookie className="size-4.5" aria-hidden="true" />
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 sm:py-5 lg:py-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5 lg:gap-8">
+              <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+                <div className="hidden sm:flex size-10 rounded-xl bg-blue-50 border border-blue-100 text-[#0052cb] items-center justify-center shrink-0">
+                  <Cookie className="size-5" aria-hidden="true" />
                 </div>
-                <div className="space-y-0.5 min-w-0">
+                <div className="space-y-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-bricolage text-[13.5px] font-bold text-[#0A1628]">
+                    <span className="font-bricolage text-sm font-bold text-[#0A1628]">
                       Your Privacy &amp; Cookie Choices
                     </span>
                     {gpcDetected ? (
@@ -171,7 +171,7 @@ export const CookieConsentBanner: React.FC = () => {
                       </span>
                     ) : null}
                   </div>
-                  <p className="text-xs text-slate-600 leading-snug">
+                  <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
                     <span className="sm:hidden">Essential cookies keep this site secure; optional ones need your consent.</span>
                     <span className="hidden sm:inline">We use essential cookies to keep this site secure, plus optional cookies for Recently Viewed pages and site analytics.</span>{' '}
                     <button
@@ -188,14 +188,14 @@ export const CookieConsentBanner: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 sm:flex sm:flex-nowrap items-center gap-2 sm:gap-2.5 shrink-0">
+              <div className="grid grid-cols-3 sm:flex sm:flex-nowrap items-center gap-2 sm:gap-3 shrink-0">
                 <button
                   type="button"
                   onClick={() => {
                     setShowDeclaration(false)
                     setShowModal(true)
                   }}
-                  className="inline-flex items-center justify-center gap-1.5 px-2 sm:px-4 py-2 sm:py-2.5 rounded-lg border border-slate-300 bg-white hover:border-[#0052cb] text-slate-700 hover:text-[#0052cb] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-2.5 sm:px-4 py-2.5 rounded-lg border border-slate-300 bg-white hover:border-[#0052cb] text-slate-700 hover:text-[#0052cb] text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <SlidersHorizontal className="size-3.5" aria-hidden="true" />
                   <span>Customize</span>
@@ -203,14 +203,14 @@ export const CookieConsentBanner: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleRejectOptional}
-                  className="px-2 sm:px-4 py-2 sm:py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-[#0A1628] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                  className="min-h-[40px] px-2.5 sm:px-4 py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-[#0A1628] text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Reject Optional
                 </button>
                 <button
                   type="button"
                   onClick={handleAcceptAll}
-                  className="inline-flex items-center justify-center gap-1.5 px-2 sm:px-5 py-2 sm:py-2.5 rounded-lg bg-[#0052cb] hover:bg-[#003da8] text-white text-xs font-semibold shadow-sm shadow-blue-600/25 transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-2.5 sm:px-5 py-2.5 rounded-lg bg-[#0052cb] hover:bg-[#003da8] text-white text-xs sm:text-[13px] font-semibold shadow-sm shadow-blue-600/25 transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Check className="size-3.5" aria-hidden="true" />
                   <span>Accept All</span>
