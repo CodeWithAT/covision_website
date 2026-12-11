@@ -1,4 +1,5 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { createPortal } from 'react-dom'
 import { useNavigate } from '@tanstack/react-router'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
@@ -9,11 +10,17 @@ import {
   HelpCircle,
   Layers,
   Loader2,
+  RefreshCw,
   Search,
   Sparkles,
   X,
 } from 'lucide-react'
-import type { SearchIndexItem } from '../../routes/api/search'
+import {
+  filterAndRankSearchItems,
+  SEARCH_CATEGORIES,
+  type SearchCategoryFilter,
+  type SearchIndexItem,
+} from '../../lib/global-search'
 import { trackAnalyticsEvent } from '../../lib/analytics'
 
 interface GlobalSearchModalProps {
@@ -21,19 +28,8 @@ interface GlobalSearchModalProps {
   onClose: () => void
 }
 
-type SearchCategoryFilter = 'All' | SearchIndexItem['category']
-
-const CATEGORIES: SearchCategoryFilter[] = [
-  'All',
-  'Products',
-  'Services',
-  'Industries',
-  'Work',
-  'Insights',
-  'FAQs',
-]
-
 const EMPTY_SEARCH_ITEMS: SearchIndexItem[] = []
+const emptySubscribe = () => () => {}
 let cachedSearchItems: SearchIndexItem[] | null = null
 
 function getCategoryIcon(category: SearchIndexItem['category']) {
@@ -56,90 +52,109 @@ function getCategoryIcon(category: SearchIndexItem['category']) {
 
 export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onClose }) => {
   const navigate = useNavigate()
+  const dialogRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const resultsListRef = useRef<HTMLDivElement>(null)
+  const previousFocusRef = useRef<HTMLElement | null>(null)
+  const didNavigateRef = useRef(false)
+
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false)
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<SearchCategoryFilter>('All')
   const [fetchedItems, setFetchedItems] = useState<SearchIndexItem[]>(cachedSearchItems || [])
   const [hasLoaded, setHasLoaded] = useState(Boolean(cachedSearchItems))
+  const [fetchError, setFetchError] = useState(false)
+  const [retryCount, setRetryCount] = useState(0)
   const [activeIndex, setActiveIndex] = useState(0)
 
-  const items = useMemo(
-    () => (fetchedItems.length > 0 ? fetchedItems : cachedSearchItems || EMPTY_SEARCH_ITEMS),
-    [fetchedItems],
-  )
-  const loading = open && !hasLoaded && items.length === 0
+  const cachedReady = Boolean(cachedSearchItems && cachedSearchItems.length > 0)
+  const items = open ? (cachedSearchItems || fetchedItems) : EMPTY_SEARCH_ITEMS
+  const loading = open && !cachedReady && !hasLoaded
 
+  // Lock background scroll & restore trigger focus when closing without route navigation
   useEffect(() => {
-    if (!open) return
-    const timer = window.setTimeout(() => inputRef.current?.focus(), 30)
+    if (!open || typeof document === 'undefined') return
 
-    if (cachedSearchItems && cachedSearchItems.length > 0) {
-      return () => window.clearTimeout(timer)
+    didNavigateRef.current = false
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 20)
+
+    return () => {
+      window.clearTimeout(focusTimer)
+      document.body.style.overflow = previousOverflow
+      if (!didNavigateRef.current && previousFocusRef.current?.isConnected) {
+        previousFocusRef.current.focus()
+      }
+    }
+  }, [open])
+
+  // Fetch and cache the global search index, retrying cleanly on transient failures
+  useEffect(() => {
+    if (!open || (cachedSearchItems && cachedSearchItems.length > 0)) {
+      return
     }
 
     let cancelled = false
+
     fetch('/api/search')
       .then((res) => (res.ok ? res.json() : null))
       .then((data: { ok?: boolean; items?: SearchIndexItem[] } | null) => {
         if (cancelled) return
-        if (data?.ok && Array.isArray(data.items)) {
+        if (data?.ok && Array.isArray(data.items) && data.items.length > 0) {
           cachedSearchItems = data.items
           setFetchedItems(data.items)
+          setFetchError(false)
+        } else {
+          setFetchError(true)
         }
         setHasLoaded(true)
       })
       .catch(() => {
-        if (!cancelled) setHasLoaded(true)
+        if (!cancelled) {
+          setFetchError(true)
+          setHasLoaded(true)
+        }
       })
 
     return () => {
       cancelled = true
-      window.clearTimeout(timer)
     }
-  }, [open])
+  }, [open, retryCount])
 
-  const filteredItems = useMemo(() => {
-    const byCat =
-      category === 'All' ? items : items.filter((item) => item.category === category)
-
-    const trimmed = query.trim().toLowerCase()
-    if (!trimmed) {
-      return byCat.slice(0, 10)
-    }
-
-    const tokens = trimmed.split(/\s+/).filter(Boolean)
-
-    return byCat
-      .map((item) => {
-        const titleLower = item.title.toLowerCase()
-        const descLower = item.description.toLowerCase()
-        const kwLower = item.keywords.join(' ').toLowerCase()
-        const catLower = `${item.category} ${item.badge || ''}`.toLowerCase()
-        const haystack = `${titleLower} ${descLower} ${kwLower} ${catLower}`
-
-        const matchesAll = tokens.every((tok) => haystack.includes(tok))
-        if (!matchesAll) return { item, score: 0 }
-
-        let score = 1
-        for (const tok of tokens) {
-          if (titleLower.includes(tok)) score += 6
-          if (titleLower.startsWith(tok)) score += 4
-          if (catLower.includes(tok)) score += 3
-          if (kwLower.includes(tok)) score += 2
-          if (descLower.includes(tok)) score += 1
-        }
-        return { item, score }
-      })
-      .filter((entry) => entry.score > 0)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 12)
-      .map((entry) => entry.item)
-  }, [items, category, query])
+  const filteredResult = useMemo(
+    () =>
+      filterAndRankSearchItems(items, {
+        category,
+        query,
+        defaultLimit: 10,
+        searchLimit: 14,
+      }),
+    [items, category, query],
+  )
+  const filteredItems = filteredResult.items
 
   const clampedIndex = Math.min(activeIndex, Math.max(0, filteredItems.length - 1))
 
+  // Keep arrow-key highlighted item visible inside scrollable results container
+  useEffect(() => {
+    if (!open || filteredItems.length === 0) return
+    const activeEl = resultsListRef.current?.querySelector<HTMLElement>(
+      `[data-search-index="${clampedIndex}"]`,
+    )
+    activeEl?.scrollIntoView({ block: 'nearest' })
+  }, [open, clampedIndex, filteredItems.length])
+
+  const handleClose = useCallback(() => {
+    onClose()
+  }, [onClose])
+
   const handleSelectItem = useCallback(
     (item: SearchIndexItem) => {
+      didNavigateRef.current = true
       trackAnalyticsEvent('global_search_selected', {
         category: item.category,
         page_path: item.href,
@@ -164,7 +179,27 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault()
-        onClose()
+        handleClose()
+        return
+      }
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusables = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        ).filter((el) => el.offsetParent !== null)
+
+        if (focusables.length > 0) {
+          const first = focusables[0]
+          const last = focusables[focusables.length - 1]
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault()
+            last.focus()
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault()
+            first.focus()
+          }
+        }
         return
       }
       if (e.key === 'ArrowDown') {
@@ -183,7 +218,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
         )
         return
       }
-      if (e.key === 'Enter' && filteredItems[clampedIndex]) {
+      if (e.key === 'Enter' && document.activeElement === inputRef.current && filteredItems[clampedIndex]) {
         e.preventDefault()
         handleSelectItem(filteredItems[clampedIndex])
       }
@@ -191,9 +226,18 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [open, filteredItems, clampedIndex, onClose, handleSelectItem])
+  }, [open, filteredItems, clampedIndex, handleClose, handleSelectItem])
 
-  return (
+  if (!mounted || typeof document === 'undefined') {
+    return null
+  }
+
+  const countLabel =
+    filteredResult.totalMatches > filteredItems.length
+      ? `${filteredItems.length} of ${filteredResult.totalMatches} results`
+      : `${filteredItems.length} results shown`
+
+  return createPortal(
     <AnimatePresence>
       {open ? (
         <div
@@ -201,19 +245,20 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
           aria-modal="true"
           aria-label="Global site search"
           onClick={(e) => {
-            if (e.target === e.currentTarget) onClose()
+            if (e.target === e.currentTarget) handleClose()
           }}
-          className="fixed inset-0 z-[90] flex items-start justify-center p-4 sm:p-6 pt-16 sm:pt-24 bg-[#060E1B]/55 backdrop-blur-xs font-inter-tight"
+          className="fixed inset-0 z-[110] flex items-start justify-center px-3 py-4 sm:p-6 sm:pt-14 sm:pb-8 bg-[#060E1B]/60 backdrop-blur-xs font-inter-tight overflow-hidden"
         >
           <motion.div
+            ref={dialogRef}
             initial={{ opacity: 0.92, scale: 0.98, y: -8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: -8 }}
             transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full max-w-2xl rounded-2xl bg-white border border-slate-200 shadow-[0_30px_80px_-16px_rgba(6,14,27,0.45)] overflow-hidden flex flex-col max-h-[calc(100dvh-5rem)]"
+            className="w-full max-w-2xl rounded-2xl bg-white border border-slate-200 shadow-[0_30px_80px_-16px_rgba(6,14,27,0.45)] overflow-hidden flex flex-col max-h-[min(640px,calc(100dvh-2rem))] sm:max-h-[min(640px,calc(100dvh-5.5rem))]"
           >
-            {/* Search Input Bar */}
-            <div className="px-4 py-3.5 border-b border-slate-200 flex items-center gap-3">
+            {/* Search Input Header */}
+            <div className="shrink-0 px-4 py-3.5 border-b border-slate-200 flex items-center gap-3">
               <Search className="size-4.5 text-[#0052cb] shrink-0" aria-hidden="true" />
               <input
                 ref={inputRef}
@@ -226,7 +271,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                 }}
                 placeholder="Search products, services, industries, case studies, or FAQs..."
                 aria-label="Search CoVision Infotech"
-                className="flex-1 bg-transparent text-base text-[#0A1628] placeholder-slate-500 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb]"
+                className="flex-1 min-w-0 bg-transparent text-base text-[#0A1628] placeholder-slate-500 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb]"
               />
               {query ? (
                 <button
@@ -236,29 +281,30 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                     setActiveIndex(0)
                     inputRef.current?.focus()
                   }}
-                  className="text-xs font-semibold text-slate-500 hover:text-[#0A1628] px-2 py-1 rounded cursor-pointer"
+                  className="text-xs font-semibold text-slate-500 hover:text-[#0A1628] px-2 py-1 rounded cursor-pointer shrink-0"
                 >
                   Clear
                 </button>
               ) : null}
               <button
                 type="button"
-                onClick={onClose}
+                onClick={handleClose}
                 aria-label="Close global search"
-                className="size-8 rounded-lg text-slate-600 hover:text-[#0A1628] hover:bg-slate-100 flex items-center justify-center cursor-pointer transition-colors"
+                className="size-8 shrink-0 rounded-lg text-slate-600 hover:text-[#0A1628] hover:bg-slate-100 flex items-center justify-center cursor-pointer transition-colors"
               >
                 <X className="size-4" aria-hidden="true" />
               </button>
             </div>
 
             {/* Category Filter Pills */}
-            <div className="px-4 py-2.5 bg-[#F8FAFC] border-b border-slate-200/80 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              {CATEGORIES.map((cat) => {
+            <div className="shrink-0 px-4 py-2.5 bg-[#F8FAFC] border-b border-slate-200/80 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              {SEARCH_CATEGORIES.map((cat) => {
                 const isSelected = category === cat
                 return (
                   <button
                     key={cat}
                     type="button"
+                    aria-pressed={isSelected}
                     onClick={() => {
                       setCategory(cat)
                       setActiveIndex(0)
@@ -276,16 +322,44 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
             </div>
 
             {/* Results List */}
-            <div className="p-2.5 overflow-y-auto flex-1 space-y-1">
+            <div
+              ref={resultsListRef}
+              role="listbox"
+              aria-label="Search results"
+              className="p-2.5 overflow-y-auto overscroll-contain flex-1 min-h-0 space-y-1"
+            >
               {loading && items.length === 0 ? (
                 <div className="py-12 flex items-center justify-center gap-2 text-xs text-slate-500">
                   <Loader2 className="size-4 animate-spin text-[#0052cb]" aria-hidden="true" />
                   <span>Loading site index...</span>
                 </div>
+              ) : fetchError && items.length === 0 ? (
+                <div className="py-12 px-4 text-center space-y-3">
+                  <p className="font-bricolage text-sm font-bold text-[#0A1628]">
+                    Unable to load search index
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    A temporary connection issue prevented loading site pages.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setHasLoaded(false)
+                      setFetchError(false)
+                      setRetryCount((c) => c + 1)
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0052cb] hover:bg-[#003da8] text-white text-xs font-semibold cursor-pointer transition-colors"
+                  >
+                    <RefreshCw className="size-3.5" aria-hidden="true" />
+                    Retry
+                  </button>
+                </div>
               ) : filteredItems.length === 0 ? (
                 <div className="py-12 px-4 text-center space-y-2">
                   <p className="font-bricolage text-sm font-bold text-[#0A1628]">
-                    No matching pages found for &ldquo;{query}&rdquo;
+                    {query.trim()
+                      ? `No matching pages found for “${query}”`
+                      : `No pages listed in ${category}`}
                   </p>
                   <p className="text-xs text-slate-500">
                     Try searching for a product (CoCommerce, CogniFlow AI), service (Cloud, AI), or sector (FinTech, Retail).
@@ -299,6 +373,9 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                     <button
                       key={item.id}
                       type="button"
+                      role="option"
+                      aria-selected={isHighlighted}
+                      data-search-index={idx}
                       onMouseEnter={() => setActiveIndex(idx)}
                       onClick={() => handleSelectItem(item)}
                       className={`w-full text-left px-3.5 py-3 rounded-xl border transition-colors flex items-start justify-between gap-3 cursor-pointer ${
@@ -343,7 +420,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
             </div>
 
             {/* Keyboard Hint Footer */}
-            <div className="px-4 py-2.5 bg-[#F8FAFC] border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-500">
+            <div className="shrink-0 px-4 py-2.5 bg-[#F8FAFC] border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-500">
               <div className="flex items-center gap-3">
                 <span className="inline-flex items-center gap-1">
                   <kbd className="vercel-kbd">↑↓</kbd> navigate
@@ -355,11 +432,12 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                   <kbd className="vercel-kbd">Esc</kbd> close
                 </span>
               </div>
-              <span>{filteredItems.length} results shown</span>
+              <span>{countLabel}</span>
             </div>
           </motion.div>
         </div>
       ) : null}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   )
 }

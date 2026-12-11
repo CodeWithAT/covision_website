@@ -5,6 +5,7 @@ import {
   sanitizePublicClaimText,
 } from '../../lib/credibility-governance'
 import { extractPlainTextFromLexicalNode } from '../../lib/cms-section-adapters'
+import type { SearchIndexItem } from '../../lib/global-search'
 import { getSaasProductDossier } from '../../lib/saas-product-dossiers'
 import {
   fetchPublishedBlogPosts,
@@ -17,27 +18,9 @@ import {
   fetchPublishedVideos,
 } from '../../server/cms/content-api'
 
-export interface SearchIndexItem {
-  id: string
-  title: string
-  description: string
-  href: string
-  category: 'Products' | 'Services' | 'Industries' | 'Work' | 'Insights' | 'FAQs'
-  badge?: string
-  keywords: string[]
-}
+export type { SearchIndexItem }
 
-const STATIC_SEARCH_ITEMS: SearchIndexItem[] = [
-  {
-    id: 'static-compare',
-    title: 'Compare All SaaS Products',
-    description:
-      'Side-by-side matrix comparing maturity status, intended users, native vs. custom integrations, and deployment options.',
-    href: '/saas#compare',
-    category: 'Products',
-    badge: 'Comparison',
-    keywords: ['compare', 'comparison', 'matrix', 'saas', 'products', 'maturity', 'integrations'],
-  },
+const PRIMARY_STATIC_ITEMS: SearchIndexItem[] = [
   {
     id: 'static-ai-hub',
     title: 'AI & Automation Practice',
@@ -47,6 +30,16 @@ const STATIC_SEARCH_ITEMS: SearchIndexItem[] = [
     category: 'Services',
     badge: 'Core Practice',
     keywords: ['ai', 'automation', 'agents', 'rag', 'llm', 'machine learning', 'workflows'],
+  },
+  {
+    id: 'static-compare',
+    title: 'Compare All SaaS Products',
+    description:
+      'Side-by-side matrix comparing maturity status, intended users, native vs. custom integrations, and deployment options.',
+    href: '/saas#compare',
+    category: 'Products',
+    badge: 'Comparison',
+    keywords: ['compare', 'comparison', 'matrix', 'saas', 'products', 'maturity', 'integrations'],
   },
   {
     id: 'static-industries',
@@ -68,6 +61,18 @@ const STATIC_SEARCH_ITEMS: SearchIndexItem[] = [
     badge: 'Methodology',
     keywords: ['living technology', 'delivery', 'methodology', 'engineering', 'pods'],
   },
+]
+
+const SECONDARY_STATIC_ITEMS: SearchIndexItem[] = [
+  {
+    id: 'static-demo',
+    title: 'Request a Guided Product Demo',
+    description: 'Schedule a tailored walkthrough of CoCommerce, CogniFlow AI, CoEdge Fabric, Lattice Studio, or DataPulse BI.',
+    href: '/contact?intent=demo',
+    category: 'Products',
+    badge: 'Contact',
+    keywords: ['demo', 'walkthrough', 'schedule', 'meeting', 'product'],
+  },
   {
     id: 'static-about',
     title: 'About CoVision Infotech',
@@ -87,13 +92,13 @@ const STATIC_SEARCH_ITEMS: SearchIndexItem[] = [
     keywords: ['careers', 'jobs', 'hiring', 'engineering', 'open positions'],
   },
   {
-    id: 'static-demo',
-    title: 'Request a Guided Product Demo',
-    description: 'Schedule a tailored walkthrough of CoCommerce, CogniFlow AI, CoEdge Fabric, Lattice Studio, or DataPulse BI.',
-    href: '/contact?intent=demo',
-    category: 'Products',
-    badge: 'Contact',
-    keywords: ['demo', 'walkthrough', 'schedule', 'meeting', 'product'],
+    id: 'static-security-center',
+    title: 'Security & Trust Overview',
+    description: 'Engineering security controls, data handling, privacy controls, and responsible disclosure channel.',
+    href: '/security',
+    category: 'FAQs',
+    badge: 'Trust Center',
+    keywords: ['security', 'trust', 'disclosure', 'subprocessor', 'data handling', 'privacy'],
   },
   {
     id: 'static-security-info',
@@ -103,15 +108,6 @@ const STATIC_SEARCH_ITEMS: SearchIndexItem[] = [
     category: 'FAQs',
     badge: 'Security',
     keywords: ['security', 'nda', 'compliance', 'architecture', 'privacy', 'procurement'],
-  },
-  {
-    id: 'static-security-center',
-    title: 'Security & Trust Overview',
-    description: 'Engineering security controls, data handling, privacy controls, and responsible disclosure channel.',
-    href: '/security',
-    category: 'FAQs',
-    badge: 'Trust Center',
-    keywords: ['security', 'trust', 'disclosure', 'subprocessor', 'data handling', 'privacy'],
   },
   {
     id: 'static-company-governance',
@@ -184,7 +180,8 @@ export const Route = createFileRoute('/api/search')({
           fetchPublishedFaqs(),
         ])
 
-        const items: SearchIndexItem[] = [...STATIC_SEARCH_ITEMS]
+        const items: SearchIndexItem[] = []
+        const productFaqItems: SearchIndexItem[] = []
 
         for (const prod of productsRes.products) {
           const maturity = getProductMaturity(prod.slug)
@@ -204,7 +201,7 @@ export const Route = createFileRoute('/api/search')({
             ],
           })
           for (const [faqIdx, faq] of dossier.faqs.entries()) {
-            items.push({
+            productFaqItems.push({
               id: `prod-faq-${prod.slug}-${faqIdx}`,
               title: faq.question,
               description: `${prod.name}: ${faq.answer}`,
@@ -215,6 +212,13 @@ export const Route = createFileRoute('/api/search')({
             })
           }
         }
+
+        // Core services follow core products; primary curated hubs sit directly alongside them.
+        const compareStatic = PRIMARY_STATIC_ITEMS.find((item) => item.id === 'static-compare')
+        if (compareStatic) items.push(compareStatic)
+
+        const aiHubStatic = PRIMARY_STATIC_ITEMS.find((item) => item.id === 'static-ai-hub')
+        if (aiHubStatic) items.push(aiHubStatic)
 
         for (const srv of servicesRes.services) {
           items.push({
@@ -227,6 +231,9 @@ export const Route = createFileRoute('/api/search')({
             keywords: [srv.slug, srv.title, 'service', 'engineering'],
           })
         }
+
+        const industriesStatic = PRIMARY_STATIC_ITEMS.find((item) => item.id === 'static-industries')
+        if (industriesStatic) items.push(industriesStatic)
 
         for (const ind of industriesRes.industries) {
           items.push({
@@ -252,6 +259,9 @@ export const Route = createFileRoute('/api/search')({
             keywords: [safe.industryLabel, safe.clientName, 'case study', 'work'],
           })
         }
+
+        const livingTechStatic = PRIMARY_STATIC_ITEMS.find((item) => item.id === 'static-living-tech')
+        if (livingTechStatic) items.push(livingTechStatic)
 
         for (const post of postsRes.posts) {
           items.push({
@@ -288,6 +298,8 @@ export const Route = createFileRoute('/api/search')({
             keywords: ['resource', 'guide', 'whitepaper', resItem.slug],
           })
         }
+
+        items.push(...SECONDARY_STATIC_ITEMS, ...productFaqItems)
 
         for (const faq of faqsRes.faqs) {
           const answerText = sanitizePublicClaimText(

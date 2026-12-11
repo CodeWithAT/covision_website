@@ -104,6 +104,12 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
     setOpenMenu(key ? { key, path: pathname } : null)
   }
 
+  const openSearch = () => {
+    setOpenMenu(null)
+    setMobileOpenPath(null)
+    setSearchOpen(true)
+  }
+
   const toggleMobileOpen = () => {
     setMobileOpenPath((prev) => (prev === pathname ? null : pathname))
   }
@@ -667,7 +673,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={() => setSearchOpen(true)}
+              onClick={openSearch}
               aria-label="Open global search"
               className="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200/90 bg-[#F8FAFC] hover:bg-white hover:border-[#0052cb]/50 text-slate-600 hover:text-[#0A1628] text-xs font-medium transition-colors cursor-pointer"
             >
@@ -678,7 +684,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
 
             <button
               type="button"
-              onClick={() => setSearchOpen(true)}
+              onClick={openSearch}
               aria-label="Open global search"
               className="sm:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-lg border border-slate-200 bg-white p-2 text-[#0A1628] hover:bg-slate-50 cursor-pointer"
             >
