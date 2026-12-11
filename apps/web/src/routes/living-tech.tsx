@@ -110,7 +110,7 @@ function LivingTechPage() {
       />
 
       {/* Original Two-Column Manifesto & Convergence Trio */}
-      <LivingTechnologySection data={livingTechData} showLink={false} />
+      <LivingTechnologySection data={livingTechData} showLink={false} variant="light" />
 
       {/* Globant-Inspired Digital Innovation Studios & Responsible AI Hub */}
       <DigitalInnovationStudiosSection

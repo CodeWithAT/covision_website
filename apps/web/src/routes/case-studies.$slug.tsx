@@ -119,12 +119,6 @@ function CaseStudyDetailPage() {
       />
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-10">
-        {/* Transparency Disclosure Banner (Roadmap Section 4 Compliance) */}
-        <div className="rounded-2xl bg-blue-50/70 border border-blue-200/80 px-5 py-3.5 text-xs text-slate-700 flex items-center gap-2.5">
-          <ShieldCheck className="size-4 text-[#0052cb] shrink-0" aria-hidden="true" />
-          <span>{safeStudy.scopeDisclaimer}</span>
-        </div>
-
         {/* EPAM Executive Project Snapshot Strip */}
         <section className="rounded-3xl bg-white stripe-card grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x sm:divide-dashed divide-slate-200 overflow-hidden">
           <div className="p-5 sm:p-6">
@@ -192,22 +186,22 @@ function CaseStudyDetailPage() {
             <div className="pt-4 border-t border-dashed border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {[
                 {
-                  step: '01 • Discovery',
+                  step: 'Discovery',
                   detail: 'Bottleneck profiling & API contract blueprint',
                   icon: Layers,
                 },
                 {
-                  step: '02 • Pod Delivery',
+                  step: 'Pod Delivery',
                   detail: 'Dedicated engineers building in bi-weekly increments',
                   icon: Users,
                 },
                 {
-                  step: '03 • Shift-Left QA',
+                  step: 'Shift-Left QA',
                   detail: 'Automated regression & failover gate verification',
                   icon: ShieldCheck,
                 },
                 {
-                  step: '04 • Production Telemetry',
+                  step: 'Production Telemetry',
                   detail: 'Staged blue/green rollout & live operational monitoring',
                   icon: CheckCircle2,
                 },
@@ -330,18 +324,23 @@ function CaseStudyDetailPage() {
           </section>
         ) : null}
 
-        <div className="rounded-3xl bg-gradient-to-r from-[#060E1B] via-[#0A1628] to-[#0D2552] text-white p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div className="space-y-1">
-            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-300">
-              Start Your Transformation
+        <div className="rounded-3xl bg-gradient-to-r from-[#060E1B] via-[#0A1628] to-[#0D2552] text-white p-7 sm:p-9 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="space-y-1">
+              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-300">
+                Start Your Transformation
+              </div>
+              <h2 className="font-bricolage text-xl sm:text-2xl font-bold">
+                Planning a similar modernization initiative?
+              </h2>
             </div>
-            <h2 className="font-bricolage text-xl sm:text-2xl font-bold">
-              Planning a similar modernization initiative?
-            </h2>
+            <CtaPill href={`/contact?service=${encodeURIComponent(safeStudy.title)}`} variant="brand">
+              Speak With Our Team
+            </CtaPill>
           </div>
-          <CtaPill href={`/contact?service=${encodeURIComponent(safeStudy.title)}`} variant="brand">
-            Speak With Our Team
-          </CtaPill>
+          <p className="pt-4 border-t border-white/10 text-[11.5px] font-mono text-slate-400">
+            {safeStudy.scopeDisclaimer}
+          </p>
         </div>
       </div>
     </div>

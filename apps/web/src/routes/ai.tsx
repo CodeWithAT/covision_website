@@ -348,7 +348,7 @@ function AiAutomationPage() {
             <div className="max-w-3xl mb-12">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] bg-blue-50 px-3 py-1 rounded-full border border-blue-200/60 inline-flex items-center gap-1.5 mb-3">
                 <Sparkles className="size-3" aria-hidden="true" />
-                <span>{genAiSol.badge || '01 • Generative Intelligence'}</span>
+                <span>{genAiSol.badge || 'Generative AI'}</span>
               </span>
               <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-bold text-ink tracking-tight leading-[1.05]">
                 {genAiSol.title}
@@ -358,7 +358,7 @@ function AiAutomationPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className={`grid ${getBalancedGridClass(genAiCards.length, 3)} gap-6`}>
               {genAiCards.map((card, idx) => {
                 const copy = extractLexicalStructure(card.body).paragraphs[0] || ''
                 return (
@@ -403,7 +403,7 @@ function AiAutomationPage() {
             <div className="max-w-3xl mb-12">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] bg-blue-50 px-3 py-1 rounded-full border border-blue-200/60 inline-flex items-center gap-1.5 mb-3">
                 <Bot className="size-3" aria-hidden="true" />
-                <span>{agenticSol.badge || '02 • Autonomous Agents'}</span>
+                <span>{agenticSol.badge || 'Autonomous Agents'}</span>
               </span>
               <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-bold text-ink tracking-tight leading-[1.05]">
                 {agenticSol.title}
@@ -453,7 +453,7 @@ function AiAutomationPage() {
             </div>
 
             {agenticPipelineSteps.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div className={`grid ${getBalancedGridClass(agenticPipelineSteps.length, 3)} gap-6`}>
                 {agenticPipelineSteps.map((step, idx) => {
                   const Icon = AGENTIC_STEP_ICONS[idx % AGENTIC_STEP_ICONS.length]
                   return (
@@ -462,7 +462,7 @@ function AiAutomationPage() {
                         <Icon className="size-5" aria-hidden="true" />
                       </div>
                       <h3 className="font-bricolage text-base font-bold text-ink mb-2">
-                        {idx + 1}. {step.title}
+                        {step.title}
                       </h3>
                       <p className="text-xs text-neutral-600 leading-relaxed">{step.description}</p>
                     </div>
@@ -474,7 +474,7 @@ function AiAutomationPage() {
         </section>
       ) : null}
 
-      {/* Section 03: Capabilities (a-g) Filterable 3-Column Bento Grid */}
+      {/* Capabilities Filterable Bento Grid */}
       {capabilitiesSol ? (
         <section className="py-20 md:py-24 bg-paper-deep border-b border-ink-line">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -482,7 +482,7 @@ function AiAutomationPage() {
               <div>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] bg-blue-50 px-3 py-1 rounded-full border border-blue-200/60 inline-flex items-center gap-1.5 mb-3">
                   <Layers className="size-3" aria-hidden="true" />
-                  <span>{capabilitiesSol.badge || '03 • Capabilities (a–g)'}</span>
+                  <span>{capabilitiesSol.badge || 'Core AI Capabilities'}</span>
                 </span>
                 <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-bold text-ink tracking-tight leading-[1.05]">
                   How Can We Help

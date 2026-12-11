@@ -10,6 +10,7 @@ import { HoverArrow } from '../components/ui/HoverArrow'
 import { SafeMediaImage } from '../components/ui/SafeMediaImage'
 import { SectionEyebrow } from '../components/ui/SectionEyebrow'
 import { SmartLink } from '../components/ui/SmartLink'
+import { getBalancedGridClass } from '../lib/layout-grid'
 import { resolveMediaUrl, resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import {
@@ -227,7 +228,11 @@ function InsightsHubPage() {
                     description="Upcoming articles and research notes will appear here as soon as our editorial review finalizes."
                   />
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div
+                    className={`grid ${getBalancedGridClass(posts.length, 3)} ${
+                      posts.length === 1 ? 'max-w-2xl' : ''
+                    } gap-6`}
+                  >
                     {posts.map((post) => {
                       const hasCover = Boolean(resolveMediaUrl(post.coverImage, publicMediaBaseUrl))
                       return (
@@ -290,7 +295,11 @@ function InsightsHubPage() {
                     description="New executive sessions and technical walkthroughs will appear here shortly."
                   />
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div
+                    className={`grid ${getBalancedGridClass(videos.length, 3)} ${
+                      videos.length === 1 ? 'max-w-2xl' : ''
+                    } gap-6`}
+                  >
                     {videos.map((vid) => (
                       <SmartLink
                         key={vid.slug}
@@ -324,7 +333,11 @@ function InsightsHubPage() {
                     description="New executive whitepapers, checklists, and transformation guides will be available soon."
                   />
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div
+                    className={`grid ${getBalancedGridClass(resources.length, 3)} ${
+                      resources.length === 1 ? 'max-w-2xl' : ''
+                    } gap-6`}
+                  >
                     {resources.map((res) => (
                       <SmartLink
                         key={res.slug}

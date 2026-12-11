@@ -7,33 +7,57 @@ import { SmartLink } from '../ui/SmartLink'
 interface LivingTechnologySectionProps {
   data?: LivingTechParsedData | null
   showLink?: boolean
+  variant?: 'dark' | 'light'
 }
 
 /**
- * Brand philosophy band. Roadmap Section 5 keeps "Living Technology" as the philosophy,
- * supported by a short plain-language explanation lower on the page.
+ * Brand philosophy band. Uses high-contrast dark theme between light homepage sections,
+ * and switches cleanly to light surface when placed directly below a dark inner-page hero.
  */
 export const LivingTechnologySection: React.FC<LivingTechnologySectionProps> = ({
   showLink = true,
+  variant = 'dark',
 }) => {
+  const isDark = variant === 'dark'
+
   return (
     <section
       id="living-tech"
-      className="relative w-full bg-gradient-to-br from-[#060E1B] via-[#0A1628] to-[#0D2552] text-white py-14 sm:py-16 border-y border-white/10 font-inter-tight overflow-hidden"
+      className={`relative w-full py-14 sm:py-16 font-inter-tight overflow-hidden ${
+        isDark
+          ? 'bg-gradient-to-br from-[#060E1B] via-[#0A1628] to-[#0D2552] text-white border-y border-white/10'
+          : 'bg-[#F8FAFC] text-[#0A1628] border-y border-slate-200/80'
+      }`}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-28 right-0 h-80 w-80 rounded-full bg-[#0052cb]/25 blur-3xl"
-      />
+      {isDark ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-28 right-0 h-80 w-80 rounded-full bg-[#0052cb]/25 blur-3xl"
+        />
+      ) : null}
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 lg:items-center">
         <div className="lg:col-span-8 space-y-4">
-          <SectionEyebrow label="Living Technology" tone="light" />
-          <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.06] tracking-[-0.03em] text-white">
+          <SectionEyebrow label="Living Technology" tone={isDark ? 'light' : 'dark'} />
+          <h2
+            className={`font-bricolage text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.06] tracking-[-0.03em] ${
+              isDark ? 'text-white' : 'text-slate-900'
+            }`}
+          >
             Technology that{' '}
-            <span className="font-editorial italic font-normal text-sky-300">adapts</span> as your business
-            evolves.
+            <span
+              className={`font-editorial italic font-normal ${
+                isDark ? 'text-sky-300' : 'text-[#0052cb]'
+              }`}
+            >
+              adapts
+            </span>{' '}
+            as your business evolves.
           </h2>
-          <p className="max-w-2xl text-base leading-relaxed text-slate-300">
+          <p
+            className={`max-w-2xl text-base leading-relaxed ${
+              isDark ? 'text-slate-300' : 'text-slate-600'
+            }`}
+          >
             We call this approach Living Technology: dependable engineering, responsible AI and
             human-centred design, built to be maintained and improved over time.
           </p>
@@ -42,7 +66,11 @@ export const LivingTechnologySection: React.FC<LivingTechnologySectionProps> = (
           <div className="lg:col-span-4 lg:justify-self-end">
             <SmartLink
               href="/living-tech"
-              className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white hover:bg-sky-50 text-[#0A1628] text-sm font-semibold shadow-lg transition-colors"
+              className={`group inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-sm font-semibold transition-colors ${
+                isDark
+                  ? 'bg-white hover:bg-sky-50 text-[#0A1628] shadow-lg'
+                  : 'bg-[#0052cb] hover:bg-[#003da8] text-white'
+              }`}
             >
               <span>How Living Technology works</span>
               <HoverArrow />
