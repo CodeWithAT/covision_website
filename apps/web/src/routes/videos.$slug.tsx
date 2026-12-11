@@ -128,7 +128,7 @@ function VideoDetailPage() {
         )}
 
         {video.transcript ? (
-          <div className="rounded-3xl bg-white dark:bg-[#0B1526] border border-neutral-200 dark:border-white/15 p-6 sm:p-10 space-y-4">
+          <div className="rounded-3xl bg-white dark:bg-[#111114] border border-neutral-200 dark:border-white/15 p-6 sm:p-10 space-y-4">
             <h2 className="font-bricolage text-xl font-bold text-ink">Session Transcript</h2>
             <LexicalRenderer content={video.transcript} />
           </div>

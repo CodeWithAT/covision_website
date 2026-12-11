@@ -81,17 +81,17 @@ function GlobalErrorView({ error }: { error?: unknown }) {
         <title>Something Went Wrong | CoVision Infotech</title>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-screen bg-[#F8FAFC] dark:bg-[#050B14] text-[#0A1628] dark:text-slate-100 flex items-center justify-center px-4 font-sans antialiased">
-        <main className="mx-auto max-w-lg rounded-3xl bg-white dark:bg-[#0B1526] border border-slate-200 dark:border-white/15 p-8 text-center space-y-5 shadow-sm">
-          <div className="inline-flex rounded-full border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-[#101E36] px-3.5 py-1 text-xs font-mono uppercase tracking-[0.18em] text-[#0052cb] dark:text-sky-400">
+      <body className="min-h-screen bg-[#F8FAFC] dark:bg-[#09090B] text-[#0A1628] dark:text-zinc-100 flex items-center justify-center px-4 font-sans antialiased">
+        <main className="mx-auto max-w-lg rounded-3xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-white/15 p-8 text-center space-y-5 shadow-sm">
+          <div className="inline-flex rounded-full border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-[#18181C] px-3.5 py-1 text-xs font-mono uppercase tracking-[0.18em] text-[#0052cb] dark:text-zinc-200">
             Temporary Service Interruption
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0A1628] dark:text-white">
             We hit an unexpected issue
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">
             Please refresh this page or return to the homepage. If the problem persists, contact us at{' '}
-            <a href="mailto:contact@covisioninfotech.com" className="font-semibold text-[#0052cb] dark:text-sky-400 hover:underline">
+            <a href="mailto:contact@covisioninfotech.com" className="font-semibold text-[#0052cb] dark:text-zinc-200 hover:underline">
               contact@covisioninfotech.com
             </a>
             .
@@ -105,7 +105,7 @@ function GlobalErrorView({ error }: { error?: unknown }) {
             </a>
             <a
               href="/contact"
-              className="inline-flex items-center justify-center rounded-full border border-slate-300 dark:border-white/15 bg-white dark:bg-[#101E36] hover:bg-slate-50 dark:hover:bg-[#162744] px-5 py-2.5 text-xs font-semibold text-[#0A1628] dark:text-slate-100 transition-colors"
+              className="inline-flex items-center justify-center rounded-full border border-slate-300 dark:border-white/15 bg-white dark:bg-[#18181C] hover:bg-slate-50 dark:hover:bg-[#222228] px-5 py-2.5 text-xs font-semibold text-[#0A1628] dark:text-zinc-100 transition-colors"
             >
               Contact Support
             </a>
@@ -119,13 +119,13 @@ function GlobalErrorView({ error }: { error?: unknown }) {
 function NotFoundView() {
   return (
     <section className="mx-auto max-w-2xl px-4 pt-32 pb-24 text-center space-y-6">
-      <div className="inline-flex rounded-full border border-ink-line bg-white dark:bg-[#0B1526] px-4 py-1.5 text-xs font-mono uppercase tracking-[0.2em] text-[#0052cb] dark:text-sky-400">
+      <div className="inline-flex rounded-full border border-ink-line bg-white dark:bg-[#111114] px-4 py-1.5 text-xs font-mono uppercase tracking-[0.2em] text-[#0052cb] dark:text-zinc-200">
         404 • Route Not Found
       </div>
       <h1 className="font-bricolage text-4xl sm:text-5xl font-semibold tracking-tight text-ink">
         Page Not Found
       </h1>
-      <p className="font-inter-tight text-base text-neutral-600 dark:text-slate-300 leading-relaxed">
+      <p className="font-inter-tight text-base text-neutral-600 dark:text-zinc-300 leading-relaxed">
         The requested page could not be found or has moved. Explore our solutions or return to the homepage.
       </p>
       <div className="flex flex-wrap justify-center gap-3 pt-2">

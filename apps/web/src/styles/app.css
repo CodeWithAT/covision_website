@@ -13,17 +13,17 @@
   --color-ink-line: rgba(15, 23, 42, 0.09);
   --color-mist: #1E293B;
   --color-navy: #0A1628;
-  --color-navy-deep: #060E1B;
+  --color-navy-deep: #09090B;
   --color-brand-primary: #0052cb;
   --color-cobalt: #0052cb;
   --color-electric: #0066ff;
   --color-accent: #0052cb;
   --color-accent-hover: #003da8;
   --color-accent-light: #2563eb;
-  --color-accent-cyan: #38bdf8;
+  --color-accent-cyan: #E5C07B;
   --color-slate-surface: #F8FAFC;
-  --color-dark-void: #071121;
-  --color-dark-surface: #0F1D35;
+  --color-dark-void: #09090B;
+  --color-dark-surface: #111114;
   /* Roadmap Section 7: one modern sans-serif family (Inter Tight) with a consistent type scale.
      Legacy aliases below intentionally resolve to the same family. */
   --font-inter-tight: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -38,13 +38,13 @@
 }
 
 html.dark {
-  --color-paper: #050B14;
-  --color-paper-deep: #0B1526;
-  --color-ink: #F1F5F9;
-  --color-ink-secondary: #A8B8CE;
-  --color-ink-muted: rgba(226, 232, 240, 0.72);
-  --color-ink-line: rgba(148, 163, 184, 0.16);
-  --color-slate-surface: #0F1D32;
+  --color-paper: #09090B;
+  --color-paper-deep: #111114;
+  --color-ink: #FAFAFA;
+  --color-ink-secondary: #A1A1AA;
+  --color-ink-muted: rgba(244, 244, 245, 0.7);
+  --color-ink-line: rgba(255, 255, 255, 0.1);
+  --color-slate-surface: #18181C;
   color-scheme: dark;
 }
 
@@ -68,6 +68,14 @@ html.dark {
   [role="tab"]:focus-visible {
     outline: 2px solid #0052cb;
     outline-offset: 2px;
+  }
+
+  html.dark a:focus-visible,
+  html.dark button:focus-visible,
+  html.dark summary:focus-visible,
+  html.dark [role="button"]:focus-visible,
+  html.dark [role="tab"]:focus-visible {
+    outline-color: #E5C07B;
   }
 
   body {
@@ -143,10 +151,10 @@ p {
 }
 
 html.dark .stripe-card {
-  background-color: #0B1526;
-  border-color: rgba(148, 163, 184, 0.16);
+  background-color: #111114;
+  border-color: rgba(255, 255, 255, 0.1);
   box-shadow:
-    0 12px 28px -10px rgba(2, 6, 23, 0.55),
+    0 12px 28px -10px rgba(0, 0, 0, 0.65),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
 }
 
@@ -159,11 +167,10 @@ html.dark .stripe-card {
 }
 
 html.dark .stripe-card:hover {
-  border-color: rgba(96, 165, 250, 0.45);
+  border-color: rgba(255, 255, 255, 0.24);
   box-shadow:
-    0 16px 32px -12px rgba(2, 6, 23, 0.7),
-    0 4px 14px -4px rgba(59, 130, 246, 0.18),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    0 16px 32px -12px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
 }
 
 .stripe-card-dark {
@@ -179,11 +186,10 @@ html.dark .stripe-card:hover {
 
 .stripe-card-dark:hover {
   transform: translateY(-1.5px);
-  border-color: rgba(56, 189, 248, 0.35);
+  border-color: rgba(255, 255, 255, 0.24);
   box-shadow:
-    0 20px 40px -14px rgba(2, 6, 23, 0.6),
-    0 6px 18px -8px rgba(0, 82, 203, 0.22),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+    0 20px 40px -14px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
 }
 
 .stripe-input {
@@ -204,11 +210,11 @@ html.dark .stripe-card:hover {
 }
 
 html.dark .stripe-input:focus {
-  border-color: #60a5fa;
-  background-color: #0f1d32;
+  border-color: #D4D4D8;
+  background-color: #18181C;
   box-shadow:
-    0 1px 2px rgba(2, 6, 23, 0.4),
-    0 0 0 3px rgba(96, 165, 250, 0.22);
+    0 1px 2px rgba(0, 0, 0, 0.45),
+    0 0 0 2px rgba(255, 255, 255, 0.16);
 }
 
 .ease-premium {
@@ -224,19 +230,19 @@ html.dark .stripe-input:focus {
 }
 
 html.dark .vercel-grid-frame {
-  background-color: #0B1526;
-  border-color: rgba(148, 163, 184, 0.16);
+  background-color: #111114;
+  border-color: rgba(255, 255, 255, 0.1);
   box-shadow:
-    0 24px 56px -22px rgba(2, 6, 23, 0.72),
+    0 24px 56px -22px rgba(0, 0, 0, 0.76),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
 }
 
 .vercel-window {
-  background: linear-gradient(180deg, #0b162a 0%, #060e1b 100%);
+  background: linear-gradient(180deg, #131316 0%, #09090B 100%);
   border: 1px solid rgba(255, 255, 255, 0.11);
   box-shadow:
-    0 24px 56px -18px rgba(2, 6, 23, 0.72),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+    0 24px 56px -18px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
 }
 
 .vercel-kbd {
@@ -251,9 +257,9 @@ html.dark .vercel-grid-frame {
 }
 
 html.dark .vercel-kbd {
-  border-color: rgba(148, 163, 184, 0.22);
-  background: rgba(15, 29, 50, 0.92);
-  color: #cbd5e1;
+  border-color: rgba(255, 255, 255, 0.14);
+  background: #18181C;
+  color: #D4D4D8;
 }
 
 /* Marquee animations matching original keyframes & smooth GPU acceleration */
@@ -358,18 +364,42 @@ html.dark .vercel-kbd {
   border-bottom: 1px solid rgba(0, 82, 203, 0.08);
 }
 
+html.dark .bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+html.dark .bg-dots-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+}
+
+html.dark .bg-radial-glow,
+html.dark .bg-radial-hero,
+html.dark .ambient-glow-cobalt {
+  background: none;
+}
+
 html.dark .glass-nav {
-  background: rgba(5, 11, 20, 0.88);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(9, 9, 11, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 html.dark .glass-panel {
-  background: rgba(11, 21, 38, 0.88);
-  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(17, 17, 20, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 html.dark ::-webkit-scrollbar-track {
-  background: #050b14;
+  background: #09090B;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.34);
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #D4D4D8;
 }
 
 .glass-card-hover {

@@ -31,7 +31,6 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
   publicMediaBaseUrl,
   canonicalBaseUrl,
   breadcrumbs,
-  glowColor = 'rgba(0,82,203,0.16)',
   backLabel = 'Return to Ecosystem Overview',
   backHref = '/',
 }) => {
@@ -45,9 +44,9 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
   return (
     <section
       aria-label={headline}
-      className="relative w-full min-h-[280px] md:h-[310px] overflow-hidden bg-[#060E1B] border-b border-slate-800/80 text-white font-inter-tight"
+      className="relative w-full min-h-[280px] md:h-[310px] overflow-hidden bg-[#09090B] border-b border-white/10 text-white font-inter-tight"
     >
-      {/* Background Architectural Artwork + Uniform Editorial Scrim */}
+      {/* Background Architectural Artwork + Clean Neutral Matte Scrim (Zero Blue AI Glow) */}
       <div className="absolute inset-0 pointer-events-none select-none">
         {heroMedia ? (
           <SafeMediaImage
@@ -55,16 +54,10 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
             publicMediaBaseUrl={publicMediaBaseUrl}
             fallbackAlt={headline}
             priority
-            className="w-full h-full object-cover object-center opacity-35"
+            className="w-full h-full object-cover object-center opacity-25 grayscale-[30%]"
           />
         ) : null}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#060E1B] via-[#060E1B]/90 to-[#0A1628]/70" />
-        <div
-          style={{
-            background: `radial-gradient(ellipse 70% 55% at 20% 0%, ${glowColor}, transparent 70%)`,
-          }}
-          className="absolute inset-0"
-        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#09090B] via-[#09090B]/92 to-[#141417]/75" />
       </div>
 
       {/* Uniform Top Bar + Headline Frame */}
@@ -75,8 +68,8 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
             tone="dark"
             canonicalBaseUrl={canonicalBaseUrl}
           />
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] backdrop-blur-md px-3.5 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-sky-300">
-            <span className="size-1.5 rounded-full bg-sky-400" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] backdrop-blur-md px-3.5 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-zinc-200">
+            <span className="size-1.5 rounded-full bg-[#E5C07B]" aria-hidden="true" />
             <span>{eyebrow}</span>
           </span>
         </div>
@@ -87,7 +80,7 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
           </h1>
 
           {subheadline ? (
-            <p className="text-sm sm:text-base text-slate-300 font-normal leading-relaxed max-w-2xl line-clamp-2">
+            <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed max-w-2xl line-clamp-2">
               {subheadline}
             </p>
           ) : null}

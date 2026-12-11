@@ -131,7 +131,7 @@ function LivePreviewCanvas({
           <button
             type="button"
             onClick={handleExitPreview}
-            className="rounded border border-amber-400 dark:border-amber-600 bg-white dark:bg-[#0B1526] px-2.5 py-1 text-[11px] font-semibold text-amber-900 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-900/50"
+            className="rounded border border-amber-400 dark:border-amber-600 bg-white dark:bg-[#111114] px-2.5 py-1 text-[11px] font-semibold text-amber-900 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-900/50"
           >
             Exit Preview
           </button>
@@ -140,7 +140,7 @@ function LivePreviewCanvas({
 
       <nav
         aria-label="Preview sections"
-        className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#0052cb] dark:text-sky-400 border-b border-slate-200 dark:border-white/15 pb-3"
+        className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#0052cb] dark:text-zinc-200 border-b border-slate-200 dark:border-white/15 pb-3"
       >
         <a href="#preview-overview" className="hover:underline">Overview</a>
         <a href="#preview-media" className="hover:underline">Cover Media</a>
@@ -150,12 +150,12 @@ function LivePreviewCanvas({
 
       <section id="preview-overview" className="space-y-4">
         <h1 className="text-3xl font-bold text-[#0E1116] dark:text-white">{activeDoc.title}</h1>
-        <p className="text-base text-slate-600 dark:text-slate-300">{activeDoc.excerpt}</p>
+        <p className="text-base text-slate-600 dark:text-zinc-300">{activeDoc.excerpt}</p>
       </section>
 
       <section id="preview-media">
         {mediaUrl ? (
-          <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#0B1526] shadow-sm">
+          <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#111114] shadow-sm">
             <img
               src={mediaUrl}
               alt={
@@ -167,20 +167,20 @@ function LivePreviewCanvas({
             />
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-slate-300 dark:border-white/20 bg-slate-50 dark:bg-[#0B1526] px-4 py-3 text-xs text-slate-500 dark:text-slate-400">
+          <div className="rounded-2xl border border-dashed border-slate-300 dark:border-white/20 bg-slate-50 dark:bg-[#111114] px-4 py-3 text-xs text-slate-500 dark:text-zinc-400">
             No cover image attached to this draft.
           </div>
         )}
       </section>
 
-      <section id="preview-body" className="rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#0B1526] p-6">
+      <section id="preview-body" className="rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#111114] p-6">
         <LexicalRenderer content={activeDoc.content} />
       </section>
 
-      <section id="preview-seo" className="rounded-2xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-[#0B1526] p-5 space-y-2 text-xs">
-        <div className="font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">SEO Preview</div>
-        <div className="font-semibold text-[#0052cb] dark:text-sky-400">{activeDoc.seo?.metaTitle || activeDoc.title}</div>
-        <div className="text-slate-600 dark:text-slate-300">{activeDoc.seo?.metaDescription || activeDoc.excerpt}</div>
+      <section id="preview-seo" className="rounded-2xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-[#111114] p-5 space-y-2 text-xs">
+        <div className="font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">SEO Preview</div>
+        <div className="font-semibold text-[#0052cb] dark:text-zinc-200">{activeDoc.seo?.metaTitle || activeDoc.title}</div>
+        <div className="text-slate-600 dark:text-zinc-300">{activeDoc.seo?.metaDescription || activeDoc.excerpt}</div>
       </section>
     </article>
   )
@@ -196,7 +196,7 @@ function PreviewArticleRoute() {
           HTTP 401 • UNAUTHORIZED PREVIEW
         </div>
         <h1 className="text-2xl font-bold text-[#0E1116] dark:text-white">Preview Authorization Required</h1>
-        <p className="text-sm text-slate-600 dark:text-slate-300">
+        <p className="text-sm text-slate-600 dark:text-zinc-300">
           Missing, expired, or invalid preview session cookie. Launch preview cleanly from an authenticated Payload CMS session.
         </p>
       </div>

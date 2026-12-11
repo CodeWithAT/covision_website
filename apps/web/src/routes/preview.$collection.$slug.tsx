@@ -190,7 +190,7 @@ function UniversalPreviewCanvas({
           <button
             type="button"
             onClick={handleExitPreview}
-            className="rounded border border-amber-400 dark:border-amber-600 bg-white dark:bg-[#0B1526] px-2.5 py-1 text-[11px] font-semibold text-amber-900 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-900/50"
+            className="rounded border border-amber-400 dark:border-amber-600 bg-white dark:bg-[#111114] px-2.5 py-1 text-[11px] font-semibold text-amber-900 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-900/50"
           >
             Exit Preview
           </button>
@@ -199,11 +199,11 @@ function UniversalPreviewCanvas({
 
       <section className="space-y-4">
         <h1 className="text-3xl font-bold text-[#0E1116] dark:text-white">{title}</h1>
-        {description ? <p className="text-base text-slate-600 dark:text-slate-300">{description}</p> : null}
+        {description ? <p className="text-base text-slate-600 dark:text-zinc-300">{description}</p> : null}
       </section>
 
       {media ? (
-        <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#0B1526] shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#111114] shadow-sm">
           <img
             src={media.url}
             alt={media.alt}
@@ -213,19 +213,19 @@ function UniversalPreviewCanvas({
       ) : null}
 
       {richContent?.root ? (
-        <div className="rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#0B1526] p-6">
+        <div className="rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#111114] p-6">
           <LexicalRenderer content={richContent as Parameters<typeof LexicalRenderer>[0]['content']} />
         </div>
       ) : null}
 
       {Array.isArray(activeDoc.sections) && activeDoc.sections.length > 0 ? (
-        <div className="rounded-2xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-[#0B1526] p-6 space-y-4">
-          <h2 className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold">
+        <div className="rounded-2xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-[#111114] p-6 space-y-4">
+          <h2 className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400 font-bold">
             Page Builder Blocks ({activeDoc.sections.length})
           </h2>
           {activeDoc.sections.map((section: Record<string, unknown>, idx: number) => (
-            <div key={String(section.id || idx)} className="rounded-xl bg-white dark:bg-[#101E36] p-4 border border-slate-200 dark:border-white/15 space-y-1">
-              <div className="text-[11px] font-mono uppercase text-[#0052cb] dark:text-sky-400 font-semibold">
+            <div key={String(section.id || idx)} className="rounded-xl bg-white dark:bg-[#18181C] p-4 border border-slate-200 dark:border-white/15 space-y-1">
+              <div className="text-[11px] font-mono uppercase text-[#0052cb] dark:text-zinc-200 font-semibold">
                 {String(section.blockType || 'block')}
               </div>
               {section.heading || section.headline ? (
@@ -234,7 +234,7 @@ function UniversalPreviewCanvas({
                 </div>
               ) : null}
               {section.subheadline || section.intro || section.description ? (
-                <p className="text-sm text-slate-600 dark:text-slate-300">
+                <p className="text-sm text-slate-600 dark:text-zinc-300">
                   {String(section.subheadline ?? section.intro ?? section.description)}
                 </p>
               ) : null}
@@ -256,7 +256,7 @@ function PreviewCollectionRoute() {
           HTTP 401 • UNAUTHORIZED PREVIEW
         </div>
         <h1 className="text-2xl font-bold text-[#0E1116] dark:text-white">Preview Authorization Required</h1>
-        <p className="text-sm text-slate-600 dark:text-slate-300">
+        <p className="text-sm text-slate-600 dark:text-zinc-300">
           Missing, expired, or invalid preview session cookie. Launch preview from Payload CMS admin.
         </p>
       </div>

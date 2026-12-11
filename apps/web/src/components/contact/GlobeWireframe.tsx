@@ -107,7 +107,7 @@ export const GlobeWireframe: React.FC<GlobeWireframeProps> = ({
   width,
   height,
   className = 'aspect-square w-full max-w-150',
-  strokeColor = '#38bdf8',
+  strokeColor = '#D4D4D8',
   strokeWidth = 0.7,
   graticuleColor = '#1e3a8a',
   graticuleOpacity = 0.22,

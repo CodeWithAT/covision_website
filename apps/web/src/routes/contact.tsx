@@ -76,7 +76,7 @@ function ContactPage() {
   }
 
   return (
-    <div className="w-full overflow-x-clip bg-[#F9FAFB] dark:bg-[#050B14] text-ink pt-20 sm:pt-24 pb-6">
+    <div className="w-full overflow-x-clip bg-[#F9FAFB] dark:bg-[#09090B] text-ink pt-20 sm:pt-24 pb-6">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLdSafe(contactJsonLd) }}

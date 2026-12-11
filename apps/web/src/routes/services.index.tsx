@@ -111,7 +111,7 @@ function ServicesPage() {
               <SectionEyebrow number="01" label="Our practices" tone="dark" />
               <h2 className="mt-3 font-bricolage text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink leading-[1.08]">
                 Six practices,{' '}
-                <span className="font-editorial italic font-normal text-[#0052cb] dark:text-sky-400">one delivery team.</span>
+                <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#E5C07B]">one delivery team.</span>
               </h2>
             </div>
 
@@ -124,7 +124,7 @@ function ServicesPage() {
                   <SmartLink
                     key={`${card.slug}-${idx}`}
                     href={`/services/${card.slug}`}
-                    className="group flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-[#0B1526] stripe-card"
+                    className="group flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-[#111114] stripe-card"
                   >
                     <div className="relative aspect-[16/10] overflow-hidden bg-slate-900">
                       <SafeMediaImage
@@ -135,15 +135,15 @@ function ServicesPage() {
                       />
                     </div>
                     <div className="flex flex-1 flex-col p-6">
-                      <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#0052cb] dark:text-sky-400">
+                      <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#0052cb] dark:text-zinc-200">
                         <Icon className="size-4" aria-hidden="true" />
                         <span>Practice {num}</span>
                       </div>
-                      <h3 className="mt-2.5 font-bricolage text-xl font-bold leading-snug text-ink transition-colors group-hover:text-[#0052cb] dark:group-hover:text-sky-400">
+                      <h3 className="mt-2.5 font-bricolage text-xl font-bold leading-snug text-ink transition-colors group-hover:text-[#0052cb] dark:group-hover:text-[#E5C07B]">
                         {card.title}
                       </h3>
-                      <p className="mt-2 flex-1 text-sm leading-relaxed text-neutral-600 dark:text-slate-300">{summary}</p>
-                      <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0052cb] dark:text-sky-400">
+                      <p className="mt-2 flex-1 text-sm leading-relaxed text-neutral-600 dark:text-zinc-300">{summary}</p>
+                      <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0052cb] dark:text-zinc-200">
                         <span>View practice</span>
                         <HoverArrow />
                       </span>

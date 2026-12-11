@@ -35,7 +35,7 @@ export const GetInTouchBanner: React.FC<GetInTouchBannerProps> = ({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.1 }}
         transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-        className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl md:rounded-[36px] bg-[#0A1628] dark:bg-[#0B1526] border border-transparent dark:border-white/15 px-6 py-12 md:px-14 md:py-16 text-white shadow-xl"
+        className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl md:rounded-[36px] bg-[#09090B] dark:bg-[#111114] border border-white/10 px-6 py-12 md:px-14 md:py-16 text-white shadow-xl"
       >
         {/* Harmonic Multi-Path Sine Wave Backdrop matching original design */}
         <svg
@@ -80,8 +80,8 @@ export const GetInTouchBanner: React.FC<GetInTouchBannerProps> = ({
 
         <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-sky-400 font-inter-tight border border-white/15">
-              <Sparkles className="size-3.5 text-sky-400" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] text-xs font-semibold text-zinc-200 font-inter-tight border border-white/15">
+              <Sparkles className="size-3.5 text-[#E5C07B]" aria-hidden="true" />
               <span>Start Your Next Project</span>
             </div>
 
@@ -89,7 +89,7 @@ export const GetInTouchBanner: React.FC<GetInTouchBannerProps> = ({
               {headline.includes("what's next") ? (
                 <>
                   Let’s shape{' '}
-                  <span className="font-editorial italic font-normal text-[#38bdf8]">
+                  <span className="font-editorial italic font-normal text-[#E5C07B]">
                     what’s next
                   </span>{' '}
                   for your business.
@@ -125,11 +125,11 @@ export const GetInTouchBanner: React.FC<GetInTouchBannerProps> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter work email for consultation"
-                className="flex-1 bg-transparent px-4 py-3 text-base sm:text-sm text-white placeholder-white/75 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8] min-w-0"
+                className="flex-1 bg-transparent px-4 py-3 text-base sm:text-sm text-white placeholder-zinc-400 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C07B] min-w-0"
               />
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-[#0A1628] font-semibold text-sm hover:bg-sky-100 transition-all cursor-pointer shrink-0 shadow-sm"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-[#09090B] font-semibold text-sm hover:bg-zinc-200 transition-all cursor-pointer shrink-0 shadow-sm"
               >
                 <span>{primaryLabel}</span>
                 <ArrowUpRight className="size-4 text-[#0A1628]" aria-hidden="true" />

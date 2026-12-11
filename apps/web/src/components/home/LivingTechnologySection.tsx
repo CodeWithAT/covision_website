@@ -25,16 +25,10 @@ export const LivingTechnologySection: React.FC<LivingTechnologySectionProps> = (
       id="living-tech"
       className={`relative w-full py-14 sm:py-16 font-inter-tight overflow-hidden ${
         isDark
-          ? 'bg-gradient-to-br from-[#060E1B] via-[#0A1628] to-[#0D2552] text-white border-y border-white/10'
-          : 'bg-[#F8FAFC] dark:bg-[#0B1526] text-[#0A1628] dark:text-white border-y border-slate-200/80 dark:border-white/15'
+          ? 'bg-[#09090B] text-[#FAFAFA] border-y border-white/10'
+          : 'bg-[#F8FAFC] dark:bg-[#111114] text-[#0A1628] dark:text-[#FAFAFA] border-y border-slate-200/80 dark:border-white/10'
       }`}
     >
-      {isDark ? (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-28 right-0 h-80 w-80 rounded-full bg-[#0052cb]/25 blur-3xl"
-        />
-      ) : null}
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 lg:items-center">
         <div className="lg:col-span-8 space-y-4">
           <SectionEyebrow label="Living Technology" tone={isDark ? 'light' : 'dark'} />
@@ -46,7 +40,7 @@ export const LivingTechnologySection: React.FC<LivingTechnologySectionProps> = (
             Technology that{' '}
             <span
               className={`font-editorial italic font-normal ${
-                isDark ? 'text-sky-300' : 'text-[#0052cb] dark:text-sky-400'
+                isDark ? 'text-[#E5C07B]' : 'text-[#0052cb] dark:text-[#E5C07B]'
               }`}
             >
               adapts
@@ -55,7 +49,7 @@ export const LivingTechnologySection: React.FC<LivingTechnologySectionProps> = (
           </h2>
           <p
             className={`max-w-2xl text-base leading-relaxed ${
-              isDark ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300'
+              isDark ? 'text-slate-300' : 'text-slate-600 dark:text-zinc-300'
             }`}
           >
             We call this approach Living Technology: dependable engineering, responsible AI and
@@ -68,7 +62,7 @@ export const LivingTechnologySection: React.FC<LivingTechnologySectionProps> = (
               href="/living-tech"
               className={`group inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-sm font-semibold transition-colors ${
                 isDark
-                  ? 'bg-white hover:bg-sky-50 text-[#0A1628] shadow-lg'
+                  ? 'bg-white hover:bg-zinc-200 text-[#0A1628] shadow-lg'
                   : 'bg-[#0052cb] hover:bg-[#003da8] text-white'
               }`}
             >

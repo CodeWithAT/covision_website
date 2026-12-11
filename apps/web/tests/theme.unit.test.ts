@@ -115,12 +115,16 @@ describe('Dark & Light Theme Shift Architecture', () => {
     expect(THEME_INIT_SCRIPT).toContain('colorScheme')
   })
 
-  it('configures Tailwind v4 class-based @custom-variant dark and Obsidian palette tokens', () => {
+  it('configures Tailwind v4 class-based @custom-variant dark and Matte Carbon palette tokens', () => {
     const css = fs.readFileSync(path.resolve(__dirname, '../src/styles/app.css'), 'utf8')
     expect(css).toContain('@custom-variant dark (&:where(.dark, .dark *));')
     expect(css).toContain('html.dark')
-    expect(css).toContain('--color-paper: #050B14')
-    expect(css).toContain('--color-ink: #F1F5F9')
+    expect(css).toContain('--color-paper: #09090B')
+    expect(css).toContain('--color-paper-deep: #111114')
+    expect(css).toContain('--color-ink: #FAFAFA')
+    expect(css).toContain('--color-ink-secondary: #A1A1AA')
+    expect(css).not.toContain('#050B14')
+    expect(css).not.toContain('#38bdf8')
   })
 
   it('wires suppressHydrationWarning, THEME_INIT_SCRIPT, and ThemeToggleButton in header and footer', () => {
@@ -140,13 +144,15 @@ describe('Dark & Light Theme Shift Architecture', () => {
     expect(footerSrc).toContain('ThemeToggleButton')
   })
 
-  it('keeps explicit dark-safe surface contrast on CtaPill and across all TSX files (no bg-ink / bg-white text-ink traps)', () => {
+  it('keeps explicit dark-safe surface contrast on CtaPill and across all TSX files without navy/cyan AI glow regressions', () => {
     const ctaSrc = fs.readFileSync(path.resolve(__dirname, '../src/components/ui/CtaPill.tsx'), 'utf8')
     expect(ctaSrc).toContain('bg-[#0A1628] dark:bg-white text-white dark:text-[#0A1628]')
 
     const srcRoot = path.resolve(__dirname, '../src')
     const tsxFiles = collectTsxFiles(srcRoot)
     const contrastTraps: string[] = []
+    const aiBlueRegressions: string[] = []
+    const forbiddenBlueRe = /#050B14|#0B1526|#101E36|#060E1B|#0D2552|\bsky-(?:300|400|500)\b|#38bdf8|rgba\(0,102,255|\bblur-[23]xl\b/i
 
     for (const file of tsxFiles) {
       const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/)
@@ -154,9 +160,13 @@ describe('Dark & Light Theme Shift Architecture', () => {
         if (/\bbg-ink\b/.test(line) || /\bbg-white\s+text-ink\b/.test(line)) {
           contrastTraps.push(`${path.relative(srcRoot, file)}:${idx + 1}`)
         }
+        if (forbiddenBlueRe.test(line)) {
+          aiBlueRegressions.push(`${path.relative(srcRoot, file)}:${idx + 1}`)
+        }
       })
     }
 
     expect(contrastTraps).toEqual([])
+    expect(aiBlueRegressions).toEqual([])
   })
 })

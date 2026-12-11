@@ -38,7 +38,7 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
   return (
     <section
       id="compare"
-      className="scroll-mt-24 py-20 md:py-28 bg-[#F8FAFC] dark:bg-[#050B14] stripe-guide-bg border-y border-slate-200/80 dark:border-white/15 text-[#0A1628] dark:text-slate-100 font-inter-tight"
+      className="scroll-mt-24 py-20 md:py-28 bg-[#F8FAFC] dark:bg-[#09090B] stripe-guide-bg border-y border-slate-200/80 dark:border-white/15 text-[#0A1628] dark:text-zinc-100 font-inter-tight"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Header */}
@@ -47,18 +47,18 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
             <SectionEyebrow number={sectionNumber} label="Product Comparison Matrix" />
             <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#0A1628] dark:text-white leading-[1.06]">
               Compare platforms side-by-side before{' '}
-              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-sky-400">
+              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#E5C07B]">
                 booking a demo.
               </span>
             </h2>
-            <p className="text-sm sm:text-base text-[#425466] dark:text-slate-300 leading-relaxed max-w-2xl">
+            <p className="text-sm sm:text-base text-[#425466] dark:text-zinc-300 leading-relaxed max-w-2xl">
               Review intended users, current maturity status, native vs. custom integrations, and
               deployment models honestly across every product in the CoVision suite.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-mono text-slate-600 dark:text-slate-300 bg-white dark:bg-[#0B1526] border border-slate-200 dark:border-white/15 rounded-xl px-4 py-2.5 self-start lg:self-auto">
-            <SlidersHorizontal className="size-3.5 text-[#0052cb] dark:text-sky-400 shrink-0" aria-hidden="true" />
+          <div className="flex items-center gap-2 text-xs font-mono text-slate-600 dark:text-zinc-300 bg-white dark:bg-[#111114] border border-slate-200 dark:border-white/15 rounded-xl px-4 py-2.5 self-start lg:self-auto">
+            <SlidersHorizontal className="size-3.5 text-[#0052cb] dark:text-zinc-200 shrink-0" aria-hidden="true" />
             <span>
               Comparing <strong className="text-[#0A1628] dark:text-white">{visibleProducts.length}</strong> of{' '}
               {products.length} platforms
@@ -75,7 +75,7 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
             className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer border ${
               selectedSlugs.length === 0
                 ? 'bg-[#0A1628] dark:bg-white text-white dark:text-[#0A1628] border-[#0A1628] dark:border-white'
-                : 'bg-white dark:bg-[#0B1526] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/15 hover:border-[#0052cb] dark:hover:border-sky-400'
+                : 'bg-white dark:bg-[#111114] text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-white/15 hover:border-[#0052cb] dark:hover:border-white/30'
             }`}
           >
             All Platforms ({products.length})
@@ -93,7 +93,7 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                 className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer border ${
                   isActive
                     ? 'bg-[#0052cb] text-white border-[#0052cb] shadow-xs'
-                    : 'bg-white dark:bg-[#0B1526] text-[#0A1628] dark:text-slate-200 border-slate-200 dark:border-white/15 hover:border-[#0052cb] dark:hover:border-sky-400'
+                    : 'bg-white dark:bg-[#111114] text-[#0A1628] dark:text-zinc-200 border-slate-200 dark:border-white/15 hover:border-[#0052cb] dark:hover:border-white/30'
                 }`}
               >
                 <span
@@ -107,14 +107,14 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
         </div>
 
         {/* Desktop Side-by-Side Comparison Table */}
-        <div className="hidden lg:block rounded-3xl bg-white dark:bg-[#0B1526] vercel-grid-frame overflow-hidden">
+        <div className="hidden lg:block rounded-3xl bg-white dark:bg-[#111114] vercel-grid-frame overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-white/15 bg-[#F8FAFC]/90 dark:bg-[#101E36]/90">
+                <tr className="border-b border-slate-200 dark:border-white/15 bg-[#F8FAFC]/90 dark:bg-[#18181C]/90">
                   <th
                     scope="col"
-                    className="w-[210px] p-5 align-top text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold border-r border-slate-200/80 dark:border-white/15"
+                    className="w-[210px] p-5 align-top text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400 font-bold border-r border-slate-200/80 dark:border-white/15"
                   >
                     Evaluation Dimension
                   </th>
@@ -136,7 +136,7 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                           <div className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white">
                             {prod.name}
                           </div>
-                          <div className="text-[11px] font-medium text-[#0052cb] dark:text-sky-400 leading-snug">
+                          <div className="text-[11px] font-medium text-[#0052cb] dark:text-zinc-200 leading-snug">
                             {maturity.offeringType}
                           </div>
                         </div>
@@ -151,7 +151,7 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                 <tr>
                   <th
                     scope="row"
-                    className="p-5 align-top font-semibold text-[#0A1628] dark:text-white bg-[#F8FAFC]/50 dark:bg-[#101E36]/60 border-r border-slate-200/80 dark:border-white/15"
+                    className="p-5 align-top font-semibold text-[#0A1628] dark:text-white bg-[#F8FAFC]/50 dark:bg-[#18181C]/60 border-r border-slate-200/80 dark:border-white/15"
                   >
                     Intended Users
                   </th>
@@ -160,7 +160,7 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                     return (
                       <td
                         key={`${prod.slug}-users`}
-                        className="p-5 align-top text-[#425466] dark:text-slate-300 leading-relaxed border-r last:border-r-0 border-slate-200/80 dark:border-white/15"
+                        className="p-5 align-top text-[#425466] dark:text-zinc-300 leading-relaxed border-r last:border-r-0 border-slate-200/80 dark:border-white/15"
                       >
                         {dossier.intendedUsers}
                       </td>
@@ -172,7 +172,7 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                 <tr>
                   <th
                     scope="row"
-                    className="p-5 align-top font-semibold text-[#0A1628] dark:text-white bg-[#F8FAFC]/50 dark:bg-[#101E36]/60 border-r border-slate-200/80 dark:border-white/15"
+                    className="p-5 align-top font-semibold text-[#0A1628] dark:text-white bg-[#F8FAFC]/50 dark:bg-[#18181C]/60 border-r border-slate-200/80 dark:border-white/15"
                   >
                     Primary Problem Solved
                   </th>
@@ -181,7 +181,7 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                     return (
                       <td
                         key={`${prod.slug}-problem`}
-                        className="p-5 align-top text-[#425466] dark:text-slate-300 leading-relaxed border-r last:border-r-0 border-slate-200/80 dark:border-white/15"
+                        className="p-5 align-top text-[#425466] dark:text-zinc-300 leading-relaxed border-r last:border-r-0 border-slate-200/80 dark:border-white/15"
                       >
                         {dossier.problemSolved}
                       </td>
@@ -193,7 +193,7 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                 <tr>
                   <th
                     scope="row"
-                    className="p-5 align-top font-semibold text-[#0A1628] dark:text-white bg-[#F8FAFC]/50 dark:bg-[#101E36]/60 border-r border-slate-200/80 dark:border-white/15"
+                    className="p-5 align-top font-semibold text-[#0A1628] dark:text-white bg-[#F8FAFC]/50 dark:bg-[#18181C]/60 border-r border-slate-200/80 dark:border-white/15"
                   >
                     Core Capabilities
                   </th>
@@ -206,9 +206,9 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                       >
                         <ul className="space-y-2">
                           {dossier.keyComparisonPoints.map((pt) => (
-                            <li key={pt} className="flex items-start gap-2 text-[#425466] dark:text-slate-300">
+                            <li key={pt} className="flex items-start gap-2 text-[#425466] dark:text-zinc-300">
                               <CheckCircle2
-                                className="size-3.5 text-[#0052cb] dark:text-sky-400 shrink-0 mt-0.5"
+                                className="size-3.5 text-[#0052cb] dark:text-zinc-200 shrink-0 mt-0.5"
                                 aria-hidden="true"
                               />
                               <span>{pt}</span>
@@ -224,10 +224,10 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                 <tr>
                   <th
                     scope="row"
-                    className="p-5 align-top font-semibold text-[#0A1628] dark:text-white bg-[#F8FAFC]/50 dark:bg-[#101E36]/60 border-r border-slate-200/80 dark:border-white/15"
+                    className="p-5 align-top font-semibold text-[#0A1628] dark:text-white bg-[#F8FAFC]/50 dark:bg-[#18181C]/60 border-r border-slate-200/80 dark:border-white/15"
                   >
                     <div>Integrations</div>
-                    <div className="text-[10px] font-mono font-normal text-slate-500 dark:text-slate-400 mt-1">
+                    <div className="text-[10px] font-mono font-normal text-slate-500 dark:text-zinc-400 mt-1">
                       Native vs. Custom Service
                     </div>
                   </th>
@@ -244,16 +244,16 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                           <span className="inline-block px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700/60 text-emerald-800 dark:text-emerald-300 font-mono text-[10px] font-bold">
                             Native
                           </span>
-                          <p className="mt-1 text-[#425466] dark:text-slate-300 leading-snug">
+                          <p className="mt-1 text-[#425466] dark:text-zinc-300 leading-snug">
                             {nativeList.map((i) => i.name).join('; ')}
                           </p>
                         </div>
                         {customList.length > 0 ? (
                           <div>
-                            <span className="inline-block px-2 py-0.5 rounded bg-slate-100 dark:bg-[#101E36] border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-300 font-mono text-[10px] font-bold">
+                            <span className="inline-block px-2 py-0.5 rounded bg-slate-100 dark:bg-[#18181C] border border-slate-200 dark:border-white/15 text-slate-700 dark:text-zinc-300 font-mono text-[10px] font-bold">
                               Custom Service
                             </span>
-                            <p className="mt-1 text-slate-600 dark:text-slate-400 leading-snug">
+                            <p className="mt-1 text-slate-600 dark:text-zinc-400 leading-snug">
                               {customList.map((i) => i.name).join('; ')}
                             </p>
                           </div>
@@ -267,7 +267,7 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                 <tr>
                   <th
                     scope="row"
-                    className="p-5 align-top font-semibold text-[#0A1628] dark:text-white bg-[#F8FAFC]/50 dark:bg-[#101E36]/60 border-r border-slate-200/80 dark:border-white/15"
+                    className="p-5 align-top font-semibold text-[#0A1628] dark:text-white bg-[#F8FAFC]/50 dark:bg-[#18181C]/60 border-r border-slate-200/80 dark:border-white/15"
                   >
                     Deployment Options
                   </th>
@@ -280,7 +280,7 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                       >
                         <div className="space-y-1.5">
                           {dossier.deploymentOptions.map((opt) => (
-                            <div key={opt} className="flex items-start gap-1.5 text-[#425466] dark:text-slate-300">
+                            <div key={opt} className="flex items-start gap-1.5 text-[#425466] dark:text-zinc-300">
                               <Layers
                                 className="size-3.5 text-slate-400 shrink-0 mt-0.5"
                                 aria-hidden="true"
@@ -295,7 +295,7 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                 </tr>
 
                 {/* Row 6: Next Step CTAs */}
-                <tr className="bg-[#F8FAFC]/70 dark:bg-[#101E36]/70">
+                <tr className="bg-[#F8FAFC]/70 dark:bg-[#18181C]/70">
                   <th
                     scope="row"
                     className="p-5 align-middle font-semibold text-[#0A1628] dark:text-white border-r border-slate-200/80 dark:border-white/15"
@@ -319,7 +319,7 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                           </SmartLink>
                           <SmartLink
                             href={`/saas/${prod.slug}`}
-                            className="inline-flex items-center justify-center text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-sky-400 py-1"
+                            className="inline-flex items-center justify-center text-[11px] font-semibold text-slate-600 dark:text-zinc-300 hover:text-[#0052cb] dark:hover:text-[#E5C07B] py-1"
                           >
                             Read full product dossier &rarr;
                           </SmartLink>
@@ -343,12 +343,12 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
             return (
               <article
                 key={`mobile-cmp-${prod.slug}`}
-                className="rounded-2xl bg-white dark:bg-[#0B1526] border border-slate-200/90 dark:border-white/15 p-5 space-y-4 shadow-xs"
+                className="rounded-2xl bg-white dark:bg-[#111114] border border-slate-200/90 dark:border-white/15 p-5 space-y-4 shadow-xs"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white">{prod.name}</h3>
-                    <div className="text-xs font-medium text-[#0052cb] dark:text-sky-400">{maturity.offeringType}</div>
+                    <div className="text-xs font-medium text-[#0052cb] dark:text-zinc-200">{maturity.offeringType}</div>
                   </div>
                   <span
                     className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-bold shrink-0 ${maturity.badgeClasses}`}
@@ -360,20 +360,20 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
 
                 <div className="space-y-3 text-xs border-t border-slate-100 dark:border-white/10 pt-3">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold">
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-zinc-400 font-bold">
                       Intended Users
                     </div>
-                    <p className="text-[#425466] dark:text-slate-300 mt-0.5 leading-relaxed">{dossier.intendedUsers}</p>
+                    <p className="text-[#425466] dark:text-zinc-300 mt-0.5 leading-relaxed">{dossier.intendedUsers}</p>
                   </div>
 
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold">
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-zinc-400 font-bold">
                       Core Capabilities
                     </div>
                     <ul className="mt-1 space-y-1">
                       {dossier.keyComparisonPoints.map((pt) => (
-                        <li key={pt} className="flex items-start gap-1.5 text-[#425466] dark:text-slate-300">
-                          <CheckCircle2 className="size-3.5 text-[#0052cb] dark:text-sky-400 shrink-0 mt-0.5" />
+                        <li key={pt} className="flex items-start gap-1.5 text-[#425466] dark:text-zinc-300">
+                          <CheckCircle2 className="size-3.5 text-[#0052cb] dark:text-zinc-200 shrink-0 mt-0.5" />
                           <span>{pt}</span>
                         </li>
                       ))}
@@ -381,26 +381,26 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                   </div>
 
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold">
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-zinc-400 font-bold">
                       Integrations
                     </div>
-                    <p className="text-[#425466] dark:text-slate-300 mt-0.5">
+                    <p className="text-[#425466] dark:text-zinc-300 mt-0.5">
                       <strong className="text-emerald-700 dark:text-emerald-400">Native:</strong>{' '}
                       {nativeList.map((i) => i.name).join(', ')}
                     </p>
                     {customList.length > 0 ? (
-                      <p className="text-slate-600 dark:text-slate-400 mt-0.5">
-                        <strong className="text-slate-800 dark:text-slate-200">Custom Service:</strong>{' '}
+                      <p className="text-slate-600 dark:text-zinc-400 mt-0.5">
+                        <strong className="text-slate-800 dark:text-zinc-200">Custom Service:</strong>{' '}
                         {customList.map((i) => i.name).join(', ')}
                       </p>
                     ) : null}
                   </div>
 
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold">
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-zinc-400 font-bold">
                       Deployment
                     </div>
-                    <p className="text-[#425466] dark:text-slate-300 mt-0.5">{dossier.deploymentOptions.join(' • ')}</p>
+                    <p className="text-[#425466] dark:text-zinc-300 mt-0.5">{dossier.deploymentOptions.join(' • ')}</p>
                   </div>
                 </div>
 
@@ -414,7 +414,7 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                   </SmartLink>
                   <SmartLink
                     href={`/saas/${prod.slug}`}
-                    className="text-xs font-semibold text-[#0052cb] dark:text-sky-400 hover:underline"
+                    className="text-xs font-semibold text-[#0052cb] dark:text-zinc-200 hover:underline"
                   >
                     Full specs &rarr;
                   </SmartLink>
@@ -425,9 +425,9 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
         </div>
 
         {/* Honesty & Transparency Footer Bar */}
-        <div className="rounded-2xl bg-white dark:bg-[#0B1526] border border-slate-200/90 dark:border-white/15 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-start gap-2.5 text-xs text-[#425466] dark:text-slate-300">
-            <ShieldCheck className="size-4 text-[#0052cb] dark:text-sky-400 shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="rounded-2xl bg-white dark:bg-[#111114] border border-slate-200/90 dark:border-white/15 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-2.5 text-xs text-[#425466] dark:text-zinc-300">
+            <ShieldCheck className="size-4 text-[#0052cb] dark:text-zinc-200 shrink-0 mt-0.5" aria-hidden="true" />
             <span>
               <strong className="text-[#0A1628] dark:text-white">Maturity transparency:</strong> Status badges
               reflect current commercial availability (<code className="font-mono">Available</code>,{' '}
@@ -438,7 +438,7 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
           </div>
           <SmartLink
             href="/contact?intent=technical"
-            className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-sky-400 shrink-0"
+            className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-zinc-200 shrink-0"
           >
             <span>Request technical architecture brief</span>
             <HoverArrow />

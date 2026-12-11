@@ -28,13 +28,13 @@ export const CmsEmptyState: React.FC<{
   description: string
   action?: React.ReactNode
 }> = ({ badge = 'CoVision Editorial Desk', title, description, action }) => (
-  <div className="rounded-3xl border border-neutral-200/90 dark:border-white/15 bg-white/85 dark:bg-[#0B1526]/90 p-8 md:p-10 text-center space-y-4 shadow-sm">
-    <div className="inline-flex items-center gap-2 rounded-full bg-neutral-100 dark:bg-[#101E36] border border-neutral-200 dark:border-white/15 px-3.5 py-1 text-[11px] font-mono uppercase tracking-wider text-neutral-600 dark:text-slate-300">
-      <Info className="size-3.5 text-[#0052cb] dark:text-sky-400" aria-hidden="true" />
+  <div className="rounded-3xl border border-neutral-200/90 dark:border-white/15 bg-white/85 dark:bg-[#111114]/90 p-8 md:p-10 text-center space-y-4 shadow-sm">
+    <div className="inline-flex items-center gap-2 rounded-full bg-neutral-100 dark:bg-[#18181C] border border-neutral-200 dark:border-white/15 px-3.5 py-1 text-[11px] font-mono uppercase tracking-wider text-neutral-600 dark:text-zinc-300">
+      <Info className="size-3.5 text-[#0052cb] dark:text-zinc-200" aria-hidden="true" />
       <span>{badge}</span>
     </div>
     <h3 className="font-bricolage text-xl md:text-2xl font-bold text-ink">{title}</h3>
-    <p className="mx-auto max-w-2xl font-inter-tight text-sm md:text-base text-neutral-600 dark:text-slate-300 leading-relaxed">
+    <p className="mx-auto max-w-2xl font-inter-tight text-sm md:text-base text-neutral-600 dark:text-zinc-300 leading-relaxed">
       {description}
     </p>
     {action ? <div className="pt-2 flex justify-center">{action}</div> : null}

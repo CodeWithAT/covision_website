@@ -80,9 +80,9 @@ function VideosIndexPage() {
               <SmartLink
                 key={video.slug}
                 href={`/videos/${video.slug}`}
-                className="group rounded-3xl bg-white dark:bg-[#0B1526] stripe-card overflow-hidden flex flex-col justify-between"
+                className="group rounded-3xl bg-white dark:bg-[#111114] stripe-card overflow-hidden flex flex-col justify-between"
               >
-                <div className="relative aspect-video bg-[#0B0F17]">
+                <div className="relative aspect-video bg-[#09090B]">
                   <SafeMediaImage
                     media={video.thumbnail}
                     publicMediaBaseUrl={publicMediaBaseUrl}
@@ -97,7 +97,7 @@ function VideosIndexPage() {
                 </div>
                 <div className="p-6 space-y-2">
                   <h2 className="font-bricolage text-xl font-bold text-ink">{video.title}</h2>
-                  <p className="text-sm text-neutral-600 dark:text-slate-300 line-clamp-3">{video.summary}</p>
+                  <p className="text-sm text-neutral-600 dark:text-zinc-300 line-clamp-3">{video.summary}</p>
                 </div>
               </SmartLink>
             ))}

@@ -221,7 +221,7 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
   return (
     <section
       id="digital-innovation-studios"
-      className="section-y bg-[#F8FAFC] dark:bg-[#050B14] border-y border-slate-200/80 dark:border-white/15 font-inter-tight text-[#0A1628] dark:text-slate-100"
+      className="section-y bg-[#F8FAFC] dark:bg-[#09090B] border-y border-slate-200/80 dark:border-white/15 font-inter-tight text-[#0A1628] dark:text-zinc-100"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Top Interactive Mode Header (Globant Studio + Enterprise AI Presentation) */}
@@ -230,11 +230,11 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
             <SectionEyebrow number={sectionNumber} label={contextLabel} tone="dark" />
             <h2 className="font-bricolage text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.04] text-[#0A1628] dark:text-white">
               Digital Innovation Built Around{' '}
-              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-sky-400">
+              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#E5C07B]">
                 Studios, Pods &amp; Trust.
               </span>
             </h2>
-            <p className="text-base sm:text-lg text-[#425466] dark:text-slate-300 leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg text-[#425466] dark:text-zinc-300 leading-relaxed max-w-2xl">
               Rather than disconnected tools or slow handoffs, we combine focused capability studios, AI-accelerated engineering pods, and strict business governance in one clear operating model.
             </p>
           </div>
@@ -242,7 +242,7 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
           <div
             role="tablist"
             aria-label="CoVision Digital Innovation Views"
-            className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-[#0B1526] border border-slate-200/90 dark:border-white/15 shadow-xs shrink-0"
+            className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-[#111114] border border-slate-200/90 dark:border-white/15 shadow-xs shrink-0"
           >
             {(
               [
@@ -262,7 +262,7 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
                   className={`relative px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                     isSelected
                       ? 'text-white'
-                      : 'text-[#425466] dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-white'
+                      : 'text-[#425466] dark:text-zinc-300 hover:text-[#0A1628] dark:hover:text-white'
                   }`}
                 >
                   {isSelected ? (
@@ -302,25 +302,25 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
                       onClick={() => setSelectedStudioId(studio.id)}
                       className={`text-left p-5 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-1 items-center gap-4 ${
                         isActive
-                          ? 'bg-white dark:bg-[#101E36] border-[#0052cb] dark:border-sky-400 shadow-md ring-1 ring-[#0052cb]/20 dark:ring-sky-400/25'
-                          : 'bg-white/75 dark:bg-[#0B1526] border-slate-200/90 dark:border-white/15 hover:bg-white dark:hover:bg-[#101E36]/80 hover:border-slate-300 dark:hover:border-white/25'
+                          ? 'bg-white dark:bg-[#18181C] border-[#0052cb] dark:border-white/25 shadow-md ring-1 ring-[#0052cb]/20 dark:ring-white/15'
+                          : 'bg-white/75 dark:bg-[#111114] border-slate-200/90 dark:border-white/15 hover:bg-white dark:hover:bg-[#18181C]/80 hover:border-slate-300 dark:hover:border-white/25'
                       }`}
                     >
                       <div
                         className={`size-11 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                           isActive
                             ? 'bg-[#0052cb] text-white'
-                            : 'bg-blue-50 dark:bg-sky-500/15 text-[#0052cb] dark:text-sky-400 border border-blue-100 dark:border-sky-400/25'
+                            : 'bg-blue-50 dark:bg-white/[0.06] text-[#0052cb] dark:text-zinc-200 border border-blue-100 dark:border-white/15'
                         }`}
                       >
                         <Icon className="size-5" aria-hidden="true" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#0052cb] dark:text-sky-400">
+                          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#0052cb] dark:text-zinc-200">
                             {studio.code}
                           </span>
-                          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                          <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 truncate">
                             {studio.focusBadge}
                           </span>
                         </div>
@@ -334,10 +334,10 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
               </div>
 
               {/* Right Active Studio Spotlight Panel (Dark Navy Stripe Sticky Panel) */}
-              <div className="lg:col-span-7 lg:sticky lg:top-24 self-start rounded-3xl bg-gradient-to-br from-[#060E1B] via-[#0A1628] to-[#0D2552] text-white p-7 sm:p-10 stripe-card-dark flex flex-col justify-between relative overflow-hidden">
+              <div className="lg:col-span-7 lg:sticky lg:top-24 self-start rounded-3xl bg-[#111114] border border-white/10 text-white p-7 sm:p-10 stripe-card-dark flex flex-col justify-between relative overflow-hidden">
                 <div className="relative z-10 space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-mono uppercase tracking-wider text-sky-300">
+                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-mono uppercase tracking-wider text-zinc-300">
                       <StudioIcon className="size-3.5" aria-hidden="true" />
                       <span>{activeStudio.focusBadge}</span>
                     </span>
@@ -352,14 +352,14 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                     <div className="rounded-2xl bg-white/[0.05] border border-white/10 p-4 space-y-1.5">
-                      <div className="font-mono text-[10px] uppercase tracking-wider text-sky-300 font-bold">
+                      <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-300 font-bold">
                         Business Challenge
                       </div>
                       <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                         {activeStudio.challenge}
                       </p>
                     </div>
-                    <div className="rounded-2xl bg-white/[0.08] border border-sky-400/20 p-4 space-y-1.5">
+                    <div className="rounded-2xl bg-white/[0.08] border border-white/15 p-4 space-y-1.5">
                       <div className="font-mono text-[10px] uppercase tracking-wider text-emerald-300 font-bold">
                         AI + Engineering Solution
                       </div>
@@ -377,7 +377,7 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
                       {activeStudio.capabilities.map((cap) => (
                         <div key={cap} className="flex items-start gap-2.5 text-sm text-slate-100">
                           <CheckCircle2
-                            className="size-4 text-sky-300 shrink-0 mt-0.5"
+                            className="size-4 text-zinc-300 shrink-0 mt-0.5"
                             aria-hidden="true"
                           />
                           <span>{cap}</span>
@@ -388,12 +388,12 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
                 </div>
 
                 <div className="relative z-10 mt-8 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <p className="font-editorial italic text-sm text-sky-200 max-w-md">
+                  <p className="font-editorial italic text-sm text-[#E5C07B] max-w-md">
                     {activeStudio.outcomeHighlight}
                   </p>
                   <SmartLink
                     href={activeStudio.href}
-                    className="group shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#0A1628] hover:bg-sky-300 text-xs font-bold transition-colors"
+                    className="group shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#0A1628] hover:bg-zinc-200 text-xs font-bold transition-colors"
                   >
                     <span>{activeStudio.ctaLabel}</span>
                     <HoverArrow />
@@ -418,13 +418,13 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
                   return (
                     <div
                       key={stage.step}
-                      className="rounded-2xl bg-white dark:bg-[#0B1526] border border-slate-200/90 dark:border-white/15 p-6 shadow-xs flex flex-col justify-between space-y-4"
+                      className="rounded-2xl bg-white dark:bg-[#111114] border border-slate-200/90 dark:border-white/15 p-6 shadow-xs flex flex-col justify-between space-y-4"
                     >
                       <div className="flex items-center justify-between">
-                        <div className="size-10 rounded-xl bg-blue-50 dark:bg-sky-500/15 border border-blue-100 dark:border-sky-400/25 text-[#0052cb] dark:text-sky-400 flex items-center justify-center">
+                        <div className="size-10 rounded-xl bg-blue-50 dark:bg-white/[0.06] border border-blue-100 dark:border-white/15 text-[#0052cb] dark:text-zinc-200 flex items-center justify-center">
                           <Icon className="size-5" aria-hidden="true" />
                         </div>
-                        <span className="font-mono text-xs font-bold text-[#0052cb] dark:text-sky-400">
+                        <span className="font-mono text-xs font-bold text-[#0052cb] dark:text-zinc-200">
                           Stage {stage.step}
                         </span>
                       </div>
@@ -432,7 +432,7 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
                         <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white">
                           {stage.title}
                         </h3>
-                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">
                           {stage.detail}
                         </p>
                       </div>
@@ -441,10 +441,10 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
                 })}
               </div>
 
-              <div className="rounded-3xl bg-gradient-to-br from-[#060E1B] via-[#0A1628] to-[#0D2552] text-white p-6 sm:p-8 border border-white/10 shadow-xl">
+              <div className="rounded-3xl bg-[#111114] border border-white/10 text-white p-6 sm:p-8 border border-white/10 shadow-xl">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                   <div>
-                    <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-300">
+                    <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-300">
                       Outcome-Focused Squads
                     </div>
                     <h3 className="font-bricolage text-xl sm:text-2xl font-bold mt-1">
@@ -466,7 +466,7 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
                       key={pod.badge}
                       className="rounded-2xl bg-white/[0.06] border border-white/10 p-4 space-y-1.5"
                     >
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-sky-300">
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-300">
                         {pod.badge}
                       </span>
                       <div className="font-bricolage text-sm font-bold text-white">
@@ -494,19 +494,19 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
                 return (
                   <div
                     key={item.code}
-                    className="rounded-2xl bg-white dark:bg-[#0B1526] border border-slate-200/90 dark:border-white/15 p-6 sm:p-7 shadow-xs flex items-start gap-4"
+                    className="rounded-2xl bg-white dark:bg-[#111114] border border-slate-200/90 dark:border-white/15 p-6 sm:p-7 shadow-xs flex items-start gap-4"
                   >
-                    <div className="size-11 rounded-xl bg-blue-50 dark:bg-sky-500/15 border border-blue-100 dark:border-sky-400/25 text-[#0052cb] dark:text-sky-400 flex items-center justify-center shrink-0">
+                    <div className="size-11 rounded-xl bg-blue-50 dark:bg-white/[0.06] border border-blue-100 dark:border-white/15 text-[#0052cb] dark:text-zinc-200 flex items-center justify-center shrink-0">
                       <Icon className="size-5" aria-hidden="true" />
                     </div>
                     <div className="space-y-1.5">
-                      <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0052cb] dark:text-sky-400">
+                      <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0052cb] dark:text-zinc-200">
                         Commitment {item.code}
                       </div>
                       <h3 className="font-bricolage text-lg sm:text-xl font-bold text-[#0A1628] dark:text-white">
                         {item.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">
                         {item.description}
                       </p>
                     </div>
@@ -518,12 +518,12 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
         </AnimatePresence>
 
         {/* Unified Cross-Site Innovation Anchor Ribbon */}
-        <div className="rounded-2xl bg-white dark:bg-[#0B1526] border border-slate-200/90 dark:border-white/15 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
+        <div className="rounded-2xl bg-white dark:bg-[#111114] border border-slate-200/90 dark:border-white/15 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
           <div className="flex items-center gap-3">
-            <div className="size-9 rounded-xl bg-blue-50 dark:bg-sky-500/15 text-[#0052cb] dark:text-sky-400 flex items-center justify-center shrink-0">
+            <div className="size-9 rounded-xl bg-blue-50 dark:bg-white/[0.06] text-[#0052cb] dark:text-zinc-200 flex items-center justify-center shrink-0">
               <Layers className="size-4" aria-hidden="true" />
             </div>
-            <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-medium">
+            <p className="text-xs sm:text-sm text-slate-700 dark:text-zinc-300 font-medium">
               Every engagement combines <strong className="text-[#0A1628] dark:text-white">business clarity</strong>,{' '}
               <strong className="text-[#0A1628] dark:text-white">AI-assisted speed</strong>, and{' '}
               <strong className="text-[#0A1628] dark:text-white">senior engineering accountability</strong>.
@@ -531,7 +531,7 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
           </div>
           <SmartLink
             href="/living-tech"
-            className="group inline-flex items-center gap-1.5 text-xs font-bold text-[#0052cb] dark:text-sky-400 hover:underline shrink-0"
+            className="group inline-flex items-center gap-1.5 text-xs font-bold text-[#0052cb] dark:text-zinc-200 hover:underline shrink-0"
           >
             <span>Explore Living Technology Hub</span>
             <HoverArrow />

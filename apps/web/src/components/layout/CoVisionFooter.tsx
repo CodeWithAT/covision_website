@@ -169,7 +169,7 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
               </span>
             </Link>
 
-            <p className="mb-5 max-w-sm font-inter-tight text-sm md:text-base leading-relaxed text-neutral-600 dark:text-slate-300">
+            <p className="mb-5 max-w-sm font-inter-tight text-sm md:text-base leading-relaxed text-neutral-600 dark:text-zinc-300">
               {brandStatement}
             </p>
 
@@ -177,9 +177,9 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
               {companyInfo?.primaryContactEmail ? (
                 <a
                   href={`mailto:${companyInfo.primaryContactEmail}`}
-                  className="flex w-fit items-center gap-3 text-neutral-600 dark:text-slate-300 transition-colors hover:text-ink"
+                  className="flex w-fit items-center gap-3 text-neutral-600 dark:text-zinc-300 transition-colors hover:text-ink"
                 >
-                  <Mail className="size-4 text-[#0052cb] dark:text-sky-400" aria-hidden="true" />
+                  <Mail className="size-4 text-[#0052cb] dark:text-zinc-200" aria-hidden="true" />
                   <span className="text-sm font-medium">{companyInfo.primaryContactEmail}</span>
                 </a>
               ) : null}
@@ -187,9 +187,9 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
               {verifiedPhones.map((phone, idx) => (
                 <div
                   key={`${phone.label}-${idx}`}
-                  className="flex items-center gap-3 text-neutral-600 dark:text-slate-300 text-sm"
+                  className="flex items-center gap-3 text-neutral-600 dark:text-zinc-300 text-sm"
                 >
-                  <Phone className="size-4 text-[#0052cb] dark:text-sky-400" aria-hidden="true" />
+                  <Phone className="size-4 text-[#0052cb] dark:text-zinc-200" aria-hidden="true" />
                   <span>{phone.phoneNumber}</span>
                 </div>
               ))}
@@ -205,7 +205,7 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
                         href={safeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="rounded-full border border-ink-line bg-white dark:bg-[#101E36] px-3.5 py-1 text-xs font-medium text-neutral-700 dark:text-slate-200 hover:border-[#0052cb] dark:hover:border-sky-400 hover:text-[#0052cb] dark:hover:text-sky-300 transition-colors"
+                        className="rounded-full border border-ink-line bg-white dark:bg-[#18181C] px-3.5 py-1 text-xs font-medium text-neutral-700 dark:text-zinc-200 hover:border-[#0052cb] dark:hover:border-white/30 hover:text-[#0052cb] dark:hover:text-[#E5C07B] transition-colors"
                       >
                         {profile.platform}
                       </a>
@@ -220,7 +220,7 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
           <div className="lg:col-span-7 lg:col-start-6 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
             {columns.map((column, colIdx) => (
               <div key={`${column.heading}-${colIdx}`}>
-                <h2 className="mb-3 font-inter-tight text-xs font-bold uppercase tracking-[0.18em] text-neutral-500 dark:text-slate-400">
+                <h2 className="mb-3 font-inter-tight text-xs font-bold uppercase tracking-[0.18em] text-neutral-500 dark:text-zinc-400">
                   {column.heading}
                 </h2>
                 <ul className="grid grid-cols-1 gap-2 font-inter-tight text-sm">
@@ -232,7 +232,7 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
                       <li key={`${safeHref}-${linkIdx}`}>
                         <SmartLink
                           href={safeHref}
-                          className="inline-block text-neutral-600 dark:text-slate-300 transition-colors duration-200 hover:text-[#0052cb] dark:hover:text-sky-400"
+                          className="inline-block text-neutral-600 dark:text-zinc-300 transition-colors duration-200 hover:text-[#0052cb] dark:hover:text-[#E5C07B]"
                         >
                           {normalizeFooterColumnLabel(linkItem.label)}
                         </SmartLink>
@@ -259,15 +259,15 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
             <SmartLink
               key={route.href}
               href={route.href}
-              className="group flex items-center justify-between gap-2 rounded-xl border border-ink-line bg-white dark:bg-[#050B14] px-3.5 py-2 hover:border-[#0052cb] dark:hover:border-sky-400 hover:bg-blue-50/40 dark:hover:bg-[#101E36] transition-colors"
+              className="group flex items-center justify-between gap-2 rounded-xl border border-ink-line bg-white dark:bg-[#09090B] px-3.5 py-2 hover:border-[#0052cb] dark:hover:border-white/30 hover:bg-blue-50/40 dark:hover:bg-[#18181C] transition-colors"
             >
               <div className="min-w-0">
-                <div className="text-[13px] font-semibold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-sky-400">
+                <div className="text-[13px] font-semibold text-[#0A1628] dark:text-zinc-100 group-hover:text-[#0052cb] dark:group-hover:text-[#E5C07B]">
                   {route.label}
                 </div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{route.detail}</div>
+                <div className="text-[11px] text-slate-500 dark:text-zinc-400 truncate">{route.detail}</div>
               </div>
-              <span className="text-sm text-slate-400 dark:text-slate-500 group-hover:text-[#0052cb] dark:group-hover:text-sky-400 shrink-0" aria-hidden="true">
+              <span className="text-sm text-slate-400 dark:text-zinc-400 group-hover:text-[#0052cb] dark:group-hover:text-[#E5C07B] shrink-0" aria-hidden="true">
                 &rarr;
               </span>
             </SmartLink>
@@ -291,7 +291,7 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
           >
             {siteName}
           </p>
-          <div className="text-[11px] sm:text-xs font-mono tracking-[0.16em] sm:tracking-[0.22em] uppercase text-neutral-500 dark:text-slate-400 mt-1">
+          <div className="text-[11px] sm:text-xs font-mono tracking-[0.16em] sm:tracking-[0.22em] uppercase text-neutral-500 dark:text-zinc-400 mt-1">
             {tagline}
           </div>
         </motion.div>
@@ -299,7 +299,7 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
 
       {/* Sub-Footer Copyright & Legal Row (Clears cookie banner or mobile quick-contact bar) */}
       <div
-        className={`border-t border-ink/10 dark:border-white/10 bg-white/40 dark:bg-[#050B14]/70 transition-all ${
+        className={`border-t border-ink/10 dark:border-white/10 bg-white/40 dark:bg-[#09090B]/70 transition-all ${
           cookieBarVisible ? 'pb-36 sm:pb-28 lg:pb-20' : 'pb-16 lg:pb-0'
         }`}
       >
@@ -310,12 +310,12 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
               const copyrightText = footer?.copyrightNotice || `© 2026 ${legalEntity}. All rights reserved.`
               const includesLegal = copyrightText.toLowerCase().includes(legalEntity.toLowerCase())
               return (
-                <div className="space-y-1 text-xs sm:text-sm text-neutral-500 dark:text-slate-400">
+                <div className="space-y-1 text-xs sm:text-sm text-neutral-500 dark:text-zinc-400">
                   <p>{copyrightText}</p>
-                  <p className="text-xs text-neutral-500 dark:text-slate-400">
+                  <p className="text-xs text-neutral-500 dark:text-zinc-400">
                     {!includesLegal ? (
                       <>
-                        Legal Entity: <span className="font-medium text-neutral-700 dark:text-slate-200">{legalEntity}</span> ·{' '}
+                        Legal Entity: <span className="font-medium text-neutral-700 dark:text-zinc-200">{legalEntity}</span> ·{' '}
                       </>
                     ) : null}
                     Operating Hours: Mon–Fri, 09:00–18:00 IST (UTC+5:30)
@@ -327,32 +327,32 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
               <ThemeToggleButton variant="pill" />
               <SmartLink
                 href="/industries"
-                className="text-neutral-500 dark:text-slate-400 transition-colors duration-300 hover:text-ink"
+                className="text-neutral-500 dark:text-zinc-400 transition-colors duration-300 hover:text-ink"
               >
                 Industries
               </SmartLink>
               <SmartLink
                 href="/careers"
-                className="text-neutral-500 dark:text-slate-400 transition-colors duration-300 hover:text-ink"
+                className="text-neutral-500 dark:text-zinc-400 transition-colors duration-300 hover:text-ink"
               >
                 Careers
               </SmartLink>
               <SmartLink
                 href="/insights"
-                className="text-neutral-500 dark:text-slate-400 transition-colors duration-300 hover:text-ink"
+                className="text-neutral-500 dark:text-zinc-400 transition-colors duration-300 hover:text-ink"
               >
                 Insights &amp; Briefings
               </SmartLink>
               <SmartLink
                 href="/security"
-                className="text-neutral-500 dark:text-slate-400 transition-colors duration-300 hover:text-ink font-medium"
+                className="text-neutral-500 dark:text-zinc-400 transition-colors duration-300 hover:text-ink font-medium"
               >
                 Security &amp; Trust
               </SmartLink>
               <button
                 type="button"
                 onClick={openCookiePreferences}
-                className="text-neutral-500 dark:text-slate-400 transition-colors duration-300 hover:text-ink cursor-pointer bg-transparent border-0 p-0 text-sm"
+                className="text-neutral-500 dark:text-zinc-400 transition-colors duration-300 hover:text-ink cursor-pointer bg-transparent border-0 p-0 text-sm"
               >
                 Cookie Settings
               </button>
@@ -383,7 +383,7 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
                   <SmartLink
                     key={`${legalItem.href}-${idx}`}
                     href={legalItem.href}
-                    className="text-neutral-500 dark:text-slate-400 transition-colors duration-300 hover:text-ink"
+                    className="text-neutral-500 dark:text-zinc-400 transition-colors duration-300 hover:text-ink"
                   >
                     {sanitizePublicClaimText(legalItem.label)}
                   </SmartLink>
@@ -392,7 +392,7 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
               <button
                 type="button"
                 onClick={handleBackToTop}
-                className="text-[#0052cb] dark:text-sky-400 hover:underline font-bold cursor-pointer bg-transparent border-0 p-0 text-sm"
+                className="text-[#0052cb] dark:text-zinc-200 hover:underline font-bold cursor-pointer bg-transparent border-0 p-0 text-sm"
               >
                 Back to Top ↑
               </button>

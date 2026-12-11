@@ -37,7 +37,7 @@ export const TechStackMatrixSection: React.FC<TechStackMatrixSectionProps> = ({
   return (
     <section id="tech-stack-matrix" className="py-20 bg-paper border-t border-ink-line font-inter-tight">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-white dark:bg-[#0B1526] stripe-card p-6 sm:p-10 space-y-6">
+        <div className="rounded-3xl bg-white dark:bg-[#111114] stripe-card p-6 sm:p-10 space-y-6">
           <div className="space-y-2">
             <SectionEyebrow number={sectionNumber} label="Technology Stack Matrix" />
             <h2 className="font-bricolage text-2xl sm:text-3xl font-extrabold text-ink">
@@ -56,7 +56,7 @@ export const TechStackMatrixSection: React.FC<TechStackMatrixSectionProps> = ({
                   className={`relative rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                     isSelected
                       ? 'text-white'
-                      : 'bg-paper border border-ink-line text-[#425466] dark:text-slate-300 hover:border-[#0052cb] dark:hover:border-sky-400'
+                      : 'bg-paper border border-ink-line text-[#425466] dark:text-zinc-300 hover:border-[#0052cb] dark:hover:border-white/30'
                   }`}
                 >
                   {isSelected ? (
@@ -78,12 +78,12 @@ export const TechStackMatrixSection: React.FC<TechStackMatrixSectionProps> = ({
                 key={tech.slug}
                 className="rounded-2xl bg-paper stripe-card p-3.5 flex items-center gap-2.5"
               >
-                <Cpu className="size-3.5 text-[#0052cb] dark:text-sky-400 shrink-0" aria-hidden="true" />
+                <Cpu className="size-3.5 text-[#0052cb] dark:text-zinc-200 shrink-0" aria-hidden="true" />
                 <div className="min-w-0">
                   <div className="font-bricolage text-xs sm:text-sm font-bold text-ink truncate">
                     {tech.name}
                   </div>
-                  <div className="font-mono text-[10px] text-neutral-500 dark:text-slate-400 uppercase">
+                  <div className="font-mono text-[10px] text-neutral-500 dark:text-zinc-400 uppercase">
                     {tech.category}
                   </div>
                 </div>

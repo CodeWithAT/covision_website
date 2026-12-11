@@ -21,8 +21,8 @@ export const CtaPill: React.FC<CtaPillProps> = ({
   icon,
 }) => {
   const variantStyles = {
-    dark: 'bg-[#0A1628] dark:bg-white text-white dark:text-[#0A1628] hover:bg-[#0052cb] dark:hover:bg-sky-50',
-    light: 'bg-white dark:bg-[#101E36] text-[#0A1628] dark:text-slate-100 hover:bg-neutral-100 dark:hover:bg-[#162744] shadow-sm border border-neutral-200 dark:border-white/15',
+    dark: 'bg-[#0A1628] dark:bg-white text-white dark:text-[#0A1628] hover:bg-[#0052cb] dark:hover:bg-zinc-200',
+    light: 'bg-white dark:bg-[#18181C] text-[#0A1628] dark:text-zinc-100 hover:bg-neutral-100 dark:hover:bg-[#222228] shadow-sm border border-neutral-200 dark:border-white/15',
     brand: 'btn-shimmer-cobalt text-white',
     glass: 'bg-white/15 text-white backdrop-blur-xl hover:bg-white/25 border border-white/25',
   }
