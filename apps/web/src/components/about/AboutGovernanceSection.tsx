@@ -89,10 +89,10 @@ export function AboutGovernanceSection({ companyInfo }: AboutGovernanceSectionPr
           <div className="mt-4 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
               <h2 className="font-bricolage text-3xl md:text-4xl font-bold text-[#0A1628]">
-                Verified company facts &amp; global collaboration standards
+                Corporate entity details &amp; global delivery standards
               </h2>
               <p className="mt-3 text-slate-600 max-w-3xl leading-relaxed">
-                Every commercial fact published below reflects confirmed corporate records. Unverified office addresses, phone numbers, or regional satellite desks are intentionally never fabricated.
+                Confirmed corporate entity records, operating hours, and cross-border contracting standards for enterprise procurement and legal teams.
               </p>
             </div>
             <SmartLink
@@ -114,7 +114,7 @@ export function AboutGovernanceSection({ companyInfo }: AboutGovernanceSectionPr
                 {legalEntity}
               </div>
               <p className="mt-2 text-xs text-slate-600 leading-relaxed">
-                Registered street office coordinates and direct phone numbers are included in written engagement agreements rather than published prematurely (CLM-075).
+                Registered office details, tax records, and direct executive contacts are shared directly inside engagement agreements and mutual NDA packs.
               </p>
             </div>
 
@@ -176,10 +176,10 @@ export function AboutGovernanceSection({ companyInfo }: AboutGovernanceSectionPr
           <div className="mt-4 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
               <h2 className="font-bricolage text-3xl md:text-4xl font-bold text-[#0A1628]">
-                Functional accountability without placeholder bios
+                Dedicated practice ownership &amp; direct leadership
               </h2>
               <p className="mt-3 text-slate-600 max-w-3xl leading-relaxed">
-                In line with our credibility standard (CLM-077), we outline how delivery and security ownership are structured across practices instead of inventing unverified individual profiles.
+                Every client engagement is backed by dedicated architectural, delivery, security, and commercial leads accountable through go-live and support.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

@@ -48,4 +48,18 @@ describe('Adaptive Layout Grids & Service Proof Symmetry', () => {
       expect(readWebFile(relPath)).toContain('getBalancedGridClass(')
     }
   })
+
+  it('prevents internal claim IDs and textbook phrasing on public routes/components while preserving Recently Viewed', () => {
+    const governance = readWebFile('src/components/about/AboutGovernanceSection.tsx')
+    expect(governance).not.toMatch(/\bCLM-\d+/i)
+    expect(governance).not.toContain('placeholder bios')
+
+    const services = readWebFile('src/routes/services.$slug.tsx')
+    expect(services).not.toContain('How we measure:')
+    expect(services).not.toContain('We do not promise specific results')
+
+    const hero = readWebFile('src/components/home/HeroEditorialLight.tsx')
+    expect(hero).toContain('Recently Viewed')
+    expect(hero).toContain('readRecentlyViewed')
+  })
 })

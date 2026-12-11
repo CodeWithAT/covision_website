@@ -14,22 +14,22 @@ interface EngineeringSynergySectionProps {
 
 const DEFAULT_STAGES = [
   {
-    layer: '01 • Strategy & Design',
+    layer: 'Strategy & Design',
     aiContribution:
       'Translate business goals into clear roadmaps, user journeys, and clean technical specifications.',
   },
   {
-    layer: '02 • Agile Execution',
+    layer: 'Agile Execution',
     aiContribution:
       'Bi-weekly sprint demos and AI-assisted prototyping turn priorities into working features quickly.',
   },
   {
-    layer: '03 • DevOps & Safety Gates',
+    layer: 'DevOps & Safety Gates',
     aiContribution:
       'Automated verification checks and staged blue/green release pipelines keep updates dependable.',
   },
   {
-    layer: '04 • AI-Assisted Scaling',
+    layer: 'AI-Assisted Scaling',
     aiContribution:
       'Built-in monitoring, workflow automation, and performance insights keep systems improving after launch.',
   },
@@ -111,7 +111,7 @@ export const EngineeringSynergySection: React.FC<EngineeringSynergySectionProps>
                               isActive ? 'text-sky-300' : 'text-[#0052cb]'
                             }`}
                           >
-                            Stage 0{idx + 1}
+                            0{idx + 1}
                           </span>
                           <CheckCircle2
                             className={`size-3.5 ${isActive ? 'text-sky-300' : 'text-slate-400'}`}
