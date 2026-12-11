@@ -209,25 +209,6 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
                 CoVision Infotech designs and builds intelligent software, AI-enabled workflows and cloud platforms that help organisations modernise operations, launch digital products and scale with confidence.
               </p>
 
-              {/* Primary & Secondary Buyer CTAs (Roadmap Sections 5 & 17) */}
-              <div className="pt-1 flex flex-wrap items-center gap-3.5">
-                <SmartLink
-                  href="/contact?intent=project"
-                  className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white text-sm font-semibold shadow-sm transition-colors"
-                >
-                  <span>Discuss your project</span>
-                  <HoverArrow />
-                </SmartLink>
-
-                <SmartLink
-                  href="/saas"
-                  className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-[#F8FAFC] text-[#0A1628] border border-slate-300 hover:border-[#0052cb] text-sm font-semibold transition-colors"
-                >
-                  <span>Explore our products</span>
-                  <HoverArrow />
-                </SmartLink>
-              </div>
-
               {/* Concise Plain-Language Value Assurances */}
               <div className="pt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-[13px] text-slate-600 font-medium">
                 {[
