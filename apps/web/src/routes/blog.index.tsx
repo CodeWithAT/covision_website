@@ -6,6 +6,7 @@ import { CmsEmptyState, CmsErrorBanner } from '../components/ui/CmsStates'
 import { HoverArrow } from '../components/ui/HoverArrow'
 import { SafeMediaImage } from '../components/ui/SafeMediaImage'
 import { SmartLink } from '../components/ui/SmartLink'
+import { getBalancedGridClass } from '../lib/layout-grid'
 import { resolveMediaUrl, resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import {
@@ -91,7 +92,11 @@ function BlogIndexPage() {
             description="New editorial articles and engineering perspectives appear here once approved for publication."
           />
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div
+            className={`grid ${getBalancedGridClass(posts.length, 3)} ${
+              posts.length === 1 ? 'max-w-2xl' : ''
+            } gap-6`}
+          >
             {posts.map((post) => {
               const authorObj =
                 post.author && typeof post.author === 'object' ? post.author : null

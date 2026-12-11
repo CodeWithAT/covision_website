@@ -3,7 +3,9 @@ import { createServerFn } from '@tanstack/react-start'
 import { setResponseStatus } from '@tanstack/react-start/server'
 import {
   CheckCircle2,
+  ChevronDown,
   Compass,
+  FileText,
   Hammer,
   Layers,
   LifeBuoy,
@@ -27,6 +29,7 @@ import {
   getProductMaturity,
   sanitizePublicClaimText,
 } from '../lib/credibility-governance'
+import { getBalancedGridClass } from '../lib/layout-grid'
 import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import {
   DELIVERY_STAGE_ORDER,
@@ -389,15 +392,31 @@ function ServiceDetailPage() {
 
           {/* Plain-language first, deeper technical detail below (Roadmap Section 3) */}
           {(service.deliverables && service.deliverables.length > 0) || service.detailedModalBody ? (
-            <details className="group rounded-2xl bg-white border border-slate-200/90 overflow-hidden">
-              <summary className="cursor-pointer list-none px-6 py-4 flex items-center justify-between gap-3 hover:bg-slate-50">
-                <span className="font-bricolage text-base font-bold text-[#0A1628]">
-                  Technical specification for engineering reviewers
+            <details className="group rounded-2xl bg-white stripe-card overflow-hidden">
+              <summary className="cursor-pointer list-none px-6 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <span className="size-9 rounded-xl bg-blue-50 border border-blue-100 text-[#0052cb] flex items-center justify-center shrink-0">
+                    <FileText className="size-4" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="font-bricolage text-base font-bold text-[#0A1628]">
+                      Technical specification for engineering reviewers
+                    </div>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Deliverables breakdown, architectural scope, and review commitment
+                    </p>
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F8FAFC] border border-slate-200 font-mono text-xs font-semibold text-[#0052cb] shrink-0">
+                  <span className="group-open:hidden">Expand</span>
+                  <span className="hidden group-open:inline">Collapse</span>
+                  <ChevronDown
+                    className="size-3.5 transition-transform duration-200 group-open:rotate-180"
+                    aria-hidden="true"
+                  />
                 </span>
-                <span className="font-mono text-xs text-[#0052cb] group-open:hidden">Expand</span>
-                <span className="font-mono text-xs text-[#0052cb] hidden group-open:inline">Collapse</span>
               </summary>
-              <div className="px-6 pb-6 pt-2 space-y-6 border-t border-slate-100">
+              <div className="px-6 pb-6 pt-4 space-y-6 border-t border-slate-100">
                 {safeSummary ? (
                   <p className="text-sm text-[#425466] leading-relaxed">{safeSummary}</p>
                 ) : null}
@@ -408,7 +427,7 @@ function ServiceDetailPage() {
                   </div>
                 ) : null}
                 {service.deliverables && service.deliverables.length > 0 ? (
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className={`grid ${getBalancedGridClass(service.deliverables.length, 3)} gap-4`}>
                     {service.deliverables.map((d, idx) => (
                       <div key={`${d.label}-${idx}`} className="rounded-xl bg-[#F8FAFC] border border-slate-200/90 p-4 space-y-1.5">
                         <div className="font-bricolage text-sm font-bold text-[#0A1628]">
@@ -432,63 +451,102 @@ function ServiceDetailPage() {
         {/* 07 Proof */}
         <section id="proof" className="scroll-mt-32 space-y-6">
           <SectionEyebrow number="07" label="Proof" />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-7 space-y-4">
-              <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                {proofIsDirect ? 'Related delivery profiles' : 'Representative delivery profiles'}
-              </div>
-              {featuredCaseStudies.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {featuredCaseStudies.map((cs) => {
-                    const safeStudy = anonymizePendingCaseStudy(cs)
-                    return (
-                      <SmartLink
-                        key={cs.slug}
-                        href={`/case-studies/${cs.slug}`}
-                        className="group rounded-2xl bg-white stripe-card p-5 flex flex-col justify-between gap-3"
-                      >
-                        <div className="space-y-2">
-                          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0052cb]">
-                            {safeStudy.industryLabel}
-                          </span>
-                          <h3 className="font-bricolage text-base font-bold text-[#0A1628] group-hover:text-[#0052cb] transition-colors leading-snug">
-                            {safeStudy.title}
-                          </h3>
-                          <p className="text-xs text-[#425466] line-clamp-3">
-                            {sanitizePublicClaimText(safeStudy.summary)}
-                          </p>
-                        </div>
-                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb]">
-                          <span>Read engagement profile</span>
-                          <HoverArrow />
-                        </span>
-                      </SmartLink>
-                    )
-                  })}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-7 rounded-3xl bg-white stripe-card p-6 sm:p-8 flex flex-col justify-between gap-5">
+              <div className="space-y-4 flex-1 flex flex-col">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    {proofIsDirect ? 'Related delivery profiles' : 'Representative delivery profiles'}
+                  </div>
+                  <span className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-100 font-mono text-[10px] font-bold text-[#0052cb]">
+                    Production Work
+                  </span>
                 </div>
-              ) : (
-                <p className="text-sm text-[#425466]">
-                  Approved delivery profiles are published here as clients grant permission.
-                </p>
-              )}
-              <p className="text-[11.5px] font-mono text-slate-500">
+
+                {featuredCaseStudies.length > 0 ? (
+                  <div
+                    className={`grid ${getBalancedGridClass(featuredCaseStudies.length, 2)} gap-4 flex-1`}
+                  >
+                    {featuredCaseStudies.map((cs) => {
+                      const safeStudy = anonymizePendingCaseStudy(cs)
+                      const isSingleFeatured = featuredCaseStudies.length === 1
+                      return (
+                        <SmartLink
+                          key={cs.slug}
+                          href={`/case-studies/${cs.slug}`}
+                          className={`group rounded-2xl bg-[#F8FAFC] border border-slate-200/90 hover:border-[#0052cb]/50 hover:bg-blue-50/30 transition-colors flex flex-col justify-between gap-4 ${
+                            isSingleFeatured ? 'p-6 sm:p-7' : 'p-5'
+                          }`}
+                        >
+                          <div className="space-y-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0052cb]">
+                                {safeStudy.industryLabel}
+                              </span>
+                              {safeStudy.metricValue ? (
+                                <span className="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 font-mono text-[10.5px] font-bold text-[#0A1628]">
+                                  {safeStudy.metricValue}
+                                  {safeStudy.metricLabel ? ` · ${safeStudy.metricLabel}` : ''}
+                                </span>
+                              ) : null}
+                            </div>
+                            <h3
+                              className={`font-bricolage font-bold text-[#0A1628] group-hover:text-[#0052cb] transition-colors leading-snug ${
+                                isSingleFeatured ? 'text-lg sm:text-xl' : 'text-base'
+                              }`}
+                            >
+                              {safeStudy.title}
+                            </h3>
+                            <p
+                              className={`text-[#425466] leading-relaxed ${
+                                isSingleFeatured ? 'text-sm' : 'text-xs line-clamp-3'
+                              }`}
+                            >
+                              {sanitizePublicClaimText(safeStudy.summary)}
+                            </p>
+                          </div>
+                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] pt-1">
+                            <span>Read engagement profile</span>
+                            <HoverArrow />
+                          </span>
+                        </SmartLink>
+                      )
+                    })}
+                  </div>
+                ) : (
+                  <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200/90 p-6 flex-1 flex items-center">
+                    <p className="text-sm text-[#425466]">
+                      Approved delivery profiles are published here as clients grant permission.
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <p className="pt-4 border-t border-dashed border-slate-200 text-[11.5px] font-mono text-slate-500">
                 {proofIsDirect
                   ? 'Client identities are anonymised unless written approval is on file.'
                   : 'Profiles shown are from adjacent practices and illustrate how we work; client identities are anonymised unless written approval is on file.'}
               </p>
             </div>
 
-            <div className="lg:col-span-5 space-y-4">
-              <div className="rounded-2xl bg-white stripe-card p-5 space-y-2">
-                <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  Sample deliverable
+            <div className="lg:col-span-5 flex flex-col justify-between gap-5">
+              <div className="rounded-3xl bg-white stripe-card p-6 sm:p-7 flex-1 flex flex-col justify-between gap-4">
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                      Sample deliverable
+                    </div>
+                    <span className="size-8 rounded-lg bg-blue-50 border border-blue-100 text-[#0052cb] flex items-center justify-center shrink-0">
+                      <FileText className="size-4" aria-hidden="true" />
+                    </span>
+                  </div>
+                  <h3 className="font-bricolage text-lg font-bold text-[#0A1628] leading-snug">
+                    See how we scope and document this practice
+                  </h3>
+                  <p className="text-sm text-[#425466] leading-relaxed">
+                    Request a sample architecture brief or a short walkthrough with the engineers who would lead your work.
+                  </p>
                 </div>
-                <h3 className="font-bricolage text-base font-bold text-[#0A1628]">
-                  See how we scope and document this practice
-                </h3>
-                <p className="text-sm text-[#425466] leading-relaxed">
-                  Request a sample architecture brief or a short walkthrough with the engineers who would lead your work.
-                </p>
                 <SmartLink
                   href={technicalHref}
                   className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb]"
@@ -501,20 +559,20 @@ function ServiceDetailPage() {
               {relatedProduct && relatedMaturity && standard.relatedProduct ? (
                 <SmartLink
                   href={`/saas/${relatedProduct.slug}`}
-                  className="group block rounded-2xl bg-[#F8FAFC] border border-slate-200/90 hover:border-[#0052cb]/50 p-5 space-y-2 transition-colors"
+                  className="group block rounded-3xl bg-[#F8FAFC] border border-slate-200/90 hover:border-[#0052cb]/50 p-6 sm:p-7 space-y-2.5 transition-colors"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500">
                       {standard.relatedProduct.caption}
                     </span>
                     <span
-                      className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border text-[10px] font-mono font-bold ${relatedMaturity.badgeClasses}`}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-bold ${relatedMaturity.badgeClasses}`}
                     >
                       <span className={`size-1.5 rounded-full ${relatedMaturity.dotClass}`} />
                       {relatedMaturity.status}
                     </span>
                   </div>
-                  <div className="font-bricolage text-base font-bold text-[#0A1628] group-hover:text-[#0052cb] transition-colors">
+                  <div className="font-bricolage text-lg font-bold text-[#0A1628] group-hover:text-[#0052cb] transition-colors">
                     {relatedProduct.name}
                   </div>
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb]">
@@ -552,7 +610,7 @@ function ServiceDetailPage() {
         {siblingServices.length > 0 ? (
           <section className="space-y-5 border-t border-neutral-200 pt-10">
             <h2 className="font-bricolage text-2xl font-bold text-ink">Explore related practices</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className={`grid ${getBalancedGridClass(Math.min(siblingServices.length, 3), 3)} gap-4`}>
               {siblingServices.slice(0, 3).map((sib) => {
                 const sibStandard = getServicePageStandard(sib.slug)
                 return (

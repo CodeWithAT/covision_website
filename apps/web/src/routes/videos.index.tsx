@@ -5,6 +5,7 @@ import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { CmsEmptyState, CmsErrorBanner } from '../components/ui/CmsStates'
 import { SafeMediaImage } from '../components/ui/SafeMediaImage'
 import { SmartLink } from '../components/ui/SmartLink'
+import { getBalancedGridClass } from '../lib/layout-grid'
 import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import { fetchPublishedVideos, fetchSiteChromeGlobals } from '../server/cms/content-api'
@@ -70,7 +71,11 @@ function VideosIndexPage() {
             description="New architecture walkthroughs and product briefings appear here once released."
           />
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div
+            className={`grid ${getBalancedGridClass(videos.length, 3)} ${
+              videos.length === 1 ? 'max-w-2xl' : ''
+            } gap-6`}
+          >
             {videos.map((video) => (
               <SmartLink
                 key={video.slug}

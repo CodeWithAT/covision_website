@@ -5,6 +5,7 @@ import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { CmsEmptyState } from '../components/ui/CmsStates'
 import { SectionEyebrow } from '../components/ui/SectionEyebrow'
 import { SmartLink } from '../components/ui/SmartLink'
+import { getBalancedGridClass } from '../lib/layout-grid'
 import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import {
@@ -106,7 +107,11 @@ function CategoryDetailPage() {
             description="Published blog posts, videos, or whitepapers tagged with this topic appear here automatically."
           />
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div
+            className={`grid ${getBalancedGridClass(posts.length + videos.length + resources.length, 3)} ${
+              posts.length + videos.length + resources.length === 1 ? 'max-w-2xl' : ''
+            } gap-6`}
+          >
             {posts.map((p) => (
               <SmartLink
                 key={p.slug}

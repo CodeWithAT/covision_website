@@ -14,6 +14,7 @@ import { SafeMediaImage } from '../components/ui/SafeMediaImage'
 import { SectionEyebrow } from '../components/ui/SectionEyebrow'
 import { SmartLink } from '../components/ui/SmartLink'
 import { anonymizePendingCaseStudy, filterPublicTechnologies } from '../lib/credibility-governance'
+import { getBalancedGridClass } from '../lib/layout-grid'
 import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import {
@@ -172,7 +173,11 @@ function CaseStudiesIndexPage() {
                 ) : null}
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div
+                className={`grid ${getBalancedGridClass(filteredCaseStudies.length, 3)} ${
+                  filteredCaseStudies.length === 1 ? 'max-w-2xl' : ''
+                } gap-6`}
+              >
                 {filteredCaseStudies.map((cs) => {
                   const safeStudy = anonymizePendingCaseStudy(cs)
                   const techNames = filterPublicTechnologies(cs.technologies)

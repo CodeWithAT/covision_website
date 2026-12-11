@@ -15,6 +15,7 @@ import {
   anonymizePendingCaseStudy,
   sanitizePublicClaimText,
 } from '../lib/credibility-governance'
+import { getBalancedDividerGridClass, getBalancedGridClass } from '../lib/layout-grid'
 import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import {
@@ -233,7 +234,9 @@ function CaseStudyDetailPage() {
           <section className="rounded-3xl bg-white stripe-card p-6 sm:p-10 space-y-6">
             <SectionEyebrow number="03" label="Measured Impact & Enabling Stack" />
             {outcomes.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] divide-y sm:divide-y-0 sm:divide-x sm:divide-dashed divide-slate-200 overflow-hidden">
+              <div
+                className={`grid ${getBalancedDividerGridClass(outcomes.length, 3)} rounded-2xl border border-slate-200 bg-[#F8FAFC] divide-y sm:divide-y-0 sm:divide-x sm:divide-dashed divide-slate-200 overflow-hidden`}
+              >
                 {outcomes.map((out, idx) => (
                   <div
                     key={`${out.label}-${idx}`}
@@ -272,7 +275,11 @@ function CaseStudyDetailPage() {
         {relatedStudies.length > 0 ? (
           <section className="space-y-5 pt-2">
             <SectionEyebrow number="04" label="Explore More Customer Transformations" />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div
+              className={`grid ${getBalancedGridClass(relatedStudies.length, 2)} ${
+                relatedStudies.length === 1 ? 'max-w-2xl' : ''
+              } gap-6`}
+            >
               {relatedStudies.map((rel) => {
                 const safeRel = anonymizePendingCaseStudy(rel)
                 return (

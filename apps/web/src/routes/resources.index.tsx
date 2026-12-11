@@ -5,6 +5,7 @@ import { FileText } from 'lucide-react'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { CmsEmptyState, CmsErrorBanner } from '../components/ui/CmsStates'
 import { SmartLink } from '../components/ui/SmartLink'
+import { getBalancedGridClass } from '../lib/layout-grid'
 import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import { fetchPublishedResources, fetchSiteChromeGlobals } from '../server/cms/content-api'
@@ -91,7 +92,11 @@ function ResourcesIndexPage() {
             description="Whitepapers, guides, checklists, and datasheets appear here once approved for release."
           />
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div
+            className={`grid ${getBalancedGridClass(visible.length, 3)} ${
+              visible.length === 1 ? 'max-w-2xl' : ''
+            } gap-6`}
+          >
             {visible.map((res) => (
               <SmartLink
                 key={res.slug}

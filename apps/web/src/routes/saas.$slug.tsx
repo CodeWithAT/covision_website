@@ -28,6 +28,7 @@ import {
   sanitizePublicClaimText,
   sanitizeSaasMetrics,
 } from '../lib/credibility-governance'
+import { getBalancedDividerGridClass, getBalancedGridClass } from '../lib/layout-grid'
 import { getSaasProductDossier } from '../lib/saas-product-dossiers'
 import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
@@ -734,7 +735,9 @@ function SaaSDetailPage() {
                 Benchmarked per workload &amp; cloud deployment
               </span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] divide-y sm:divide-y-0 sm:divide-x sm:divide-dashed divide-slate-200 overflow-hidden">
+            <div
+              className={`grid ${getBalancedDividerGridClass(safeMetrics.length, 4)} rounded-2xl border border-slate-200 bg-[#F8FAFC] divide-y sm:divide-y-0 sm:divide-x sm:divide-dashed divide-slate-200 overflow-hidden`}
+            >
               {safeMetrics.map((m, idx) => (
                 <div key={`${m.label}-${idx}`} className="p-5 sm:p-6">
                   <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#0052cb]">
@@ -786,7 +789,11 @@ function SaaSDetailPage() {
                 <HoverArrow />
               </SmartLink>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div
+              className={`grid ${getBalancedGridClass(relatedProducts.length, 3)} ${
+                relatedProducts.length === 1 ? 'max-w-xl' : ''
+              } gap-5`}
+            >
               {relatedProducts.map((sib) => {
                 const sibMaturity = getProductMaturity(sib.slug)
                 return (
