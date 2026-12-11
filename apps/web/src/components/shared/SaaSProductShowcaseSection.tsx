@@ -5,14 +5,13 @@ import {
   CheckCircle2,
   Cpu,
   Globe,
-  Layers,
   Lock,
   ShieldCheck,
-  Terminal,
 } from 'lucide-react'
 import { isPubliclyRenderable, type SaaSProductDto } from '@covision/shared'
 import { trackAnalyticsEvent } from '../../lib/analytics'
 import {
+  filterPublicTechnologies,
   getProductMaturity,
   sanitizePublicClaimText,
   sanitizeSaasMetrics,
@@ -29,7 +28,7 @@ interface SaaSProductShowcaseSectionProps {
   compactOnHome?: boolean
 }
 
-type WorkbenchTab = 'preview' | 'telemetry' | 'spec'
+type WorkbenchTab = 'preview' | 'architecture'
 
 export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProps> = ({
   products,
@@ -58,7 +57,7 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
   const safeSummary = sanitizePublicClaimText(activeProduct.summary)
   const capabilities = (activeProduct.capabilities || []).slice(0, 4)
   const safeMetrics = sanitizeSaasMetrics(activeProduct.metrics)
-  const technologies = (activeProduct.technologies || [])
+  const technologies = filterPublicTechnologies(activeProduct.technologies)
     .filter((t): t is Exclude<typeof t, string | number> => Boolean(t) && typeof t === 'object')
     .slice(0, 6)
 
@@ -67,7 +66,7 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
       id="saas-workbench"
       className="section-y bg-paper relative border-t border-slate-200/80 text-[#0A1628] font-inter-tight"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Header Bar */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-3xl space-y-3">
@@ -110,24 +109,10 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
           </div>
         </div>
 
-        {/* Vercel-Inspired Hairline Blueprint Workbench Frame */}
+        {/* Clean Vercel-Inspired Hairline Product Workbench Frame */}
         <div className="relative rounded-3xl bg-white vercel-grid-frame overflow-hidden">
-          {/* Corner Coordinate Crosshairs */}
-          <span
-            aria-hidden="true"
-            className="hidden sm:block absolute top-2 left-2.5 font-mono text-[11px] leading-none text-slate-300 select-none pointer-events-none z-20"
-          >
-            +
-          </span>
-          <span
-            aria-hidden="true"
-            className="hidden sm:block absolute top-2 right-2.5 font-mono text-[11px] leading-none text-slate-300 select-none pointer-events-none z-20"
-          >
-            +
-          </span>
-
           {/* Top Platform Tabs Strip */}
-          <div className="border-b border-slate-200/90 bg-[#F8FAFC] px-4 sm:px-6 pt-3 overflow-x-auto no-scrollbar">
+          <div className="border-b border-slate-200/90 bg-[#F8FAFC] px-4 sm:px-6 pt-2.5 overflow-x-auto no-scrollbar">
             <div className="flex items-center justify-between gap-2 min-w-max">
               {products.map((prod) => {
                 const isSelected = prod.slug === activeProduct.slug
@@ -164,10 +149,10 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
           <AnimatePresence mode="wait">
             <motion.div
               key={activeProduct.slug}
-              initial={{ opacity: 0, y: 8 }}
+              initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200/90"
             >
               {/* Left Specification Column */}
@@ -215,7 +200,7 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
                   {capabilities.length > 0 ? (
                     <div className="rounded-2xl border border-slate-200 bg-slate-200/80 grid grid-cols-1 sm:grid-cols-2 gap-px overflow-hidden">
                       {capabilities.map((cap, idx) => (
-                        <div key={`${cap.title}-${idx}`} className="bg-white p-4 space-y-1">
+                        <div key={`${cap.title}-${idx}`} className="bg-white p-3.5 space-y-1">
                           <div className="flex items-center justify-between gap-2">
                             <span className="font-mono text-[10px] font-bold text-[#0052cb]">
                               0{idx + 1}
@@ -238,7 +223,7 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
                 <div className="pt-4 border-t border-dashed border-slate-200 flex flex-wrap items-center justify-between gap-3">
                   <SmartLink
                     href={`/saas/${activeProduct.slug}`}
-                    className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors"
+                    className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white text-xs sm:text-sm font-semibold shadow-2xs transition-colors"
                   >
                     <span>Inspect Platform Specs</span>
                     <HoverArrow />
@@ -260,29 +245,24 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
                 </div>
               </div>
 
-              {/* Right Vercel Simulated Product Window & Telemetry Canvas */}
-              <div className="lg:col-span-7 bg-[#F8FAFC] p-5 sm:p-7 flex flex-col gap-5">
+              {/* Right Clean Product Preview & Architecture Frame */}
+              <div className="lg:col-span-7 bg-[#F8FAFC] p-5 sm:p-7 flex flex-col">
                 <div className="rounded-2xl vercel-window text-white overflow-hidden flex flex-col flex-1">
-                  {/* Window Top Bar */}
+                  {/* Clean Header Bar (No fake macOS dots or fake CLI) */}
                   <div className="px-4 py-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 bg-white/[0.02]">
-                    <div className="flex items-center gap-3">
-                      <div className="flex items-center gap-1.5" aria-hidden="true">
-                        <span className="size-2.5 rounded-full bg-rose-400/70" />
-                        <span className="size-2.5 rounded-full bg-amber-400/70" />
-                        <span className="size-2.5 rounded-full bg-emerald-400/70" />
-                      </div>
-                      <span className="px-2.5 py-0.5 rounded-md bg-white/[0.06] border border-white/10 font-mono text-[11px] text-slate-300 truncate max-w-[200px] sm:max-w-[260px]">
-                        {routeDisplay}
+                    <div className="flex items-center gap-2">
+                      <span className={`size-2 rounded-full ${maturity.dotClass}`} aria-hidden="true" />
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+                        {activeProduct.name} · {maturity.status}
                       </span>
                     </div>
 
-                    {/* Interactive Window Mode Switcher */}
+                    {/* Clean 2-Mode Switcher */}
                     <div className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-white/[0.06] border border-white/10">
                       {(
                         [
-                          ['preview', 'Preview Canvas'],
-                          ['telemetry', 'Telemetry'],
-                          ['spec', 'CLI & Stack'],
+                          ['preview', 'Overview'],
+                          ['architecture', 'Architecture & Stack'],
                         ] as const
                       ).map(([modeKey, modeLabel]) => {
                         const isModeActive = windowTab === modeKey
@@ -291,7 +271,7 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
                             key={modeKey}
                             type="button"
                             onClick={() => setWindowTab(modeKey)}
-                            className={`relative px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${
+                            className={`relative px-3 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${
                               isModeActive ? 'text-[#0A1628]' : 'text-slate-300 hover:text-white'
                             }`}
                           >
@@ -310,22 +290,22 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
                   </div>
 
                   {/* Interactive Stage Body */}
-                  <div className="p-5 sm:p-6 min-h-[290px] flex flex-col flex-1 justify-between">
+                  <div className="p-5 sm:p-6 min-h-[300px] flex flex-col flex-1 justify-between">
                     {windowTab === 'preview' ? (
                       <div className="flex flex-col flex-1">
-                        <div className="relative flex-1 min-h-56 sm:min-h-64 rounded-xl overflow-hidden border border-white/10 bg-[#0A1628]">
+                        <div className="relative flex-1 min-h-60 sm:min-h-72 rounded-xl overflow-hidden border border-white/10 bg-[#0A1628]">
                           <SafeMediaImage
                             media={activeProduct.heroImage || activeProduct.logo}
                             publicMediaBaseUrl={publicMediaBaseUrl}
                             fallbackAlt={activeProduct.name}
                             className="w-full h-full object-cover"
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#060E1B]/90 via-transparent to-[#060E1B]/25 pointer-events-none" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#060E1B]/90 via-transparent to-[#060E1B]/20 pointer-events-none" />
                           <div className="absolute top-3 left-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#060E1B]/85 backdrop-blur-md border border-white/15 text-[11px] font-mono text-sky-200">
                             <span className={`size-1.5 rounded-full ${maturity.dotClass}`} />
                             <span>{maturity.status} · Dedicated Environment</span>
                           </div>
-                          <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-3">
+                          <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between gap-3">
                             <div>
                               <div className="font-mono text-[10px] uppercase tracking-wider text-sky-300">
                                 {activeProduct.badge || 'Managed Platform'}
@@ -334,7 +314,7 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
                                 {safeTagline || activeProduct.name}
                               </div>
                             </div>
-                            <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white/10 border border-white/15 font-mono text-[10px] text-slate-200 shrink-0">
+                            <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/10 border border-white/15 font-mono text-[10px] text-slate-200 shrink-0">
                               <Lock className="size-3 text-sky-300" aria-hidden="true" />
                               <span>Tenant Isolated</span>
                             </span>
@@ -343,15 +323,15 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
                       </div>
                     ) : null}
 
-                    {windowTab === 'telemetry' ? (
+                    {windowTab === 'architecture' ? (
                       <div className="space-y-5 my-auto">
                         <div className="flex items-center justify-between border-b border-white/10 pb-3">
                           <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-300">
                             <Activity className="size-4" aria-hidden="true" />
-                            <span>Architecture Targets &amp; Runtime Guardrails</span>
+                            <span>Architecture Targets &amp; Deployment Profile</span>
                           </div>
-                          <span className="text-[11px] font-mono text-sky-300">
-                            ● Scoped per Deployment
+                          <span className="text-[11px] font-mono text-slate-300">
+                            Client-Owned IP
                           </span>
                         </div>
 
@@ -362,16 +342,16 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
                                 <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
                                   {m.label}
                                 </div>
-                                <div className="font-bricolage text-xl font-extrabold text-white mt-1 tabular-nums">
+                                <div className="font-bricolage text-lg font-extrabold text-white mt-1 tabular-nums">
                                   {m.value}
                                 </div>
                               </div>
                             ))}
                           </div>
                         ) : (
-                          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-xs text-slate-300">
-                            Operational telemetry and availability targets are configured per customer tenant
-                            during environment provisioning.
+                          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-xs text-slate-300 leading-relaxed">
+                            Availability targets, telemetry, and integration scopes are finalised during
+                            discovery based on your workload and deployment environment.
                           </div>
                         )}
 
@@ -390,44 +370,9 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
                             </div>
                           ))}
                         </div>
-                      </div>
-                    ) : null}
-
-                    {windowTab === 'spec' ? (
-                      <div className="space-y-4 font-mono text-xs my-auto">
-                        <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                          <div className="flex items-center gap-2 text-sky-300 font-bold uppercase tracking-wider">
-                            <Terminal className="size-4" aria-hidden="true" />
-                            <span>Deployment Profile • {activeProduct.slug}</span>
-                          </div>
-                          <span className="text-[11px] text-slate-400">JSON / Runtime Spec</span>
-                        </div>
-
-                        <div className="rounded-xl bg-[#040914] border border-white/10 p-4 space-y-1.5 leading-relaxed text-slate-300 overflow-x-auto">
-                          <div>
-                            <span className="text-sky-400">$</span> covision provision{' '}
-                            <span className="text-emerald-300">--platform={activeProduct.slug}</span>{' '}
-                            <span className="text-slate-400">--isolation=dedicated</span>
-                          </div>
-                          <div className="text-slate-400">
-                            &gt; Binding modules:{' '}
-                            <span className="text-white">
-                              {capabilities.map((c) => sanitizePublicClaimText(c.title)).join(', ') || 'Core Platform Suite'}
-                            </span>
-                          </div>
-                          <div className="text-slate-400">
-                            &gt; Runtime stack:{' '}
-                            <span className="text-sky-200">
-                              {technologies.map((t) => t.name).join(' · ') || 'Enterprise Cloud Native'}
-                            </span>
-                          </div>
-                          <div className="text-emerald-300">
-                            ✓ Ready at /saas/{activeProduct.slug} (Client-Owned IP)
-                          </div>
-                        </div>
 
                         {technologies.length > 0 ? (
-                          <div className="flex flex-wrap gap-2">
+                          <div className="pt-2 flex flex-wrap gap-2">
                             {technologies.map((t) => (
                               <span
                                 key={t.slug}
@@ -443,63 +388,9 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
                     ) : null}
                   </div>
                 </div>
-
-                {/* Bottom Tabular Stack & Ownership Strip */}
-                <div className="rounded-xl bg-white border border-slate-200/90 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">
-                      <Layers className="size-3.5 text-[#0052cb]" aria-hidden="true" />
-                      <span>Stack:</span>
-                    </span>
-                    {technologies.slice(0, 4).map((tech) => (
-                      <span
-                        key={tech.slug}
-                        className="px-2.5 py-0.5 rounded-md bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-[#0A1628]"
-                      >
-                        {tech.name}
-                      </span>
-                    ))}
-                  </div>
-                  <span className="text-[11px] font-mono text-slate-500">
-                    Client-Owned IP &amp; Private Deployment
-                  </span>
-                </div>
               </div>
             </motion.div>
           </AnimatePresence>
-
-          {/* Bottom 1px Bordered Quick-Switch Index Bar */}
-          {products.length > 1 ? (
-            <div className="border-t border-slate-200/90 bg-[#F8FAFC] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/90">
-              {products.map((prod, idx) => {
-                const isSelected = prod.slug === activeProduct.slug
-                return (
-                  <button
-                    key={prod.slug}
-                    type="button"
-                    onClick={() => setSelectedSlug(prod.slug)}
-                    className={`p-3.5 text-left transition-colors cursor-pointer flex items-center justify-between gap-2 ${
-                      isSelected ? 'bg-white' : 'hover:bg-white/70'
-                    }`}
-                  >
-                    <div className="min-w-0">
-                      <div className="font-mono text-[10px] text-[#0052cb] font-bold">
-                        0{idx + 1} • {prod.badge || 'Platform'}
-                      </div>
-                      <div className="font-bricolage text-xs font-bold text-[#0A1628] truncate mt-0.5">
-                        {prod.name}
-                      </div>
-                    </div>
-                    <span
-                      className={`size-2 rounded-full shrink-0 ${
-                        isSelected ? 'bg-[#0052cb]' : 'bg-slate-300'
-                      }`}
-                    />
-                  </button>
-                )
-              })}
-            </div>
-          ) : null}
         </div>
       </div>
     </section>

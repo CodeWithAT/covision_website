@@ -17,6 +17,7 @@ import { SafeMediaImage } from '../components/ui/SafeMediaImage'
 import { SectionEyebrow } from '../components/ui/SectionEyebrow'
 import { SmartLink } from '../components/ui/SmartLink'
 import {
+  filterPublicTechnologies,
   getProductMaturity,
   sanitizePublicClaimText,
   sanitizeSaasMetrics,
@@ -284,7 +285,7 @@ function SaaSIndexPage() {
                 const maturity = getProductMaturity(prod.slug)
                 const safeTagline = sanitizePublicClaimText(prod.tagline)
                 const safeSummary = sanitizePublicClaimText(prod.summary)
-                const techNames = (prod.technologies || [])
+                const techNames = filterPublicTechnologies(prod.technologies)
                   .filter((t): t is Exclude<typeof t, string | number> => Boolean(t) && typeof t === 'object')
                   .slice(0, 3)
                   .map((t) => t.name)

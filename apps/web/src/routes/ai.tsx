@@ -12,7 +12,6 @@ import {
   Sparkles,
   UserCheck,
   Workflow,
-  Zap,
 } from 'lucide-react'
 import { PageBuilderBlockSchema, type PageBuilderBlock } from '@covision/shared'
 import { ArchitecturalContactSection } from '../components/contact/ArchitecturalContactSection'
@@ -558,11 +557,11 @@ function AiAutomationPage() {
                         >
                           <div>
                             <div className="relative w-full h-52 overflow-hidden bg-paper-deep">
-                              <SafeMediaImage
+                                <SafeMediaImage
                                 media={cap.image}
                                 publicMediaBaseUrl={publicMediaBaseUrl}
                                 fallbackAlt={cap.heading}
-                                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                                className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                               />
                             </div>
                             <div className="p-6 space-y-2.5">
@@ -625,7 +624,7 @@ function AiAutomationPage() {
                                 media={cap.image}
                                 publicMediaBaseUrl={publicMediaBaseUrl}
                                 fallbackAlt={cap.heading}
-                                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-104"
+                                className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                               />
                             </div>
                             <div className="p-7 sm:p-8">
@@ -675,37 +674,6 @@ function AiAutomationPage() {
           </div>
         </section>
       ) : null}
-
-      {/* Closing AI Architecture Consultation Banner matching Original AIAutomationSection */}
-      <section className="py-16 md:py-24 bg-[#07090E] text-white border-t border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 font-mono text-xs uppercase tracking-wider">
-            <Zap className="size-3 text-amber-400" aria-hidden="true" />
-            <span>Start Your AI Journey</span>
-          </div>
-
-          <h2 className="font-bricolage text-3xl sm:text-5xl font-bold tracking-[-0.03em] max-w-3xl mx-auto leading-tight">
-            Turn AI Ambition Into{' '}
-            <span className="font-editorial italic font-normal text-sky-300">
-              Measurable Business Results
-            </span>
-          </h2>
-
-          <p className="text-base text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            Walk us through your operational goals and bottlenecks — our senior team will pinpoint high-ROI automation wins and deliver private, governable AI tailored to your enterprise.
-          </p>
-
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
-            <SmartLink
-              href="/contact?service=AI%2FML+Integration"
-              className="group px-7 py-3.5 rounded-xl bg-[#0052cb] hover:bg-[#0041a3] text-white font-semibold text-sm shadow-lg shadow-blue-600/30 transition-all inline-flex items-center gap-2"
-            >
-              <span>Book an AI Discovery Call</span>
-              <HoverArrow />
-            </SmartLink>
-          </div>
-        </div>
-      </section>
 
       <CaseStudiesSection
         caseStudies={caseStudies}

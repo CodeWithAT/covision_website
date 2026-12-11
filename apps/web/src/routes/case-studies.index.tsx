@@ -13,7 +13,7 @@ import { HoverArrow } from '../components/ui/HoverArrow'
 import { SafeMediaImage } from '../components/ui/SafeMediaImage'
 import { SectionEyebrow } from '../components/ui/SectionEyebrow'
 import { SmartLink } from '../components/ui/SmartLink'
-import { anonymizePendingCaseStudy } from '../lib/credibility-governance'
+import { anonymizePendingCaseStudy, filterPublicTechnologies } from '../lib/credibility-governance'
 import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
 import {
@@ -108,21 +108,28 @@ function CaseStudiesIndexPage() {
         layoutVariant="hero-overlay-left"
       />
 
-      {/* Interactive EPAM-Style Deep-Dive Story Showcase */}
+      {/* EPAM-Style Directory Grid + Optional Featured Showcase (avoids duplicating 3 studies back-to-back) */}
       {caseStudies.length > 0 ? (
         <>
-          <CaseStudiesSection
-            caseStudies={caseStudies}
-            publicMediaBaseUrl={publicMediaBaseUrl}
-            sectionNumber="01"
-          />
+          {caseStudies.length > 3 ? (
+            <CaseStudiesSection
+              caseStudies={caseStudies}
+              publicMediaBaseUrl={publicMediaBaseUrl}
+              sectionNumber="01"
+            />
+          ) : null}
 
           {/* Full Directory Grid for Quick Scanning */}
-          <section className="py-20 md:py-24 bg-[#F8FAFC] border-t border-slate-200/80">
+          <section className="section-y bg-[#F8FAFC] border-t border-slate-200/80">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                 <div className="max-w-2xl">
-                  <SectionEyebrow number="02" label="All Featured Stories" tone="dark" className="mb-4" />
+                  <SectionEyebrow
+                    number={caseStudies.length > 3 ? '02' : '01'}
+                    label="All Featured Stories"
+                    tone="dark"
+                    className="mb-4"
+                  />
                   <h2 className="font-bricolage text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#0A1628]">
                     Browse Every Client{' '}
                     <span className="font-editorial italic font-normal text-[#0052cb]">
@@ -130,7 +137,7 @@ function CaseStudiesIndexPage() {
                     </span>
                   </h2>
                   <p className="mt-3 text-base text-[#425466]">
-                    Explore the business challenges we solved, how our engineering pods delivered, and the measurable results achieved in production.
+                    Explore the business challenges we solved, how our engineering pods delivered, and the representative outcomes achieved in production.
                   </p>
                 </div>
 
@@ -168,7 +175,7 @@ function CaseStudiesIndexPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {filteredCaseStudies.map((cs) => {
                   const safeStudy = anonymizePendingCaseStudy(cs)
-                  const techNames = (cs.technologies || [])
+                  const techNames = filterPublicTechnologies(cs.technologies)
                     .filter((t): t is Exclude<typeof t, string | number> => Boolean(t) && typeof t === 'object' && 'name' in t)
                     .slice(0, 3)
                     .map((t) => t.name)
@@ -184,7 +191,7 @@ function CaseStudiesIndexPage() {
                             media={cs.coverImage}
                             publicMediaBaseUrl={publicMediaBaseUrl}
                             fallbackAlt={safeStudy.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
                           />
                           {safeStudy.metricValue ? (
                             <div className="absolute top-3.5 right-3.5 rounded-xl bg-[#0A1628]/90 backdrop-blur-md border border-white/15 px-3 py-1.5 text-right text-white shadow-md">

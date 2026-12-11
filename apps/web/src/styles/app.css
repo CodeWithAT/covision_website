@@ -313,8 +313,8 @@ p {
 }
 
 .glass-card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px -15px rgba(0, 82, 203, 0.16), 0 0 0 1px rgba(0, 82, 203, 0.25);
+  transform: translateY(-1.5px);
+  box-shadow: 0 12px 24px -10px rgba(10, 22, 40, 0.12), 0 0 0 1px rgba(0, 82, 203, 0.28);
 }
 
 .glass-pill-light {
