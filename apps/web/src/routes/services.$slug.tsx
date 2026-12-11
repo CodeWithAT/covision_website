@@ -189,20 +189,19 @@ function ServiceDetailPage() {
         tone="dark"
       />
 
-      {/* Sticky 8-part page navigator (Roadmap Section 10 repeatable structure) */}
+      {/* Sticky section jump bar */}
       <nav
         aria-label="On this page"
         className="sticky top-[70px] z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/90"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 overflow-x-auto no-scrollbar">
-          <ol className="flex items-center gap-1 min-w-max py-2 text-xs font-semibold text-slate-600">
-            {SERVICE_PAGE_PARTS.map((part, idx) => (
+          <ol className="flex items-center gap-1.5 min-w-max py-2.5 text-xs font-semibold text-slate-600">
+            {SERVICE_PAGE_PARTS.map((part) => (
               <li key={part.id}>
                 <a
                   href={`#${part.id}`}
-                  className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-lg hover:bg-blue-50 hover:text-[#0052cb] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb]"
+                  className="inline-flex items-center min-h-[34px] px-3.5 rounded-full hover:bg-blue-50 hover:text-[#0052cb] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb]"
                 >
-                  <span className="font-mono text-[10px] text-slate-600">0{idx + 1}</span>
                   <span>{part.label}</span>
                 </a>
               </li>
@@ -212,24 +211,24 @@ function ServiceDetailPage() {
       </nav>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-14 stripe-guide-bg">
-        {/* 01 Business problem */}
+        {/* Overview & Challenge */}
         <section id="problem" className="scroll-mt-32 rounded-3xl bg-white stripe-card p-6 sm:p-10 space-y-6">
-          <SectionEyebrow number="01" label="The business problem" />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-7 space-y-4">
+          <SectionEyebrow label="Challenge & focus" />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div className="lg:col-span-7 space-y-4 flex flex-col justify-center">
               <h2 className="font-bricolage text-2xl sm:text-4xl font-bold tracking-[-0.03em] text-[#0A1628] leading-[1.1]">
                 {standard.businessProblem.headline}
               </h2>
               <p className="text-base text-[#425466] leading-relaxed">{standard.businessProblem.body}</p>
             </div>
-            <div className="lg:col-span-5 rounded-2xl bg-[#F8FAFC] border border-slate-200/90 p-5 space-y-3">
-              <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0052cb]">
-                Signs this sounds familiar
+            <div className="lg:col-span-5 rounded-2xl bg-[#0A1628] text-white p-6 space-y-4 flex flex-col justify-center">
+              <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-sky-300">
+                Common enterprise signals
               </div>
-              <ul className="space-y-2.5">
+              <ul className="space-y-3">
                 {standard.businessProblem.signals.map((signal) => (
-                  <li key={signal} className="flex items-start gap-2.5 text-sm text-[#425466]">
-                    <Target className="size-4 text-[#0052cb] shrink-0 mt-0.5" aria-hidden="true" />
+                  <li key={signal} className="flex items-start gap-2.5 text-sm text-slate-200 leading-snug">
+                    <Target className="size-4 text-sky-300 shrink-0 mt-0.5" aria-hidden="true" />
                     <span>{signal}</span>
                   </li>
                 ))}
@@ -238,88 +237,81 @@ function ServiceDetailPage() {
           </div>
         </section>
 
-        {/* 02 Outcome */}
+        {/* Measurable Outcomes Strip */}
         <section id="outcome" className="scroll-mt-32 space-y-6">
-          <SectionEyebrow number="02" label="What improves" />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <SectionEyebrow label="Target outcomes" />
+            <span className="font-mono text-[11px] text-slate-500">
+              Baselines &amp; targets calibrated during discovery
+            </span>
+          </div>
+          <div className="rounded-3xl bg-white border border-slate-200/90 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-slate-200 overflow-hidden">
             {standard.outcomes.map((outcome) => (
               <div
                 key={outcome.dimension}
-                className="rounded-2xl bg-white stripe-card p-6 space-y-3 flex flex-col justify-between"
+                className="p-6 space-y-3 flex flex-col justify-between"
               >
-                <div className="space-y-2">
-                  <span className="inline-block px-2.5 py-1 rounded-full bg-blue-50 border border-blue-100 font-mono text-[11px] font-bold text-[#0052cb]">
+                <div className="space-y-2.5">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-100 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#0052cb]">
                     {outcome.dimension}
                   </span>
                   <p className="font-bricolage text-base font-bold text-[#0A1628] leading-snug">
                     {outcome.improvement}
                   </p>
                 </div>
-                <p className="text-xs text-slate-500 leading-relaxed border-t border-dashed border-slate-200 pt-3">
-                  <span className="font-semibold text-slate-600">How we measure: </span>
+                <p className="text-xs text-slate-500 leading-relaxed pt-3 border-t border-dashed border-slate-200">
                   {outcome.measuredBy}
                 </p>
               </div>
             ))}
           </div>
-          <p className="text-[11.5px] font-mono text-slate-500">
-            Targets are agreed with you after discovery. We do not promise specific results before we understand your baseline.
-          </p>
         </section>
 
-        {/* 03 Capabilities */}
+        {/* Capabilities Bento Matrix */}
         <section id="capabilities" className="scroll-mt-32 space-y-6">
-          <SectionEyebrow number="03" label="Capabilities" />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {standard.capabilities.map((cap, idx) => (
-              <div key={cap.title} className="rounded-2xl bg-white stripe-card p-6 space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] font-bold text-[#0052cb]">0{idx + 1}</span>
-                  <CheckCircle2 className="size-4 text-[#0052cb]" aria-hidden="true" />
+          <SectionEyebrow label="Core capabilities" />
+          <div className="rounded-3xl border border-slate-200 bg-slate-200/80 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px overflow-hidden shadow-xs">
+            {standard.capabilities.map((cap) => (
+              <div key={cap.title} className="bg-white p-6 sm:p-7 space-y-3 flex flex-col justify-between">
+                <div className="space-y-2.5">
+                  <span className="inline-flex size-8 rounded-lg bg-blue-50 border border-blue-100 text-[#0052cb] items-center justify-center">
+                    <CheckCircle2 className="size-4" aria-hidden="true" />
+                  </span>
+                  <h3 className="font-bricolage text-lg font-bold text-[#0A1628] leading-snug">{cap.title}</h3>
+                  <p className="text-sm text-[#425466] leading-relaxed">{cap.detail}</p>
                 </div>
-                <h3 className="font-bricolage text-lg font-bold text-[#0A1628]">{cap.title}</h3>
-                <p className="text-sm text-[#425466] leading-relaxed">{cap.detail}</p>
               </div>
             ))}
           </div>
         </section>
 
-        {/* 04 Use cases */}
+        {/* Solution Blueprints */}
         <section id="use-cases" className="scroll-mt-32 space-y-6">
-          <SectionEyebrow number="04" label="Realistic use cases" />
+          <SectionEyebrow label="Where this applies" />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {standard.useCases.map((uc, idx) => (
-              <article key={uc.title} className="rounded-2xl bg-white stripe-card p-6 sm:p-7 space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] font-bold text-[#0052cb]">
-                    Use case 0{idx + 1}
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-600">
+            {standard.useCases.map((uc) => (
+              <article key={uc.title} className="rounded-3xl bg-white stripe-card p-6 sm:p-7 flex flex-col justify-between gap-5">
+                <div className="space-y-3">
+                  <span className="inline-block px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700">
                     {uc.buyer}
                   </span>
+                  <h3 className="font-bricolage text-xl font-bold text-[#0A1628] leading-snug">{uc.title}</h3>
+                  <p className="text-sm text-[#425466] leading-relaxed">{uc.scenario}</p>
                 </div>
-                <h3 className="font-bricolage text-xl font-bold text-[#0A1628]">{uc.title}</h3>
-                <dl className="space-y-2 text-sm">
-                  <div>
-                    <dt className="text-[11px] font-mono uppercase tracking-wider text-slate-500">Situation</dt>
-                    <dd className="text-[#425466]">{uc.scenario}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-[11px] font-mono uppercase tracking-wider text-slate-500">What we deliver</dt>
-                    <dd className="text-[#0A1628] font-medium">{uc.result}</dd>
-                  </div>
-                </dl>
+                <div className="rounded-xl bg-blue-50/70 border border-blue-100 px-4 py-3 text-xs sm:text-sm font-semibold text-[#0A1628]">
+                  {uc.result}
+                </div>
               </article>
             ))}
           </div>
         </section>
 
-        {/* 05 Delivery approach */}
-        <section id="delivery" className="scroll-mt-32 rounded-3xl bg-white vercel-grid-frame p-6 sm:p-10 space-y-6">
+        {/* Dark High-Contrast Delivery Lifecycle */}
+        <section id="delivery" className="scroll-mt-32 rounded-3xl bg-gradient-to-br from-[#060E1B] via-[#0A1628] to-[#0D2552] text-white p-6 sm:p-10 space-y-7 relative overflow-hidden">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
-            <SectionEyebrow number="05" label="Delivery approach" />
-            <span className="text-[11.5px] font-mono text-slate-500">
-              Six stages, tailored to your scope during discovery
+            <SectionEyebrow label="How we deliver" tone="light" />
+            <span className="text-[11.5px] font-mono text-sky-200/80">
+              Structured 6-stage lifecycle · weekly demos &amp; milestones
             </span>
           </div>
           <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -330,29 +322,28 @@ function ServiceDetailPage() {
               return (
                 <li
                   key={stageName}
-                  className="rounded-2xl bg-[#F8FAFC] border border-slate-200/90 p-5 space-y-2"
+                  className="rounded-2xl bg-white/[0.06] border border-white/10 p-5 space-y-2.5 backdrop-blur-xs"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-bold text-[#0052cb]">
-                      Stage 0{idx + 1}
+                    <span className="font-mono text-[11px] font-bold text-sky-300">
+                      0{idx + 1} · {stageName}
                     </span>
-                    <Icon className="size-4 text-[#0052cb]" aria-hidden="true" />
+                    <Icon className="size-4 text-sky-300" aria-hidden="true" />
                   </div>
-                  <h3 className="font-bricolage text-base font-bold text-[#0A1628]">{stageName}</h3>
-                  <p className="text-sm text-[#425466] leading-relaxed">{stage.summary}</p>
+                  <p className="text-sm text-slate-200 leading-relaxed">{stage.summary}</p>
                 </li>
               )
             })}
           </ol>
         </section>
 
-        {/* 06 Technology and integrations */}
+        {/* Technology & Integrations */}
         <section id="technology" className="scroll-mt-32 space-y-6">
-          <SectionEyebrow number="06" label="Technology & integrations" />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-7 rounded-2xl bg-white stripe-card p-6 space-y-4">
+          <SectionEyebrow label="Technology & integrations" />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-7 rounded-3xl bg-white stripe-card p-6 sm:p-7 space-y-4">
               <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Technologies we work with on this practice
+                Production engineering stack
               </div>
               {techs.length > 0 ? (
                 <div className="flex flex-wrap gap-2">
@@ -368,16 +359,13 @@ function ServiceDetailPage() {
                 </div>
               ) : (
                 <p className="text-sm text-[#425466]">
-                  The technology stack is confirmed during discovery based on your environment and skills.
+                  Architecture stack is aligned to your cloud environment and team skills during discovery.
                 </p>
               )}
-              <p className="text-xs text-slate-500 leading-relaxed">
-                We recommend only technologies we can deliver and maintain. Your final stack is confirmed with you during discovery.
-              </p>
             </div>
-            <div className="lg:col-span-5 rounded-2xl bg-white stripe-card p-6 space-y-4">
+            <div className="lg:col-span-5 rounded-3xl bg-white stripe-card p-6 sm:p-7 space-y-4">
               <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Typical integration areas
+                Integration architecture
               </div>
               <ul className="space-y-2.5">
                 {standard.integrationFocus.map((item) => (
@@ -592,7 +580,7 @@ function ServiceDetailPage() {
         >
           <div className="space-y-2 max-w-2xl">
             <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-300">
-              08 • Your next step
+              Next Step
             </div>
             <h2 className="font-bricolage text-2xl sm:text-3xl font-bold">{standard.nextStep.label}</h2>
             <p className="text-sm text-slate-300 leading-relaxed">{standard.nextStep.description}</p>

@@ -8,7 +8,6 @@ interface SectionEyebrowProps {
 }
 
 export const SectionEyebrow: React.FC<SectionEyebrowProps> = ({
-  number,
   label,
   tone = 'dark',
   className = '',
@@ -17,20 +16,17 @@ export const SectionEyebrow: React.FC<SectionEyebrowProps> = ({
 
   return (
     <div
-      className={`flex items-center gap-3 md:gap-4 font-inter-tight text-xs md:text-[13px] uppercase tracking-[0.22em] ${
-        isDarkTone ? 'text-neutral-500' : 'text-white/70'
+      className={`inline-flex items-center gap-3 font-inter-tight text-xs md:text-[12.5px] uppercase tracking-[0.2em] ${
+        isDarkTone ? 'text-slate-600' : 'text-sky-300/90'
       } ${className}`}
     >
-      {number ? (
-        <span className="tabular-nums text-[#0052cb] font-semibold">({number})</span>
-      ) : null}
       <span
         aria-hidden="true"
-        className={`h-px w-8 md:w-14 shrink-0 ${
-          isDarkTone ? 'bg-neutral-300' : 'bg-white/30'
+        className={`h-[2px] w-7 rounded-full shrink-0 ${
+          isDarkTone ? 'bg-[#0052cb]' : 'bg-sky-400'
         }`}
       />
-      <span className="font-semibold tracking-[0.2em]">{label}</span>
+      <span className="font-semibold tracking-[0.18em]">{label}</span>
     </div>
   )
 }

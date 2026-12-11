@@ -171,7 +171,7 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
     >
       {/* Top Executive Split Canvas with Subtle Architectural Guide Grid */}
       <div className="relative overflow-hidden border-b border-slate-200/80 stripe-guide-bg">
-        {/* Restrained White-to-Slate Architectural Backdrop (Roadmap Section 7 Calm Visuals) */}
+        {/* Crisp Architectural Backdrop + Subtle Brand Aura */}
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none select-none z-0">
           {heroMedia ? (
             <SafeMediaImage
@@ -179,15 +179,16 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
               publicMediaBaseUrl={publicMediaBaseUrl}
               fallbackAlt={rawHeadline}
               priority
-              className="w-full h-full object-cover object-right opacity-10"
+              className="w-full h-full object-cover object-right opacity-[0.08]"
             />
           ) : null}
-          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-[#F8FAFC]/85" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,82,203,0.09),transparent_55%)]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-[#F8FAFC]/80" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-            {/* Left Buyer-Focused Messaging Column (Roadmap Sections 5 & 17) */}
+            {/* Left Buyer-Focused Messaging Column */}
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-3">
                 <span className="h-[2px] w-7 bg-[#0052cb] rounded-full" aria-hidden="true" />
@@ -209,14 +210,14 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
                 CoVision Infotech designs and builds intelligent software, AI-enabled workflows and cloud platforms that help organisations modernise operations, launch digital products and scale with confidence.
               </p>
 
-              {/* Concise Plain-Language Value Assurances */}
-              <div className="pt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-[13px] text-slate-600 font-medium">
+              {/* Concise Core Offerings Strip */}
+              <div className="pt-1 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs sm:text-[13px] text-[#0A1628] font-medium">
                 {[
                   'Custom Software & SaaS Products',
                   'Practical AI & Smart Automation',
                   'Secure, Portable Cloud Systems',
                 ].map((label) => (
-                  <span key={label} className="inline-flex items-center gap-1.5">
+                  <span key={label} className="inline-flex items-center gap-2">
                     <CheckCircle2 className="size-4 text-[#0052cb]" aria-hidden="true" />
                     <span>{label}</span>
                   </span>
@@ -224,19 +225,19 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
               </div>
             </div>
 
-            {/* Right Executive "Recently Viewed" Card (Vercel-sharp hairline surface) */}
+            {/* Right Executive "Recently Viewed" Command Card (Vercel-sharp hairline frame) */}
             <div className="lg:col-span-5 flex lg:justify-end">
               <motion.div
                 initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full max-w-[385px] rounded-2xl bg-white/95 backdrop-blur-xl vercel-grid-frame overflow-hidden"
+                className="w-full max-w-[395px] rounded-2xl bg-white border border-slate-200/90 shadow-[0_24px_60px_-15px_rgba(10,22,40,0.12)] overflow-hidden"
               >
-                <div className="px-5 py-4 border-b border-slate-200/80 bg-[#F8FAFC]/80 flex items-center justify-between">
+                <div className="px-5 py-3.5 bg-[#0A1628] text-white flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="size-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
-                    <History className="size-4 text-[#0052cb]" aria-hidden="true" />
-                    <span className="font-bricolage text-sm font-bold text-[#0A1628]">
+                    <span className="size-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
+                    <History className="size-4 text-sky-300" aria-hidden="true" />
+                    <span className="font-bricolage text-sm font-bold text-white">
                       Recently Viewed
                     </span>
                   </div>
@@ -244,18 +245,18 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
                     <button
                       type="button"
                       onClick={handleClearRecent}
-                      className="text-xs font-semibold text-[#0052cb] hover:underline cursor-pointer bg-transparent border-0 p-0"
+                      className="text-xs font-semibold text-sky-300 hover:text-white cursor-pointer bg-transparent border-0 p-0 transition-colors"
                     >
                       Clear All
                     </button>
                   ) : (
-                    <span className="vercel-kbd uppercase tracking-wider">
+                    <span className="px-2 py-0.5 rounded bg-white/10 border border-white/15 font-mono text-[10px] uppercase tracking-wider text-sky-200">
                       Quick Access
                     </span>
                   )}
                 </div>
 
-                <div className="p-3 space-y-2">
+                <div className="p-3 space-y-2 bg-white">
                   {recentItems.slice(0, 3).map((item) => {
                     const Icon = getHeroRecentIcon(item.category)
                     return (
@@ -271,7 +272,7 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
                           <div className="font-bricolage text-[13.5px] font-bold text-[#0A1628] group-hover:text-[#0052cb] truncate transition-colors">
                             {item.title}
                           </div>
-                          <div className="text-[11.5px] text-slate-500 line-clamp-2 leading-snug mt-0.5">
+                          <div className="text-[11.5px] text-slate-500 line-clamp-1 leading-snug mt-0.5">
                             {item.subtitle}
                           </div>
                         </div>
@@ -284,7 +285,7 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
                   })}
                 </div>
 
-                <div className="px-5 py-3 border-t border-slate-100 bg-slate-50/70 text-center">
+                <div className="px-5 py-3 border-t border-slate-100 bg-[#F8FAFC] text-center">
                   <SmartLink
                     href="/services"
                     className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] hover:underline"
@@ -297,33 +298,26 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
             </div>
           </div>
 
-          {/* 5-Audience Buyer Pathways Strip (Roadmap Section 5) */}
-          <div className="mt-9 lg:mt-11 rounded-2xl bg-white vercel-grid-frame overflow-hidden">
-            <div className="px-5 py-2.5 border-b border-slate-200/80 bg-[#F8FAFC] flex items-center justify-between text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">
-              <span>Start by Role — Tailored Buying Paths</span>
-              <span className="hidden sm:inline text-[#0052cb]">5 Dedicated Pathways</span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x lg:divide-dashed divide-slate-200">
+          {/* Sleek Stripe-Style Buyer Pathways Dock */}
+          <div className="mt-9 lg:mt-11 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-xs overflow-hidden">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-slate-200/80">
               {AUDIENCE_PATHWAYS.map((item) => {
                 const Icon = item.icon
                 return (
                   <SmartLink
                     key={item.audience}
                     href={item.href}
-                    className="group p-4 sm:p-5 hover:bg-[#F8FAFC] transition-colors flex flex-col justify-between gap-2.5"
+                    className="group px-4 py-3.5 sm:px-5 sm:py-4 hover:bg-blue-50/35 transition-colors flex flex-col justify-between gap-2"
                   >
-                    <div className="space-y-1.5">
-                      <div className="flex items-center gap-2">
-                        <span className="size-7 rounded-lg bg-blue-50 border border-blue-100 text-[#0052cb] flex items-center justify-center shrink-0">
-                          <Icon className="size-3.5" aria-hidden="true" />
-                        </span>
-                        <span className="font-bricolage text-[13px] font-bold text-[#0A1628] group-hover:text-[#0052cb] transition-colors leading-tight">
-                          {item.audience}
-                        </span>
-                      </div>
-                      <p className="text-[11.5px] text-[#425466] leading-snug">{item.need}</p>
+                    <div className="flex items-center gap-2">
+                      <span className="size-7 rounded-lg bg-blue-50 border border-blue-100 text-[#0052cb] flex items-center justify-center shrink-0">
+                        <Icon className="size-3.5" aria-hidden="true" />
+                      </span>
+                      <span className="text-xs font-semibold text-slate-500 group-hover:text-[#0A1628] transition-colors leading-tight">
+                        {item.audience}
+                      </span>
                     </div>
-                    <div className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0052cb]">
+                    <div className="inline-flex items-center justify-between gap-2 font-bricolage text-[13px] font-bold text-[#0A1628] group-hover:text-[#0052cb] transition-colors">
                       <span>{item.cta}</span>
                       <HoverArrow />
                     </div>
@@ -335,32 +329,25 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
         </div>
       </div>
 
-      {/* Section 3: Verified Delivery Trust Strip (Roadmap Section 7) */}
-      <div className="bg-white py-8 sm:py-9 border-b border-slate-200/80">
+      {/* High-Contrast Dark Enterprise Commitments Band */}
+      <div className="bg-[#0A1628] text-white py-9 sm:py-10 border-b border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-center font-bricolage text-base sm:text-lg font-semibold text-[#0A1628] mb-5">
-            Built on clear accountability, clean engineering, and{' '}
-            <span className="font-editorial italic font-normal text-[#0052cb]">
-              undivided client ownership
-            </span>
-          </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {TRUST_PILLARS.map((pillar) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 divide-y sm:divide-y-0 lg:divide-x lg:divide-white/10">
+            {TRUST_PILLARS.map((pillar, idx) => {
               const Icon = pillar.icon
               return (
                 <div
                   key={pillar.title}
-                  className="flex items-start gap-3.5 p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/80"
+                  className={`flex items-start gap-3.5 pt-4 sm:pt-0 ${idx > 0 ? 'lg:pl-7' : ''}`}
                 >
-                  <div className="size-10 rounded-xl bg-white border border-slate-200 text-[#0052cb] flex items-center justify-center shrink-0">
+                  <div className="size-10 rounded-xl bg-white/[0.07] border border-white/15 text-sky-300 flex items-center justify-center shrink-0">
                     <Icon className="size-4.5" aria-hidden="true" />
                   </div>
                   <div>
-                    <div className="font-bricolage text-sm font-bold text-[#0A1628]">
+                    <div className="font-bricolage text-sm font-bold text-white">
                       {pillar.title}
                     </div>
-                    <div className="text-xs text-[#425466] mt-0.5 leading-snug">
+                    <div className="text-xs text-slate-300 mt-1 leading-snug">
                       {pillar.subtitle}
                     </div>
                   </div>

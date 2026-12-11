@@ -118,8 +118,8 @@ export const EngineeringSynergySection: React.FC<EngineeringSynergySectionProps>
                             aria-hidden="true"
                           />
                         </div>
-                        <div className="font-bricolage text-sm font-bold mt-1.5 leading-snug">
-                          {sanitizePublicClaimText(stage.layer)}
+                        <div className="font-bricolage text-sm sm:text-base font-bold mt-1.5 leading-snug">
+                          {sanitizePublicClaimText(stage.layer).replace(/^\d+\s*[•·-]\s*/, '')}
                         </div>
                       </button>
                     )
@@ -130,7 +130,7 @@ export const EngineeringSynergySection: React.FC<EngineeringSynergySectionProps>
                   <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200/90 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="space-y-1">
                       <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0052cb]">
-                        {sanitizePublicClaimText(activeStage.layer)}
+                        {sanitizePublicClaimText(activeStage.layer).replace(/^\d+\s*[•·-]\s*/, '')}
                       </span>
                       <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                         {sanitizePublicClaimText(activeStage.aiContribution)}

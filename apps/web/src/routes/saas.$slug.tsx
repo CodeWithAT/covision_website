@@ -278,7 +278,7 @@ function SaaSDetailPage() {
               {dossier.deploymentOptions.slice(0, 3).map((opt, idx) => (
                 <div key={opt} className="p-4">
                   <div className="text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#0052cb]">
-                    Deployment Option 0{idx + 1}
+                    Deployment Model {idx + 1}
                   </div>
                   <p className="text-xs text-[#425466] mt-1 leading-snug">{opt}</p>
                 </div>
@@ -386,12 +386,9 @@ function SaaSDetailPage() {
                   className="bg-white p-6 sm:p-7 space-y-2.5 flex flex-col justify-between"
                 >
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] font-bold text-[#0052cb]">
-                        0{idx + 1}
-                      </span>
-                      <CheckCircle2 className="size-4 text-emerald-600 shrink-0" aria-hidden="true" />
-                    </div>
+                    <span className="inline-flex size-8 rounded-lg bg-blue-50 border border-blue-100 text-[#0052cb] items-center justify-center">
+                      <CheckCircle2 className="size-4" aria-hidden="true" />
+                    </span>
                     <h3 className="font-bricolage text-lg font-bold text-[#0A1628] leading-snug">
                       {sanitizePublicClaimText(cap.title)}
                     </h3>
@@ -419,10 +416,7 @@ function SaaSDetailPage() {
                 </span>
               </h2>
               <p className="text-xs sm:text-sm text-[#425466] leading-relaxed">
-                We distinguish verified native connectors from custom enterprise integration work so
-                your engineering team knows what works out of the box versus what is scoped during
-                onboarding. The connector list reflects our intended supported integrations and is
-                confirmed with the product owner during technical discovery.
+                Out-of-the-box native connectors alongside custom enterprise integrations scoped during onboarding.
               </p>
             </div>
 
@@ -586,9 +580,6 @@ function SaaSDetailPage() {
                   <p className="text-xs text-[#425466] leading-relaxed">{st.detail}</p>
                 </div>
               ))}
-              <p className="sm:col-span-2 lg:col-span-4 text-[11.5px] font-mono text-slate-500">
-                Durations are indicative and confirmed during discovery based on your scope, data, and team availability.
-              </p>
             </div>
           ) : null}
 
@@ -663,9 +654,6 @@ function SaaSDetailPage() {
                   </ul>
                 </div>
               ))}
-              <p className="md:col-span-2 text-[11.5px] font-mono text-slate-500">
-                Readiness information is indicative direction, not a delivery commitment. Current scope and availability are confirmed with you during onboarding.
-              </p>
             </div>
           ) : null}
 

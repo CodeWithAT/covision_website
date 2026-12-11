@@ -74,18 +74,22 @@ export const PracticePortfoliosSection: React.FC<PracticePortfoliosSectionProps>
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-6">
-                    <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#0052cb]">
-                      <Icon className="size-4" aria-hidden="true" />
-                      <span>{srv.serviceNumber || `0${idx + 1}`}</span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center justify-center size-9 rounded-xl bg-blue-50 border border-blue-100 text-[#0052cb] group-hover:bg-[#0052cb] group-hover:text-white transition-colors">
+                        <Icon className="size-4.5" aria-hidden="true" />
+                      </span>
+                      <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-slate-500">
+                        {getServicePageStandard(srv.slug).plainTitle}
+                      </span>
                     </div>
-                    <h3 className="mt-2.5 font-bricolage text-xl font-bold leading-snug text-ink transition-colors group-hover:text-[#0052cb]">
+                    <h3 className="mt-4 font-bricolage text-xl font-bold leading-snug text-ink transition-colors group-hover:text-[#0052cb]">
                       {srv.title}
                     </h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-neutral-600">
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-neutral-600 line-clamp-3">
                       {getServicePageStandard(srv.slug).heroSummary}
                     </p>
                     <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0052cb]">
-                      <span>Learn more</span>
+                      <span>Explore capability</span>
                       <HoverArrow />
                     </span>
                   </div>

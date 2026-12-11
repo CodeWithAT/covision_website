@@ -55,15 +55,10 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({
             return (
               <article
                 key={`${prop.title}-${idx}`}
-                className="h-full rounded-2xl bg-white p-6 stripe-card vercel-grid-frame flex flex-col gap-5"
+                className="h-full rounded-2xl bg-white p-6 stripe-card flex flex-col gap-4"
               >
-                <div className="flex items-center justify-between">
-                  <div className="grid size-11 place-items-center rounded-xl bg-blue-50 border border-blue-100 text-[#0052cb]">
-                    <Icon className="size-5" aria-hidden="true" />
-                  </div>
-                  <span className="font-mono text-[11px] font-bold text-slate-600">
-                    0{idx + 1}
-                  </span>
+                <div className="grid size-11 place-items-center rounded-xl bg-blue-50 border border-blue-100 text-[#0052cb]">
+                  <Icon className="size-5" aria-hidden="true" />
                 </div>
 
                 <div className="space-y-2 flex-1">

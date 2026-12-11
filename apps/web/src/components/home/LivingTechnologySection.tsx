@@ -19,17 +19,21 @@ export const LivingTechnologySection: React.FC<LivingTechnologySectionProps> = (
   return (
     <section
       id="living-tech"
-      className="relative w-full bg-[#F8FAFC] text-[#0A1628] py-10 sm:py-12 border-t border-slate-200/80 font-inter-tight"
+      className="relative w-full bg-gradient-to-br from-[#060E1B] via-[#0A1628] to-[#0D2552] text-white py-14 sm:py-16 border-y border-white/10 font-inter-tight overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16 lg:items-end">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 right-0 h-80 w-80 rounded-full bg-[#0052cb]/25 blur-3xl"
+      />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 lg:items-center">
         <div className="lg:col-span-8 space-y-4">
-          <SectionEyebrow label="Our philosophy" tone="dark" />
-          <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.06] tracking-[-0.03em] text-slate-900">
+          <SectionEyebrow label="Living Technology" tone="light" />
+          <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.06] tracking-[-0.03em] text-white">
             Technology that{' '}
-            <span className="font-editorial italic font-normal text-[#0052cb]">adapts</span> as your business
+            <span className="font-editorial italic font-normal text-sky-300">adapts</span> as your business
             evolves.
           </h2>
-          <p className="max-w-2xl text-base leading-relaxed text-slate-600">
+          <p className="max-w-2xl text-base leading-relaxed text-slate-300">
             We call this approach Living Technology: dependable engineering, responsible AI and
             human-centred design, built to be maintained and improved over time.
           </p>
@@ -38,7 +42,7 @@ export const LivingTechnologySection: React.FC<LivingTechnologySectionProps> = (
           <div className="lg:col-span-4 lg:justify-self-end">
             <SmartLink
               href="/living-tech"
-              className="group inline-flex items-center gap-2 text-sm font-semibold text-[#0052cb]"
+              className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white hover:bg-sky-50 text-[#0A1628] text-sm font-semibold shadow-lg transition-colors"
             >
               <span>How Living Technology works</span>
               <HoverArrow />

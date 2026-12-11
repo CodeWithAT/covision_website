@@ -191,25 +191,21 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
                     <p className="mt-3 text-sm text-[#425466] leading-relaxed">
                       {safeSummary}
                     </p>
-                    <p className="mt-2.5 text-[11px] font-mono text-slate-500 leading-relaxed">
-                      {maturity.offeringType} — {maturity.readinessNote}
-                    </p>
+                    <div className="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 text-[11.5px] font-medium text-slate-600">
+                      <span className={`size-1.5 rounded-full ${maturity.dotClass} shrink-0`} aria-hidden="true" />
+                      <span>{maturity.offeringType}</span>
+                    </div>
                   </div>
 
                   {/* 1px Hairline Capability Bento Matrix */}
                   {capabilities.length > 0 ? (
                     <div className="rounded-2xl border border-slate-200 bg-slate-200/80 grid grid-cols-1 sm:grid-cols-2 gap-px overflow-hidden">
                       {capabilities.map((cap, idx) => (
-                        <div key={`${cap.title}-${idx}`} className="bg-white p-3.5 space-y-1">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-mono text-[10px] font-bold text-[#0052cb]">
-                              0{idx + 1}
-                            </span>
-                            <CheckCircle2
-                              className="size-3.5 text-emerald-600 shrink-0"
-                              aria-hidden="true"
-                            />
-                          </div>
+                        <div key={`${cap.title}-${idx}`} className="bg-white p-3.5 flex items-start gap-2.5">
+                          <CheckCircle2
+                            className="size-4 text-[#0052cb] shrink-0 mt-0.5"
+                            aria-hidden="true"
+                          />
                           <div className="font-bricolage text-xs sm:text-[13px] font-bold text-[#0A1628] leading-snug">
                             {sanitizePublicClaimText(cap.title)}
                           </div>
