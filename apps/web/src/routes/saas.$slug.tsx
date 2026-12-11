@@ -20,7 +20,6 @@ import { isPubliclyRenderable, serializeJsonLdSafe } from '@covision/shared'
 import { LexicalRenderer } from '../components/LexicalRenderer'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { CmsEmptyState } from '../components/ui/CmsStates'
-import { CtaPill } from '../components/ui/CtaPill'
 import { HoverArrow } from '../components/ui/HoverArrow'
 import { SectionEyebrow } from '../components/ui/SectionEyebrow'
 import { SmartLink } from '../components/ui/SmartLink'
@@ -186,21 +185,6 @@ function SaaSDetailPage() {
         backHref="/saas"
         tone="dark"
         layoutVariant="hero-overlay-left"
-        actions={
-          <div className="flex flex-wrap gap-3">
-            <CtaPill href={demoHref} variant="brand">
-              {maturity.tailoredCta}
-            </CtaPill>
-            <CtaPill href="/saas#compare" variant="glass">
-              Compare All Products
-            </CtaPill>
-            {isVerifiedUrl ? (
-              <CtaPill href={product.productUrl} variant="glass">
-                Open Production Portal
-              </CtaPill>
-            ) : null}
-          </div>
-        }
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-12">

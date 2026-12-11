@@ -115,11 +115,6 @@ function CaseStudyDetailPage() {
         backHref="/case-studies"
         tone="dark"
         layoutVariant="hero-overlay-left"
-        actions={
-          <CtaPill href={`/contact?service=${encodeURIComponent(safeStudy.title)}`} variant="brand">
-            Request Similar Architecture
-          </CtaPill>
-        }
       />
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-10">

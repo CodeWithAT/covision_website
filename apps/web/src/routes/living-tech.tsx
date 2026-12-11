@@ -11,7 +11,6 @@ import { EngineeringCapabilitiesBand } from '../components/shared/EngineeringCap
 import { IndustryFootprintSection } from '../components/shared/IndustryFootprintSection'
 import { TechStackMatrixSection } from '../components/shared/TechStackMatrixSection'
 import { CmsErrorBanner } from '../components/ui/CmsStates'
-import { CtaPill } from '../components/ui/CtaPill'
 import {
   parseLivingTechFromSections,
   parseSynergyFromSections,
@@ -108,11 +107,6 @@ function LivingTechPage() {
         ]}
         tone="dark"
         layoutVariant="hero-overlay-left"
-        actions={
-          <CtaPill href={heroBlock?.primaryCtaHref || '/services'} variant="brand">
-            {heroBlock?.primaryCtaLabel || 'Explore Architecture'}
-          </CtaPill>
-        }
       />
 
       {/* Original Two-Column Manifesto & Convergence Trio */}

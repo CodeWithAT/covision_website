@@ -153,29 +153,6 @@ function AboutPage() {
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Company' }]}
         tone="dark"
         layoutVariant="hero-overlay-left"
-        actions={
-          <>
-            <button
-              type="button"
-              onClick={() => {
-                if (typeof document !== 'undefined') {
-                  document.getElementById('about-us')?.scrollIntoView({ behavior: 'smooth' })
-                }
-              }}
-              className="group btn-shimmer-cobalt inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white text-xs sm:text-sm font-semibold cursor-pointer"
-            >
-              <span>Explore Ethos &amp; Values</span>
-              <HoverArrow />
-            </button>
-            <SmartLink
-              href={heroBlock?.primaryCtaHref || '/contact'}
-              className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-paper hover:bg-neutral-100 text-neutral-800 border border-ink-line text-xs sm:text-sm font-semibold transition-colors"
-            >
-              <span>{heroBlock?.primaryCtaLabel || 'Speak With Leadership'}</span>
-              <HoverArrow />
-            </SmartLink>
-          </>
-        }
       />
 
       {/* Corporate Identity, Elevated Vision/Mission & 6 Core Values */}

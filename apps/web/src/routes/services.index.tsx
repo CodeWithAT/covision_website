@@ -99,24 +99,6 @@ function ServicesPage() {
         canonicalBaseUrl={chrome.globalSeo?.canonicalBaseUrl}
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Services' }]}
         tone="dark"
-        actions={
-          <>
-            <a
-              href="#capabilities-grid"
-              className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0052cb] hover:bg-[#003da8] text-white text-xs sm:text-sm font-semibold transition-colors"
-            >
-              <span>Explore our {services.length} practices</span>
-              <HoverArrow />
-            </a>
-            <SmartLink
-              href="/contact?intent=project"
-              className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-paper hover:bg-neutral-100 text-neutral-800 border border-ink-line text-xs sm:text-sm font-semibold shadow-xs transition-colors"
-            >
-              <span>Discuss your project</span>
-              <HoverArrow />
-            </SmartLink>
-          </>
-        }
       />
 
       {services.length > 0 ? (

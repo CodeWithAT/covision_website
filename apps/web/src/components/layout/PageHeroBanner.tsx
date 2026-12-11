@@ -1,5 +1,4 @@
 import React from 'react'
-import { motion } from 'framer-motion'
 import { Breadcrumbs, type BreadcrumbItem } from '../ui/Breadcrumbs'
 import { SafeMediaImage } from '../ui/SafeMediaImage'
 
@@ -20,6 +19,10 @@ interface PageHeroBannerProps {
   actions?: React.ReactNode
 }
 
+/**
+ * Uniform fixed-height executive header banner across every inner page:
+ * consistent pixel height, zero hero buttons, clean breadcrumbs and concise summary.
+ */
 export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
   eyebrow,
   headline,
@@ -28,14 +31,10 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
   publicMediaBaseUrl,
   canonicalBaseUrl,
   breadcrumbs,
-  layoutVariant = 'classic-card',
   glowColor = 'rgba(0,82,203,0.16)',
   backLabel = 'Return to Ecosystem Overview',
   backHref = '/',
-  actions,
 }) => {
-  const isOverlayLeft = layoutVariant === 'hero-overlay-left'
-
   const resolvedBreadcrumbs: BreadcrumbItem[] =
     breadcrumbs && breadcrumbs.length > 0
       ? breadcrumbs
@@ -46,9 +45,9 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
   return (
     <section
       aria-label={headline}
-      className="relative w-full overflow-hidden bg-[#060E1B] border-b border-slate-800/80 text-white font-inter-tight"
+      className="relative w-full min-h-[280px] md:h-[310px] overflow-hidden bg-[#060E1B] border-b border-slate-800/80 text-white font-inter-tight"
     >
-      {/* Background Architectural Artwork + Editorial Scrim */}
+      {/* Background Architectural Artwork + Uniform Editorial Scrim */}
       <div className="absolute inset-0 pointer-events-none select-none">
         {heroMedia ? (
           <SafeMediaImage
@@ -68,9 +67,9 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
         />
       </div>
 
-      {/* Immediate Above-the-Fold Executive Content */}
-      <div className="relative z-20 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-12 sm:pb-16">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-7 sm:mb-9">
+      {/* Uniform Top Bar + Headline Frame */}
+      <div className="relative z-20 mx-auto max-w-7xl h-full px-4 sm:px-6 lg:px-8 pt-24 pb-8 md:pt-24 md:pb-8 flex flex-col justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <Breadcrumbs
             items={resolvedBreadcrumbs}
             tone="dark"
@@ -82,32 +81,17 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
           </span>
         </div>
 
-        <motion.div
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className={
-            isOverlayLeft
-              ? 'max-w-3xl space-y-4 sm:space-y-5'
-              : 'flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 lg:gap-10'
-          }
-        >
-          <div className="max-w-3xl space-y-4">
-            <h1 className="font-bricolage text-3xl sm:text-4xl lg:text-[3.15rem] font-bold tracking-[-0.03em] leading-[1.06] text-white">
-              {headline}
-            </h1>
+        <div className="max-w-3xl space-y-2.5 pt-4 md:pt-0">
+          <h1 className="font-bricolage text-3xl sm:text-4xl lg:text-[2.85rem] font-bold tracking-[-0.03em] leading-[1.08] text-white line-clamp-2">
+            {headline}
+          </h1>
 
-            {subheadline ? (
-              <p className="text-sm sm:text-base lg:text-[17px] text-slate-300 font-normal leading-relaxed max-w-2xl">
-                {subheadline}
-              </p>
-            ) : null}
-          </div>
-
-          {actions ? (
-            <div className="flex flex-wrap items-center gap-3 shrink-0 pt-1">{actions}</div>
+          {subheadline ? (
+            <p className="text-sm sm:text-base text-slate-300 font-normal leading-relaxed max-w-2xl line-clamp-2">
+              {subheadline}
+            </p>
           ) : null}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

@@ -161,24 +161,6 @@ function SecurityTrustPage() {
         tone="dark"
         layoutVariant="hero-overlay-left"
         hideScrollPrompt
-        actions={
-          <div className="flex flex-wrap items-center gap-3">
-            <SmartLink
-              href="/contact?intent=technical"
-              className="inline-flex items-center gap-2 rounded-full bg-[#0052cb] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0044aa] transition-colors"
-            >
-              <span>Request Security Brief</span>
-            </SmartLink>
-            <button
-              type="button"
-              onClick={openCookiePreferences}
-              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#0A1628] hover:border-[#0052cb] hover:text-[#0052cb] transition-colors cursor-pointer"
-            >
-              <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
-              <span>Manage Cookie Preferences</span>
-            </button>
-          </div>
-        }
       />
 
       <section className="py-10 px-6 md:px-12 bg-white border-b border-slate-200/80">

@@ -184,11 +184,6 @@ function ServiceDetailPage() {
         backLabel="All Services Overview"
         backHref="/services"
         tone="dark"
-        actions={
-          <CtaPill href={primaryHref} variant="brand">
-            {standard.nextStep.label}
-          </CtaPill>
-        }
       />
 
       {/* Sticky 8-part page navigator (Roadmap Section 10 repeatable structure) */}

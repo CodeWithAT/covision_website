@@ -216,15 +216,6 @@ function AiAutomationPage() {
         ]}
         tone="dark"
         layoutVariant="hero-overlay-left"
-        actions={
-          <SmartLink
-            href={heroBlock?.primaryCtaHref || '/contact?service=AI%2FML+Integration'}
-            className="group btn-shimmer-cobalt inline-flex items-center gap-2 px-7 py-3 rounded-full text-white text-xs sm:text-sm font-semibold"
-          >
-            <span>{heroBlock?.primaryCtaLabel || 'Request AI Scoping Session'}</span>
-            <HoverArrow />
-          </SmartLink>
-        }
       />
 
       {/* Strategic Lead Overview matching Original AIAutomationSection */}

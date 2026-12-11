@@ -115,16 +115,6 @@ function SaaSIndexPage() {
         layoutVariant="hero-overlay-left"
         hideScrollPrompt
         glowColor="rgba(0,82,203,0.22)"
-        actions={
-          <div className="flex flex-wrap gap-3">
-            <CtaPill href="/saas#compare" variant="brand">
-              Compare All Platforms
-            </CtaPill>
-            <CtaPill href="/contact?intent=demo" variant="glass">
-              Request a Product Demo
-            </CtaPill>
-          </div>
-        }
       />
 
       {/* Interactive Vercel-Style SaaS Workbench */}

@@ -16,7 +16,6 @@ import { ArchitecturalContactSection } from '../components/contact/Architectural
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { IndustryFootprintSection } from '../components/shared/IndustryFootprintSection'
 import { CmsEmptyState, CmsErrorBanner } from '../components/ui/CmsStates'
-import { CtaPill } from '../components/ui/CtaPill'
 import { HoverArrow } from '../components/ui/HoverArrow'
 import { SectionEyebrow } from '../components/ui/SectionEyebrow'
 import { SmartLink } from '../components/ui/SmartLink'
@@ -125,16 +124,6 @@ function IndustriesPage() {
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Industries' }]}
         tone="dark"
         layoutVariant="hero-overlay-left"
-        actions={
-          <div className="flex flex-wrap gap-3">
-            <CtaPill href="/contact?intent=project" variant="brand">
-              Discuss your industry scope
-            </CtaPill>
-            <CtaPill href="/case-studies" variant="glass">
-              Explore Our Work
-            </CtaPill>
-          </div>
-        }
       />
 
       {/* Section 01: Sector Focus Matrix */}

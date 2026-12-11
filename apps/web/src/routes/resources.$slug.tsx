@@ -85,22 +85,26 @@ function ResourceDetailPage() {
         backHref="/resources"
         tone="dark"
         layoutVariant="hero-overlay-left"
-        actions={
-          attachmentUrl ? (
+      />
+
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+        {attachmentUrl ? (
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#F8FAFC] border border-slate-200 px-5 py-4">
+            <span className="text-sm font-medium text-[#0A1628]">
+              Downloadable PDF / Reference Guide
+            </span>
             <a
               href={attachmentUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-shimmer-cobalt inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white"
+              className="btn-shimmer-cobalt inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold text-white"
             >
               <Download className="size-4" aria-hidden="true" />
               <span>Download Attachment</span>
             </a>
-          ) : undefined
-        }
-      />
+          </div>
+        ) : null}
 
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12">
         <div className="rounded-3xl bg-white border border-neutral-200 p-6 sm:p-10 shadow-xs">
           <LexicalRenderer content={resource.body} />
         </div>
