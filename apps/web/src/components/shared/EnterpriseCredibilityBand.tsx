@@ -132,7 +132,7 @@ export const EnterpriseCredibilityBand: React.FC<EnterpriseCredibilityBandProps>
   return (
     <section
       id="enterprise-credibility"
-      className="section-y bg-white border-b border-slate-200/80 font-inter-tight text-[#0A1628]"
+      className="section-y bg-white dark:bg-[#050B14] border-b border-slate-200/80 dark:border-white/15 font-inter-tight text-[#0A1628] dark:text-slate-100"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
         {/* Top Executive Header (Accenture Sans + Editorial Serif Duality) */}
@@ -143,21 +143,21 @@ export const EnterpriseCredibilityBand: React.FC<EnterpriseCredibilityBandProps>
               label="360° Enterprise Value & Credibility"
               tone="dark"
             />
-            <h2 className="font-bricolage text-3xl sm:text-5xl lg:text-[3.35rem] font-semibold tracking-[-0.03em] leading-[1.04] text-[#0A1628]">
+            <h2 className="font-bricolage text-3xl sm:text-5xl lg:text-[3.35rem] font-semibold tracking-[-0.03em] leading-[1.04] text-[#0A1628] dark:text-white">
               Designed for leaders who measure{' '}
-              <span className="font-editorial italic font-normal text-[#0052cb]">
+              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-sky-400">
                 lasting business value.
               </span>
             </h2>
           </div>
 
-          <div className="lg:col-span-5 lg:border-l lg:border-dashed lg:border-slate-200 lg:pl-8 space-y-3">
-            <p className="text-sm sm:text-base text-[#425466] leading-relaxed">
+          <div className="lg:col-span-5 lg:border-l lg:border-dashed lg:border-slate-200 dark:lg:border-white/15 lg:pl-8 space-y-3">
+            <p className="text-sm sm:text-base text-[#425466] dark:text-slate-300 leading-relaxed">
               We unite business strategy, custom software engineering, practical AI, and enterprise security — delivering technology you own cleanly without vendor lock-in.
             </p>
             <SmartLink
               href="/about"
-              className="group inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0052cb] hover:underline"
+              className="group inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0052cb] dark:text-sky-400 hover:underline"
             >
               <span>About Our Governance &amp; Leadership</span>
               <HoverArrow />
@@ -180,29 +180,29 @@ export const EnterpriseCredibilityBand: React.FC<EnterpriseCredibilityBandProps>
                   aria-pressed={isSelected}
                   className={`text-left rounded-2xl p-5 border transition-all duration-200 cursor-pointer flex items-start gap-4 ${
                     isSelected
-                      ? 'bg-[#F8FAFC] border-[#0052cb] shadow-md shadow-blue-900/5 border-l-4'
-                      : 'bg-white border-slate-200/90 hover:border-slate-300 hover:bg-slate-50/70'
+                      ? 'bg-[#F8FAFC] dark:bg-[#101E36] border-[#0052cb] dark:border-sky-400 shadow-md shadow-blue-900/5 border-l-4'
+                      : 'bg-white dark:bg-[#0B1526] border-slate-200/90 dark:border-white/15 hover:border-slate-300 dark:hover:border-white/25 hover:bg-slate-50/70 dark:hover:bg-[#101E36]/70'
                   }`}
                 >
                   <div
                     className={`size-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                       isSelected
                         ? 'bg-[#0052cb] text-white'
-                        : 'bg-blue-50 text-[#0052cb] border border-blue-100'
+                        : 'bg-blue-50 dark:bg-sky-500/15 text-[#0052cb] dark:text-sky-400 border border-blue-100 dark:border-sky-400/25'
                     }`}
                   >
                     <Icon className="size-4.5" aria-hidden="true" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#0052cb]">
+                      <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#0052cb] dark:text-sky-400">
                         {pillar.number} • Pillar
                       </span>
                     </div>
-                    <h3 className="font-bricolage text-lg font-bold text-[#0A1628] mt-1">
+                    <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white mt-1">
                       {pillar.category}
                     </h3>
-                    <p className="text-xs text-slate-600 leading-relaxed mt-1 line-clamp-2">
+                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-1 line-clamp-2">
                       {pillar.headline}
                     </p>
                   </div>
@@ -287,18 +287,18 @@ export const EnterpriseCredibilityBand: React.FC<EnterpriseCredibilityBandProps>
         </div>
 
         {/* Verified Enterprise Commitments + CMS Verified Stats Strip */}
-        <div className="rounded-2xl border border-slate-200/90 bg-white stripe-card grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x sm:divide-dashed divide-slate-200 overflow-hidden">
+        <div className="rounded-2xl border border-slate-200/90 dark:border-white/15 bg-white dark:bg-[#0B1526] stripe-card grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x sm:divide-dashed divide-slate-200 dark:divide-white/15 overflow-hidden">
           {verifiedStats.slice(0, 2).map((stat) => (
             <div key={String(stat.id)} className="p-6 space-y-1.5">
-              <div className="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#0052cb]">
+              <div className="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#0052cb] dark:text-sky-400">
                 Verified Standard
               </div>
-              <div className="font-bricolage text-2xl sm:text-3xl font-bold text-[#0A1628]">
+              <div className="font-bricolage text-2xl sm:text-3xl font-bold text-[#0A1628] dark:text-white">
                 {sanitizePublicClaimText(String(stat.metricValue))} {sanitizePublicClaimText(stat.unitOrSuffix)}
               </div>
-              <div className="text-xs font-semibold text-[#0A1628]">{sanitizePublicClaimText(stat.label)}</div>
+              <div className="text-xs font-semibold text-[#0A1628] dark:text-slate-200">{sanitizePublicClaimText(stat.label)}</div>
               {stat.context ? (
-                <p className="text-[11.5px] text-slate-500 leading-snug">{sanitizePublicClaimText(stat.context)}</p>
+                <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-snug">{sanitizePublicClaimText(stat.context)}</p>
               ) : null}
             </div>
           ))}
@@ -308,14 +308,14 @@ export const EnterpriseCredibilityBand: React.FC<EnterpriseCredibilityBandProps>
             Math.max(2, 4 - Math.min(2, verifiedStats.length)),
           ).map((item) => (
             <div key={item.label} className="p-6 space-y-1.5">
-              <div className="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#0052cb]">
+              <div className="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#0052cb] dark:text-sky-400">
                 Engagement Principle
               </div>
-              <div className="font-bricolage text-2xl sm:text-3xl font-bold text-[#0A1628]">
+              <div className="font-bricolage text-2xl sm:text-3xl font-bold text-[#0A1628] dark:text-white">
                 {item.metric}
               </div>
-              <div className="text-xs font-semibold text-[#0A1628]">{item.label}</div>
-              <p className="text-[11.5px] text-slate-500 leading-snug">{item.context}</p>
+              <div className="text-xs font-semibold text-[#0A1628] dark:text-slate-200">{item.label}</div>
+              <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-snug">{item.context}</p>
             </div>
           ))}
         </div>

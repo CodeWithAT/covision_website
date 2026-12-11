@@ -255,11 +255,11 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: -8 }}
             transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full max-w-2xl rounded-2xl bg-white border border-slate-200 shadow-[0_30px_80px_-16px_rgba(6,14,27,0.45)] overflow-hidden flex flex-col max-h-[min(640px,calc(100dvh-2rem))] sm:max-h-[min(640px,calc(100dvh-5.5rem))]"
+            className="w-full max-w-2xl rounded-2xl bg-white dark:bg-[#0B1526] border border-slate-200 dark:border-white/15 shadow-[0_30px_80px_-16px_rgba(6,14,27,0.45)] overflow-hidden flex flex-col max-h-[min(640px,calc(100dvh-2rem))] sm:max-h-[min(640px,calc(100dvh-5.5rem))]"
           >
             {/* Search Input Header */}
-            <div className="shrink-0 px-4 py-3.5 border-b border-slate-200 flex items-center gap-3">
-              <Search className="size-4.5 text-[#0052cb] shrink-0" aria-hidden="true" />
+            <div className="shrink-0 px-4 py-3.5 border-b border-slate-200 dark:border-white/10 flex items-center gap-3">
+              <Search className="size-4.5 text-[#0052cb] dark:text-sky-400 shrink-0" aria-hidden="true" />
               <input
                 ref={inputRef}
                 type="text"
@@ -271,7 +271,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                 }}
                 placeholder="Search products, services, industries, case studies, or FAQs..."
                 aria-label="Search CoVision Infotech"
-                className="flex-1 min-w-0 bg-transparent text-base text-[#0A1628] placeholder-slate-500 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb]"
+                className="flex-1 min-w-0 bg-transparent text-base text-[#0A1628] dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb]"
               />
               {query ? (
                 <button
@@ -281,7 +281,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                     setActiveIndex(0)
                     inputRef.current?.focus()
                   }}
-                  className="text-xs font-semibold text-slate-500 hover:text-[#0A1628] px-2 py-1 rounded cursor-pointer shrink-0"
+                  className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-[#0A1628] dark:hover:text-white px-2 py-1 rounded cursor-pointer shrink-0"
                 >
                   Clear
                 </button>
@@ -290,14 +290,14 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                 type="button"
                 onClick={handleClose}
                 aria-label="Close global search"
-                className="size-8 shrink-0 rounded-lg text-slate-600 hover:text-[#0A1628] hover:bg-slate-100 flex items-center justify-center cursor-pointer transition-colors"
+                className="size-8 shrink-0 rounded-lg text-slate-600 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center cursor-pointer transition-colors"
               >
                 <X className="size-4" aria-hidden="true" />
               </button>
             </div>
 
             {/* Category Filter Pills */}
-            <div className="shrink-0 px-4 py-2.5 bg-[#F8FAFC] border-b border-slate-200/80 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <div className="shrink-0 px-4 py-2.5 bg-[#F8FAFC] dark:bg-[#07101F] border-b border-slate-200/80 dark:border-white/10 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               {SEARCH_CATEGORIES.map((cat) => {
                 const isSelected = category === cat
                 return (
@@ -312,7 +312,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                     className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                       isSelected
                         ? 'bg-[#0052cb] text-white'
-                        : 'bg-white border border-slate-200 text-slate-600 hover:text-[#0A1628]'
+                        : 'bg-white dark:bg-[#101E36] border border-slate-200 dark:border-white/15 text-slate-600 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-white'
                     }`}
                   >
                     {cat}
@@ -329,16 +329,16 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
               className="p-2.5 overflow-y-auto overscroll-contain flex-1 min-h-0 space-y-1"
             >
               {loading && items.length === 0 ? (
-                <div className="py-12 flex items-center justify-center gap-2 text-xs text-slate-500">
-                  <Loader2 className="size-4 animate-spin text-[#0052cb]" aria-hidden="true" />
+                <div className="py-12 flex items-center justify-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                  <Loader2 className="size-4 animate-spin text-[#0052cb] dark:text-sky-400" aria-hidden="true" />
                   <span>Loading site index...</span>
                 </div>
               ) : fetchError && items.length === 0 ? (
                 <div className="py-12 px-4 text-center space-y-3">
-                  <p className="font-bricolage text-sm font-bold text-[#0A1628]">
+                  <p className="font-bricolage text-sm font-bold text-[#0A1628] dark:text-slate-100">
                     Unable to load search index
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     A temporary connection issue prevented loading site pages.
                   </p>
                   <button
@@ -356,12 +356,12 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                 </div>
               ) : filteredItems.length === 0 ? (
                 <div className="py-12 px-4 text-center space-y-2">
-                  <p className="font-bricolage text-sm font-bold text-[#0A1628]">
+                  <p className="font-bricolage text-sm font-bold text-[#0A1628] dark:text-slate-100">
                     {query.trim()
                       ? `No matching pages found for “${query}”`
                       : `No pages listed in ${category}`}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Try searching for a product (CoCommerce, CogniFlow AI), service (Cloud, AI), or sector (FinTech, Retail).
                   </p>
                 </div>
@@ -380,8 +380,8 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                       onClick={() => handleSelectItem(item)}
                       className={`w-full text-left px-3.5 py-3 rounded-xl border transition-colors flex items-start justify-between gap-3 cursor-pointer ${
                         isHighlighted
-                          ? 'bg-blue-50/75 border-blue-200/90'
-                          : 'bg-white border-transparent hover:bg-slate-50'
+                          ? 'bg-blue-50/75 dark:bg-sky-500/15 border-blue-200/90 dark:border-sky-400/40'
+                          : 'bg-white dark:bg-[#0B1526] border-transparent hover:bg-slate-50 dark:hover:bg-white/5'
                       }`}
                     >
                       <div className="flex items-start gap-3 min-w-0">
@@ -389,28 +389,28 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                           className={`mt-0.5 size-8 rounded-lg flex items-center justify-center shrink-0 ${
                             isHighlighted
                               ? 'bg-[#0052cb] text-white'
-                              : 'bg-slate-100 text-[#0052cb]'
+                              : 'bg-slate-100 dark:bg-[#101E36] text-[#0052cb] dark:text-sky-400'
                           }`}
                         >
                           <Icon className="size-4" aria-hidden="true" />
                         </span>
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-bricolage text-sm font-bold text-[#0A1628]">
+                            <span className="font-bricolage text-sm font-bold text-[#0A1628] dark:text-slate-100">
                               {item.title}
                             </span>
                             {item.badge ? (
-                              <span className="px-2 py-0.5 rounded-full bg-white border border-slate-200 font-mono text-[10px] font-semibold text-slate-600">
+                              <span className="px-2 py-0.5 rounded-full bg-white dark:bg-[#101E36] border border-slate-200 dark:border-white/15 font-mono text-[10px] font-semibold text-slate-600 dark:text-slate-300">
                                 {item.badge}
                               </span>
                             ) : null}
                           </div>
-                          <p className="text-xs text-[#425466] line-clamp-1 mt-0.5">
+                          <p className="text-xs text-[#425466] dark:text-slate-300 line-clamp-1 mt-0.5">
                             {item.description}
                           </p>
                         </div>
                       </div>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-slate-600 shrink-0 mt-1">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-slate-600 dark:text-slate-400 shrink-0 mt-1">
                         {item.category}
                       </span>
                     </button>
@@ -420,7 +420,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
             </div>
 
             {/* Keyboard Hint Footer */}
-            <div className="shrink-0 px-4 py-2.5 bg-[#F8FAFC] border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-500">
+            <div className="shrink-0 px-4 py-2.5 bg-[#F8FAFC] dark:bg-[#07101F] border-t border-slate-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
               <div className="flex items-center gap-3">
                 <span className="inline-flex items-center gap-1">
                   <kbd className="vercel-kbd">↑↓</kbd> navigate

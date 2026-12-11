@@ -57,7 +57,7 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
             return (
               <section
                 key={key}
-                className="relative overflow-hidden rounded-3xl bg-white border border-neutral-200/80 shadow-sm p-6 sm:p-10 md:p-14"
+                className="relative overflow-hidden rounded-3xl bg-white dark:bg-[#0B1526] border border-neutral-200/80 dark:border-white/15 shadow-sm p-6 sm:p-10 md:p-14"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                   <div className="lg:col-span-7 space-y-5">
@@ -66,7 +66,7 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
                       {block.headline}
                     </h2>
                     {block.subheadline ? (
-                      <p className="font-inter-tight text-base md:text-lg text-neutral-600 leading-relaxed">
+                      <p className="font-inter-tight text-base md:text-lg text-neutral-600 dark:text-slate-300 leading-relaxed">
                         {block.subheadline}
                       </p>
                     ) : null}
@@ -104,7 +104,7 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
               <section
                 key={key}
                 id={block.sectionId || undefined}
-                className="rounded-3xl bg-white border border-neutral-200/80 p-6 sm:p-10 md:p-12 shadow-xs space-y-5"
+                className="rounded-3xl bg-white dark:bg-[#0B1526] border border-neutral-200/80 dark:border-white/15 p-6 sm:p-10 md:p-12 shadow-xs space-y-5"
               >
                 {block.heading ? (
                   <h2 className="font-bricolage text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-ink">
@@ -121,7 +121,7 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
             return (
               <section
                 key={key}
-                className="rounded-3xl bg-white border border-neutral-200/80 p-6 sm:p-10 shadow-xs"
+                className="rounded-3xl bg-white dark:bg-[#0B1526] border border-neutral-200/80 dark:border-white/15 p-6 sm:p-10 shadow-xs"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                   <div
@@ -146,7 +146,7 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
                       mediaFirst ? 'lg:order-1' : 'lg:order-2'
                     }`}
                   >
-                    <div className="overflow-hidden rounded-2xl border border-neutral-200 aspect-[4/3] bg-[#F8FAFC]">
+                    <div className="overflow-hidden rounded-2xl border border-neutral-200 dark:border-white/15 aspect-[4/3] bg-[#F8FAFC] dark:bg-[#101E36]">
                       <SafeMediaImage
                         media={block.image}
                         publicMediaBaseUrl={publicMediaBaseUrl}
@@ -204,7 +204,7 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
             return (
               <section
                 key={key}
-                className="rounded-3xl bg-white border border-neutral-200/80 p-6 sm:p-10 space-y-5 shadow-xs"
+                className="rounded-3xl bg-white dark:bg-[#0B1526] border border-neutral-200/80 dark:border-white/15 p-6 sm:p-10 space-y-5 shadow-xs"
               >
                 {block.heading ? (
                   <h2 className="font-bricolage text-2xl sm:text-3xl font-extrabold text-ink">
@@ -256,14 +256,14 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
                       {block.heading}
                     </h2>
                     {block.intro ? (
-                      <p className="font-inter-tight text-sm sm:text-base text-neutral-600">
+                      <p className="font-inter-tight text-sm sm:text-base text-neutral-600 dark:text-slate-300">
                         {block.intro}
                       </p>
                     ) : null}
                   </div>
                   <SmartLink
                     href="/services"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0052cb] hover:underline shrink-0"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0052cb] dark:text-sky-400 hover:underline shrink-0"
                   >
                     <span>Explore All Practices</span>
                     <ArrowUpRight className="size-4" />
@@ -282,27 +282,27 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
                         <SmartLink
                           key={slug}
                           href={`/services/${slug}`}
-                          className="group rounded-3xl bg-white border border-neutral-200/90 p-6 shadow-xs hover:shadow-md hover:border-[#0052cb]/40 transition-all flex flex-col justify-between gap-5"
+                          className="group rounded-3xl bg-white dark:bg-[#0B1526] border border-neutral-200/90 dark:border-white/15 p-6 shadow-xs hover:shadow-md hover:border-[#0052cb]/40 dark:hover:border-sky-400/50 transition-all flex flex-col justify-between gap-5"
                         >
                           <div className="space-y-3">
-                            <div className="flex items-center justify-between text-xs font-mono text-neutral-500">
-                              <span className="text-[#0052cb] font-bold">
+                            <div className="flex items-center justify-between text-xs font-mono text-neutral-500 dark:text-slate-400">
+                              <span className="text-[#0052cb] dark:text-sky-400 font-bold">
                                 {String(srv.serviceNumber || `0${sIdx + 1}`)}
                               </span>
                               <ArrowUpRight
-                                className="size-4 text-neutral-400 group-hover:text-[#0052cb] transition-colors"
+                                className="size-4 text-neutral-400 group-hover:text-[#0052cb] dark:group-hover:text-sky-400 transition-colors"
                                 aria-hidden="true"
                               />
                             </div>
-                            <h3 className="font-bricolage text-xl font-bold text-ink group-hover:text-[#0052cb] transition-colors">
+                            <h3 className="font-bricolage text-xl font-bold text-ink group-hover:text-[#0052cb] dark:group-hover:text-sky-400 transition-colors">
                               {String(srv.title || '')}
                             </h3>
-                            <p className="font-inter-tight text-sm text-neutral-600 line-clamp-3 leading-relaxed">
+                            <p className="font-inter-tight text-sm text-neutral-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
                               {String(srv.summary || '')}
                             </p>
                           </div>
                           {srv.tagline ? (
-                            <p className="pt-3 border-t border-neutral-100 text-xs font-medium text-neutral-500 line-clamp-1">
+                            <p className="pt-3 border-t border-neutral-100 dark:border-white/10 text-xs font-medium text-neutral-500 dark:text-slate-400 line-clamp-1">
                               {String(srv.tagline)}
                             </p>
                           ) : null}
@@ -326,7 +326,7 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
                     {block.heading}
                   </h2>
                   {block.intro ? (
-                    <p className="font-inter-tight text-sm sm:text-base text-neutral-600">
+                    <p className="font-inter-tight text-sm sm:text-base text-neutral-600 dark:text-slate-300">
                       {block.intro}
                     </p>
                   ) : null}
@@ -338,7 +338,7 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
                     action={
                       <SmartLink
                         href="/contact"
-                        className="text-sm font-semibold text-[#0052cb] hover:underline"
+                        className="text-sm font-semibold text-[#0052cb] dark:text-sky-400 hover:underline"
                       >
                         Request Private Architecture Briefing
                       </SmartLink>
@@ -350,17 +350,17 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
                       <SmartLink
                         key={String(prod.slug || pIdx)}
                         href={`/saas/${String(prod.slug)}`}
-                        className="rounded-3xl bg-white border border-neutral-200 p-6 hover:border-[#0052cb]/40 transition-all space-y-3"
+                        className="rounded-3xl bg-white dark:bg-[#0B1526] border border-neutral-200 dark:border-white/15 p-6 hover:border-[#0052cb]/40 dark:hover:border-sky-400/50 transition-all space-y-3"
                       >
                         {prod.badge ? (
-                          <span className="inline-block rounded-full bg-blue-50 text-[#0052cb] px-3 py-1 text-[11px] font-mono font-semibold">
+                          <span className="inline-block rounded-full bg-blue-50 dark:bg-sky-500/15 text-[#0052cb] dark:text-sky-300 px-3 py-1 text-[11px] font-mono font-semibold">
                             {String(prod.badge)}
                           </span>
                         ) : null}
                         <h3 className="font-bricolage text-xl font-bold text-ink">
                           {String(prod.name)}
                         </h3>
-                        <p className="text-sm text-neutral-600 line-clamp-3">
+                        <p className="text-sm text-neutral-600 dark:text-slate-300 line-clamp-3">
                           {String(prod.summary)}
                         </p>
                       </SmartLink>
@@ -379,7 +379,7 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
             return (
               <section
                 key={key}
-                className="rounded-3xl bg-white border border-neutral-200/80 p-6 sm:p-10 space-y-6 shadow-xs"
+                className="rounded-3xl bg-white dark:bg-[#0B1526] border border-neutral-200/80 dark:border-white/15 p-6 sm:p-10 space-y-6 shadow-xs"
               >
                 {block.heading ? (
                   <h2 className="font-bricolage text-2xl sm:text-3xl font-extrabold text-ink">
@@ -396,9 +396,9 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
                     {activeStats.map((stat, stIdx) => (
                       <div
                         key={String(stat.id || stIdx)}
-                        className="rounded-2xl bg-[#F8FAFC] border border-neutral-200/80 p-5 space-y-2"
+                        className="rounded-2xl bg-[#F8FAFC] dark:bg-[#101E36] border border-neutral-200/80 dark:border-white/15 p-5 space-y-2"
                       >
-                        <div className="font-bricolage text-3xl font-extrabold text-[#0052cb] tabular-nums">
+                        <div className="font-bricolage text-3xl font-extrabold text-[#0052cb] dark:text-sky-400 tabular-nums">
                           {String(stat.metricValue)}{' '}
                           {stat.unitOrSuffix ? (
                             <span className="text-lg font-bold text-ink">
@@ -410,7 +410,7 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
                           {String(stat.label)}
                         </div>
                         {stat.context ? (
-                          <p className="text-xs text-neutral-600 leading-relaxed">
+                          <p className="text-xs text-neutral-600 dark:text-slate-300 leading-relaxed">
                             {String(stat.context)}
                           </p>
                         ) : null}
@@ -441,7 +441,7 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
                     {clients.map((client, cIdx) => (
                       <div
                         key={String(client.slug || cIdx)}
-                        className="rounded-2xl bg-white border border-neutral-200 p-4 flex items-center justify-center text-center font-bricolage text-sm font-semibold text-ink"
+                        className="rounded-2xl bg-white dark:bg-[#0B1526] border border-neutral-200 dark:border-white/15 p-4 flex items-center justify-center text-center font-bricolage text-sm font-semibold text-ink"
                       >
                         {String(client.name)}
                       </div>
@@ -462,7 +462,7 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
                   <h2 className="font-bricolage text-2xl sm:text-4xl font-extrabold text-ink">
                     {block.heading}
                   </h2>
-                  {block.intro ? <p className="text-neutral-600">{block.intro}</p> : null}
+                  {block.intro ? <p className="text-neutral-600 dark:text-slate-300">{block.intro}</p> : null}
                 </div>
                 {studies.length === 0 ? (
                   <CmsEmptyState
@@ -475,17 +475,17 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
                       <SmartLink
                         key={String(cs.slug || csIdx)}
                         href={`/case-studies/${String(cs.slug)}`}
-                        className="rounded-3xl bg-white border border-neutral-200 p-6 hover:border-[#0052cb]/40 transition-all space-y-3"
+                        className="rounded-3xl bg-white dark:bg-[#0B1526] border border-neutral-200 dark:border-white/15 p-6 hover:border-[#0052cb]/40 dark:hover:border-sky-400/50 transition-all space-y-3"
                       >
                         {cs.metricValue ? (
-                          <div className="font-bricolage text-2xl font-extrabold text-[#0052cb]">
+                          <div className="font-bricolage text-2xl font-extrabold text-[#0052cb] dark:text-sky-400">
                             {String(cs.metricValue)}
                           </div>
                         ) : null}
                         <h3 className="font-bricolage text-lg font-bold text-ink">
                           {String(cs.title)}
                         </h3>
-                        <p className="text-sm text-neutral-600 line-clamp-3">
+                        <p className="text-sm text-neutral-600 dark:text-slate-300 line-clamp-3">
                           {String(cs.summary)}
                         </p>
                       </SmartLink>
@@ -517,12 +517,12 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
                     {quotes.map((t, tIdx) => (
                       <blockquote
                         key={String(t.id || tIdx)}
-                        className="rounded-3xl bg-white border border-neutral-200 p-6 space-y-4"
+                        className="rounded-3xl bg-white dark:bg-[#0B1526] border border-neutral-200 dark:border-white/15 p-6 space-y-4"
                       >
-                        <p className="text-sm md:text-base text-neutral-700 leading-relaxed">
+                        <p className="text-sm md:text-base text-neutral-700 dark:text-slate-300 leading-relaxed">
                           “{String(t.quote)}”
                         </p>
-                        <cite className="block not-italic text-xs font-inter-tight text-neutral-500">
+                        <cite className="block not-italic text-xs font-inter-tight text-neutral-500 dark:text-slate-400">
                           <span className="font-semibold text-ink">{String(t.authorName)}</span>
                           {t.companyName ? ` • ${String(t.companyName)}` : ''}
                         </cite>
@@ -552,16 +552,16 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
                     {faqsList.map((faq, fIdx) => (
                       <details
                         key={String(faq.id || fIdx)}
-                        className="group rounded-2xl bg-white border border-neutral-200/90 p-5 open:shadow-sm transition-shadow"
+                        className="group rounded-2xl bg-white dark:bg-[#0B1526] border border-neutral-200/90 dark:border-white/15 p-5 open:shadow-sm transition-shadow"
                       >
                         <summary className="font-bricolage text-base md:text-lg font-bold text-ink cursor-pointer list-none flex items-center justify-between gap-4">
                           <span>{String(faq.question)}</span>
                           <CheckCircle2
-                            className="size-4 text-[#0052cb] shrink-0 opacity-70 group-open:opacity-100"
+                            className="size-4 text-[#0052cb] dark:text-sky-400 shrink-0 opacity-70 group-open:opacity-100"
                             aria-hidden="true"
                           />
                         </summary>
-                        <div className="pt-4 border-t border-neutral-100 mt-4">
+                        <div className="pt-4 border-t border-neutral-100 dark:border-white/10 mt-4">
                           <LexicalRenderer
                             content={faq.answer as Parameters<typeof LexicalRenderer>[0]['content']}
                           />
@@ -584,13 +584,13 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
                       {block.heading}
                     </h2>
                     {block.intro ? (
-                      <p className="text-sm text-neutral-600 mt-1">{block.intro}</p>
+                      <p className="text-sm text-neutral-600 dark:text-slate-300 mt-1">{block.intro}</p>
                     ) : null}
                   </div>
                   {block.viewAllHref ? (
                     <SmartLink
                       href={block.viewAllHref}
-                      className="text-sm font-semibold text-[#0052cb] hover:underline"
+                      className="text-sm font-semibold text-[#0052cb] dark:text-sky-400 hover:underline"
                     >
                       View All Resources
                     </SmartLink>
@@ -607,15 +607,15 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
                       <SmartLink
                         key={String(res.slug || rIdx)}
                         href={`/resources/${String(res.slug)}`}
-                        className="rounded-3xl bg-white border border-neutral-200 p-6 hover:border-[#0052cb]/40 transition-all space-y-2"
+                        className="rounded-3xl bg-white dark:bg-[#0B1526] border border-neutral-200 dark:border-white/15 p-6 hover:border-[#0052cb]/40 dark:hover:border-sky-400/50 transition-all space-y-2"
                       >
-                        <span className="inline-block rounded-full bg-neutral-100 px-2.5 py-0.5 text-[11px] font-mono uppercase text-neutral-600">
+                        <span className="inline-block rounded-full bg-neutral-100 dark:bg-[#101E36] px-2.5 py-0.5 text-[11px] font-mono uppercase text-neutral-600 dark:text-slate-300">
                           {String(res.resourceType || 'guide')}
                         </span>
                         <h3 className="font-bricolage text-lg font-bold text-ink">
                           {String(res.title)}
                         </h3>
-                        <p className="text-sm text-neutral-600 line-clamp-3">
+                        <p className="text-sm text-neutral-600 dark:text-slate-300 line-clamp-3">
                           {String(res.summary)}
                         </p>
                       </SmartLink>

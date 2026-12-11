@@ -90,7 +90,7 @@ function CaseStudiesIndexPage() {
   }, [caseStudies, activeIndustry])
 
   return (
-    <div className="w-full overflow-x-clip bg-white text-[#0A1628] font-inter-tight">
+    <div className="w-full overflow-x-clip bg-white dark:bg-[#050B14] text-[#0A1628] dark:text-slate-100 font-inter-tight">
       {cmsUnavailable ? (
         <div className="mx-auto max-w-7xl px-4 pt-24">
           <CmsErrorBanner />
@@ -121,7 +121,7 @@ function CaseStudiesIndexPage() {
           ) : null}
 
           {/* Full Directory Grid for Quick Scanning */}
-          <section className="section-y bg-[#F8FAFC] border-t border-slate-200/80">
+          <section className="section-y bg-[#F8FAFC] dark:bg-[#050B14] border-t border-slate-200/80 dark:border-white/15">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                 <div className="max-w-2xl">
@@ -131,20 +131,20 @@ function CaseStudiesIndexPage() {
                     tone="dark"
                     className="mb-4"
                   />
-                  <h2 className="font-bricolage text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#0A1628]">
+                  <h2 className="font-bricolage text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#0A1628] dark:text-white">
                     Browse Every Client{' '}
-                    <span className="font-editorial italic font-normal text-[#0052cb]">
+                    <span className="font-editorial italic font-normal text-[#0052cb] dark:text-sky-400">
                       Transformation
                     </span>
                   </h2>
-                  <p className="mt-3 text-base text-[#425466]">
+                  <p className="mt-3 text-base text-[#425466] dark:text-slate-300">
                     Explore the business challenges we solved, how our engineering pods delivered, and the representative outcomes achieved in production.
                   </p>
                 </div>
 
                 {/* EPAM Industry Sector Filter Tabs */}
                 {industries.length > 2 ? (
-                  <div className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
+                  <div className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-[#0B1526] border border-slate-200/90 dark:border-white/15 shadow-2xs">
                     {industries.map((industry) => {
                       const isSelected = activeIndustry === industry
                       return (
@@ -153,7 +153,7 @@ function CaseStudiesIndexPage() {
                           type="button"
                           onClick={() => setActiveIndustry(industry)}
                           className={`relative px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
-                            isSelected ? 'text-white' : 'text-[#425466] hover:text-[#0A1628]'
+                            isSelected ? 'text-white' : 'text-[#425466] dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-white'
                           }`}
                         >
                           {isSelected ? (
@@ -188,7 +188,7 @@ function CaseStudiesIndexPage() {
                     <SmartLink
                       key={cs.slug}
                       href={`/case-studies/${cs.slug}`}
-                      className="group rounded-2xl bg-white stripe-card overflow-hidden flex flex-col justify-between"
+                      className="group rounded-2xl bg-white dark:bg-[#0B1526] stripe-card overflow-hidden flex flex-col justify-between"
                     >
                       <div>
                         <div className="relative h-52 overflow-hidden bg-[#0A1628]">
@@ -213,18 +213,18 @@ function CaseStudiesIndexPage() {
                         </div>
                         <div className="p-6 sm:p-7 space-y-3">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 text-[#0052cb] text-[11px] font-semibold">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 dark:bg-sky-500/15 text-[#0052cb] dark:text-sky-300 text-[11px] font-semibold">
                               <CheckCircle2 className="size-3" aria-hidden="true" />
                               <span>{safeStudy.industryLabel}</span>
                             </span>
-                            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">
+                            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                               {safeStudy.clientName}
                             </span>
                           </div>
-                          <h3 className="font-bricolage text-xl font-bold text-[#0A1628] group-hover:text-[#0052cb] transition-colors leading-snug">
+                          <h3 className="font-bricolage text-xl font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-sky-400 transition-colors leading-snug">
                             {safeStudy.title}
                           </h3>
-                          <p className="text-sm text-[#425466] line-clamp-3 leading-relaxed">
+                          <p className="text-sm text-[#425466] dark:text-slate-300 line-clamp-3 leading-relaxed">
                             {safeStudy.summary}
                           </p>
                           {techNames.length > 0 ? (
@@ -232,7 +232,7 @@ function CaseStudiesIndexPage() {
                               {techNames.map((name) => (
                                 <span
                                   key={name}
-                                  className="px-2.5 py-0.5 rounded-md bg-[#F8FAFC] border border-slate-200/90 text-[11px] font-medium text-slate-700"
+                                  className="px-2.5 py-0.5 rounded-md bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200/90 dark:border-white/15 text-[11px] font-medium text-slate-700 dark:text-slate-200"
                                 >
                                   {name}
                                 </span>
@@ -242,7 +242,7 @@ function CaseStudiesIndexPage() {
                         </div>
                       </div>
 
-                      <div className="px-6 sm:px-7 py-4 border-t border-dashed border-slate-200 flex items-center justify-between text-xs font-semibold text-[#0052cb]">
+                      <div className="px-6 sm:px-7 py-4 border-t border-dashed border-slate-200 dark:border-white/15 flex items-center justify-between text-xs font-semibold text-[#0052cb] dark:text-sky-400">
                         <span>Read Full Story</span>
                         <HoverArrow />
                       </div>

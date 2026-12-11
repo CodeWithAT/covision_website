@@ -21,6 +21,7 @@ import { sanitizeLinkUrl } from '../../lib/security'
 import { GlobalSearchModal } from './GlobalSearchModal'
 import { HoverArrow } from '../ui/HoverArrow'
 import { SmartLink } from '../ui/SmartLink'
+import { ThemeToggleButton } from '../ui/ThemeToggleButton'
 
 interface CoVisionNavbarProps {
   navigation: NavigationGlobalDto | null
@@ -210,8 +211,8 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
       ref={navRef}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 font-inter-tight ${
         scrolled
-          ? 'bg-white/95 backdrop-blur-xl border-b border-slate-200/90 shadow-[0_6px_28px_-12px_rgba(10,22,40,0.12)]'
-          : 'bg-white/90 backdrop-blur-md border-b border-slate-200/60'
+          ? 'bg-white/95 dark:bg-[#050B14]/95 backdrop-blur-xl border-b border-slate-200/90 dark:border-white/10 shadow-[0_6px_28px_-12px_rgba(10,22,40,0.12)]'
+          : 'bg-white/90 dark:bg-[#050B14]/90 backdrop-blur-md border-b border-slate-200/60 dark:border-white/10'
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -225,7 +226,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
             <svg
               aria-hidden="true"
               viewBox="0 0 36 24"
-              className="h-6 w-9 text-[#0052cb] transition-transform duration-300 group-hover:scale-105"
+              className="h-6 w-9 text-[#0052cb] dark:text-sky-400 transition-transform duration-300 group-hover:scale-105"
               fill="none"
             >
               <path
@@ -234,21 +235,21 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
               />
             </svg>
             <div className="flex flex-col leading-none">
-              <span className="font-bricolage text-[19px] sm:text-[21px] font-bold tracking-tight text-[#0A1628]">
+              <span className="font-bricolage text-[19px] sm:text-[21px] font-bold tracking-tight text-[#0A1628] dark:text-slate-100">
                 {prefix}
               </span>
               {suffix ? (
-                <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#0052cb] font-semibold mt-0.5">
+                <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#0052cb] dark:text-sky-400 font-semibold mt-0.5">
                   {suffix}
                 </span>
               ) : null}
             </div>
           </Link>
 
-          {/* 6 Top-Level Enterprise Navigation Choices (Roadmap Section 6) */}
+          {/* 6 Top-Level Enterprise Navigation Choices */}
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-0.5 xl:gap-1 text-[14px] font-medium text-slate-700"
+            className="hidden lg:flex items-center gap-0.5 xl:gap-1 text-[14px] font-medium text-slate-700 dark:text-slate-300"
           >
             {/* 1. Services Mega Menu */}
             <div
@@ -265,8 +266,8 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                 aria-haspopup="true"
                 className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                   isServicesActive
-                    ? 'text-[#0052cb] font-semibold bg-blue-50/70'
-                    : 'hover:text-[#0A1628] hover:bg-slate-100/70'
+                    ? 'text-[#0052cb] dark:text-sky-400 font-semibold bg-blue-50/70 dark:bg-sky-500/15'
+                    : 'hover:text-[#0A1628] dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-white/10'
                 }`}
               >
                 <span>Services</span>
@@ -287,16 +288,16 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                     transition={{ duration: 0.12, ease: 'easeOut' }}
                     className="absolute left-0 top-full pt-1.5 w-[500px] z-50"
                   >
-                    <div className="bg-white rounded-xl shadow-[0_24px_48px_-14px_rgba(10,22,40,0.2),0_12px_28px_-16px_rgba(0,82,203,0.16)] border border-slate-200/90 p-2.5 space-y-2">
-                      <div className="flex items-center justify-between px-2 pb-1.5 border-b border-dashed border-slate-200">
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#0052cb]">
+                    <div className="bg-white dark:bg-[#0B1526] rounded-xl shadow-[0_24px_48px_-14px_rgba(10,22,40,0.2),0_12px_28px_-16px_rgba(0,82,203,0.16)] border border-slate-200/90 dark:border-white/15 p-2.5 space-y-2">
+                      <div className="flex items-center justify-between px-2 pb-1.5 border-b border-dashed border-slate-200 dark:border-white/15">
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-sky-400">
                           <Layers className="size-3.5" aria-hidden="true" />
                           Engineering Services
                         </span>
                         <SmartLink
                           href="/services"
                           onClick={() => setDropdown(null)}
-                          className="text-[11px] font-semibold text-slate-500 hover:text-[#0052cb]"
+                          className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 hover:text-[#0052cb] dark:hover:text-sky-400"
                         >
                           All Services &rarr;
                         </SmartLink>
@@ -308,37 +309,37 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                             key={`${child.href}-${idx}`}
                             href={child.href}
                             onClick={() => setDropdown(null)}
-                            className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg hover:bg-blue-50/70 transition-colors group"
+                            className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg hover:bg-blue-50/70 dark:hover:bg-white/5 transition-colors group"
                           >
                             <div className="min-w-0">
-                              <div className="text-[13px] font-semibold text-[#0A1628] group-hover:text-[#0052cb] transition-colors truncate">
+                              <div className="text-[13px] font-semibold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-sky-400 transition-colors truncate">
                                 {child.label}
                               </div>
-                              <div className="text-[11px] text-slate-500 truncate">{child.desc}</div>
+                              <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{child.desc}</div>
                             </div>
                             <ChevronRight
-                              className="size-3.5 text-slate-300 group-hover:text-[#0052cb] group-hover:translate-x-0.5 transition-all shrink-0"
+                              className="size-3.5 text-slate-300 dark:text-slate-500 group-hover:text-[#0052cb] dark:group-hover:text-sky-400 group-hover:translate-x-0.5 transition-all shrink-0"
                               aria-hidden="true"
                             />
                           </SmartLink>
                         ))}
                       </div>
 
-                      <div className="pt-1.5 border-t border-slate-100">
+                      <div className="pt-1.5 border-t border-slate-100 dark:border-white/10">
                         <SmartLink
                           href="/ai"
                           onClick={() => setDropdown(null)}
-                          className="group flex items-center justify-between gap-2.5 px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50/80 border border-slate-200/80 transition-colors"
+                          className="group flex items-center justify-between gap-2.5 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#101E36] hover:bg-blue-50/80 dark:hover:bg-[#162744] border border-slate-200/80 dark:border-white/10 transition-colors"
                         >
                           <div className="flex items-center gap-2 min-w-0">
-                            <span className="size-6 rounded-md bg-[#0052cb]/10 text-[#0052cb] flex items-center justify-center shrink-0">
+                            <span className="size-6 rounded-md bg-[#0052cb]/10 dark:bg-sky-500/20 text-[#0052cb] dark:text-sky-400 flex items-center justify-center shrink-0">
                               <Cpu className="size-3.5" aria-hidden="true" />
                             </span>
                             <div className="min-w-0">
-                              <div className="text-xs font-bold text-[#0A1628] group-hover:text-[#0052cb]">
+                              <div className="text-xs font-bold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-sky-400">
                                 AI &amp; Automation Practice
                               </div>
-                              <div className="text-[11px] text-slate-500 truncate">
+                              <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                                 Private knowledge systems, workflow agents &amp; governance
                               </div>
                             </div>
@@ -367,8 +368,8 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                 aria-haspopup="true"
                 className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                   isProductsActive
-                    ? 'text-[#0052cb] font-semibold bg-blue-50/70'
-                    : 'hover:text-[#0A1628] hover:bg-slate-100/70'
+                    ? 'text-[#0052cb] dark:text-sky-400 font-semibold bg-blue-50/70 dark:bg-sky-500/15'
+                    : 'hover:text-[#0A1628] dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-white/10'
                 }`}
               >
                 <span>Products</span>
@@ -389,16 +390,16 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                     transition={{ duration: 0.12, ease: 'easeOut' }}
                     className="absolute left-1/2 -translate-x-1/2 top-full pt-1.5 w-[396px] z-50"
                   >
-                    <div className="bg-white rounded-xl shadow-[0_24px_48px_-14px_rgba(10,22,40,0.2),0_12px_28px_-16px_rgba(0,82,203,0.16)] border border-slate-200/90 p-2.5 space-y-2">
-                      <div className="flex items-center justify-between px-2 pb-1.5 border-b border-dashed border-slate-200">
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#0A1628]">
-                          <Sparkles className="size-3.5 text-[#0052cb]" aria-hidden="true" />
+                    <div className="bg-white dark:bg-[#0B1526] rounded-xl shadow-[0_24px_48px_-14px_rgba(10,22,40,0.2),0_12px_28px_-16px_rgba(0,82,203,0.16)] border border-slate-200/90 dark:border-white/15 p-2.5 space-y-2">
+                      <div className="flex items-center justify-between px-2 pb-1.5 border-b border-dashed border-slate-200 dark:border-white/15">
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#0A1628] dark:text-slate-100">
+                          <Sparkles className="size-3.5 text-[#0052cb] dark:text-sky-400" aria-hidden="true" />
                           SaaS Portfolio
                         </span>
                         <SmartLink
                           href="/saas#compare"
                           onClick={() => setDropdown(null)}
-                          className="text-[11px] font-semibold text-[#0052cb] hover:underline"
+                          className="text-[11px] font-semibold text-[#0052cb] dark:text-sky-400 hover:underline"
                         >
                           Compare Products &rarr;
                         </SmartLink>
@@ -413,13 +414,13 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                                 key={prod.slug}
                                 href={`/saas/${prod.slug}`}
                                 onClick={() => setDropdown(null)}
-                                className="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-50 transition-colors group border border-transparent hover:border-slate-200/70"
+                                className="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-white/5 transition-colors group border border-transparent hover:border-slate-200/70 dark:hover:border-white/10"
                               >
                                 <div className="min-w-0">
-                                  <div className="text-[13px] font-semibold text-[#0A1628] group-hover:text-[#0052cb] transition-colors truncate">
+                                  <div className="text-[13px] font-semibold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-sky-400 transition-colors truncate">
                                     {prod.name}
                                   </div>
-                                  <div className="text-[11px] text-slate-500 truncate">
+                                  <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                                     {maturity.offeringType}
                                   </div>
                                 </div>
@@ -431,7 +432,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                                     {maturity.status}
                                   </span>
                                   <ChevronRight
-                                    className="size-3.5 text-slate-300 group-hover:text-[#0052cb] group-hover:translate-x-0.5 transition-all"
+                                    className="size-3.5 text-slate-300 dark:text-slate-500 group-hover:text-[#0052cb] dark:group-hover:text-sky-400 group-hover:translate-x-0.5 transition-all"
                                     aria-hidden="true"
                                   />
                                 </div>
@@ -442,12 +443,12 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                           <SmartLink
                             href="/saas"
                             onClick={() => setDropdown(null)}
-                            className="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-50 transition-colors group"
+                            className="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-white/5 transition-colors group"
                           >
-                            <span className="text-[13px] font-medium text-[#0A1628] group-hover:text-[#0052cb]">
+                            <span className="text-[13px] font-medium text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-sky-400">
                               Explore SaaS Products
                             </span>
-                            <ChevronRight className="size-3.5 text-slate-300" aria-hidden="true" />
+                            <ChevronRight className="size-3.5 text-slate-300 dark:text-slate-500" aria-hidden="true" />
                           </SmartLink>
                         )}
                       </div>
@@ -455,7 +456,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                       <SmartLink
                         href="/saas"
                         onClick={() => setDropdown(null)}
-                        className="group flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 text-xs font-semibold text-[#0052cb] border border-slate-200/80 transition-colors"
+                        className="group flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#101E36] hover:bg-blue-50 dark:hover:bg-[#162744] text-xs font-semibold text-[#0052cb] dark:text-sky-400 border border-slate-200/80 dark:border-white/10 transition-colors"
                       >
                         <span>Explore All Products</span>
                         <HoverArrow />
@@ -472,8 +473,8 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
               aria-current={isIndustriesActive ? 'page' : undefined}
               className={`px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                 isIndustriesActive
-                  ? 'text-[#0052cb] font-semibold bg-blue-50/70'
-                  : 'hover:text-[#0A1628] hover:bg-slate-100/70'
+                  ? 'text-[#0052cb] dark:text-sky-400 font-semibold bg-blue-50/70 dark:bg-sky-500/15'
+                  : 'hover:text-[#0A1628] dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-white/10'
               }`}
             >
               Industries
@@ -494,8 +495,8 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                 aria-haspopup="true"
                 className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                   isWorkActive
-                    ? 'text-[#0052cb] font-semibold bg-blue-50/70'
-                    : 'hover:text-[#0A1628] hover:bg-slate-100/70'
+                    ? 'text-[#0052cb] dark:text-sky-400 font-semibold bg-blue-50/70 dark:bg-sky-500/15'
+                    : 'hover:text-[#0A1628] dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-white/10'
                 }`}
               >
                 <span>Our Work</span>
@@ -516,22 +517,22 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                     transition={{ duration: 0.12, ease: 'easeOut' }}
                     className="absolute left-0 top-full pt-1.5 w-60 z-50"
                   >
-                    <div className="bg-white rounded-xl shadow-[0_24px_48px_-14px_rgba(10,22,40,0.2),0_12px_28px_-16px_rgba(0,82,203,0.16)] border border-slate-200/90 p-1.5 space-y-0.5">
+                    <div className="bg-white dark:bg-[#0B1526] rounded-xl shadow-[0_24px_48px_-14px_rgba(10,22,40,0.2),0_12px_28px_-16px_rgba(0,82,203,0.16)] border border-slate-200/90 dark:border-white/15 p-1.5 space-y-0.5">
                       {OUR_WORK_LINKS.map((item) => (
                         <SmartLink
                           key={item.href}
                           href={item.href}
                           onClick={() => setDropdown(null)}
-                          className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg hover:bg-blue-50/70 transition-colors group"
+                          className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg hover:bg-blue-50/70 dark:hover:bg-white/5 transition-colors group"
                         >
                           <div className="min-w-0">
-                            <div className="text-[13px] font-semibold text-[#0A1628] group-hover:text-[#0052cb] transition-colors">
+                            <div className="text-[13px] font-semibold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-sky-400 transition-colors">
                               {item.label}
                             </div>
-                            <div className="text-[11px] text-slate-500 truncate">{item.desc}</div>
+                            <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{item.desc}</div>
                           </div>
                           <ChevronRight
-                            className="size-3.5 text-slate-300 group-hover:text-[#0052cb] group-hover:translate-x-0.5 transition-all shrink-0"
+                            className="size-3.5 text-slate-300 dark:text-slate-500 group-hover:text-[#0052cb] dark:group-hover:text-sky-400 group-hover:translate-x-0.5 transition-all shrink-0"
                             aria-hidden="true"
                           />
                         </SmartLink>
@@ -557,8 +558,8 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                 aria-haspopup="true"
                 className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                   isResourcesActive
-                    ? 'text-[#0052cb] font-semibold bg-blue-50/70'
-                    : 'hover:text-[#0A1628] hover:bg-slate-100/70'
+                    ? 'text-[#0052cb] dark:text-sky-400 font-semibold bg-blue-50/70 dark:bg-sky-500/15'
+                    : 'hover:text-[#0A1628] dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-white/10'
                 }`}
               >
                 <span>Resources</span>
@@ -579,22 +580,22 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                     transition={{ duration: 0.12, ease: 'easeOut' }}
                     className="absolute right-0 top-full pt-1.5 w-64 z-50"
                   >
-                    <div className="bg-white rounded-xl shadow-[0_24px_48px_-14px_rgba(10,22,40,0.2),0_12px_28px_-16px_rgba(0,82,203,0.16)] border border-slate-200/90 p-1.5 space-y-0.5">
+                    <div className="bg-white dark:bg-[#0B1526] rounded-xl shadow-[0_24px_48px_-14px_rgba(10,22,40,0.2),0_12px_28px_-16px_rgba(0,82,203,0.16)] border border-slate-200/90 dark:border-white/15 p-1.5 space-y-0.5">
                       {RESOURCES_LINKS.map((item) => (
                         <SmartLink
                           key={item.href}
                           href={item.href}
                           onClick={() => setDropdown(null)}
-                          className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg hover:bg-blue-50/70 transition-colors group"
+                          className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg hover:bg-blue-50/70 dark:hover:bg-white/5 transition-colors group"
                         >
                           <div className="min-w-0">
-                            <div className="text-[13px] font-semibold text-[#0A1628] group-hover:text-[#0052cb] transition-colors">
+                            <div className="text-[13px] font-semibold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-sky-400 transition-colors">
                               {item.label}
                             </div>
-                            <div className="text-[11px] text-slate-500 truncate">{item.desc}</div>
+                            <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{item.desc}</div>
                           </div>
                           <ChevronRight
-                            className="size-3.5 text-slate-300 group-hover:text-[#0052cb] group-hover:translate-x-0.5 transition-all shrink-0"
+                            className="size-3.5 text-slate-300 dark:text-slate-500 group-hover:text-[#0052cb] dark:group-hover:text-sky-400 group-hover:translate-x-0.5 transition-all shrink-0"
                             aria-hidden="true"
                           />
                         </SmartLink>
@@ -620,8 +621,8 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                 aria-haspopup="true"
                 className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                   isCompanyActive
-                    ? 'text-[#0052cb] font-semibold bg-blue-50/70'
-                    : 'hover:text-[#0A1628] hover:bg-slate-100/70'
+                    ? 'text-[#0052cb] dark:text-sky-400 font-semibold bg-blue-50/70 dark:bg-sky-500/15'
+                    : 'hover:text-[#0A1628] dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-white/10'
                 }`}
               >
                 <span>Company</span>
@@ -642,22 +643,22 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                     transition={{ duration: 0.12, ease: 'easeOut' }}
                     className="absolute right-0 top-full pt-1.5 w-60 z-50"
                   >
-                    <div className="bg-white rounded-xl shadow-[0_24px_48px_-14px_rgba(10,22,40,0.2),0_12px_28px_-16px_rgba(0,82,203,0.16)] border border-slate-200/90 p-1.5 space-y-0.5">
+                    <div className="bg-white dark:bg-[#0B1526] rounded-xl shadow-[0_24px_48px_-14px_rgba(10,22,40,0.2),0_12px_28px_-16px_rgba(0,82,203,0.16)] border border-slate-200/90 dark:border-white/15 p-1.5 space-y-0.5">
                       {COMPANY_LINKS.map((item) => (
                         <SmartLink
                           key={item.href}
                           href={item.href}
                           onClick={() => setDropdown(null)}
-                          className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg hover:bg-blue-50/70 transition-colors group"
+                          className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg hover:bg-blue-50/70 dark:hover:bg-white/5 transition-colors group"
                         >
                           <div className="min-w-0">
-                            <div className="text-[13px] font-semibold text-[#0A1628] group-hover:text-[#0052cb] transition-colors">
+                            <div className="text-[13px] font-semibold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-sky-400 transition-colors">
                               {item.label}
                             </div>
-                            <div className="text-[11px] text-slate-500 truncate">{item.desc}</div>
+                            <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{item.desc}</div>
                           </div>
                           <ChevronRight
-                            className="size-3.5 text-slate-300 group-hover:text-[#0052cb] group-hover:translate-x-0.5 transition-all shrink-0"
+                            className="size-3.5 text-slate-300 dark:text-slate-500 group-hover:text-[#0052cb] dark:group-hover:text-sky-400 group-hover:translate-x-0.5 transition-all shrink-0"
                             aria-hidden="true"
                           />
                         </SmartLink>
@@ -669,27 +670,31 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
             </div>
           </nav>
 
-          {/* Right Search Trigger (⌘K) + Standout Action CTA ("Let's talk" per Roadmap Section 6 & 9.2) */}
+          {/* Right Search Trigger (⌘K) + Theme Switcher + Action CTA */}
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={openSearch}
               aria-label="Open global search"
-              className="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200/90 bg-[#F8FAFC] hover:bg-white hover:border-[#0052cb]/50 text-slate-600 hover:text-[#0A1628] text-xs font-medium transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200/90 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#101E36] hover:bg-white dark:hover:bg-[#162744] hover:border-[#0052cb]/50 dark:hover:border-sky-400/50 text-slate-600 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-white text-xs font-medium transition-colors cursor-pointer"
             >
-              <Search className="size-3.5 text-[#0052cb]" aria-hidden="true" />
+              <Search className="size-3.5 text-[#0052cb] dark:text-sky-400" aria-hidden="true" />
               <span className="hidden xl:inline">Search</span>
               <kbd className="vercel-kbd text-[10px]">⌘K</kbd>
             </button>
+
+            <ThemeToggleButton variant="icon" className="hidden sm:inline-flex size-9" />
 
             <button
               type="button"
               onClick={openSearch}
               aria-label="Open global search"
-              className="sm:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-lg border border-slate-200 bg-white p-2 text-[#0A1628] hover:bg-slate-50 cursor-pointer"
+              className="sm:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-lg border border-slate-200 dark:border-white/15 bg-white dark:bg-[#101E36] p-2 text-[#0A1628] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-[#162744] cursor-pointer"
             >
-              <Search className="size-4.5 text-[#0052cb]" aria-hidden="true" />
+              <Search className="size-4.5 text-[#0052cb] dark:text-sky-400" aria-hidden="true" />
             </button>
+
+            <ThemeToggleButton variant="icon" className="sm:hidden min-h-[44px] min-w-[44px]" />
 
             <SmartLink
               href={ctaHref}
@@ -705,7 +710,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
               aria-label="Toggle navigation menu"
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-drawer"
-              className="lg:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-lg border border-slate-200 bg-white p-2 text-[#0A1628] hover:bg-slate-50 cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-lg border border-slate-200 dark:border-white/15 bg-white dark:bg-[#101E36] p-2 text-[#0A1628] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-[#162744] cursor-pointer"
             >
               {mobileOpen ? (
                 <X className="size-5" aria-hidden="true" />
@@ -716,7 +721,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
           </div>
         </div>
 
-        {/* Mobile / Tablet Navigation Drawer with Compact Spacing & Parity Across All Groups */}
+        {/* Mobile / Tablet Navigation Drawer */}
         <AnimatePresence>
           {mobileOpen ? (
             <motion.div
@@ -725,34 +730,34 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.16 }}
-              className="lg:hidden pb-4 pt-2 border-t border-slate-100 space-y-2.5 max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain"
+              className="lg:hidden pb-4 pt-2 border-t border-slate-100 dark:border-white/10 space-y-2.5 max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain"
             >
               <nav aria-label="Mobile navigation" className="space-y-2.5">
                 {/* Services Group */}
                 <div className="space-y-0.5">
                   <SmartLink
                     href="/services"
-                    className="flex items-center justify-between min-h-[40px] rounded-lg px-2.5 py-1.5 text-sm font-bold text-[#0A1628] hover:bg-slate-50"
+                    className="flex items-center justify-between min-h-[40px] rounded-lg px-2.5 py-1.5 text-sm font-bold text-[#0A1628] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/5"
                   >
                     <span>Services</span>
                     <ChevronRight className="size-4 text-slate-400" aria-hidden="true" />
                   </SmartLink>
-                  <div className="pl-2.5 ml-2.5 border-l border-slate-200 space-y-0.5">
+                  <div className="pl-2.5 ml-2.5 border-l border-slate-200 dark:border-white/15 space-y-0.5">
                     {serviceLinks.map((child, idx) => (
                       <SmartLink
                         key={`m-srv-${idx}`}
                         href={child.href}
-                        className="flex flex-col justify-center min-h-[40px] rounded-lg px-2.5 py-1.5 hover:bg-blue-50/70 group"
+                        className="flex flex-col justify-center min-h-[40px] rounded-lg px-2.5 py-1.5 hover:bg-blue-50/70 dark:hover:bg-white/5 group"
                       >
-                        <span className="text-xs font-semibold text-[#0A1628] group-hover:text-[#0052cb]">
+                        <span className="text-xs font-semibold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-sky-400">
                           {child.label}
                         </span>
-                        <span className="text-[11px] text-slate-500 truncate">{child.desc}</span>
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{child.desc}</span>
                       </SmartLink>
                     ))}
                     <SmartLink
                       href="/ai"
-                      className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#0052cb] hover:bg-blue-50/70"
+                      className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#0052cb] dark:text-sky-400 hover:bg-blue-50/70 dark:hover:bg-white/5"
                     >
                       AI &amp; Automation Practice &rarr;
                     </SmartLink>
@@ -763,20 +768,20 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                 <div className="space-y-0.5">
                   <SmartLink
                     href="/saas"
-                    className="flex items-center justify-between min-h-[40px] rounded-lg px-2.5 py-1.5 text-sm font-bold text-[#0A1628] hover:bg-slate-50"
+                    className="flex items-center justify-between min-h-[40px] rounded-lg px-2.5 py-1.5 text-sm font-bold text-[#0A1628] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/5"
                   >
                     <span>Products</span>
                     <ChevronRight className="size-4 text-slate-400" aria-hidden="true" />
                   </SmartLink>
-                  <div className="pl-2.5 ml-2.5 border-l border-slate-200 space-y-0.5">
+                  <div className="pl-2.5 ml-2.5 border-l border-slate-200 dark:border-white/15 space-y-0.5">
                     {saasProducts.slice(0, 5).map((prod) => (
                       <SmartLink
                         key={`m-prod-${prod.slug}`}
                         href={`/saas/${prod.slug}`}
-                        className="flex items-center justify-between min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-blue-50/70 hover:text-[#0052cb]"
+                        className="flex items-center justify-between min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-blue-50/70 dark:hover:bg-white/5 hover:text-[#0052cb] dark:hover:text-sky-400"
                       >
                         <span>{prod.name}</span>
-                        <span className="font-mono text-[10px] text-slate-500">
+                        <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
                           {getProductMaturity(prod.slug).status}
                         </span>
                       </SmartLink>
@@ -785,93 +790,94 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                 </div>
 
                 {/* Our Work & Industries */}
-                <div className="grid grid-cols-2 gap-1 pt-1.5 border-t border-slate-100">
+                <div className="grid grid-cols-2 gap-1 pt-1.5 border-t border-slate-100 dark:border-white/10">
                   <SmartLink
                     href="/industries"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-bold text-[#0A1628] hover:bg-slate-50"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-bold text-[#0A1628] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/5"
                   >
                     Industries
                   </SmartLink>
                   <SmartLink
                     href="/case-studies"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-bold text-[#0A1628] hover:bg-slate-50"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-bold text-[#0A1628] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/5"
                   >
                     Case Studies
                   </SmartLink>
                   <SmartLink
                     href="/clients"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5"
                   >
                     Client Impact
                   </SmartLink>
                   <SmartLink
                     href="/living-tech"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5"
                   >
                     Living Technology
                   </SmartLink>
                 </div>
 
                 {/* Resources & Company */}
-                <div className="grid grid-cols-2 gap-1 pt-1.5 border-t border-slate-100">
+                <div className="grid grid-cols-2 gap-1 pt-1.5 border-t border-slate-100 dark:border-white/10">
                   <SmartLink
                     href="/insights"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5"
                   >
                     Insights Hub
                   </SmartLink>
                   <SmartLink
                     href="/blog"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5"
                   >
                     Technical Articles
                   </SmartLink>
                   <SmartLink
                     href="/resources"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5"
                   >
                     Guides &amp; Playbooks
                   </SmartLink>
                   <SmartLink
                     href="/videos"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5"
                   >
                     Video Briefings
                   </SmartLink>
                   <SmartLink
                     href="/about#faq"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5"
                   >
                     FAQs
                   </SmartLink>
                   <SmartLink
                     href="/about"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5"
                   >
                     About Company
                   </SmartLink>
                   <SmartLink
                     href="/security"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5"
                   >
                     Security &amp; Trust
                   </SmartLink>
                   <SmartLink
                     href="/careers"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5"
                   >
                     Careers
                   </SmartLink>
                   <SmartLink
                     href="/contact?intent=partner"
-                    className="col-span-2 flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    className="col-span-2 flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5"
                   >
                     Partner With Us
                   </SmartLink>
                 </div>
               </nav>
 
-              <div className="pt-2 border-t border-slate-100">
+              <div className="pt-2 border-t border-slate-100 dark:border-white/10 space-y-2">
+                <ThemeToggleButton variant="row" />
                 <SmartLink
                   href={ctaHref}
                   className="group w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-lg bg-[#0052cb] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#003da8]"

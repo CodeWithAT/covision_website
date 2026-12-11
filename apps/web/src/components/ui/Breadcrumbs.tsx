@@ -62,7 +62,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
         className={`inline-flex max-w-full items-center ${
           isDark
             ? 'rounded-full bg-black/45 backdrop-blur-md border border-white/20 px-3.5 py-1.5 text-white/85 shadow-md'
-            : 'rounded-full bg-white/95 border border-slate-200 px-3.5 py-1.5 text-slate-600 shadow-xs'
+            : 'rounded-full bg-white/95 dark:bg-[#0B1526]/95 border border-slate-200 dark:border-white/15 px-3.5 py-1.5 text-slate-600 dark:text-slate-300 shadow-xs'
         } ${className}`}
       >
         <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium leading-none">
@@ -78,7 +78,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
                 {idx > 0 ? (
                   <ChevronRight
                     className={`size-3 shrink-0 ${
-                      isDark ? 'text-white/75' : 'text-slate-500'
+                      isDark ? 'text-white/75' : 'text-slate-500 dark:text-slate-400'
                     }`}
                     aria-hidden="true"
                   />
@@ -90,7 +90,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
                     className={`inline-flex items-center gap-1.5 transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb] ${
                       isDark
                         ? 'text-white/80 hover:text-white'
-                        : 'text-slate-600 hover:text-[#0052cb]'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-sky-400'
                     }`}
                   >
                     {isFirst && item.label.toLowerCase() === 'home' ? (
@@ -102,7 +102,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
                   <span
                     aria-current={isLast ? 'page' : undefined}
                     className={`truncate max-w-[200px] sm:max-w-[300px] font-semibold ${
-                      isDark ? 'text-white' : 'text-[#0A1628]'
+                      isDark ? 'text-white' : 'text-[#0A1628] dark:text-white'
                     }`}
                   >
                     {item.label}

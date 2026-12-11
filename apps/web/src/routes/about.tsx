@@ -162,11 +162,11 @@ function AboutPage() {
             <SectionEyebrow number="01" label="Corporate Identity & Leadership" tone="dark" className="mb-6" />
             <h2 className="font-bricolage text-4xl sm:text-6xl font-semibold text-ink tracking-[-0.03em] leading-[1.02]">
               About{' '}
-              <span className="font-editorial italic font-normal text-[#0052cb]">
+              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-sky-400">
                 CoVision Infotech.
               </span>
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-neutral-600 leading-relaxed max-w-2xl">
+            <p className="mt-4 text-base sm:text-lg text-neutral-600 dark:text-slate-300 leading-relaxed max-w-2xl">
               {sanitizePublicClaimText(page?.summary) ||
                 'Full-cycle software engineering, modern cloud foundations and practical AI platforms built to deliver measurable business value.'}
             </p>
@@ -180,21 +180,21 @@ function AboutPage() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 0.08 }}
                   transition={{ duration: 0.5 }}
-                  className="bg-white rounded-3xl p-8 sm:p-10 stripe-card"
+                  className="bg-white dark:bg-[#0B1526] rounded-3xl p-8 sm:p-10 stripe-card"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0052cb] flex items-center justify-center mb-6">
+                  <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-sky-500/15 text-[#0052cb] dark:text-sky-400 flex items-center justify-center mb-6">
                     <Compass className="w-6 h-6" aria-hidden="true" />
                   </div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#0052cb]">
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#0052cb] dark:text-sky-400">
                     Our Vision
                   </div>
-                  <h3 className="font-bricolage text-2xl font-bold text-slate-900 mt-1">
+                  <h3 className="font-bricolage text-2xl font-bold text-slate-900 dark:text-white mt-1">
                     {sanitizePublicClaimText(aboutData.visionTitle).replace(/^Our Vision\s*[—–-]\s*/i, '')}
                   </h3>
-                  <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                     {sanitizePublicClaimText(aboutData.visionBody)}
                   </p>
-                  <div className="mt-5 pt-4 border-t border-slate-100 font-editorial italic text-sm text-slate-600">
+                  <div className="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 font-editorial italic text-sm text-slate-600 dark:text-slate-300">
                     &ldquo;Sustainable, socially responsible, and commercially enduring enterprise transformation.&rdquo;
                   </div>
                 </motion.article>
@@ -204,21 +204,21 @@ function AboutPage() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 0.08 }}
                   transition={{ duration: 0.5 }}
-                  className="bg-white rounded-3xl p-8 sm:p-10 stripe-card"
+                  className="bg-white dark:bg-[#0B1526] rounded-3xl p-8 sm:p-10 stripe-card"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0052cb] flex items-center justify-center mb-6">
+                  <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-sky-500/15 text-[#0052cb] dark:text-sky-400 flex items-center justify-center mb-6">
                     <Target className="w-6 h-6" aria-hidden="true" />
                   </div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#0052cb]">
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#0052cb] dark:text-sky-400">
                     Our Mission
                   </div>
-                  <h3 className="font-bricolage text-2xl font-bold text-slate-900 mt-1">
+                  <h3 className="font-bricolage text-2xl font-bold text-slate-900 dark:text-white mt-1">
                     {sanitizePublicClaimText(aboutData.missionTitle).replace(/^Our Mission\s*[—–-]\s*/i, '')}
                   </h3>
-                  <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                     {sanitizePublicClaimText(aboutData.missionBody)}
                   </p>
-                  <div className="mt-5 pt-4 border-t border-slate-100 font-editorial italic text-sm text-slate-600">
+                  <div className="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 font-editorial italic text-sm text-slate-600 dark:text-slate-300">
                     &ldquo;Technology and creativity should act as agile catalysts — never operational friction.&rdquo;
                   </div>
                 </motion.article>
@@ -227,10 +227,10 @@ function AboutPage() {
               {aboutData.values.length > 0 ? (
                 <div className="mt-16">
                   <div className="text-center max-w-xl mx-auto mb-10">
-                    <h3 className="font-bricolage text-2xl sm:text-3xl font-bold text-slate-900">
+                    <h3 className="font-bricolage text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
                       {sanitizePublicClaimText(aboutData.valuesHeading)}
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                    <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
                       Principles guiding every architecture review, sprint cadence, and deployment.
                     </p>
                   </div>
@@ -245,15 +245,15 @@ function AboutPage() {
                           whileInView={{ opacity: 1, y: 0 }}
                           viewport={{ once: true, amount: 0.08 }}
                           transition={{ duration: 0.45, delay: idx * 0.06 }}
-                          className="bg-white p-6 sm:p-7 rounded-3xl stripe-card"
+                          className="bg-white dark:bg-[#0B1526] p-6 sm:p-7 rounded-3xl stripe-card"
                         >
-                          <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0052cb] flex items-center justify-center mb-4">
+                          <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-sky-500/15 text-[#0052cb] dark:text-sky-400 flex items-center justify-center mb-4">
                             <Icon className="w-5 h-5" aria-hidden="true" />
                           </div>
-                          <h4 className="font-bricolage text-base sm:text-lg font-bold text-slate-900">
+                          <h4 className="font-bricolage text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                             {sanitizePublicClaimText(val.title)}
                           </h4>
-                          <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                          <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                             {sanitizePublicClaimText(val.desc)}
                           </p>
                         </motion.article>
@@ -279,30 +279,30 @@ function AboutPage() {
 
       {/* Searchable & Filterable FAQ Accordion matching Original FaqSection */}
       {faqs.length > 0 ? (
-        <section id="faq" className="scroll-mt-24 py-20 md:py-24 bg-white border-b border-ink-line">
+        <section id="faq" className="scroll-mt-24 py-20 md:py-24 bg-white dark:bg-[#0B1526] border-b border-ink-line">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold uppercase tracking-wider text-[#0052cb] mb-4">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-sky-500/15 border border-blue-200 dark:border-sky-400/25 text-xs font-bold uppercase tracking-wider text-[#0052cb] dark:text-sky-300 mb-4">
                   <HelpCircle className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Clear Answers for Decision Makers</span>
                 </div>
-                <h2 className="font-bricolage text-3xl sm:text-5xl font-bold text-slate-900 tracking-[-0.03em]">
+                <h2 className="font-bricolage text-3xl sm:text-5xl font-bold text-slate-900 dark:text-white tracking-[-0.03em]">
                   Frequently Asked{' '}
-                  <span className="font-editorial italic font-normal text-[#0052cb]">Questions</span>
+                  <span className="font-editorial italic font-normal text-[#0052cb] dark:text-sky-400">Questions</span>
                 </h2>
-                <p className="mt-4 text-base text-slate-600">
+                <p className="mt-4 text-base text-slate-600 dark:text-slate-300">
                   Straightforward answers covering how we partner, protect your intellectual property, and deliver lasting value.
                 </p>
 
               <div className="mt-8 relative max-w-xl mx-auto">
-                <Search className="w-5 h-5 text-slate-500 absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                <Search className="w-5 h-5 text-slate-500 dark:text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
                 <input
                   type="text"
                   value={faqQuery}
                   onChange={(e) => setFaqQuery(e.target.value)}
                   aria-label="Search frequently asked questions"
                   placeholder="Search questions by keyword..."
-                  className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-base sm:text-sm text-slate-800 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0052cb] focus:bg-white transition-all"
+                  className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-[#101E36] border border-slate-200 dark:border-white/15 text-base sm:text-sm text-slate-800 dark:text-white placeholder-slate-500 dark:placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0052cb] dark:focus:ring-sky-400 focus:bg-white dark:focus:bg-[#152847] transition-all"
                 />
               </div>
 
@@ -316,7 +316,7 @@ function AboutPage() {
                       className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold capitalize transition-all cursor-pointer ${
                         faqCategory === cat
                           ? 'bg-[#0052cb] text-white shadow-sm'
-                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                          : 'bg-slate-100 dark:bg-[#101E36] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#152847]'
                       }`}
                     >
                       {cat}
@@ -332,22 +332,22 @@ function AboutPage() {
                 return (
                   <div
                     key={String(faq.id)}
-                    className="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-xs"
+                    className="rounded-2xl border border-slate-200 dark:border-white/15 overflow-hidden bg-white dark:bg-[#101E36] shadow-xs"
                   >
                     <button
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
-                      className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors cursor-pointer"
+                      className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-[#152847] transition-colors cursor-pointer"
                     >
-                      <span className="font-bricolage text-sm sm:text-base font-bold text-slate-900">
+                      <span className="font-bricolage text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                         {faq.question}
                       </span>
                       <div
                         className={`p-1.5 rounded-full transition-transform duration-200 shrink-0 ${
                           isOpen
-                            ? 'rotate-180 bg-blue-50 text-[#0052cb]'
-                            : 'bg-slate-100 text-slate-500'
+                            ? 'rotate-180 bg-blue-50 dark:bg-sky-500/20 text-[#0052cb] dark:text-sky-400'
+                            : 'bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-slate-300'
                         }`}
                       >
                         <ChevronDown className="w-4 h-4" aria-hidden="true" />
@@ -355,7 +355,7 @@ function AboutPage() {
                     </button>
 
                     {isOpen && faq.answer ? (
-                      <div className="px-5 sm:px-6 pb-6 border-t border-slate-100 pt-4 text-sm text-neutral-600">
+                      <div className="px-5 sm:px-6 pb-6 border-t border-slate-100 dark:border-white/10 pt-4 text-sm text-neutral-600 dark:text-slate-300">
                         <LexicalRenderer content={faq.answer} />
                       </div>
                     ) : null}

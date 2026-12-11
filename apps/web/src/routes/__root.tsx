@@ -23,6 +23,7 @@ import {
   trackAnalyticsEvent,
 } from '../lib/analytics'
 import { setLenisInstance } from '../lib/lenis'
+import { THEME_INIT_SCRIPT } from '../lib/theme'
 import { getSiteChromeFn } from '../server/cms/chrome-fn'
 
 export const Route = createRootRoute({
@@ -73,23 +74,24 @@ function GlobalErrorView({ error }: { error?: unknown }) {
   }, [error])
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Something Went Wrong | CoVision Infotech</title>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-screen bg-[#F8FAFC] text-[#0A1628] flex items-center justify-center px-4 font-sans antialiased">
-        <main className="mx-auto max-w-lg rounded-3xl bg-white border border-slate-200 p-8 text-center space-y-5 shadow-sm">
-          <div className="inline-flex rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1 text-xs font-mono uppercase tracking-[0.18em] text-[#0052cb]">
+      <body className="min-h-screen bg-[#F8FAFC] dark:bg-[#050B14] text-[#0A1628] dark:text-slate-100 flex items-center justify-center px-4 font-sans antialiased">
+        <main className="mx-auto max-w-lg rounded-3xl bg-white dark:bg-[#0B1526] border border-slate-200 dark:border-white/15 p-8 text-center space-y-5 shadow-sm">
+          <div className="inline-flex rounded-full border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-[#101E36] px-3.5 py-1 text-xs font-mono uppercase tracking-[0.18em] text-[#0052cb] dark:text-sky-400">
             Temporary Service Interruption
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0A1628]">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0A1628] dark:text-white">
             We hit an unexpected issue
           </h1>
-          <p className="text-sm text-slate-600 leading-relaxed">
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
             Please refresh this page or return to the homepage. If the problem persists, contact us at{' '}
-            <a href="mailto:contact@covisioninfotech.com" className="font-semibold text-[#0052cb] hover:underline">
+            <a href="mailto:contact@covisioninfotech.com" className="font-semibold text-[#0052cb] dark:text-sky-400 hover:underline">
               contact@covisioninfotech.com
             </a>
             .
@@ -97,13 +99,13 @@ function GlobalErrorView({ error }: { error?: unknown }) {
           <div className="flex flex-wrap justify-center gap-3 pt-1">
             <a
               href="/"
-              className="inline-flex items-center justify-center rounded-full bg-[#0A1628] hover:bg-[#0052cb] px-5 py-2.5 text-xs font-semibold text-white transition-colors"
+              className="inline-flex items-center justify-center rounded-full bg-[#0A1628] dark:bg-[#0052cb] hover:bg-[#0052cb] dark:hover:bg-[#003da8] px-5 py-2.5 text-xs font-semibold text-white transition-colors"
             >
               Return Home
             </a>
             <a
               href="/contact"
-              className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white hover:bg-slate-50 px-5 py-2.5 text-xs font-semibold text-[#0A1628] transition-colors"
+              className="inline-flex items-center justify-center rounded-full border border-slate-300 dark:border-white/15 bg-white dark:bg-[#101E36] hover:bg-slate-50 dark:hover:bg-[#162744] px-5 py-2.5 text-xs font-semibold text-[#0A1628] dark:text-slate-100 transition-colors"
             >
               Contact Support
             </a>
@@ -117,13 +119,13 @@ function GlobalErrorView({ error }: { error?: unknown }) {
 function NotFoundView() {
   return (
     <section className="mx-auto max-w-2xl px-4 pt-32 pb-24 text-center space-y-6">
-      <div className="inline-flex rounded-full border border-ink-line bg-white px-4 py-1.5 text-xs font-mono uppercase tracking-[0.2em] text-[#0052cb]">
+      <div className="inline-flex rounded-full border border-ink-line bg-white dark:bg-[#0B1526] px-4 py-1.5 text-xs font-mono uppercase tracking-[0.2em] text-[#0052cb] dark:text-sky-400">
         404 • Route Not Found
       </div>
       <h1 className="font-bricolage text-4xl sm:text-5xl font-semibold tracking-tight text-ink">
         Page Not Found
       </h1>
-      <p className="font-inter-tight text-base text-neutral-600 leading-relaxed">
+      <p className="font-inter-tight text-base text-neutral-600 dark:text-slate-300 leading-relaxed">
         The requested page could not be found or has moved. Explore our solutions or return to the homepage.
       </p>
       <div className="flex flex-wrap justify-center gap-3 pt-2">
@@ -228,11 +230,12 @@ function RootLayout() {
   }, [isPreviewRoute])
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-screen bg-paper text-ink flex flex-col font-inter-tight antialiased selection:bg-[#0052cb] selection:text-white">
+      <body className="min-h-screen bg-paper text-ink flex flex-col font-inter-tight antialiased selection:bg-[#0052cb] selection:text-white transition-colors duration-200">
         <MotionConfig reducedMotion="user">
           {!isPreviewRoute ? (
             <>

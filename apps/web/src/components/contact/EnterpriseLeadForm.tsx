@@ -89,9 +89,9 @@ function generateIdempotencyKey(): string {
   return `lead-${Date.now()}-${Math.random().toString(16).slice(2)}`
 }
 
-const LABEL_CLASS = 'block text-[10.5px] font-medium uppercase tracking-[0.12em] text-slate-600'
+const LABEL_CLASS = 'block text-[10.5px] font-medium uppercase tracking-[0.12em] text-slate-600 dark:text-slate-300'
 const INPUT_BASE =
-  'w-full rounded-xl border bg-white px-3 py-2 text-base sm:text-sm text-[#0A1628] placeholder:text-slate-500 transition-colors focus:border-[#0052cb] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb]/20'
+  'w-full rounded-xl border bg-white dark:bg-[#101E36] border-slate-200 dark:border-white/15 px-3 py-2 text-base sm:text-sm text-[#0A1628] dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400 transition-colors focus:border-[#0052cb] dark:focus:border-sky-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb]/20'
 
 export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
   services = [],
@@ -362,8 +362,8 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
   }
 
   return (
-    <div className="rounded-3xl bg-white border border-slate-200/80 shadow-[0_8px_36px_-18px_rgba(10,22,40,0.08)] p-6 sm:p-7 space-y-4">
-      <FormHeading className="font-bricolage text-xl sm:text-2xl font-bold tracking-tight text-[#0A1628]">
+    <div className="rounded-3xl bg-white dark:bg-[#0B1526] border border-slate-200/80 dark:border-white/15 shadow-[0_8px_36px_-18px_rgba(10,22,40,0.08)] p-6 sm:p-7 space-y-4">
+      <FormHeading className="font-bricolage text-xl sm:text-2xl font-bold tracking-tight text-[#0A1628] dark:text-white">
         Get in touch
       </FormHeading>
 
@@ -372,22 +372,22 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
           ref={statusBannerRef}
           role="status"
           aria-live="polite"
-          className="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 space-y-1 text-emerald-950"
+          className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-500/30 p-3.5 space-y-1 text-emerald-950 dark:text-emerald-100"
         >
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 font-bricolage font-bold text-sm">
-              <CheckCircle2 className="size-4 text-emerald-600 shrink-0" aria-hidden="true" />
+              <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
               <span>Message sent — {successData.referenceCode}</span>
             </div>
             <button
               type="button"
               onClick={() => setSuccessData(null)}
-              className="text-xs font-semibold text-emerald-800 hover:underline cursor-pointer shrink-0"
+              className="text-xs font-semibold text-emerald-800 dark:text-emerald-300 hover:underline cursor-pointer shrink-0"
             >
               Send another
             </button>
           </div>
-          <p className="text-xs text-emerald-900 leading-relaxed">
+          <p className="text-xs text-emerald-900 dark:text-emerald-200 leading-relaxed">
             Routed to <strong className="font-semibold">{successData.deskName}</strong>. Expected
             response: <strong className="font-semibold">{successData.responseSla}</strong>.
           </p>
@@ -397,7 +397,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                 href={externalCalendarUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-sky-400 hover:underline"
               >
                 <Calendar className="size-3.5" aria-hidden="true" />
                 <span>Lock in an instant calendar slot</span>
@@ -413,9 +413,9 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
           ref={alertBannerRef}
           role="alert"
           aria-live="assertive"
-          className="rounded-2xl bg-rose-50 border border-rose-200 p-3 flex items-start gap-2 text-rose-900 text-xs"
+          className="rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-500/30 p-3 flex items-start gap-2 text-rose-900 dark:text-rose-200 text-xs"
         >
-          <AlertCircle className="size-4 text-rose-600 shrink-0 mt-0.5" aria-hidden="true" />
+          <AlertCircle className="size-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" aria-hidden="true" />
           <span>{errorMsg}</span>
         </div>
       ) : null}
@@ -712,9 +712,9 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
               type="button"
               onClick={() => setShowSlotPicker((prev) => !prev)}
               aria-expanded={showSlotPicker}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-[#0052cb] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-sky-400 transition-colors cursor-pointer"
             >
-              <Calendar className="size-3.5 text-[#0052cb]" aria-hidden="true" />
+              <Calendar className="size-3.5 text-[#0052cb] dark:text-sky-400" aria-hidden="true" />
               <span>
                 {formattedCallSlot
                   ? `Call slot: ${selectedDayObj?.dayShort}, ${selectedDayObj?.dateLabel} at ${selectedSlotObj?.label}`
@@ -730,7 +730,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                   setSelectedDayIso('')
                   setSelectedTimeSlotId('')
                 }}
-                className="text-[11px] font-medium text-slate-500 hover:text-rose-600 cursor-pointer"
+                className="text-[11px] font-medium text-slate-500 dark:text-slate-400 hover:text-rose-600 cursor-pointer"
               >
                 Clear slot
               </button>
@@ -738,9 +738,9 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
           </div>
 
           {showSlotPicker ? (
-            <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-3 space-y-2.5">
-              <div className="flex items-center justify-between gap-2 text-[11px] text-slate-600">
-                <span className="font-semibold text-[#0A1628]">Select preferred day &amp; time</span>
+            <div className="rounded-xl border border-slate-200 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#08101E] p-3 space-y-2.5">
+              <div className="flex items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300">
+                <span className="font-semibold text-[#0A1628] dark:text-slate-100">Select preferred day &amp; time</span>
                 <span className="font-mono text-[10px]">TZ: {visitorTz}</span>
               </div>
               <div className="grid grid-cols-5 gap-1.5">
@@ -757,7 +757,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                       className={`rounded-lg border px-1.5 py-1.5 text-center transition-colors cursor-pointer ${
                         active
                           ? 'bg-[#0052cb] border-[#0052cb] text-white'
-                          : 'bg-white border-slate-200 text-[#0A1628] hover:border-[#0052cb]/50'
+                          : 'bg-white dark:bg-[#101E36] border-slate-200 dark:border-white/15 text-[#0A1628] dark:text-slate-100 hover:border-[#0052cb]/50 dark:hover:border-sky-400/50'
                       }`}
                     >
                       <div className="text-[10px] font-mono uppercase">{day.dayShort}</div>
@@ -779,12 +779,12 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                       }}
                       className={`rounded-lg border px-2 py-1.5 text-left transition-colors cursor-pointer ${
                         active
-                          ? 'bg-[#0A1628] border-[#0A1628] text-white'
-                          : 'bg-white border-slate-200 text-[#0A1628] hover:border-[#0052cb]/50'
+                          ? 'bg-[#0A1628] dark:bg-[#0052cb] border-[#0A1628] dark:border-[#0052cb] text-white'
+                          : 'bg-white dark:bg-[#101E36] border-slate-200 dark:border-white/15 text-[#0A1628] dark:text-slate-100 hover:border-[#0052cb]/50 dark:hover:border-sky-400/50'
                       }`}
                     >
                       <div className="text-[11px] font-semibold">{slot.label}</div>
-                      <div className={`text-[10px] ${active ? 'text-slate-300' : 'text-slate-600'}`}>
+                      <div className={`text-[10px] ${active ? 'text-slate-300' : 'text-slate-600 dark:text-slate-400'}`}>
                         {slot.detail}
                       </div>
                     </button>
@@ -796,7 +796,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                   href={externalCalendarUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0052cb] hover:underline"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0052cb] dark:text-sky-400 hover:underline"
                 >
                   <span>Prefer instant calendar booking? Open Cal link</span>
                   <ExternalLink className="size-3" aria-hidden="true" />
@@ -807,7 +807,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
         </div>
 
         {/* Consent Checkbox */}
-        <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-600">
+        <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-600 dark:text-slate-300">
           <input
             type="checkbox"
             name="consentAccepted"
@@ -825,7 +825,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
           />
           <span>
             I agree to CoVision Infotech processing this enquiry per the{' '}
-            <SmartLink href="/legal/privacy-policy" className="text-[#0052cb] font-semibold hover:underline">
+            <SmartLink href="/legal/privacy-policy" className="text-[#0052cb] dark:text-sky-400 font-semibold hover:underline">
               Privacy Policy
             </SmartLink>
             .
@@ -837,7 +837,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
           <button
             type="submit"
             disabled={submitting}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#0F1117] hover:bg-[#0052cb] px-6 py-3 text-sm font-semibold text-white transition-colors disabled:opacity-60 cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#0F1117] dark:bg-white hover:bg-[#0052cb] dark:hover:bg-sky-100 px-6 py-3 text-sm font-semibold text-white dark:text-[#0A1628] transition-colors disabled:opacity-60 cursor-pointer"
           >
             {submitting ? (
               <>

@@ -95,7 +95,7 @@ function AuthorDetailPage() {
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12 space-y-12">
         {author.bio ? (
-          <section className="rounded-3xl bg-white border border-neutral-200 p-6 sm:p-8 shadow-xs">
+          <section className="rounded-3xl bg-white dark:bg-[#0B1526] border border-neutral-200 dark:border-white/15 p-6 sm:p-8 shadow-xs">
             <LexicalRenderer content={author.bio} />
           </section>
         ) : null}
@@ -113,22 +113,22 @@ function AuthorDetailPage() {
                 <SmartLink
                   key={p.slug}
                   href={`/blog/${p.slug}`}
-                  className="rounded-2xl bg-white border border-neutral-200 p-5 hover:border-[#0052cb] space-y-2"
+                  className="rounded-2xl bg-white dark:bg-[#0B1526] border border-neutral-200 dark:border-white/15 p-5 hover:border-[#0052cb] dark:hover:border-sky-400 space-y-2"
                 >
-                  <div className="font-mono text-[11px] uppercase text-[#0052cb]">Article</div>
+                  <div className="font-mono text-[11px] uppercase text-[#0052cb] dark:text-sky-400">Article</div>
                   <h2 className="font-bricolage text-lg font-bold text-ink">{p.title}</h2>
-                  <p className="text-sm text-neutral-600 line-clamp-2">{p.excerpt}</p>
+                  <p className="text-sm text-neutral-600 dark:text-slate-300 line-clamp-2">{p.excerpt}</p>
                 </SmartLink>
               ))}
               {videos.map((v) => (
                 <SmartLink
                   key={v.slug}
                   href={`/videos/${v.slug}`}
-                  className="rounded-2xl bg-white border border-neutral-200 p-5 hover:border-[#0052cb] space-y-2"
+                  className="rounded-2xl bg-white dark:bg-[#0B1526] border border-neutral-200 dark:border-white/15 p-5 hover:border-[#0052cb] dark:hover:border-sky-400 space-y-2"
                 >
-                  <div className="font-mono text-[11px] uppercase text-[#0052cb]">Video</div>
+                  <div className="font-mono text-[11px] uppercase text-[#0052cb] dark:text-sky-400">Video</div>
                   <h2 className="font-bricolage text-lg font-bold text-ink">{v.title}</h2>
-                  <p className="text-sm text-neutral-600 line-clamp-2">{v.summary}</p>
+                  <p className="text-sm text-neutral-600 dark:text-slate-300 line-clamp-2">{v.summary}</p>
                 </SmartLink>
               ))}
             </div>

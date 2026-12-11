@@ -30,7 +30,7 @@ export const IndustryFootprintSection: React.FC<IndustryFootprintSectionProps> =
     active.metrics.length > 0
 
   return (
-    <section id="industries" className="relative w-full scroll-mt-4 bg-ink text-white font-inter-tight">
+    <section id="industries" className="relative w-full scroll-mt-4 bg-[#0A1628] dark:bg-[#050B14] border-t border-transparent dark:border-white/15 text-white font-inter-tight">
       <div className="relative overflow-x-clip">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 section-y">
           <SectionEyebrow number={sectionNumber} label="Industry Architecture" tone="light" />
@@ -142,7 +142,7 @@ export const IndustryFootprintSection: React.FC<IndustryFootprintSectionProps> =
                   <div className="pt-2">
                     <SmartLink
                       href={`/contact?service=${encodeURIComponent(`${active.title} Architecture Consultation`)}`}
-                      className="group inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white text-ink text-xs font-semibold hover:bg-[#0052cb] hover:text-white transition-all"
+                      className="group inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white text-[#0A1628] text-xs font-semibold hover:bg-[#0052cb] hover:text-white transition-all"
                     >
                       <span>Consult {active.title.split(' ')[0]} Specialist</span>
                       <HoverArrow />
@@ -201,7 +201,7 @@ export const IndustryFootprintSection: React.FC<IndustryFootprintSectionProps> =
                       ) : null}
                       <SmartLink
                         href={`/contact?service=${encodeURIComponent(`${ind.title} Architecture`)}`}
-                        className="mt-3 block w-full py-2.5 rounded-xl bg-white text-ink text-xs font-semibold text-center"
+                        className="mt-3 block w-full py-2.5 rounded-xl bg-white text-[#0A1628] text-xs font-semibold text-center"
                       >
                         Request Industry Scope
                       </SmartLink>

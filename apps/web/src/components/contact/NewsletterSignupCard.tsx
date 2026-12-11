@@ -80,7 +80,7 @@ export const NewsletterSignupCard: React.FC<NewsletterSignupCardProps> = ({
       className={`rounded-3xl border p-6 sm:p-8 space-y-5 ${
         isDark
           ? 'bg-[#0B0F17] border-white/10 text-white'
-          : 'bg-white border-neutral-200 text-ink shadow-xs'
+          : 'bg-white dark:bg-[#0B1526] border-neutral-200 dark:border-white/15 text-ink shadow-xs'
       }`}
     >
       <div className="space-y-2">
@@ -91,7 +91,7 @@ export const NewsletterSignupCard: React.FC<NewsletterSignupCardProps> = ({
         <h3 className="font-bricolage text-xl sm:text-2xl font-bold">
           Subscribe to Executive &amp; AI Briefings
         </h3>
-        <p className={`text-xs sm:text-sm ${isDark ? 'text-neutral-300' : 'text-neutral-600'}`}>
+        <p className={`text-xs sm:text-sm ${isDark ? 'text-neutral-300' : 'text-neutral-600 dark:text-slate-300'}`}>
           Receive verified insights, AI strategy perspectives, and platform release notes from CoVision Infotech.
         </p>
       </div>
@@ -131,7 +131,7 @@ export const NewsletterSignupCard: React.FC<NewsletterSignupCardProps> = ({
             className={`stripe-input rounded-xl border px-3.5 py-2.5 text-base sm:text-sm ${
               isDark
                 ? 'border-white/15 bg-white/5 text-white placeholder:text-neutral-400 focus:bg-white/10'
-                : 'border-neutral-300 bg-[#F8FAFC] text-ink'
+                : 'border-neutral-300 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#101E36] text-ink dark:placeholder:text-slate-400'
             }`}
           />
           <input
@@ -145,14 +145,14 @@ export const NewsletterSignupCard: React.FC<NewsletterSignupCardProps> = ({
             className={`stripe-input rounded-xl border px-3.5 py-2.5 text-base sm:text-sm ${
               isDark
                 ? 'border-white/15 bg-white/5 text-white placeholder:text-neutral-400 focus:bg-white/10'
-                : 'border-neutral-300 bg-[#F8FAFC] text-ink'
+                : 'border-neutral-300 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#101E36] text-ink dark:placeholder:text-slate-400'
             }`}
           />
         </div>
 
         <label
           className={`flex items-start gap-2.5 text-xs cursor-pointer ${
-            isDark ? 'text-neutral-300' : 'text-neutral-600'
+            isDark ? 'text-neutral-300' : 'text-neutral-600 dark:text-slate-300'
           }`}
         >
           <input

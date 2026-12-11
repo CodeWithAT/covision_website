@@ -138,7 +138,7 @@ function SecurityTrustPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-[#0A1628] overflow-x-clip">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#050B14] text-[#0A1628] dark:text-slate-100 overflow-x-clip">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLdSafe(webPageSchema) }}
@@ -163,34 +163,34 @@ function SecurityTrustPage() {
         hideScrollPrompt
       />
 
-      <section className="py-10 px-6 md:px-12 bg-white border-b border-slate-200/80">
-        <div className="max-w-7xl mx-auto rounded-2xl border border-amber-200/90 bg-amber-50/70 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <section className="py-10 px-6 md:px-12 bg-white dark:bg-[#0B1526] border-b border-slate-200/80 dark:border-white/15">
+        <div className="max-w-7xl mx-auto rounded-2xl border border-amber-200/90 dark:border-amber-700/60 bg-amber-50/70 dark:bg-amber-950/35 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="text-xs font-mono font-bold uppercase tracking-wider text-amber-800">
+            <div className="text-xs font-mono font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
               Transparency &amp; Verification Notice
             </div>
-            <p className="text-sm text-slate-700 leading-relaxed max-w-4xl">
+            <p className="text-sm text-slate-700 dark:text-amber-100/90 leading-relaxed max-w-4xl">
               This page describes standard engineering practices followed by {legalEntity}. Published engineering practices do not represent third-party compliance attestations. Client-specific audit questionnaires, mutual non-disclosure terms, and deployment boundaries are addressed during formal project procurement.
             </p>
           </div>
           <SmartLink
             href="/about#commercial"
-            className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-white border border-amber-300 px-4 py-2 text-xs font-semibold text-[#0A1628] hover:border-[#0052cb] hover:text-[#0052cb] transition-colors"
+            className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-[#101E36] border border-amber-300 dark:border-amber-500/40 px-4 py-2 text-xs font-semibold text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-sky-400 hover:text-[#0052cb] dark:hover:text-sky-400 transition-colors"
           >
             <span>Commercial &amp; Delivery Terms</span>
           </SmartLink>
         </div>
       </section>
 
-      <section id="controls" className="py-16 md:py-20 px-6 md:px-12 bg-white border-b border-slate-200/80">
+      <section id="controls" className="py-16 md:py-20 px-6 md:px-12 bg-white dark:bg-[#050B14] border-b border-slate-200/80 dark:border-white/15">
         <div className="max-w-7xl mx-auto">
           <SectionEyebrow number="01" label="Engineering Controls" />
           <div className="mt-4 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
-              <h2 className="font-bricolage text-3xl md:text-4xl font-bold text-[#0A1628]">
+              <h2 className="font-bricolage text-3xl md:text-4xl font-bold text-[#0A1628] dark:text-white">
                 Baseline security practices in software delivery
               </h2>
-              <p className="mt-3 text-slate-600 max-w-2xl leading-relaxed">
+              <p className="mt-3 text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
                 Security controls are applied consistently across architecture design, source control, and deployment pipelines.
               </p>
             </div>
@@ -202,15 +202,15 @@ function SecurityTrustPage() {
               return (
                 <div
                   key={ctrl.title}
-                  className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 md:p-7"
+                  className="rounded-2xl border border-slate-200 dark:border-white/15 bg-slate-50/70 dark:bg-[#0B1526] p-6 md:p-7"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#0052cb]">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-sky-500/15 border border-blue-100 dark:border-sky-400/25 flex items-center justify-center text-[#0052cb] dark:text-sky-400">
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-4 font-bricolage text-xl font-bold text-[#0A1628]">
+                  <h3 className="mt-4 font-bricolage text-xl font-bold text-[#0A1628] dark:text-white">
                     {ctrl.title}
                   </h3>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">{ctrl.detail}</p>
+                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{ctrl.detail}</p>
                 </div>
               )
             })}
@@ -218,28 +218,28 @@ function SecurityTrustPage() {
         </div>
       </section>
 
-      <section id="data-handling" className="py-16 md:py-20 px-6 md:px-12 bg-slate-50 border-b border-slate-200/80">
+      <section id="data-handling" className="py-16 md:py-20 px-6 md:px-12 bg-slate-50 dark:bg-[#0B1526] border-b border-slate-200/80 dark:border-white/15">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-5">
             <SectionEyebrow number="02" label="Website Data & Privacy" />
-            <h2 className="mt-4 font-bricolage text-3xl font-bold text-[#0A1628]">
+            <h2 className="mt-4 font-bricolage text-3xl font-bold text-[#0A1628] dark:text-white">
               Minimal collection with active consent control
             </h2>
-            <p className="mt-3 text-sm md:text-base text-slate-600 leading-relaxed">
+            <p className="mt-3 text-sm md:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
               Browsing the public website does not require account registration. Optional functional history and analytics remain turned off until explicitly allowed, and browser Global Privacy Control signals are honored automatically.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={openCookiePreferences}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0A1628] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#0052cb] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0A1628] dark:bg-white px-5 py-2.5 text-xs font-semibold text-white dark:text-[#0A1628] hover:bg-[#0052cb] dark:hover:bg-sky-100 transition-colors cursor-pointer"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Update Consent Choices</span>
               </button>
               <SmartLink
                 href="/legal/privacy-policy"
-                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-semibold text-[#0A1628] hover:border-[#0052cb] hover:text-[#0052cb] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-white/15 bg-white dark:bg-[#101E36] px-5 py-2.5 text-xs font-semibold text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-sky-400 hover:text-[#0052cb] dark:hover:text-sky-400 transition-colors"
               >
                 <span>Read Privacy Policy</span>
               </SmartLink>
@@ -247,70 +247,70 @@ function SecurityTrustPage() {
           </div>
 
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <div className="text-xs font-mono uppercase tracking-wider text-[#0052cb] font-bold">
+            <div className="rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#101E36] p-5">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#0052cb] dark:text-sky-400 font-bold">
                 Contact &amp; Inquiry Submissions
               </div>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 Work contact fields entered on /contact are stored in our transactional Postgres database exclusively to respond to your business or technical request.
               </p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <div className="text-xs font-mono uppercase tracking-wider text-[#0052cb] font-bold">
+            <div className="rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#101E36] p-5">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#0052cb] dark:text-sky-400 font-bold">
                 Browser Continuity Exclusion
               </div>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 Contact intake, administrative, and preview paths are strictly excluded from client-side Recently Viewed storage history.
               </p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <div className="text-xs font-mono uppercase tracking-wider text-[#0052cb] font-bold">
+            <div className="rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#101E36] p-5">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#0052cb] dark:text-sky-400 font-bold">
                 Client Repository Boundaries
               </div>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 Access to client source repositories, cloud accounts, and proprietary datasets begins only after mutual non-disclosure terms are in place.
               </p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <div className="text-xs font-mono uppercase tracking-wider text-[#0052cb] font-bold">
+            <div className="rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#101E36] p-5">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#0052cb] dark:text-sky-400 font-bold">
                 Data Removal Requests
               </div>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                Email <span className="font-semibold text-[#0A1628]">{contactEmail}</span> from your original business address to request update or deletion of submitted contact records.
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Email <span className="font-semibold text-[#0A1628] dark:text-white">{contactEmail}</span> from your original business address to request update or deletion of submitted contact records.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="subprocessors" className="py-16 md:py-20 px-6 md:px-12 bg-white border-b border-slate-200/80">
+      <section id="subprocessors" className="py-16 md:py-20 px-6 md:px-12 bg-white dark:bg-[#050B14] border-b border-slate-200/80 dark:border-white/15">
         <div className="max-w-7xl mx-auto">
           <SectionEyebrow number="03" label="Infrastructure Transparency" />
-          <h2 className="mt-4 font-bricolage text-3xl md:text-4xl font-bold text-[#0A1628]">
+          <h2 className="mt-4 font-bricolage text-3xl md:text-4xl font-bold text-[#0A1628] dark:text-white">
             Infrastructure &amp; service categories
           </h2>
-          <p className="mt-3 text-slate-600 max-w-3xl leading-relaxed">
+          <p className="mt-3 text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
             Specific hosting providers and subprocessor schedules for paid software or client builds are named explicitly in each commercial agreement based on the client&apos;s chosen region and architecture.
           </p>
 
-          <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+          <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#0B1526] shadow-xs">
             <table className="w-full text-left border-collapse min-w-[680px]">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/90 text-xs font-mono uppercase tracking-wider text-slate-600">
+                <tr className="border-b border-slate-200 dark:border-white/15 bg-slate-50/90 dark:bg-[#101E36] text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-300">
                   <th className="py-3.5 px-5 font-bold">Category</th>
                   <th className="py-3.5 px-5 font-bold">Operational Role</th>
                   <th className="py-3.5 px-5 font-bold">Data Scope</th>
                   <th className="py-3.5 px-5 font-bold">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 text-sm">
+              <tbody className="divide-y divide-slate-200 dark:divide-white/10 text-sm">
                 {SUBPROCESSOR_CATEGORIES.map((row) => (
-                  <tr key={row.category} className="hover:bg-slate-50/60 transition-colors">
-                    <td className="py-4 px-5 font-semibold text-[#0A1628]">{row.category}</td>
-                    <td className="py-4 px-5 text-slate-600">{row.purpose}</td>
-                    <td className="py-4 px-5 text-slate-600">{row.dataScope}</td>
+                  <tr key={row.category} className="hover:bg-slate-50/60 dark:hover:bg-[#101E36]/60 transition-colors">
+                    <td className="py-4 px-5 font-semibold text-[#0A1628] dark:text-white">{row.category}</td>
+                    <td className="py-4 px-5 text-slate-600 dark:text-slate-300">{row.purpose}</td>
+                    <td className="py-4 px-5 text-slate-600 dark:text-slate-300">{row.dataScope}</td>
                     <td className="py-4 px-5">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700 whitespace-nowrap">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-[#101E36] px-3 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap border border-transparent dark:border-white/15">
                         {row.activation}
                       </span>
                     </td>
@@ -322,57 +322,57 @@ function SecurityTrustPage() {
         </div>
       </section>
 
-      <section id="disclosure" className="py-16 md:py-20 px-6 md:px-12 bg-slate-50 border-b border-slate-200/80">
+      <section id="disclosure" className="py-16 md:py-20 px-6 md:px-12 bg-slate-50 dark:bg-[#0B1526] border-b border-slate-200/80 dark:border-white/15">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-7 md:p-9">
+          <div className="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#101E36] p-7 md:p-9">
             <SectionEyebrow number="04" label="Responsible Disclosure" />
-            <h2 className="mt-4 font-bricolage text-2xl md:text-3xl font-bold text-[#0A1628]">
+            <h2 className="mt-4 font-bricolage text-2xl md:text-3xl font-bold text-[#0A1628] dark:text-white">
               Report a suspected security vulnerability
             </h2>
-            <p className="mt-3 text-sm md:text-base text-slate-600 leading-relaxed">
+            <p className="mt-3 text-sm md:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
               We welcome responsible vulnerability reports from researchers, partners, and customers. Please follow good-faith testing guidelines when evaluating our web properties:
             </p>
-            <ul className="mt-5 space-y-3 text-sm text-slate-700">
+            <ul className="mt-5 space-y-3 text-sm text-slate-700 dark:text-slate-300">
               <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-[#0052cb] shrink-0 mt-0.5" aria-hidden="true" />
+                <CheckCircle2 className="w-4 h-4 text-[#0052cb] dark:text-sky-400 shrink-0 mt-0.5" aria-hidden="true" />
                 <span>Avoid destructive load testing, denial-of-service attempts, or automated spam submissions against production forms.</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-[#0052cb] shrink-0 mt-0.5" aria-hidden="true" />
+                <CheckCircle2 className="w-4 h-4 text-[#0052cb] dark:text-sky-400 shrink-0 mt-0.5" aria-hidden="true" />
                 <span>Do not access, copy, modify, or exfiltrate any third-party inquiry or customer data beyond minimal proof-of-concept verification.</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-[#0052cb] shrink-0 mt-0.5" aria-hidden="true" />
+                <CheckCircle2 className="w-4 h-4 text-[#0052cb] dark:text-sky-400 shrink-0 mt-0.5" aria-hidden="true" />
                 <span>Provide reproducible steps, affected URL, and impact summary while allowing reasonable remediation time prior to public disclosure.</span>
               </li>
             </ul>
           </div>
 
-          <div className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-7 md:p-9 flex flex-col justify-between">
+          <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#101E36] p-7 md:p-9 flex flex-col justify-between">
             <div>
-              <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb]">
+              <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-sky-400">
                 Dedicated Security Contact
               </div>
-              <h3 className="mt-2 font-bricolage text-xl font-bold text-[#0A1628]">
+              <h3 className="mt-2 font-bricolage text-xl font-bold text-[#0A1628] dark:text-white">
                 Direct reporting &amp; acknowledgement hours
               </h3>
-              <div className="mt-5 space-y-4 text-sm text-slate-600">
+              <div className="mt-5 space-y-4 text-sm text-slate-600 dark:text-slate-300">
                 <div className="flex items-start gap-3">
-                  <Mail className="w-4 h-4 text-[#0052cb] shrink-0 mt-1" aria-hidden="true" />
+                  <Mail className="w-4 h-4 text-[#0052cb] dark:text-sky-400 shrink-0 mt-1" aria-hidden="true" />
                   <div>
-                    <div className="font-semibold text-[#0A1628]">Primary Email</div>
+                    <div className="font-semibold text-[#0A1628] dark:text-white">Primary Email</div>
                     <a
                       href={`mailto:${contactEmail}?subject=Security%20Disclosure%20or%20Inquiry`}
-                      className="text-[#0052cb] hover:underline font-medium"
+                      className="text-[#0052cb] dark:text-sky-400 hover:underline font-medium"
                     >
                       {contactEmail}
                     </a>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Clock className="w-4 h-4 text-[#0052cb] shrink-0 mt-1" aria-hidden="true" />
+                  <Clock className="w-4 h-4 text-[#0052cb] dark:text-sky-400 shrink-0 mt-1" aria-hidden="true" />
                   <div>
-                    <div className="font-semibold text-[#0A1628]">Operating Hours &amp; Response</div>
+                    <div className="font-semibold text-[#0A1628] dark:text-white">Operating Hours &amp; Response</div>
                     <p>
                       Initial acknowledgement goal within 1 business day during Mon–Fri, 09:00–18:00 IST (UTC+5:30).
                     </p>
@@ -381,7 +381,7 @@ function SecurityTrustPage() {
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-slate-200 flex flex-wrap gap-3">
+            <div className="mt-8 pt-6 border-t border-slate-200 dark:border-white/15 flex flex-wrap gap-3">
               <SmartLink
                 href="/contact?intent=technical"
                 className="inline-flex items-center gap-2 rounded-full bg-[#0052cb] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#0044aa] transition-colors"
@@ -390,13 +390,13 @@ function SecurityTrustPage() {
               </SmartLink>
               <SmartLink
                 href="/about#company-facts"
-                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-semibold text-[#0A1628] hover:border-[#0052cb] hover:text-[#0052cb] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-white/15 bg-white dark:bg-[#0B1526] px-5 py-2.5 text-xs font-semibold text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-sky-400 hover:text-[#0052cb] dark:hover:text-sky-400 transition-colors"
               >
                 <span>Verified Company Identity</span>
               </SmartLink>
               <a
                 href="/.well-known/security.txt"
-                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-semibold text-[#0A1628] hover:border-[#0052cb] hover:text-[#0052cb] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-white/15 bg-white dark:bg-[#0B1526] px-5 py-2.5 text-xs font-semibold text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-sky-400 hover:text-[#0052cb] dark:hover:text-sky-400 transition-colors"
               >
                 <span>security.txt (RFC 9116)</span>
               </a>
@@ -405,13 +405,13 @@ function SecurityTrustPage() {
         </div>
       </section>
 
-      <section id="policies" className="py-16 md:py-20 px-6 md:px-12 bg-white">
+      <section id="policies" className="py-16 md:py-20 px-6 md:px-12 bg-white dark:bg-[#050B14]">
         <div className="max-w-7xl mx-auto">
           <SectionEyebrow number="05" label="Published Policies" />
-          <h2 className="mt-4 font-bricolage text-3xl font-bold text-[#0A1628]">
+          <h2 className="mt-4 font-bricolage text-3xl font-bold text-[#0A1628] dark:text-white">
             Legal notices &amp; governance policies
           </h2>
-          <p className="mt-2 text-sm text-slate-600 max-w-2xl">
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
             Public baseline policies remain visible to visitors under working-policy status while formal legal advisor confirmation is finalized.
           </p>
 
@@ -420,16 +420,16 @@ function SecurityTrustPage() {
               <SmartLink
                 key={policy.slug}
                 href={policy.href}
-                className="group rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#0052cb]/50 p-6 transition-all flex flex-col justify-between"
+                className="group rounded-2xl border border-slate-200 dark:border-white/15 bg-slate-50/70 dark:bg-[#0B1526] hover:bg-white dark:hover:bg-[#101E36] hover:border-[#0052cb]/50 dark:hover:border-sky-400/50 p-6 transition-all flex flex-col justify-between"
               >
                 <div>
-                  <FileText className="w-5 h-5 text-[#0052cb]" aria-hidden="true" />
-                  <h3 className="mt-4 font-bricolage text-lg font-bold text-[#0A1628] group-hover:text-[#0052cb] transition-colors">
+                  <FileText className="w-5 h-5 text-[#0052cb] dark:text-sky-400" aria-hidden="true" />
+                  <h3 className="mt-4 font-bricolage text-lg font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-sky-400 transition-colors">
                     {policy.label}
                   </h3>
-                  <p className="mt-2 text-xs text-slate-600 leading-relaxed">{policy.shortSummary}</p>
+                  <p className="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{policy.shortSummary}</p>
                 </div>
-                <span className="mt-5 text-xs font-semibold text-[#0052cb] group-hover:underline">
+                <span className="mt-5 text-xs font-semibold text-[#0052cb] dark:text-sky-400 group-hover:underline">
                   Read Policy →
                 </span>
               </SmartLink>

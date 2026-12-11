@@ -22,7 +22,7 @@ function renderInlineNodes(
           <code
             key={`${key}-code`}
             className={`rounded px-1.5 py-0.5 text-sm font-mono ${
-              isLightOnDark ? 'bg-white/10 text-blue-200' : 'bg-neutral-100 text-ink'
+              isLightOnDark ? 'bg-white/10 text-blue-200' : 'bg-neutral-100 dark:bg-white/10 text-ink dark:text-blue-200'
             }`}
           >
             {content}
@@ -55,7 +55,7 @@ function renderInlineNodes(
       const isExternal = safeHref.startsWith('http://') || safeHref.startsWith('https://')
       const linkClass = isLightOnDark
         ? 'text-blue-300 underline hover:text-white transition-colors'
-        : 'text-[#0052cb] underline hover:text-blue-800 transition-colors'
+        : 'text-[#0052cb] dark:text-sky-400 underline hover:text-blue-800 dark:hover:text-sky-300 transition-colors'
 
       if (isExternal) {
         return (
@@ -103,7 +103,7 @@ export const LexicalRenderer: React.FC<{
   return (
     <div
       className={`space-y-4 font-inter-tight text-base leading-relaxed ${
-        isLightOnDark ? 'text-neutral-300' : 'text-neutral-700'
+        isLightOnDark ? 'text-neutral-300' : 'text-neutral-700 dark:text-slate-300'
       } ${className}`}
     >
       {root.children.map((block, index) => {
@@ -151,8 +151,8 @@ export const LexicalRenderer: React.FC<{
           return (
             <blockquote
               key={key}
-              className={`border-l-4 border-[#0052cb] pl-4 italic ${
-                isLightOnDark ? 'text-neutral-200' : 'text-neutral-600'
+              className={`border-l-4 border-[#0052cb] dark:border-sky-400 pl-4 italic ${
+                isLightOnDark ? 'text-neutral-200' : 'text-neutral-600 dark:text-slate-300'
               }`}
             >
               {renderInlineNodes(block.children, key, isLightOnDark, sanitizeClaims)}

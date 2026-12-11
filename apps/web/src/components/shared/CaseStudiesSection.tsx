@@ -93,13 +93,13 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
             <h2 className="font-bricolage text-3xl sm:text-5xl lg:text-6xl font-medium text-ink tracking-tight leading-[1.02]">
               Representative Case Studies &amp; Scope.
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-neutral-600 max-w-2xl leading-relaxed">
+            <p className="mt-4 text-base sm:text-lg text-neutral-600 dark:text-slate-300 max-w-2xl leading-relaxed">
               Architecture transformations, digital product builds, and engineering delivery across retail, finance, and enterprise operations (anonymised pending written disclosure approval).
             </p>
           </div>
 
           <div className="flex items-center gap-4 shrink-0">
-            <span className="font-mono text-xs font-bold text-neutral-500">
+            <span className="font-mono text-xs font-bold text-neutral-500 dark:text-slate-400">
               Story {String(currentIndex + 1).padStart(2, '0')} /{' '}
               {String(caseStudies.length).padStart(2, '0')}
             </span>
@@ -108,7 +108,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous Case Study"
-                className="size-9 rounded-full bg-white border border-ink-line flex items-center justify-center text-ink hover:bg-neutral-100 hover:border-[#0052cb] transition-colors cursor-pointer shadow-2xs"
+                className="size-9 rounded-full bg-white dark:bg-[#0B1526] border border-ink-line flex items-center justify-center text-ink hover:bg-neutral-100 dark:hover:bg-[#101E36] hover:border-[#0052cb] dark:hover:border-sky-400 transition-colors cursor-pointer shadow-2xs"
               >
                 <ChevronLeft className="size-4" aria-hidden="true" />
               </button>
@@ -116,7 +116,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                 type="button"
                 onClick={handleNext}
                 aria-label="Next Case Study"
-                className="size-9 rounded-full bg-white border border-ink-line flex items-center justify-center text-ink hover:bg-neutral-100 hover:border-[#0052cb] transition-colors cursor-pointer shadow-2xs"
+                className="size-9 rounded-full bg-white dark:bg-[#0B1526] border border-ink-line flex items-center justify-center text-ink hover:bg-neutral-100 dark:hover:bg-[#101E36] hover:border-[#0052cb] dark:hover:border-sky-400 transition-colors cursor-pointer shadow-2xs"
               >
                 <ChevronRight className="size-4" aria-hidden="true" />
               </button>
@@ -126,7 +126,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
 
         {/* Client Tabs Selector */}
         <div className="mb-10 overflow-x-auto pb-2 scrollbar-none">
-          <div className="inline-flex items-center gap-1.5 p-1.5 bg-white border border-slate-200/90 rounded-2xl w-max shadow-2xs">
+          <div className="inline-flex items-center gap-1.5 p-1.5 bg-white dark:bg-[#0B1526] border border-slate-200/90 dark:border-white/15 rounded-2xl w-max shadow-2xs">
             {caseStudies.map((study, idx) => {
               const tabLabel = anonymizePendingCaseStudy(study).clientName
               const isSelected = currentIndex === idx
@@ -138,7 +138,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                   className={`relative px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     isSelected
                       ? 'text-white font-bold'
-                      : 'text-slate-600 hover:text-ink'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-ink'
                   }`}
                 >
                   {isSelected ? (
@@ -162,7 +162,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
             transition={{ duration: 0.35 }}
-            className="bg-white rounded-3xl stripe-card p-6 sm:p-10 lg:p-12"
+            className="bg-white dark:bg-[#0B1526] rounded-3xl stripe-card p-6 sm:p-10 lg:p-12"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
               {/* Left Column: Visual & Metrics */}
@@ -179,19 +179,19 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                 ) : null}
 
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-neutral-500">
+                  <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-slate-400">
                     <span>Architecture Outcome Profile</span>
-                    <ShieldCheck className="size-3.5 text-[#0052cb]" aria-hidden="true" />
+                    <ShieldCheck className="size-3.5 text-[#0052cb] dark:text-sky-400" aria-hidden="true" />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
                     {safeActive.metricValue ? (
                       <div className="p-4 rounded-xl bg-paper border border-ink-line flex flex-col justify-between">
-                        <div className="text-xl sm:text-2xl font-black text-[#0052cb] font-mono tracking-tight">
+                        <div className="text-xl sm:text-2xl font-black text-[#0052cb] dark:text-sky-400 font-mono tracking-tight">
                           {safeActive.metricValue}
                         </div>
                         {safeActive.metricLabel ? (
-                          <div className="text-xs font-semibold text-neutral-700 mt-1">
+                          <div className="text-xs font-semibold text-neutral-700 dark:text-slate-300 mt-1">
                             {safeActive.metricLabel}
                           </div>
                         ) : null}
@@ -203,17 +203,17 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                         key={idx}
                         className="p-4 rounded-xl bg-paper border border-ink-line flex flex-col justify-between"
                       >
-                        <div className="text-lg sm:text-xl font-black text-[#0052cb] font-mono tracking-tight">
+                        <div className="text-lg sm:text-xl font-black text-[#0052cb] dark:text-sky-400 font-mono tracking-tight">
                           {sanitizePublicClaimText(res.metricValue)}
                           {sanitizePublicClaimText(res.unitOrSuffix || '')}
                         </div>
-                        <div className="text-xs font-semibold text-neutral-700 mt-1">
+                        <div className="text-xs font-semibold text-neutral-700 dark:text-slate-300 mt-1">
                           {sanitizePublicClaimText(res.label)}
                         </div>
                       </div>
                     ))}
                   </div>
-                  <p className="text-[11px] text-slate-500 leading-relaxed">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                     {safeActive.scopeDisclaimer}
                   </p>
                 </div>
@@ -222,7 +222,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
               {/* Right Column: Problem, Architecture & Actions */}
               <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#0052cb] text-xs font-bold mb-3">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-sky-500/15 text-[#0052cb] dark:text-sky-300 text-xs font-bold mb-3">
                     <span>{industryName}</span>
                   </div>
 
@@ -230,31 +230,31 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                     {safeActive.title}
                   </h3>
 
-                  <p className="mt-3 text-sm sm:text-base text-[#425466] leading-relaxed">
+                  <p className="mt-3 text-sm sm:text-base text-[#425466] dark:text-slate-300 leading-relaxed">
                     {safeActive.summary}
                   </p>
                 </div>
 
                 <div className="space-y-3">
                   {challengeText ? (
-                    <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200/80">
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-rose-600 mb-1 flex items-center gap-1.5">
+                    <div className="p-4 rounded-2xl bg-neutral-50 dark:bg-[#101E36] border border-neutral-200/80 dark:border-white/15">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-1 flex items-center gap-1.5">
                         <span className="size-1.5 rounded-full bg-rose-500" />
                         <span>The Business Challenge</span>
                       </div>
-                      <div className="text-xs sm:text-sm text-neutral-800 font-medium leading-relaxed">
+                      <div className="text-xs sm:text-sm text-neutral-800 dark:text-slate-200 font-medium leading-relaxed">
                         {challengeText}
                       </div>
                     </div>
                   ) : null}
 
                   {architectureText ? (
-                    <div className="p-4 rounded-2xl bg-blue-50/60 border border-blue-200/70">
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-[#0052cb] mb-1 flex items-center gap-1.5">
-                        <span className="size-1.5 rounded-full bg-[#0052cb]" />
+                    <div className="p-4 rounded-2xl bg-blue-50/60 dark:bg-[#102240] border border-blue-200/70 dark:border-sky-400/25">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-[#0052cb] dark:text-sky-300 mb-1 flex items-center gap-1.5">
+                        <span className="size-1.5 rounded-full bg-[#0052cb] dark:bg-sky-400" />
                         <span>How CoVision Solved It</span>
                       </div>
-                      <div className="text-xs sm:text-sm text-neutral-800 font-medium leading-relaxed">
+                      <div className="text-xs sm:text-sm text-neutral-800 dark:text-slate-200 font-medium leading-relaxed">
                         {architectureText}
                       </div>
                     </div>
@@ -262,11 +262,11 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                 </div>
 
                 {/* EPAM Multidisciplinary Squad & Quality Profile */}
-                <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200/90 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div className="rounded-2xl bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200/90 dark:border-white/15 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div className="flex items-start gap-2.5">
-                    <Users className="size-4 text-[#0052cb] shrink-0 mt-0.5" aria-hidden="true" />
+                    <Users className="size-4 text-[#0052cb] dark:text-sky-400 shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                      <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                      <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                         Delivery Pod Model
                       </div>
                       <div className="font-semibold text-ink mt-0.5">
@@ -275,9 +275,9 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="size-4 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
+                    <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                      <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                      <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                         {services.length > 0 ? 'Engaged Practices' : 'EngX Verification'}
                       </div>
                       <div className="font-semibold text-ink mt-0.5 truncate">
@@ -298,7 +298,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                       {technologies.map((tech) => (
                         <span
                           key={tech.slug}
-                          className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-paper text-neutral-800 border border-ink-line shadow-2xs"
+                          className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-paper text-neutral-800 dark:text-slate-200 border border-ink-line shadow-2xs"
                         >
                           {tech.name}
                         </span>
@@ -319,15 +319,15 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => setArchitectureModalOpen(true)}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-paper text-ink font-bold text-xs border border-ink-line hover:border-[#0052cb] hover:text-[#0052cb] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-paper text-ink font-bold text-xs border border-ink-line hover:border-[#0052cb] dark:hover:border-sky-400 hover:text-[#0052cb] dark:hover:text-sky-400 transition-colors cursor-pointer"
                   >
-                    <Layers className="size-4 text-[#0052cb]" aria-hidden="true" />
+                    <Layers className="size-4 text-[#0052cb] dark:text-sky-400" aria-hidden="true" />
                     <span>View Solution Overview</span>
                   </button>
 
                   <SmartLink
                     href={`/contact?service=${encodeURIComponent(activeStudy.title)}`}
-                    className="group inline-flex items-center gap-1.5 px-4 py-3 text-xs font-bold text-[#0052cb] hover:text-ink transition-colors"
+                    className="group inline-flex items-center gap-1.5 px-4 py-3 text-xs font-bold text-[#0052cb] dark:text-sky-400 hover:text-ink transition-colors"
                   >
                     <span>Build Something Similar</span>
                     <HoverArrow />
@@ -353,11 +353,11 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 onClick={(e) => e.stopPropagation()}
-                className="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 border border-ink-line shadow-2xl relative max-h-[90vh] overflow-y-auto"
+                className="bg-white dark:bg-[#0B1526] rounded-3xl max-w-3xl w-full p-6 sm:p-8 border border-ink-line shadow-2xl relative max-h-[90vh] overflow-y-auto"
               >
                 <div className="flex items-center justify-between pb-4 border-b border-ink-line">
                   <div>
-                    <span className="text-xs font-mono uppercase text-[#0052cb] font-bold">
+                    <span className="text-xs font-mono uppercase text-[#0052cb] dark:text-sky-400 font-bold">
                       System Topology Blueprint
                     </span>
                     <h3 id="case-study-arch-title" className="font-bricolage text-xl font-bold text-ink">
@@ -368,13 +368,13 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                     type="button"
                     onClick={() => setArchitectureModalOpen(false)}
                     aria-label="Close Architecture Modal"
-                    className="size-8 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-500 hover:text-ink cursor-pointer"
+                    className="size-8 rounded-full bg-neutral-100 dark:bg-[#101E36] flex items-center justify-center text-neutral-500 dark:text-slate-300 hover:text-ink cursor-pointer"
                   >
                     <X className="size-4" aria-hidden="true" />
                   </button>
                 </div>
 
-                <div className="py-5 space-y-5 text-sm text-neutral-700 leading-relaxed">
+                <div className="py-5 space-y-5 text-sm text-neutral-700 dark:text-slate-300 leading-relaxed">
                   {activeStudy.architecture ? (
                     <LexicalRenderer content={activeStudy.architecture} />
                   ) : (
@@ -385,14 +385,14 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                 <div className="pt-4 border-t border-ink-line flex items-center justify-between gap-4">
                   <SmartLink
                     href={`/case-studies/${activeStudy.slug}`}
-                    className="text-xs font-bold text-[#0052cb] hover:underline"
+                    className="text-xs font-bold text-[#0052cb] dark:text-sky-400 hover:underline"
                   >
                     Open Full Case Study Page &rarr;
                   </SmartLink>
                   <button
                     type="button"
                     onClick={() => setArchitectureModalOpen(false)}
-                    className="px-4 py-2 rounded-xl bg-ink text-white text-xs font-semibold hover:bg-[#0052cb] transition-colors cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#0A1628] dark:bg-white text-white dark:text-[#0A1628] text-xs font-semibold hover:bg-[#0052cb] dark:hover:bg-sky-100 transition-colors cursor-pointer"
                   >
                     Close
                   </button>

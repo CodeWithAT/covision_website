@@ -64,7 +64,7 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
   return (
     <section
       id="saas-workbench"
-      className="section-y bg-paper relative border-t border-slate-200/80 text-[#0A1628] font-inter-tight"
+      className="section-y bg-paper relative border-t border-slate-200/80 dark:border-white/10 text-[#0A1628] dark:text-slate-100 font-inter-tight"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Header Bar */}
@@ -75,13 +75,13 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
               label="CoVision SaaS Product Suite"
               tone="dark"
             />
-            <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#0A1628] leading-[1.06]">
+            <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#0A1628] dark:text-white leading-[1.06]">
               Ready-to-deploy software products,{' '}
-              <span className="font-editorial italic font-normal text-[#0052cb]">
+              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-sky-400">
                 engineered like developer platforms.
               </span>
             </h2>
-            <p className="text-sm sm:text-base text-[#425466] leading-relaxed max-w-2xl">
+            <p className="text-sm sm:text-base text-[#425466] dark:text-slate-300 leading-relaxed max-w-2xl">
               Explore software platforms designed to simplify commerce, automate workflows, improve
               digital experiences and turn operational data into useful decisions. View each product
               to understand its current capabilities and availability.
@@ -91,7 +91,7 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <SmartLink
               href="/saas#compare"
-              className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#F8FAFC] hover:bg-blue-50 border border-slate-200 hover:border-[#0052cb]/40 text-xs font-semibold text-[#0A1628] hover:text-[#0052cb] transition-colors"
+              className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#F8FAFC] dark:bg-[#101E36] hover:bg-blue-50 dark:hover:bg-[#162744] border border-slate-200 dark:border-white/15 hover:border-[#0052cb]/40 dark:hover:border-sky-400/50 text-xs font-semibold text-[#0A1628] dark:text-slate-100 hover:text-[#0052cb] dark:hover:text-sky-400 transition-colors"
             >
               <span>Compare All {products.length} Platforms</span>
               <HoverArrow />
@@ -100,7 +100,7 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
             {compactOnHome ? (
               <SmartLink
                 href="/saas"
-                className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0A1628] hover:bg-[#0052cb] text-white text-xs font-semibold transition-colors"
+                className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0A1628] dark:bg-white hover:bg-[#0052cb] dark:hover:bg-sky-50 text-white dark:text-[#0A1628] text-xs font-semibold transition-colors"
               >
                 <span>Open Full SaaS Hub</span>
                 <HoverArrow />
@@ -110,9 +110,9 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
         </div>
 
         {/* Clean Vercel-Inspired Hairline Product Workbench Frame */}
-        <div className="relative rounded-3xl bg-white vercel-grid-frame overflow-hidden">
+        <div className="relative rounded-3xl bg-white dark:bg-[#0B1526] vercel-grid-frame overflow-hidden">
           {/* Top Platform Tabs Strip */}
-          <div className="border-b border-slate-200/90 bg-[#F8FAFC] px-4 sm:px-6 pt-2.5 overflow-x-auto no-scrollbar">
+          <div className="border-b border-slate-200/90 dark:border-white/10 bg-[#F8FAFC] dark:bg-[#08101E] px-4 sm:px-6 pt-2.5 overflow-x-auto no-scrollbar">
             <div className="flex items-center justify-between gap-2 min-w-max">
               {products.map((prod) => {
                 const isSelected = prod.slug === activeProduct.slug
@@ -122,12 +122,12 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
                     type="button"
                     onClick={() => setSelectedSlug(prod.slug)}
                     className={`relative px-4 py-3 text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap flex items-center gap-2 ${
-                      isSelected ? 'text-[#0A1628]' : 'text-[#425466] hover:text-[#0A1628]'
+                      isSelected ? 'text-[#0A1628] dark:text-white' : 'text-[#425466] dark:text-slate-400 hover:text-[#0A1628] dark:hover:text-slate-200'
                     }`}
                   >
                     <span
                       className={`size-1.5 rounded-full ${
-                        isSelected ? 'bg-[#0052cb]' : 'bg-slate-300'
+                        isSelected ? 'bg-[#0052cb] dark:bg-sky-400' : 'bg-slate-300 dark:bg-slate-600'
                       }`}
                       aria-hidden="true"
                     />
@@ -135,7 +135,7 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
                     {isSelected ? (
                       <motion.span
                         layoutId="vercel-saas-tab-indicator"
-                        className="absolute inset-x-2 bottom-0 h-[2px] bg-[#0052cb] rounded-full"
+                        className="absolute inset-x-2 bottom-0 h-[2px] bg-[#0052cb] dark:bg-sky-400 rounded-full"
                         transition={{ type: 'spring', stiffness: 450, damping: 34 }}
                       />
                     ) : null}
@@ -153,10 +153,10 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200/90"
+              className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200/90 dark:divide-white/10"
             >
               {/* Left Specification Column */}
-              <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-6 bg-white">
+              <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-6 bg-white dark:bg-[#0B1526]">
                 <div className="space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
@@ -167,31 +167,31 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
                         <span>{maturity.status}</span>
                       </span>
                       {activeProduct.badge ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-semibold">
-                          <ShieldCheck className="size-3 text-[#0052cb]" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-[#101E36] border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 text-[11px] font-semibold">
+                          <ShieldCheck className="size-3 text-[#0052cb] dark:text-sky-400" aria-hidden="true" />
                           <span>{activeProduct.badge}</span>
                         </span>
                       ) : null}
                     </div>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-slate-200 font-mono text-[11px] text-slate-600">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200 dark:border-white/15 font-mono text-[11px] text-slate-600 dark:text-slate-300">
                       <Globe className="size-3 text-slate-400" aria-hidden="true" />
                       <span className="truncate max-w-[160px]">{routeDisplay}</span>
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="font-bricolage text-2xl sm:text-3xl font-bold text-[#0A1628] tracking-tight">
+                    <h3 className="font-bricolage text-2xl sm:text-3xl font-bold text-[#0A1628] dark:text-white tracking-tight">
                       {activeProduct.name}
                     </h3>
                     {safeTagline ? (
-                      <p className="mt-1 text-xs sm:text-sm font-semibold text-[#0052cb]">
+                      <p className="mt-1 text-xs sm:text-sm font-semibold text-[#0052cb] dark:text-sky-400">
                         {safeTagline}
                       </p>
                     ) : null}
-                    <p className="mt-3 text-sm text-[#425466] leading-relaxed">
+                    <p className="mt-3 text-sm text-[#425466] dark:text-slate-300 leading-relaxed">
                       {safeSummary}
                     </p>
-                    <div className="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 text-[11.5px] font-medium text-slate-600">
+                    <div className="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200 dark:border-white/15 text-[11.5px] font-medium text-slate-600 dark:text-slate-300">
                       <span className={`size-1.5 rounded-full ${maturity.dotClass} shrink-0`} aria-hidden="true" />
                       <span>{maturity.offeringType}</span>
                     </div>
@@ -199,14 +199,14 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
 
                   {/* 1px Hairline Capability Bento Matrix */}
                   {capabilities.length > 0 ? (
-                    <div className="rounded-2xl border border-slate-200 bg-slate-200/80 grid grid-cols-1 sm:grid-cols-2 gap-px overflow-hidden">
+                    <div className="rounded-2xl border border-slate-200 dark:border-white/15 bg-slate-200/80 dark:bg-white/10 grid grid-cols-1 sm:grid-cols-2 gap-px overflow-hidden">
                       {capabilities.map((cap, idx) => (
-                        <div key={`${cap.title}-${idx}`} className="bg-white p-3.5 flex items-start gap-2.5">
+                        <div key={`${cap.title}-${idx}`} className="bg-white dark:bg-[#101E36] p-3.5 flex items-start gap-2.5">
                           <CheckCircle2
-                            className="size-4 text-[#0052cb] shrink-0 mt-0.5"
+                            className="size-4 text-[#0052cb] dark:text-sky-400 shrink-0 mt-0.5"
                             aria-hidden="true"
                           />
-                          <div className="font-bricolage text-xs sm:text-[13px] font-bold text-[#0A1628] leading-snug">
+                          <div className="font-bricolage text-xs sm:text-[13px] font-bold text-[#0A1628] dark:text-slate-100 leading-snug">
                             {sanitizePublicClaimText(cap.title)}
                           </div>
                         </div>
@@ -216,7 +216,7 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
                 </div>
 
                 {/* Action Row */}
-                <div className="pt-4 border-t border-dashed border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <div className="pt-4 border-t border-dashed border-slate-200 dark:border-white/15 flex flex-wrap items-center justify-between gap-3">
                   <SmartLink
                     href={`/saas/${activeProduct.slug}`}
                     className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white text-xs sm:text-sm font-semibold shadow-2xs transition-colors"
@@ -233,7 +233,7 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
                         cta_location: 'home_showcase',
                       })
                     }
-                    className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A1628] hover:text-[#0052cb] transition-colors"
+                    className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A1628] dark:text-slate-200 hover:text-[#0052cb] dark:hover:text-sky-400 transition-colors"
                   >
                     <span>{maturity.tailoredCta}</span>
                     <HoverArrow />
@@ -242,7 +242,7 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
               </div>
 
               {/* Right Clean Product Preview & Architecture Frame */}
-              <div className="lg:col-span-7 bg-[#F8FAFC] p-5 sm:p-7 flex flex-col">
+              <div className="lg:col-span-7 bg-[#F8FAFC] dark:bg-[#07101F] p-5 sm:p-7 flex flex-col">
                 <div className="rounded-2xl vercel-window text-white overflow-hidden flex flex-col flex-1">
                   {/* Clean Header Bar (No fake macOS dots or fake CLI) */}
                   <div className="px-4 py-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 bg-white/[0.02]">

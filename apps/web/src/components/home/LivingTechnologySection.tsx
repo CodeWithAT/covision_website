@@ -26,7 +26,7 @@ export const LivingTechnologySection: React.FC<LivingTechnologySectionProps> = (
       className={`relative w-full py-14 sm:py-16 font-inter-tight overflow-hidden ${
         isDark
           ? 'bg-gradient-to-br from-[#060E1B] via-[#0A1628] to-[#0D2552] text-white border-y border-white/10'
-          : 'bg-[#F8FAFC] text-[#0A1628] border-y border-slate-200/80'
+          : 'bg-[#F8FAFC] dark:bg-[#0B1526] text-[#0A1628] dark:text-white border-y border-slate-200/80 dark:border-white/15'
       }`}
     >
       {isDark ? (
@@ -40,13 +40,13 @@ export const LivingTechnologySection: React.FC<LivingTechnologySectionProps> = (
           <SectionEyebrow label="Living Technology" tone={isDark ? 'light' : 'dark'} />
           <h2
             className={`font-bricolage text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.06] tracking-[-0.03em] ${
-              isDark ? 'text-white' : 'text-slate-900'
+              isDark ? 'text-white' : 'text-slate-900 dark:text-white'
             }`}
           >
             Technology that{' '}
             <span
               className={`font-editorial italic font-normal ${
-                isDark ? 'text-sky-300' : 'text-[#0052cb]'
+                isDark ? 'text-sky-300' : 'text-[#0052cb] dark:text-sky-400'
               }`}
             >
               adapts
@@ -55,7 +55,7 @@ export const LivingTechnologySection: React.FC<LivingTechnologySectionProps> = (
           </h2>
           <p
             className={`max-w-2xl text-base leading-relaxed ${
-              isDark ? 'text-slate-300' : 'text-slate-600'
+              isDark ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300'
             }`}
           >
             We call this approach Living Technology: dependable engineering, responsible AI and

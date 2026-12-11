@@ -158,7 +158,7 @@ function SaaSDetailPage() {
       : null
 
   return (
-    <div className="w-full overflow-x-clip bg-paper font-inter-tight text-[#0A1628]">
+    <div className="w-full overflow-x-clip bg-paper font-inter-tight text-[#0A1628] dark:text-slate-100">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLdSafe(softwareJsonLd) }}
@@ -190,9 +190,9 @@ function SaaSDetailPage() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-12">
         {/* Top Telemetry & Maturity Spec Bar */}
-        <section className="rounded-3xl bg-white vercel-grid-frame grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x sm:divide-dashed divide-slate-200 overflow-hidden">
+        <section className="rounded-3xl bg-white dark:bg-[#0B1526] vercel-grid-frame grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x sm:divide-dashed divide-slate-200 dark:divide-white/15 overflow-hidden">
           <div className="p-5 sm:p-6">
-            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
+            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Current Maturity Status
             </div>
             <div className="mt-1.5">
@@ -203,29 +203,29 @@ function SaaSDetailPage() {
                 <span>{maturity.status}</span>
               </span>
             </div>
-            <div className="text-[11px] text-[#425466] mt-1.5">{maturity.offeringType}</div>
+            <div className="text-[11px] text-[#425466] dark:text-slate-300 mt-1.5">{maturity.offeringType}</div>
           </div>
 
           {safeMetrics.slice(0, 2).map((m, idx) => (
             <div key={`${m.label}-${idx}`} className="p-5 sm:p-6">
-              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0052cb]">
+              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0052cb] dark:text-sky-400">
                 {m.label}
               </div>
-              <div className="font-bricolage text-xl sm:text-2xl font-extrabold text-[#0A1628] mt-1 tabular-nums">
+              <div className="font-bricolage text-xl sm:text-2xl font-extrabold text-[#0A1628] dark:text-white mt-1 tabular-nums">
                 {m.value}
               </div>
-              <div className="text-[10px] font-mono text-slate-500 mt-0.5">
+              <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">
                 Architectural target
               </div>
             </div>
           ))}
 
-          <div className="p-5 sm:p-6 bg-[#F8FAFC]">
-            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
+          <div className="p-5 sm:p-6 bg-[#F8FAFC] dark:bg-[#101E36]">
+            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Platform Endpoint
             </div>
-            <div className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#0A1628] break-all">
-              <Globe className="size-3.5 text-emerald-600 shrink-0" aria-hidden="true" />
+            <div className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#0A1628] dark:text-white break-all">
+              <Globe className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
               <span>{routeDisplay}</span>
             </div>
           </div>
@@ -233,54 +233,54 @@ function SaaSDetailPage() {
 
         {/* Section 01: 6-Question Buyer Fit Overview + Interactive Config Window */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-7 rounded-3xl bg-white vercel-grid-frame p-6 sm:p-9 space-y-6 flex flex-col justify-between">
+          <div className="lg:col-span-7 rounded-3xl bg-white dark:bg-[#0B1526] vercel-grid-frame p-6 sm:p-9 space-y-6 flex flex-col justify-between">
             <div className="space-y-4">
               <SectionEyebrow number="01" label="Product Fit & Availability" />
-              <p className="font-editorial italic text-lg sm:text-xl text-[#0A1628] leading-relaxed">
+              <p className="font-editorial italic text-lg sm:text-xl text-[#0A1628] dark:text-slate-100 leading-relaxed">
                 {safeSummary}
               </p>
 
               {/* Plain-Language Answers to Key Buyer Questions (Roadmap Section 8) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-4 space-y-1.5">
-                  <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0052cb]">
+                <div className="rounded-2xl bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200/80 dark:border-white/15 p-4 space-y-1.5">
+                  <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-sky-400">
                     Who It Is For
                   </div>
-                  <p className="text-xs sm:text-[13px] text-[#425466] leading-relaxed">
+                  <p className="text-xs sm:text-[13px] text-[#425466] dark:text-slate-300 leading-relaxed">
                     {dossier.intendedUsers}
                   </p>
                 </div>
 
-                <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-4 space-y-1.5">
-                  <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0052cb]">
+                <div className="rounded-2xl bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200/80 dark:border-white/15 p-4 space-y-1.5">
+                  <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-sky-400">
                     Problem It Solves
                   </div>
-                  <p className="text-xs sm:text-[13px] text-[#425466] leading-relaxed">
+                  <p className="text-xs sm:text-[13px] text-[#425466] dark:text-slate-300 leading-relaxed">
                     {dossier.problemSolved}
                   </p>
                 </div>
 
-                <div className="sm:col-span-2 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-4 space-y-1.5">
-                  <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0052cb]">
+                <div className="sm:col-span-2 rounded-2xl bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200/80 dark:border-white/15 p-4 space-y-1.5">
+                  <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-sky-400">
                     How It Works &amp; Current Scope ({maturity.status})
                   </div>
-                  <p className="text-xs sm:text-[13px] text-[#425466] leading-relaxed">
+                  <p className="text-xs sm:text-[13px] text-[#425466] dark:text-slate-300 leading-relaxed">
                     {dossier.howItWorks}
                   </p>
-                  <p className="text-[11.5px] font-mono text-slate-500 pt-1">
+                  <p className="text-[11.5px] font-mono text-slate-500 dark:text-slate-400 pt-1">
                     Availability note: {maturity.readinessNote}
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 rounded-2xl border border-slate-200/90 bg-[#F8FAFC] divide-y sm:divide-y-0 sm:divide-x sm:divide-dashed divide-slate-200 overflow-hidden">
+            <div className="grid grid-cols-1 sm:grid-cols-3 rounded-2xl border border-slate-200/90 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#101E36] divide-y sm:divide-y-0 sm:divide-x sm:divide-dashed divide-slate-200 dark:divide-white/15 overflow-hidden">
               {dossier.deploymentOptions.slice(0, 3).map((opt, idx) => (
                 <div key={opt} className="p-4">
-                  <div className="text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#0052cb]">
+                  <div className="text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-sky-400">
                     Deployment Model {idx + 1}
                   </div>
-                  <p className="text-xs text-[#425466] mt-1 leading-snug">{opt}</p>
+                  <p className="text-xs text-[#425466] dark:text-slate-300 mt-1 leading-snug">{opt}</p>
                 </div>
               ))}
             </div>
@@ -375,26 +375,26 @@ function SaaSDetailPage() {
           <section className="space-y-6">
             <div className="space-y-2">
               <SectionEyebrow number="02" label="Platform Capabilities Matrix" />
-              <h2 className="font-bricolage text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#0A1628]">
+              <h2 className="font-bricolage text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#0A1628] dark:text-white">
                 Core Capabilities &amp; Architecture Modules
               </h2>
             </div>
-            <div className="rounded-3xl border border-slate-200 bg-slate-200/80 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden shadow-xs">
+            <div className="rounded-3xl border border-slate-200 dark:border-white/15 bg-slate-200/80 dark:bg-white/10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden shadow-xs">
               {product.capabilities.map((cap, idx) => (
                 <div
                   key={`${cap.title}-${idx}`}
-                  className="bg-white p-6 sm:p-7 space-y-2.5 flex flex-col justify-between"
+                  className="bg-white dark:bg-[#0B1526] p-6 sm:p-7 space-y-2.5 flex flex-col justify-between"
                 >
                   <div className="space-y-2">
-                    <span className="inline-flex size-8 rounded-lg bg-blue-50 border border-blue-100 text-[#0052cb] items-center justify-center">
+                    <span className="inline-flex size-8 rounded-lg bg-blue-50 dark:bg-sky-500/15 border border-blue-100 dark:border-sky-400/25 text-[#0052cb] dark:text-sky-400 items-center justify-center">
                       <CheckCircle2 className="size-4" aria-hidden="true" />
                     </span>
-                    <h3 className="font-bricolage text-lg font-bold text-[#0A1628] leading-snug">
+                    <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white leading-snug">
                       {sanitizePublicClaimText(cap.title)}
                     </h3>
                   </div>
                   {cap.description ? (
-                    <p className="text-xs sm:text-sm text-[#425466] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#425466] dark:text-slate-300 leading-relaxed">
                       {sanitizePublicClaimText(cap.description)}
                     </p>
                   ) : null}
@@ -405,22 +405,22 @@ function SaaSDetailPage() {
         ) : null}
 
         {/* Section 03: Native vs. Custom Integrations Table (Roadmap Section 8) */}
-        <section id="integrations" className="rounded-3xl bg-white vercel-grid-frame p-6 sm:p-10 space-y-6">
+        <section id="integrations" className="rounded-3xl bg-white dark:bg-[#0B1526] vercel-grid-frame p-6 sm:p-10 space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <SectionEyebrow number="03" label="Supported Integrations" />
-              <h2 className="font-bricolage text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#0A1628]">
+              <h2 className="font-bricolage text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#0A1628] dark:text-white">
                 Native connectors vs.{' '}
-                <span className="font-editorial italic font-normal text-[#0052cb]">
+                <span className="font-editorial italic font-normal text-[#0052cb] dark:text-sky-400">
                   custom integration services.
                 </span>
               </h2>
-              <p className="text-xs sm:text-sm text-[#425466] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#425466] dark:text-slate-300 leading-relaxed">
                 Out-of-the-box native connectors alongside custom enterprise integrations scoped during onboarding.
               </p>
             </div>
 
-            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#F8FAFC] border border-slate-200 self-start md:self-auto">
+            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200 dark:border-white/15 self-start md:self-auto">
               {(
                 [
                   ['all', `All (${dossier.integrations.length})`],
@@ -443,7 +443,7 @@ function SaaSDetailPage() {
                     className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                       selected
                         ? 'bg-[#0052cb] text-white'
-                        : 'text-slate-600 hover:text-[#0A1628]'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-white'
                     }`}
                   >
                     {label}
@@ -453,10 +453,10 @@ function SaaSDetailPage() {
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-slate-200/90">
+          <div className="overflow-x-auto rounded-2xl border border-slate-200/90 dark:border-white/15">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="bg-[#F8FAFC] border-b border-slate-200 text-[11px] font-mono uppercase tracking-wider text-slate-500">
+                <tr className="bg-[#F8FAFC] dark:bg-[#101E36] border-b border-slate-200 dark:border-white/15 text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   <th scope="col" className="py-3.5 px-4 font-bold">
                     System / Connector
                   </th>
@@ -471,30 +471,30 @@ function SaaSDetailPage() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 bg-white">
+              <tbody className="divide-y divide-slate-100 dark:divide-white/10 bg-white dark:bg-[#0B1526]">
                 {filteredIntegrations.map((item) => (
-                  <tr key={item.name} className="hover:bg-slate-50/70 transition-colors">
-                    <td className="py-3.5 px-4 font-semibold text-[#0A1628] align-top">
+                  <tr key={item.name} className="hover:bg-slate-50/70 dark:hover:bg-[#101E36]/70 transition-colors">
+                    <td className="py-3.5 px-4 font-semibold text-[#0A1628] dark:text-white align-top">
                       <span className="inline-flex items-center gap-2">
-                        <Plug className="size-3.5 text-[#0052cb] shrink-0" aria-hidden="true" />
+                        <Plug className="size-3.5 text-[#0052cb] dark:text-sky-400 shrink-0" aria-hidden="true" />
                         <span>{item.name}</span>
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 text-slate-600 align-top whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-slate-600 dark:text-slate-300 align-top whitespace-nowrap">
                       {item.category}
                     </td>
                     <td className="py-3.5 px-4 align-top whitespace-nowrap">
                       <span
                         className={`inline-flex items-center px-2.5 py-0.5 rounded-full border font-mono text-[10.5px] font-bold ${
                           item.mode === 'Native'
-                            ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-                            : 'bg-slate-100 border-slate-200 text-slate-700'
+                            ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-700/60 text-emerald-800 dark:text-emerald-300'
+                            : 'bg-slate-100 dark:bg-[#101E36] border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-300'
                         }`}
                       >
                         {item.mode}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 text-xs text-[#425466] leading-relaxed align-top">
+                    <td className="py-3.5 px-4 text-xs text-[#425466] dark:text-slate-300 leading-relaxed align-top">
                       {item.notes}
                     </td>
                   </tr>
@@ -505,13 +505,13 @@ function SaaSDetailPage() {
         </section>
 
         {/* Section 04: Interactive Product Readiness Center (Onboarding, FAQs, Release Notes, Guided Demo) */}
-        <section id="readiness" className="rounded-3xl bg-white vercel-grid-frame p-6 sm:p-10 space-y-6">
+        <section id="readiness" className="rounded-3xl bg-white dark:bg-[#0B1526] vercel-grid-frame p-6 sm:p-10 space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
             <div className="space-y-2 max-w-lg">
               <SectionEyebrow number="04" label="Onboarding, FAQs & Release Readiness" />
-              <h2 className="font-bricolage text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#0A1628]">
+              <h2 className="font-bricolage text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#0A1628] dark:text-white">
                 Everything buyers need to{' '}
-                <span className="font-editorial italic font-normal text-[#0052cb]">
+                <span className="font-editorial italic font-normal text-[#0052cb] dark:text-sky-400">
                   evaluate and adopt safely.
                 </span>
               </h2>
@@ -520,7 +520,7 @@ function SaaSDetailPage() {
             <div
               role="tablist"
               aria-label="Product readiness details"
-              className="inline-flex flex-wrap lg:flex-nowrap items-center gap-1 p-1 rounded-2xl bg-[#F8FAFC] border border-slate-200 self-start lg:self-auto shrink-0"
+              className="inline-flex flex-wrap lg:flex-nowrap items-center gap-1 p-1 rounded-2xl bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200 dark:border-white/15 self-start lg:self-auto shrink-0"
             >
               {(
                 [
@@ -539,7 +539,7 @@ function SaaSDetailPage() {
                     aria-selected={isSelected}
                     onClick={() => setReadinessTab(key)}
                     className={`relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                      isSelected ? 'text-white' : 'text-slate-600 hover:text-[#0A1628]'
+                      isSelected ? 'text-white' : 'text-slate-600 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-white'
                     }`}
                   >
                     {isSelected ? (
@@ -562,51 +562,51 @@ function SaaSDetailPage() {
               {dossier.onboardingSteps.map((st) => (
                 <div
                   key={st.step}
-                  className="rounded-2xl bg-[#F8FAFC] border border-slate-200/90 p-5 flex flex-col justify-between gap-3"
+                  className="rounded-2xl bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200/90 dark:border-white/15 p-5 flex flex-col justify-between gap-3"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-bold text-[#0052cb]">
+                      <span className="font-mono text-xs font-bold text-[#0052cb] dark:text-sky-400">
                         Step {st.step}
                       </span>
-                      <span className="px-2 py-0.5 rounded-md bg-white border border-slate-200 font-mono text-[10px] text-slate-600">
+                      <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#0B1526] border border-slate-200 dark:border-white/15 font-mono text-[10px] text-slate-600 dark:text-slate-300">
                         {st.duration}
                       </span>
                     </div>
-                    <h3 className="font-bricolage text-base font-bold text-[#0A1628] leading-snug">
+                    <h3 className="font-bricolage text-base font-bold text-[#0A1628] dark:text-white leading-snug">
                       {st.title}
                     </h3>
                   </div>
-                  <p className="text-xs text-[#425466] leading-relaxed">{st.detail}</p>
+                  <p className="text-xs text-[#425466] dark:text-slate-300 leading-relaxed">{st.detail}</p>
                 </div>
               ))}
             </div>
           ) : null}
 
           {readinessTab === 'faqs' ? (
-            <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-[#F8FAFC]/50 overflow-hidden">
+            <div className="divide-y divide-slate-200 dark:divide-white/15 rounded-2xl border border-slate-200 dark:border-white/15 bg-[#F8FAFC]/50 dark:bg-[#101E36]/50 overflow-hidden">
               {dossier.faqs.map((faq, idx) => {
                 const isOpen = openFaqIdx === idx
                 return (
-                  <div key={faq.question} className="bg-white">
+                  <div key={faq.question} className="bg-white dark:bg-[#0B1526]">
                     <button
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-slate-50 transition-colors cursor-pointer"
+                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-slate-50 dark:hover:bg-[#101E36] transition-colors cursor-pointer"
                     >
-                      <span className="font-bricolage text-sm sm:text-base font-bold text-[#0A1628]">
+                      <span className="font-bricolage text-sm sm:text-base font-bold text-[#0A1628] dark:text-white">
                         {faq.question}
                       </span>
                       <ChevronDown
-                        className={`size-4 text-slate-600 shrink-0 transition-transform duration-200 ${
-                          isOpen ? 'rotate-180 text-[#0052cb]' : ''
+                        className={`size-4 text-slate-600 dark:text-slate-300 shrink-0 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180 text-[#0052cb] dark:text-sky-400' : ''
                         }`}
                         aria-hidden="true"
                       />
                     </button>
                     {isOpen ? (
-                      <div className="px-5 pb-4 text-xs sm:text-sm text-[#425466] leading-relaxed border-t border-slate-100 pt-3">
+                      <div className="px-5 pb-4 text-xs sm:text-sm text-[#425466] dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-white/10 pt-3">
                         {faq.answer}
                       </div>
                     ) : null}
@@ -621,31 +621,31 @@ function SaaSDetailPage() {
               {dossier.releaseNotes.map((rel) => (
                 <div
                   key={rel.version}
-                  className="rounded-2xl bg-[#F8FAFC] border border-slate-200/90 p-5 sm:p-6 space-y-3"
+                  className="rounded-2xl bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200/90 dark:border-white/15 p-5 sm:p-6 space-y-3"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="font-bricolage text-base font-bold text-[#0A1628]">
+                      <span className="font-bricolage text-base font-bold text-[#0A1628] dark:text-white">
                         {rel.version}
                       </span>
                       <span
                         className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border ${
                           rel.stage === 'Current'
-                            ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-                            : 'bg-blue-50 border-blue-200 text-[#0052cb]'
+                            ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-700/60 text-emerald-800 dark:text-emerald-300'
+                            : 'bg-blue-50 dark:bg-sky-500/15 border-blue-200 dark:border-sky-400/25 text-[#0052cb] dark:text-sky-300'
                         }`}
                       >
                         {rel.stage}
                       </span>
                     </div>
-                    <span className="font-mono text-[11px] text-slate-500">{rel.dateLabel}</span>
+                    <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">{rel.dateLabel}</span>
                   </div>
-                  <p className="text-xs sm:text-sm text-[#425466] leading-relaxed">{rel.summary}</p>
-                  <ul className="space-y-1.5 pt-2 border-t border-dashed border-slate-200">
+                  <p className="text-xs sm:text-sm text-[#425466] dark:text-slate-300 leading-relaxed">{rel.summary}</p>
+                  <ul className="space-y-1.5 pt-2 border-t border-dashed border-slate-200 dark:border-white/15">
                     {rel.highlights.map((hl) => (
-                      <li key={hl} className="flex items-start gap-2 text-xs text-slate-700">
+                      <li key={hl} className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300">
                         <CheckCircle2
-                          className="size-3.5 text-[#0052cb] shrink-0 mt-0.5"
+                          className="size-3.5 text-[#0052cb] dark:text-sky-400 shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
                         <span>{hl}</span>
@@ -659,15 +659,15 @@ function SaaSDetailPage() {
 
           {readinessTab === 'support' ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200/90 p-6 space-y-3 flex flex-col justify-between">
+              <div className="rounded-2xl bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200/90 dark:border-white/15 p-6 space-y-3 flex flex-col justify-between">
                 <div className="space-y-2">
-                  <div className="font-mono text-[11px] uppercase tracking-wider font-bold text-[#0052cb]">
+                  <div className="font-mono text-[11px] uppercase tracking-wider font-bold text-[#0052cb] dark:text-sky-400">
                     Guided Safe Demo Environment
                   </div>
-                  <h3 className="font-bricolage text-lg font-bold text-[#0A1628]">
+                  <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white">
                     See {product.name} tailored to your workflow
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#425466] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#425466] dark:text-slate-300 leading-relaxed">
                     {dossier.demoWalkthrough}
                   </p>
                 </div>
@@ -682,29 +682,29 @@ function SaaSDetailPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200/90 p-6 space-y-3 flex flex-col justify-between">
+              <div className="rounded-2xl bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200/90 dark:border-white/15 p-6 space-y-3 flex flex-col justify-between">
                 <div className="space-y-2">
-                  <div className="font-mono text-[11px] uppercase tracking-wider font-bold text-slate-600">
+                  <div className="font-mono text-[11px] uppercase tracking-wider font-bold text-slate-600 dark:text-slate-300">
                     Support &amp; Technical Documentation
                   </div>
-                  <h3 className="font-bricolage text-lg font-bold text-[#0A1628]">
+                  <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white">
                     Direct engineering onboarding &amp; support
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#425466] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#425466] dark:text-slate-300 leading-relaxed">
                     {dossier.supportRouteNote}
                   </p>
                 </div>
                 <div className="pt-2 flex flex-wrap items-center gap-4">
                   <SmartLink
                     href={supportHref}
-                    className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb]"
+                    className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-sky-400"
                   >
                     <span>Contact product support</span>
                     <HoverArrow />
                   </SmartLink>
                   <SmartLink
                     href="/contact?intent=technical"
-                    className="text-xs font-semibold text-slate-600 hover:text-[#0A1628]"
+                    className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-white"
                   >
                     Request architecture docs &rarr;
                   </SmartLink>
@@ -716,23 +716,23 @@ function SaaSDetailPage() {
 
         {/* Section 05: Architecture & Performance Targets */}
         {safeMetrics.length > 0 ? (
-          <section className="rounded-3xl bg-white vercel-grid-frame p-6 sm:p-10 space-y-5">
+          <section className="rounded-3xl bg-white dark:bg-[#0B1526] vercel-grid-frame p-6 sm:p-10 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <SectionEyebrow number="05" label="Architecture & Performance Targets" />
-              <span className="text-[11px] font-mono text-slate-500">
+              <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
                 Benchmarked per workload &amp; cloud deployment
               </span>
             </div>
             <div
-              className={`grid ${getBalancedDividerGridClass(safeMetrics.length, 4)} rounded-2xl border border-slate-200 bg-[#F8FAFC] divide-y sm:divide-y-0 sm:divide-x sm:divide-dashed divide-slate-200 overflow-hidden`}
+              className={`grid ${getBalancedDividerGridClass(safeMetrics.length, 4)} rounded-2xl border border-slate-200 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#101E36] divide-y sm:divide-y-0 sm:divide-x sm:divide-dashed divide-slate-200 dark:divide-white/15 overflow-hidden`}
             >
               {safeMetrics.map((m, idx) => (
                 <div key={`${m.label}-${idx}`} className="p-5 sm:p-6">
-                  <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#0052cb]">
+                  <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#0052cb] dark:text-sky-400">
                     <ShieldCheck className="size-3.5" aria-hidden="true" />
                     <span>{m.label}</span>
                   </div>
-                  <div className="font-bricolage text-xl sm:text-2xl font-extrabold text-[#0A1628] mt-1 tabular-nums">
+                  <div className="font-bricolage text-xl sm:text-2xl font-extrabold text-[#0A1628] dark:text-white mt-1 tabular-nums">
                     {m.value}
                   </div>
                 </div>
@@ -743,19 +743,19 @@ function SaaSDetailPage() {
 
         {/* Section 06: System Architecture & Underlying Technologies */}
         {product.architectureSummary || techs.length > 0 ? (
-          <section className="rounded-3xl bg-white vercel-grid-frame p-6 sm:p-10 space-y-6">
+          <section className="rounded-3xl bg-white dark:bg-[#0B1526] vercel-grid-frame p-6 sm:p-10 space-y-6">
             <SectionEyebrow number="06" label="System Architecture & Technology Stack" />
             {product.architectureSummary ? (
               <LexicalRenderer content={product.architectureSummary} />
             ) : null}
             {techs.length > 0 ? (
-              <div className="pt-4 border-t border-dashed border-slate-200 flex flex-wrap gap-2">
+              <div className="pt-4 border-t border-dashed border-slate-200 dark:border-white/15 flex flex-wrap gap-2">
                 {techs.map((tech) => (
                   <span
                     key={tech.slug}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#F8FAFC] border border-slate-200 px-3.5 py-2 text-xs font-mono font-semibold text-[#0A1628]"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200 dark:border-white/15 px-3.5 py-2 text-xs font-mono font-semibold text-[#0A1628] dark:text-slate-200"
                   >
-                    <Layers className="size-3.5 text-[#0052cb]" aria-hidden="true" />
+                    <Layers className="size-3.5 text-[#0052cb] dark:text-sky-400" aria-hidden="true" />
                     <span>{tech.name}</span>
                   </span>
                 ))}
@@ -771,7 +771,7 @@ function SaaSDetailPage() {
               <SectionEyebrow number="07" label="Explore Companion SaaS Platforms" />
               <SmartLink
                 href="/saas#compare"
-                className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb]"
+                className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-sky-400"
               >
                 <span>Open Full Comparison Matrix</span>
                 <HoverArrow />
@@ -788,7 +788,7 @@ function SaaSDetailPage() {
                   <SmartLink
                     key={sib.slug}
                     href={`/saas/${sib.slug}`}
-                    className="group rounded-2xl bg-white stripe-card vercel-grid-frame p-6 flex flex-col justify-between space-y-4"
+                    className="group rounded-2xl bg-white dark:bg-[#0B1526] stripe-card vercel-grid-frame p-6 flex flex-col justify-between space-y-4"
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between gap-2">
@@ -798,16 +798,16 @@ function SaaSDetailPage() {
                           <span className={`size-1.5 rounded-full ${sibMaturity.dotClass}`} />
                           <span>{sibMaturity.status}</span>
                         </span>
-                        <span className="font-mono text-[10px] text-slate-600">saas/{sib.slug}</span>
+                        <span className="font-mono text-[10px] text-slate-600 dark:text-slate-400">saas/{sib.slug}</span>
                       </div>
-                      <h3 className="font-bricolage text-lg font-bold text-[#0A1628] group-hover:text-[#0052cb] transition-colors">
+                      <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-sky-400 transition-colors">
                         {sib.name}
                       </h3>
-                      <p className="text-xs text-[#425466] line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-[#425466] dark:text-slate-300 line-clamp-2 leading-relaxed">
                         {sanitizePublicClaimText(sib.tagline || sib.summary)}
                       </p>
                     </div>
-                    <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb]">
+                    <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-sky-400">
                       <span>Inspect Specs</span>
                       <HoverArrow />
                     </div>

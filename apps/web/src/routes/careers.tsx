@@ -316,17 +316,17 @@ function CareersPage() {
       </section>
 
       {/* Section 01: Why Engineers Choose CoVision */}
-      <section className="py-20 md:py-28 bg-white border-b border-slate-200/80">
+      <section className="py-20 md:py-28 bg-white dark:bg-[#050B14] border-b border-slate-200/80 dark:border-white/15">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-14">
             <SectionEyebrow number="01" label="Engineering Culture" tone="dark" className="mb-4" />
-            <h2 className="font-bricolage text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#0A1628] leading-[1.06]">
+            <h2 className="font-bricolage text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#0A1628] dark:text-white leading-[1.06]">
               Built for people who care about{' '}
-              <span className="font-editorial italic font-normal text-[#0052cb]">
+              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-sky-400">
                 lasting craft &amp; client impact.
               </span>
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+            <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
               We operate without layers of middle management — giving senior practitioners the autonomy, modern stack, and direct executive access needed to ship meaningful work.
             </p>
           </div>
@@ -337,15 +337,15 @@ function CareersPage() {
               return (
                 <div
                   key={pillar.title}
-                  className="rounded-2xl bg-white stripe-card p-6 sm:p-7 space-y-4"
+                  className="rounded-2xl bg-white dark:bg-[#0B1526] stripe-card p-6 sm:p-7 space-y-4"
                 >
-                  <div className="size-11 rounded-xl bg-blue-50 border border-blue-100 text-[#0052cb] flex items-center justify-center">
+                  <div className="size-11 rounded-xl bg-blue-50 dark:bg-sky-500/15 border border-blue-100 dark:border-sky-400/25 text-[#0052cb] dark:text-sky-400 flex items-center justify-center">
                     <Icon className="size-5" aria-hidden="true" />
                   </div>
-                  <h3 className="font-bricolage text-xl font-bold text-[#0A1628]">
+                  <h3 className="font-bricolage text-xl font-bold text-[#0A1628] dark:text-white">
                     {pillar.title}
                   </h3>
-                  <p className="text-sm text-[#425466] leading-relaxed">{pillar.description}</p>
+                  <p className="text-sm text-[#425466] dark:text-slate-300 leading-relaxed">{pillar.description}</p>
                 </div>
               )
             })}
@@ -354,20 +354,20 @@ function CareersPage() {
       </section>
 
       {/* Section 02: Interactive Open Positions Explorer */}
-      <section id="open-positions" className="py-20 md:py-28 bg-[#F8FAFC] border-b border-slate-200/80">
+      <section id="open-positions" className="py-20 md:py-28 bg-[#F8FAFC] dark:bg-[#050B14] border-b border-slate-200/80 dark:border-white/15">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
               <SectionEyebrow number="02" label="Open Opportunities" tone="dark" className="mb-4" />
-              <h2 className="font-bricolage text-3xl sm:text-5xl font-semibold tracking-tight text-[#0A1628] leading-[1.08]">
+              <h2 className="font-bricolage text-3xl sm:text-5xl font-semibold tracking-tight text-[#0A1628] dark:text-white leading-[1.08]">
                 Open Positions Across Our Practices.
               </h2>
-              <p className="mt-3 text-base text-slate-600">
+              <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
                 Filter by discipline to inspect technical scope, stack requirements, and apply directly to our engineering hiring desk.
               </p>
             </div>
 
-            <div className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-white border border-slate-200/90 shadow-xs">
+            <div className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-white dark:bg-[#0B1526] border border-slate-200/90 dark:border-white/15 shadow-xs">
               {DEPARTMENTS.map((dept) => {
                 const isActive = selectedDept === dept
                 return (
@@ -376,7 +376,7 @@ function CareersPage() {
                     type="button"
                     onClick={() => setSelectedDept(dept)}
                     className={`relative px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                      isActive ? 'text-white' : 'text-[#425466] hover:text-[#0052cb]'
+                      isActive ? 'text-white' : 'text-[#425466] dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-sky-400'
                     }`}
                   >
                     {isActive ? (
@@ -399,10 +399,10 @@ function CareersPage() {
               return (
                 <div
                   key={role.id}
-                  className={`rounded-2xl bg-white border transition-all duration-200 overflow-hidden ${
+                  className={`rounded-2xl bg-white dark:bg-[#0B1526] border transition-all duration-200 overflow-hidden ${
                     isOpen
-                      ? 'border-[#0052cb]/50 shadow-md'
-                      : 'border-slate-200/90 hover:border-slate-300 shadow-2xs'
+                      ? 'border-[#0052cb]/50 dark:border-sky-400/50 shadow-md'
+                      : 'border-slate-200/90 dark:border-white/15 hover:border-slate-300 dark:hover:border-white/25 shadow-2xs'
                   }`}
                 >
                   <button
@@ -413,30 +413,30 @@ function CareersPage() {
                   >
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0052cb] text-[11px] font-mono font-semibold">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-sky-500/15 text-[#0052cb] dark:text-sky-300 text-[11px] font-mono font-semibold">
                           {role.department}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-xs text-slate-600">
-                          <MapPin className="size-3.5 text-slate-500" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1 text-xs text-slate-600 dark:text-slate-300">
+                          <MapPin className="size-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
                           {role.location}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-xs text-slate-600">
-                          <Clock className="size-3.5 text-slate-500" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1 text-xs text-slate-600 dark:text-slate-300">
+                          <Clock className="size-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
                           {role.employmentType} • {role.experience}
                         </span>
                       </div>
-                      <h3 className="font-bricolage text-xl sm:text-2xl font-bold text-[#0A1628]">
+                      <h3 className="font-bricolage text-xl sm:text-2xl font-bold text-[#0A1628] dark:text-white">
                         {role.title}
                       </h3>
                     </div>
 
                     <div className="flex items-center gap-3 shrink-0">
-                      <span className="text-xs font-semibold text-[#0052cb]">
+                      <span className="text-xs font-semibold text-[#0052cb] dark:text-sky-400">
                         {isOpen ? 'Hide Role Specs' : 'View Role Specs'}
                       </span>
                       <ChevronDown
-                        className={`size-5 text-slate-600 transition-transform duration-200 ${
-                          isOpen ? 'rotate-180 text-[#0052cb]' : ''
+                        className={`size-5 text-slate-600 dark:text-slate-300 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180 text-[#0052cb] dark:text-sky-400' : ''
                         }`}
                         aria-hidden="true"
                       />
@@ -450,26 +450,26 @@ function CareersPage() {
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.22 }}
-                        className="overflow-hidden border-t border-slate-100"
+                        className="overflow-hidden border-t border-slate-100 dark:border-white/10"
                       >
-                        <div className="p-6 sm:p-7 bg-slate-50/50 space-y-6">
-                          <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
+                        <div className="p-6 sm:p-7 bg-slate-50/50 dark:bg-[#101E36]/70 space-y-6">
+                          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
                             {role.summary}
                           </p>
 
                           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                             <div className="lg:col-span-8 space-y-2.5">
-                              <div className="text-xs font-mono uppercase tracking-wider text-slate-500 font-semibold">
+                              <div className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">
                                 What You Will Own
                               </div>
                               <ul className="space-y-2">
                                 {role.highlights.map((item) => (
                                   <li
                                     key={item}
-                                    className="flex items-start gap-2.5 text-sm text-slate-700"
+                                    className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300"
                                   >
                                     <CheckCircle2
-                                      className="size-4 text-[#0052cb] shrink-0 mt-0.5"
+                                      className="size-4 text-[#0052cb] dark:text-sky-400 shrink-0 mt-0.5"
                                       aria-hidden="true"
                                     />
                                     <span>{item}</span>
@@ -480,14 +480,14 @@ function CareersPage() {
 
                             <div className="lg:col-span-4 space-y-4">
                               <div>
-                                <div className="text-xs font-mono uppercase tracking-wider text-slate-500 font-semibold mb-2">
+                                <div className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold mb-2">
                                   Core Stack
                                 </div>
                                 <div className="flex flex-wrap gap-1.5">
                                   {role.stack.map((tech) => (
                                     <span
                                       key={tech}
-                                      className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700"
+                                      className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#0B1526] border border-slate-200 dark:border-white/15 text-xs font-medium text-slate-700 dark:text-slate-200"
                                     >
                                       {tech}
                                     </span>
@@ -517,11 +517,11 @@ function CareersPage() {
       </section>
 
       {/* Section 03: Transparent 4-Stage Hiring Process */}
-      <section className="py-20 md:py-28 bg-white border-b border-slate-200/80">
+      <section className="py-20 md:py-28 bg-white dark:bg-[#0B1526] border-b border-slate-200/80 dark:border-white/15">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-14">
             <SectionEyebrow number="03" label="Hiring Process" tone="dark" className="mb-4" />
-            <h2 className="font-bricolage text-3xl sm:text-5xl font-semibold tracking-tight text-[#0A1628]">
+            <h2 className="font-bricolage text-3xl sm:text-5xl font-semibold tracking-tight text-[#0A1628] dark:text-white">
               Fast, respectful, engineer-to-engineer evaluation.
             </h2>
           </div>
@@ -530,13 +530,13 @@ function CareersPage() {
             {HIRING_STAGES.map((stage) => (
               <div
                 key={stage.step}
-                className="rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-6 space-y-3"
+                className="rounded-2xl bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200/80 dark:border-white/15 p-6 space-y-3"
               >
-                <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-[#0A1628] text-white font-mono text-xs font-bold">
+                <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-[#0A1628] dark:bg-[#0052cb] text-white font-mono text-xs font-bold">
                   {stage.step}
                 </span>
-                <h3 className="font-bricolage text-lg font-bold text-[#0A1628]">{stage.title}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{stage.detail}</p>
+                <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white">{stage.title}</h3>
+                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{stage.detail}</p>
               </div>
             ))}
           </div>

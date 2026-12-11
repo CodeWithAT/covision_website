@@ -1,4 +1,5 @@
 @import "tailwindcss" source(none);
+@custom-variant dark (&:where(.dark, .dark *));
 @source "../components";
 @source "../routes";
 @source "../lib";
@@ -34,6 +35,17 @@
 :root {
   --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: light;
+}
+
+html.dark {
+  --color-paper: #050B14;
+  --color-paper-deep: #0B1526;
+  --color-ink: #F1F5F9;
+  --color-ink-secondary: #A8B8CE;
+  --color-ink-muted: rgba(226, 232, 240, 0.72);
+  --color-ink-line: rgba(148, 163, 184, 0.16);
+  --color-slate-surface: #0F1D32;
+  color-scheme: dark;
 }
 
 @layer base {
@@ -130,12 +142,28 @@ p {
     border-color 0.28s var(--ease-premium);
 }
 
+html.dark .stripe-card {
+  background-color: #0B1526;
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow:
+    0 12px 28px -10px rgba(2, 6, 23, 0.55),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+}
+
 .stripe-card:hover {
   transform: translateY(-1.5px);
   border-color: rgba(0, 82, 203, 0.35);
   box-shadow:
     0 12px 24px -10px rgba(10, 22, 40, 0.11),
     0 4px 10px -4px rgba(0, 82, 203, 0.09);
+}
+
+html.dark .stripe-card:hover {
+  border-color: rgba(96, 165, 250, 0.45);
+  box-shadow:
+    0 16px 32px -12px rgba(2, 6, 23, 0.7),
+    0 4px 14px -4px rgba(59, 130, 246, 0.18),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
 }
 
 .stripe-card-dark {
@@ -175,6 +203,14 @@ p {
     0 0 0 3px rgba(0, 82, 203, 0.16);
 }
 
+html.dark .stripe-input:focus {
+  border-color: #60a5fa;
+  background-color: #0f1d32;
+  box-shadow:
+    0 1px 2px rgba(2, 6, 23, 0.4),
+    0 0 0 3px rgba(96, 165, 250, 0.22);
+}
+
 .ease-premium {
   transition-timing-function: var(--ease-premium);
 }
@@ -185,6 +221,14 @@ p {
   box-shadow:
     0 20px 50px -24px rgba(10, 22, 40, 0.14),
     0 1px 0 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+html.dark .vercel-grid-frame {
+  background-color: #0B1526;
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow:
+    0 24px 56px -22px rgba(2, 6, 23, 0.72),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
 }
 
 .vercel-window {
@@ -204,6 +248,12 @@ p {
   border: 1px solid rgba(15, 23, 42, 0.12);
   background: rgba(248, 250, 252, 0.95);
   color: #425466;
+}
+
+html.dark .vercel-kbd {
+  border-color: rgba(148, 163, 184, 0.22);
+  background: rgba(15, 29, 50, 0.92);
+  color: #cbd5e1;
 }
 
 /* Marquee animations matching original keyframes & smooth GPU acceleration */
@@ -306,6 +356,20 @@ p {
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(0, 82, 203, 0.08);
+}
+
+html.dark .glass-nav {
+  background: rgba(5, 11, 20, 0.88);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+html.dark .glass-panel {
+  background: rgba(11, 21, 38, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #050b14;
 }
 
 .glass-card-hover {

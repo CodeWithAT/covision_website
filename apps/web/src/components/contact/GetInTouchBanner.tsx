@@ -35,7 +35,7 @@ export const GetInTouchBanner: React.FC<GetInTouchBannerProps> = ({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.1 }}
         transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-        className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl md:rounded-[36px] bg-ink px-6 py-12 md:px-14 md:py-16 text-white shadow-xl"
+        className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl md:rounded-[36px] bg-[#0A1628] dark:bg-[#0B1526] border border-transparent dark:border-white/15 px-6 py-12 md:px-14 md:py-16 text-white shadow-xl"
       >
         {/* Harmonic Multi-Path Sine Wave Backdrop matching original design */}
         <svg
@@ -129,10 +129,10 @@ export const GetInTouchBanner: React.FC<GetInTouchBannerProps> = ({
               />
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-ink font-semibold text-sm hover:bg-neutral-100 transition-all cursor-pointer shrink-0 shadow-sm"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-[#0A1628] font-semibold text-sm hover:bg-sky-100 transition-all cursor-pointer shrink-0 shadow-sm"
               >
                 <span>{primaryLabel}</span>
-                <ArrowUpRight className="size-4 text-ink" aria-hidden="true" />
+                <ArrowUpRight className="size-4 text-[#0A1628]" aria-hidden="true" />
               </button>
             </form>
             <p className="mt-3 text-[11px] text-slate-300 text-center lg:text-left px-2">

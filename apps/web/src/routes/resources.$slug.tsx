@@ -89,8 +89,8 @@ function ResourceDetailPage() {
 
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 space-y-6">
         {attachmentUrl ? (
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#F8FAFC] border border-slate-200 px-5 py-4">
-            <span className="text-sm font-medium text-[#0A1628]">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#0B1526] border border-slate-200 dark:border-white/15 px-5 py-4">
+            <span className="text-sm font-medium text-[#0A1628] dark:text-white">
               Downloadable PDF / Reference Guide
             </span>
             <a
@@ -105,7 +105,7 @@ function ResourceDetailPage() {
           </div>
         ) : null}
 
-        <div className="rounded-3xl bg-white border border-neutral-200 p-6 sm:p-10 shadow-xs">
+        <div className="rounded-3xl bg-white dark:bg-[#0B1526] border border-neutral-200 dark:border-white/15 p-6 sm:p-10 shadow-xs">
           <LexicalRenderer content={resource.body} />
         </div>
       </div>

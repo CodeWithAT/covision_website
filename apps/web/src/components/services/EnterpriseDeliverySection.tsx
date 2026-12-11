@@ -218,12 +218,12 @@ export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps>
 
           <h2 className="font-bricolage text-3xl sm:text-5xl lg:text-[3.35rem] font-semibold tracking-[-0.03em] text-ink leading-[1.05]">
             Enterprise Delivery Framework &amp;{' '}
-            <span className="font-editorial italic font-normal text-[#0052cb]">
+            <span className="font-editorial italic font-normal text-[#0052cb] dark:text-sky-400">
               Governance Standards
             </span>
           </h2>
 
-          <p className="mt-5 text-base sm:text-lg text-neutral-600 leading-relaxed font-normal">
+          <p className="mt-5 text-base sm:text-lg text-neutral-600 dark:text-slate-300 leading-relaxed font-normal">
             How CoVision Infotech delivers reliable impact at scale: portable cloud foundations, dedicated senior teams, and security built in from day one.
           </p>
         </div>
@@ -236,7 +236,7 @@ export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps>
             className={`shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
               activeFilter === 'all'
                 ? 'bg-[#0052cb] text-white shadow-sm'
-                : 'bg-white text-neutral-700 hover:text-black border border-ink-line hover:border-neutral-400'
+                : 'bg-white dark:bg-[#0B1526] text-neutral-700 dark:text-slate-300 hover:text-black dark:hover:text-white border border-ink-line hover:border-neutral-400 dark:hover:border-white/30'
             }`}
           >
             <Sparkles className="size-3.5" aria-hidden="true" />
@@ -253,7 +253,7 @@ export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps>
                 className={`shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   isActive
                     ? 'bg-[#0052cb] text-white shadow-sm'
-                    : 'bg-white text-neutral-700 hover:text-black border border-ink-line hover:border-neutral-400'
+                    : 'bg-white dark:bg-[#0B1526] text-neutral-700 dark:text-slate-300 hover:text-black dark:hover:text-white border border-ink-line hover:border-neutral-400 dark:hover:border-white/30'
                 }`}
               >
                 <span className="font-mono text-[10px] opacity-75">{pillar.number}.</span>
@@ -277,7 +277,7 @@ export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps>
                   viewport={{ once: true, amount: 0.08 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                  className="bg-white rounded-3xl stripe-card overflow-hidden"
+                  className="bg-white dark:bg-[#0B1526] rounded-3xl stripe-card overflow-hidden"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 p-6 sm:p-9 lg:p-10 items-stretch">
                     <div className={`flex flex-col justify-between ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
@@ -289,20 +289,20 @@ export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps>
                             <span>{pillar.category}</span>
                           </span>
 
-                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold">
+                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 dark:bg-[#101E36] border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 text-xs font-semibold">
                             <span className="font-mono font-bold text-ink">{pillar.tagValue}</span>
-                            <span className="text-[11px] text-neutral-500">{pillar.tagLabel}</span>
+                            <span className="text-[11px] text-neutral-500 dark:text-slate-400">{pillar.tagLabel}</span>
                           </div>
                         </div>
 
                         <h3 className="font-bricolage text-2xl sm:text-3xl font-medium tracking-tight text-ink">
                           {pillar.title}
                         </h3>
-                        <p className="text-xs sm:text-sm font-semibold text-[#0052cb] mt-1.5">
+                        <p className="text-xs sm:text-sm font-semibold text-[#0052cb] dark:text-sky-400 mt-1.5">
                           {pillar.subtitle}
                         </p>
 
-                        <p className="mt-4 text-xs sm:text-sm text-neutral-600 leading-relaxed font-normal">
+                        <p className="mt-4 text-xs sm:text-sm text-neutral-600 dark:text-slate-300 leading-relaxed font-normal">
                           {pillar.description}
                         </p>
 
@@ -310,17 +310,17 @@ export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps>
                           {pillar.highlights.map((item) => (
                             <div
                               key={item.title}
-                              className="p-3.5 rounded-2xl bg-paper border border-ink-line hover:border-slate-300 transition-colors"
+                              className="p-3.5 rounded-2xl bg-paper border border-ink-line hover:border-slate-300 dark:hover:border-white/25 transition-colors"
                             >
                               <div className="flex items-center justify-between gap-2 mb-1.5">
                                 <h4 className="font-bricolage text-xs sm:text-sm font-bold text-ink truncate">
                                   {item.title}
                                 </h4>
-                                <span className="shrink-0 text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-blue-50 text-[#0052cb] border border-blue-200/60">
+                                <span className="shrink-0 text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-blue-50 dark:bg-sky-500/15 text-[#0052cb] dark:text-sky-300 border border-blue-200/60 dark:border-sky-400/25">
                                   {item.badge}
                                 </span>
                               </div>
-                              <p className="text-[11px] text-neutral-600 leading-normal font-normal">
+                              <p className="text-[11px] text-neutral-600 dark:text-slate-300 leading-normal font-normal">
                                 {item.detail}
                               </p>
                             </div>
@@ -331,7 +331,7 @@ export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps>
                       <div className="grid grid-cols-2 gap-3.5 mt-6 pt-6 border-t border-ink-line/80">
                         {pillar.footerMetrics.map((metric) => (
                           <div key={metric.label}>
-                            <div className="text-[10px] font-mono text-neutral-500 uppercase tracking-wider font-semibold">
+                            <div className="text-[10px] font-mono text-neutral-500 dark:text-slate-400 uppercase tracking-wider font-semibold">
                               {metric.label}
                             </div>
                             <div className="font-bricolage text-sm sm:text-base font-bold text-ink mt-0.5">
@@ -371,13 +371,13 @@ export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps>
         {/* 3-Column Engagement Models */}
         <div className="mt-20">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#0052cb] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200/80 inline-block mb-3">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#0052cb] dark:text-sky-300 bg-blue-50 dark:bg-sky-500/15 px-3.5 py-1 rounded-full border border-blue-200/80 dark:border-sky-400/25 inline-block mb-3">
               Operating Models
             </span>
             <h3 className="font-bricolage text-2xl sm:text-3xl font-medium tracking-tight text-ink">
               Enterprise Engagement Models Built for Scale
             </h3>
-            <p className="text-xs sm:text-sm text-neutral-600 mt-2">
+            <p className="text-xs sm:text-sm text-neutral-600 dark:text-slate-300 mt-2">
               Flexible partnership models tailored to match your organizational governance, velocity requirements, and budgetary frameworks.
             </p>
           </div>
@@ -386,23 +386,23 @@ export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps>
             {ENGAGEMENT_MODELS.map((model) => (
               <div
                 key={model.title}
-                className="bg-white rounded-3xl p-6 sm:p-7 stripe-card flex flex-col justify-between group"
+                className="bg-white dark:bg-[#0B1526] rounded-3xl p-6 sm:p-7 stripe-card flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-blue-50 text-[#0052cb] border border-blue-200/80">
+                    <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-blue-50 dark:bg-sky-500/15 text-[#0052cb] dark:text-sky-300 border border-blue-200/80 dark:border-sky-400/25">
                       {model.tag}
                     </span>
-                    <Building2 className="size-4 text-neutral-400 group-hover:text-[#0052cb] transition-colors" aria-hidden="true" />
+                    <Building2 className="size-4 text-neutral-400 group-hover:text-[#0052cb] dark:group-hover:text-sky-400 transition-colors" aria-hidden="true" />
                   </div>
 
                   <h4 className="font-bricolage text-lg font-bold text-ink">{model.title}</h4>
-                  <p className="text-xs text-neutral-600 mt-2 leading-relaxed">{model.description}</p>
+                  <p className="text-xs text-neutral-600 dark:text-slate-300 mt-2 leading-relaxed">{model.description}</p>
 
                   <div className="space-y-2 mt-5 pt-5 border-t border-ink-line/80">
                     {model.features.map((feature) => (
-                      <div key={feature} className="flex items-start gap-2 text-xs text-neutral-700">
-                        <Check className="size-3.5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
+                      <div key={feature} className="flex items-start gap-2 text-xs text-neutral-700 dark:text-slate-300">
+                        <Check className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
                         <span>{feature}</span>
                       </div>
                     ))}
@@ -412,7 +412,7 @@ export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps>
                 <div className="mt-6 pt-4 border-t border-ink-line/80">
                   <SmartLink
                     href="/contact"
-                    className="group inline-flex items-center gap-1.5 text-xs font-bold text-[#0052cb] hover:text-blue-800 transition-colors"
+                    className="group inline-flex items-center gap-1.5 text-xs font-bold text-[#0052cb] dark:text-sky-400 hover:text-blue-800 dark:hover:text-sky-300 transition-colors"
                   >
                     <span>Discuss Engagement Scope</span>
                     <HoverArrow />
@@ -424,17 +424,17 @@ export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps>
         </div>
 
         {/* Governance & IP Protection Ribbon */}
-        <div className="mt-14 bg-white rounded-3xl border border-ink-line shadow-xs overflow-hidden">
+        <div className="mt-14 bg-white dark:bg-[#0B1526] rounded-3xl border border-ink-line shadow-xs overflow-hidden">
           <div className="p-7 sm:p-9 border-b border-ink-line">
             <div className="flex items-start gap-4">
-              <div className="size-12 rounded-2xl bg-blue-50 flex items-center justify-center shrink-0 border border-blue-200/80">
-                <ShieldCheck className="size-6 text-[#0052cb]" aria-hidden="true" />
+              <div className="size-12 rounded-2xl bg-blue-50 dark:bg-sky-500/15 flex items-center justify-center shrink-0 border border-blue-200/80 dark:border-sky-400/25">
+                <ShieldCheck className="size-6 text-[#0052cb] dark:text-sky-400" aria-hidden="true" />
               </div>
               <div>
                 <h4 className="font-bricolage text-base sm:text-xl font-bold text-ink">
                   Contractual Enterprise Governance, Security &amp; IP Protection
                 </h4>
-                <p className="text-xs sm:text-sm text-neutral-600 mt-1.5 font-normal leading-relaxed max-w-3xl">
+                <p className="text-xs sm:text-sm text-neutral-600 dark:text-slate-300 mt-1.5 font-normal leading-relaxed max-w-3xl">
                   Enterprise solutions are designed around zero-trust principles, automated static &amp; integration checks, and client ownership of intellectual property as agreed in contract.
                 </p>
               </div>
@@ -451,9 +451,9 @@ export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps>
               ].map((badge) => (
                 <span
                   key={badge}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white text-neutral-700 text-xs font-semibold border border-ink-line shadow-2xs"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white dark:bg-[#101E36] text-neutral-700 dark:text-slate-200 text-xs font-semibold border border-ink-line shadow-2xs"
                 >
-                  <CheckCircle2 className="size-3.5 text-emerald-600 shrink-0" aria-hidden="true" />
+                  <CheckCircle2 className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
                   <span>{badge}</span>
                 </span>
               ))}

@@ -209,20 +209,20 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
   return (
     <section
       id="engineering-capabilities"
-      className="py-20 md:py-24 bg-[#F8FAFC] border-t border-slate-200/80 stripe-guide-bg text-[#0A1628] font-inter-tight"
+      className="py-20 md:py-24 bg-[#F8FAFC] dark:bg-[#050B14] border-t border-slate-200/80 dark:border-white/15 stripe-guide-bg text-[#0A1628] dark:text-slate-100 font-inter-tight"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Header Row */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-3xl space-y-3">
             <SectionEyebrow number={sectionNumber} label={contextLabel} tone="dark" />
-            <h2 className="font-bricolage text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#0A1628] leading-[1.08]">
+            <h2 className="font-bricolage text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#0A1628] dark:text-white leading-[1.08]">
               Engineering disciplines behind every{' '}
-              <span className="font-editorial italic font-normal text-[#0052cb]">
+              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-sky-400">
                 measurable transformation.
               </span>
             </h2>
-            <p className="text-sm sm:text-base text-[#425466] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#425466] dark:text-slate-300 leading-relaxed">
               Every customer project pairs transparent business communication with repeatable
               engineering standards—dedicated cross-functional pods, automated quality gates, and
               production telemetry from Sprint 01 to scale.
@@ -231,7 +231,7 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
 
           <SmartLink
             href="/case-studies"
-            className="group shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-slate-200 hover:border-[#0052cb] text-xs sm:text-sm font-semibold text-[#0A1628] shadow-xs transition-all"
+            className="group shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white dark:bg-[#0B1526] border border-slate-200 dark:border-white/15 hover:border-[#0052cb] dark:hover:border-sky-400 text-xs sm:text-sm font-semibold text-[#0A1628] dark:text-white shadow-xs transition-all"
           >
             <span>See Proven Client Outcomes</span>
             <HoverArrow />
@@ -252,14 +252,14 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
                   onClick={() => setActiveId(pillar.id)}
                   className={`relative w-full text-left rounded-2xl p-5 transition-all cursor-pointer border ${
                     isSelected
-                      ? 'bg-white border-[#0052cb] shadow-[0_18px_38px_-14px_rgba(0,82,203,0.16)]'
-                      : 'bg-white/85 border-slate-200/90 hover:bg-white hover:border-slate-300'
+                      ? 'bg-white dark:bg-[#101E36] border-[#0052cb] dark:border-sky-400 shadow-[0_18px_38px_-14px_rgba(0,82,203,0.16)]'
+                      : 'bg-white/85 dark:bg-[#0B1526] border-slate-200/90 dark:border-white/15 hover:bg-white dark:hover:bg-[#101E36]/80 hover:border-slate-300 dark:hover:border-white/25'
                   }`}
                 >
                   {isSelected ? (
                     <motion.span
                       layoutId="engx-pillar-active-rail"
-                      className="absolute left-0 top-4 bottom-4 w-1 rounded-r-full bg-[#0052cb]"
+                      className="absolute left-0 top-4 bottom-4 w-1 rounded-r-full bg-[#0052cb] dark:bg-sky-400"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                     />
                   ) : null}
@@ -270,22 +270,22 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
                         className={`inline-flex items-center justify-center size-9 rounded-xl border shrink-0 transition-colors ${
                           isSelected
                             ? 'bg-[#0052cb] text-white border-[#0052cb]'
-                            : 'bg-blue-50/70 text-[#0052cb] border-blue-100'
+                            : 'bg-blue-50/70 dark:bg-sky-500/15 text-[#0052cb] dark:text-sky-400 border-blue-100 dark:border-sky-400/25'
                         }`}
                       >
                         <Icon className="size-4" aria-hidden="true" />
                       </span>
                       <div>
-                        <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0052cb]">
+                        <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0052cb] dark:text-sky-400">
                           {pillar.code}
                         </div>
-                        <h3 className="font-bricolage text-base sm:text-lg font-bold text-[#0A1628] leading-snug">
+                        <h3 className="font-bricolage text-base sm:text-lg font-bold text-[#0A1628] dark:text-white leading-snug">
                           {pillar.title}
                         </h3>
                       </div>
                     </div>
                   </div>
-                  <p className="text-xs sm:text-sm text-[#425466] mt-2.5 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#425466] dark:text-slate-300 mt-2.5 leading-relaxed">
                     {pillar.tagline}
                   </p>
                 </button>

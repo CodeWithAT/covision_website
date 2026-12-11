@@ -99,7 +99,7 @@ function CaseStudyDetailPage() {
   const industryName = safeStudy.industryLabel
 
   return (
-    <div className="w-full overflow-x-clip bg-paper font-inter-tight text-[#0A1628]">
+    <div className="w-full overflow-x-clip bg-paper font-inter-tight text-[#0A1628] dark:text-slate-100">
       <PageHeroBanner
         eyebrow={`${clientName} • ${industryName}`}
         headline={safeStudy.title}
@@ -120,34 +120,34 @@ function CaseStudyDetailPage() {
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-10">
         {/* EPAM Executive Project Snapshot Strip */}
-        <section className="rounded-3xl bg-white stripe-card grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x sm:divide-dashed divide-slate-200 overflow-hidden">
+        <section className="rounded-3xl bg-white dark:bg-[#0B1526] stripe-card grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x sm:divide-dashed divide-slate-200 dark:divide-white/15 overflow-hidden">
           <div className="p-5 sm:p-6">
-            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0052cb]">
+            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0052cb] dark:text-sky-400">
               Headline Outcome
             </div>
-            <div className="font-bricolage text-xl sm:text-2xl font-extrabold text-[#0A1628] mt-1 leading-none">
+            <div className="font-bricolage text-xl sm:text-2xl font-extrabold text-[#0A1628] dark:text-white mt-1 leading-none">
               {safeStudy.metricValue || 'Architecture Focus'}
             </div>
-            <div className="text-xs text-[#425466] mt-1 font-medium">
+            <div className="text-xs text-[#425466] dark:text-slate-300 mt-1 font-medium">
               {safeStudy.metricLabel || 'Representative Delivery Scope'}
             </div>
           </div>
 
           <div className="p-5 sm:p-6">
-            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
+            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Client Profile
             </div>
-            <div className="font-bricolage text-base font-bold text-[#0A1628] mt-1">
+            <div className="font-bricolage text-base font-bold text-[#0A1628] dark:text-white mt-1">
               {clientName}
             </div>
-            <div className="text-xs text-[#425466] mt-0.5">{industryName}</div>
+            <div className="text-xs text-[#425466] dark:text-slate-300 mt-0.5">{industryName}</div>
           </div>
 
           <div className="p-5 sm:p-6">
-            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
+            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Engaged Practice
             </div>
-            <div className="font-bricolage text-base font-bold text-[#0A1628] mt-1 leading-snug">
+            <div className="font-bricolage text-base font-bold text-[#0A1628] dark:text-white mt-1 leading-snug">
               {services.length > 0
                 ? services.map((s) => s.title).join(' · ')
                 : 'Enterprise Platform Engineering'}
@@ -155,35 +155,35 @@ function CaseStudyDetailPage() {
           </div>
 
           <div className="p-5 sm:p-6">
-            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
+            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Engineering Pod Model
             </div>
-            <div className="text-xs sm:text-sm font-semibold text-[#0A1628] mt-1 leading-snug">
+            <div className="text-xs sm:text-sm font-semibold text-[#0A1628] dark:text-slate-200 mt-1 leading-snug">
               Architect + Full-Stack Squad + Automated QA + SRE
             </div>
           </div>
         </section>
 
         {safeStudy.summary ? (
-          <blockquote className="rounded-3xl bg-[#F8FAFC] border-l-4 border-[#0052cb] p-6 sm:p-8 font-editorial italic text-lg sm:text-xl text-[#0A1628] leading-relaxed">
+          <blockquote className="rounded-3xl bg-[#F8FAFC] dark:bg-[#0B1526] border-l-4 border-[#0052cb] dark:border-sky-400 p-6 sm:p-8 font-editorial italic text-lg sm:text-xl text-[#0A1628] dark:text-slate-100 leading-relaxed">
             &ldquo;{safeStudy.summary}&rdquo;
           </blockquote>
         ) : null}
 
         {caseStudy.challenge ? (
-          <section className="rounded-3xl bg-white stripe-card p-6 sm:p-10 space-y-4">
+          <section className="rounded-3xl bg-white dark:bg-[#0B1526] stripe-card p-6 sm:p-10 space-y-4">
             <SectionEyebrow number="01" label="The Business Challenge" />
             <LexicalRenderer content={caseStudy.challenge} />
           </section>
         ) : null}
 
         {caseStudy.architecture ? (
-          <section className="rounded-3xl bg-white stripe-card p-6 sm:p-10 space-y-6">
+          <section className="rounded-3xl bg-white dark:bg-[#0B1526] stripe-card p-6 sm:p-10 space-y-6">
             <SectionEyebrow number="02" label="How CoVision Engineered & Delivered Value" />
             <LexicalRenderer content={caseStudy.architecture} />
 
             {/* EPAM EngX Execution Stages */}
-            <div className="pt-4 border-t border-dashed border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="pt-4 border-t border-dashed border-slate-200 dark:border-white/15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {[
                 {
                   step: 'Discovery',
@@ -210,13 +210,13 @@ function CaseStudyDetailPage() {
                 return (
                   <div
                     key={item.step}
-                    className="rounded-2xl bg-[#F8FAFC] border border-slate-200/90 p-3.5 space-y-1.5"
+                    className="rounded-2xl bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200/90 dark:border-white/15 p-3.5 space-y-1.5"
                   >
-                    <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#0052cb]">
+                    <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-sky-400">
                       <Icon className="size-3.5" aria-hidden="true" />
                       <span>{item.step}</span>
                     </div>
-                    <p className="text-xs text-[#425466] leading-relaxed">{item.detail}</p>
+                    <p className="text-xs text-[#425466] dark:text-slate-300 leading-relaxed">{item.detail}</p>
                   </div>
                 )
               })}
@@ -225,21 +225,21 @@ function CaseStudyDetailPage() {
         ) : null}
 
         {(outcomes.length > 0 || techs.length > 0) ? (
-          <section className="rounded-3xl bg-white stripe-card p-6 sm:p-10 space-y-6">
+          <section className="rounded-3xl bg-white dark:bg-[#0B1526] stripe-card p-6 sm:p-10 space-y-6">
             <SectionEyebrow number="03" label="Measured Impact & Enabling Stack" />
             {outcomes.length > 0 ? (
               <div
-                className={`grid ${getBalancedDividerGridClass(outcomes.length, 3)} rounded-2xl border border-slate-200 bg-[#F8FAFC] divide-y sm:divide-y-0 sm:divide-x sm:divide-dashed divide-slate-200 overflow-hidden`}
+                className={`grid ${getBalancedDividerGridClass(outcomes.length, 3)} rounded-2xl border border-slate-200 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#101E36] divide-y sm:divide-y-0 sm:divide-x sm:divide-dashed divide-slate-200 dark:divide-white/15 overflow-hidden`}
               >
                 {outcomes.map((out, idx) => (
                   <div
                     key={`${out.label}-${idx}`}
                     className="p-5"
                   >
-                    <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0052cb]">
+                    <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0052cb] dark:text-sky-400">
                       {sanitizePublicClaimText(out.label)}
                     </div>
-                    <div className="font-bricolage text-xl font-bold text-[#0A1628] mt-1">
+                    <div className="font-bricolage text-xl font-bold text-[#0A1628] dark:text-white mt-1">
                       {sanitizePublicClaimText(out.metricValue)}
                       {sanitizePublicClaimText(out.unitOrSuffix || '')}
                     </div>
@@ -249,13 +249,13 @@ function CaseStudyDetailPage() {
             ) : null}
             {techs.length > 0 ? (
               <div className="flex flex-wrap items-center gap-2 pt-1">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500 mr-1">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1">
                   Technologies Applied:
                 </span>
                 {techs.map((tech) => (
                   <span
                     key={tech.slug}
-                    className="rounded-full bg-[#F8FAFC] border border-slate-200 px-3 py-1 text-xs font-semibold text-[#0A1628]"
+                    className="rounded-full bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200 dark:border-white/15 px-3 py-1 text-xs font-semibold text-[#0A1628] dark:text-slate-200"
                   >
                     {tech.name}
                   </span>
@@ -280,7 +280,7 @@ function CaseStudyDetailPage() {
                   <SmartLink
                     key={rel.slug}
                     href={`/case-studies/${rel.slug}`}
-                    className="group rounded-2xl bg-white stripe-card overflow-hidden flex flex-col justify-between"
+                    className="group rounded-2xl bg-white dark:bg-[#0B1526] stripe-card overflow-hidden flex flex-col justify-between"
                   >
                     <div className="relative h-44 bg-[#0A1628] overflow-hidden">
                       <SafeMediaImage
@@ -303,16 +303,16 @@ function CaseStudyDetailPage() {
                       ) : null}
                     </div>
                     <div className="p-6 space-y-2">
-                      <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0052cb]">
+                      <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-sky-400">
                         {safeRel.clientName} • {safeRel.industryLabel}
                       </div>
-                      <h3 className="font-bricolage text-lg font-bold text-[#0A1628] group-hover:text-[#0052cb] transition-colors leading-snug">
+                      <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-sky-400 transition-colors leading-snug">
                         {safeRel.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#425466] line-clamp-2">
+                      <p className="text-xs sm:text-sm text-[#425466] dark:text-slate-300 line-clamp-2">
                         {safeRel.summary}
                       </p>
-                      <div className="pt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb]">
+                      <div className="pt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-sky-400">
                         <span>Read Case Story</span>
                         <HoverArrow />
                       </div>

@@ -192,15 +192,15 @@ function ServiceDetailPage() {
       {/* Sticky section jump bar */}
       <nav
         aria-label="On this page"
-        className="sticky top-[70px] z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/90"
+        className="sticky top-[70px] z-30 bg-white/95 dark:bg-[#0B1526]/95 backdrop-blur-md border-b border-slate-200/90 dark:border-white/15"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 overflow-x-auto no-scrollbar">
-          <ol className="flex items-center gap-1.5 min-w-max py-2.5 text-xs font-semibold text-slate-600">
+          <ol className="flex items-center gap-1.5 min-w-max py-2.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
             {SERVICE_PAGE_PARTS.map((part) => (
               <li key={part.id}>
                 <a
                   href={`#${part.id}`}
-                  className="inline-flex items-center min-h-[34px] px-3.5 rounded-full hover:bg-blue-50 hover:text-[#0052cb] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb]"
+                  className="inline-flex items-center min-h-[34px] px-3.5 rounded-full hover:bg-blue-50 dark:hover:bg-[#101E36] hover:text-[#0052cb] dark:hover:text-sky-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb]"
                 >
                   <span>{part.label}</span>
                 </a>
@@ -212,16 +212,16 @@ function ServiceDetailPage() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-14 stripe-guide-bg">
         {/* Overview & Challenge */}
-        <section id="problem" className="scroll-mt-32 rounded-3xl bg-white stripe-card p-6 sm:p-10 space-y-6">
+        <section id="problem" className="scroll-mt-32 rounded-3xl bg-white dark:bg-[#0B1526] stripe-card p-6 sm:p-10 space-y-6">
           <SectionEyebrow label="Challenge & focus" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             <div className="lg:col-span-7 space-y-4 flex flex-col justify-center">
-              <h2 className="font-bricolage text-2xl sm:text-4xl font-bold tracking-[-0.03em] text-[#0A1628] leading-[1.1]">
+              <h2 className="font-bricolage text-2xl sm:text-4xl font-bold tracking-[-0.03em] text-[#0A1628] dark:text-white leading-[1.1]">
                 {standard.businessProblem.headline}
               </h2>
-              <p className="text-base text-[#425466] leading-relaxed">{standard.businessProblem.body}</p>
+              <p className="text-base text-[#425466] dark:text-slate-300 leading-relaxed">{standard.businessProblem.body}</p>
             </div>
-            <div className="lg:col-span-5 rounded-2xl bg-[#0A1628] text-white p-6 space-y-4 flex flex-col justify-center">
+            <div className="lg:col-span-5 rounded-2xl bg-[#0A1628] dark:bg-[#101E36] border border-transparent dark:border-white/15 text-white p-6 space-y-4 flex flex-col justify-center">
               <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-sky-300">
                 Common enterprise signals
               </div>
@@ -241,25 +241,25 @@ function ServiceDetailPage() {
         <section id="outcome" className="scroll-mt-32 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <SectionEyebrow label="Target outcomes" />
-            <span className="font-mono text-[11px] text-slate-500">
+            <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
               Baselines &amp; targets calibrated during discovery
             </span>
           </div>
-          <div className="rounded-3xl bg-white border border-slate-200/90 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-slate-200 overflow-hidden">
+          <div className="rounded-3xl bg-white dark:bg-[#0B1526] border border-slate-200/90 dark:border-white/15 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-slate-200 dark:divide-white/15 overflow-hidden">
             {standard.outcomes.map((outcome) => (
               <div
                 key={outcome.dimension}
                 className="p-6 space-y-3 flex flex-col justify-between"
               >
                 <div className="space-y-2.5">
-                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-100 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#0052cb]">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-sky-500/15 border border-blue-100 dark:border-sky-400/25 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#0052cb] dark:text-sky-300">
                     {outcome.dimension}
                   </span>
-                  <p className="font-bricolage text-base font-bold text-[#0A1628] leading-snug">
+                  <p className="font-bricolage text-base font-bold text-[#0A1628] dark:text-white leading-snug">
                     {outcome.improvement}
                   </p>
                 </div>
-                <p className="text-xs text-slate-500 leading-relaxed pt-3 border-t border-dashed border-slate-200">
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed pt-3 border-t border-dashed border-slate-200 dark:border-white/15">
                   {outcome.measuredBy}
                 </p>
               </div>
@@ -270,15 +270,15 @@ function ServiceDetailPage() {
         {/* Capabilities Bento Matrix */}
         <section id="capabilities" className="scroll-mt-32 space-y-6">
           <SectionEyebrow label="Core capabilities" />
-          <div className="rounded-3xl border border-slate-200 bg-slate-200/80 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px overflow-hidden shadow-xs">
+          <div className="rounded-3xl border border-slate-200 dark:border-white/15 bg-slate-200/80 dark:bg-white/10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px overflow-hidden shadow-xs">
             {standard.capabilities.map((cap) => (
-              <div key={cap.title} className="bg-white p-6 sm:p-7 space-y-3 flex flex-col justify-between">
+              <div key={cap.title} className="bg-white dark:bg-[#0B1526] p-6 sm:p-7 space-y-3 flex flex-col justify-between">
                 <div className="space-y-2.5">
-                  <span className="inline-flex size-8 rounded-lg bg-blue-50 border border-blue-100 text-[#0052cb] items-center justify-center">
+                  <span className="inline-flex size-8 rounded-lg bg-blue-50 dark:bg-sky-500/15 border border-blue-100 dark:border-sky-400/25 text-[#0052cb] dark:text-sky-400 items-center justify-center">
                     <CheckCircle2 className="size-4" aria-hidden="true" />
                   </span>
-                  <h3 className="font-bricolage text-lg font-bold text-[#0A1628] leading-snug">{cap.title}</h3>
-                  <p className="text-sm text-[#425466] leading-relaxed">{cap.detail}</p>
+                  <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white leading-snug">{cap.title}</h3>
+                  <p className="text-sm text-[#425466] dark:text-slate-300 leading-relaxed">{cap.detail}</p>
                 </div>
               </div>
             ))}
@@ -290,15 +290,15 @@ function ServiceDetailPage() {
           <SectionEyebrow label="Where this applies" />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {standard.useCases.map((uc) => (
-              <article key={uc.title} className="rounded-3xl bg-white stripe-card p-6 sm:p-7 flex flex-col justify-between gap-5">
+              <article key={uc.title} className="rounded-3xl bg-white dark:bg-[#0B1526] stripe-card p-6 sm:p-7 flex flex-col justify-between gap-5">
                 <div className="space-y-3">
-                  <span className="inline-block px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700">
+                  <span className="inline-block px-2.5 py-1 rounded-full bg-slate-100 dark:bg-[#101E36] border border-slate-200 dark:border-white/15 text-[11px] font-semibold text-slate-700 dark:text-slate-300">
                     {uc.buyer}
                   </span>
-                  <h3 className="font-bricolage text-xl font-bold text-[#0A1628] leading-snug">{uc.title}</h3>
-                  <p className="text-sm text-[#425466] leading-relaxed">{uc.scenario}</p>
+                  <h3 className="font-bricolage text-xl font-bold text-[#0A1628] dark:text-white leading-snug">{uc.title}</h3>
+                  <p className="text-sm text-[#425466] dark:text-slate-300 leading-relaxed">{uc.scenario}</p>
                 </div>
-                <div className="rounded-xl bg-blue-50/70 border border-blue-100 px-4 py-3 text-xs sm:text-sm font-semibold text-[#0A1628]">
+                <div className="rounded-xl bg-blue-50/70 dark:bg-[#102240] border border-blue-100 dark:border-sky-400/25 px-4 py-3 text-xs sm:text-sm font-semibold text-[#0A1628] dark:text-sky-100">
                   {uc.result}
                 </div>
               </article>
@@ -341,8 +341,8 @@ function ServiceDetailPage() {
         <section id="technology" className="scroll-mt-32 space-y-6">
           <SectionEyebrow label="Technology & integrations" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div className="lg:col-span-7 rounded-3xl bg-white stripe-card p-6 sm:p-7 space-y-4">
-              <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <div className="lg:col-span-7 rounded-3xl bg-white dark:bg-[#0B1526] stripe-card p-6 sm:p-7 space-y-4">
+              <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Production engineering stack
               </div>
               {techs.length > 0 ? (
@@ -350,27 +350,27 @@ function ServiceDetailPage() {
                   {techs.map((tech) => (
                     <span
                       key={tech.slug}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#F8FAFC] border border-slate-200 px-3 py-1.5 text-xs font-mono font-semibold text-[#0A1628]"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200 dark:border-white/15 px-3 py-1.5 text-xs font-mono font-semibold text-[#0A1628] dark:text-slate-200"
                     >
-                      <Layers className="size-3.5 text-[#0052cb]" aria-hidden="true" />
+                      <Layers className="size-3.5 text-[#0052cb] dark:text-sky-400" aria-hidden="true" />
                       <span>{tech.name}</span>
                     </span>
                   ))}
                 </div>
               ) : (
-                <p className="text-sm text-[#425466]">
+                <p className="text-sm text-[#425466] dark:text-slate-300">
                   Architecture stack is aligned to your cloud environment and team skills during discovery.
                 </p>
               )}
             </div>
-            <div className="lg:col-span-5 rounded-3xl bg-white stripe-card p-6 sm:p-7 space-y-4">
-              <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <div className="lg:col-span-5 rounded-3xl bg-white dark:bg-[#0B1526] stripe-card p-6 sm:p-7 space-y-4">
+              <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Integration architecture
               </div>
               <ul className="space-y-2.5">
                 {standard.integrationFocus.map((item) => (
-                  <li key={item} className="flex items-center gap-2.5 text-sm text-[#425466]">
-                    <Plug className="size-4 text-[#0052cb] shrink-0" aria-hidden="true" />
+                  <li key={item} className="flex items-center gap-2.5 text-sm text-[#425466] dark:text-slate-300">
+                    <Plug className="size-4 text-[#0052cb] dark:text-sky-400 shrink-0" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -380,22 +380,22 @@ function ServiceDetailPage() {
 
           {/* Plain-language first, deeper technical detail below (Roadmap Section 3) */}
           {(service.deliverables && service.deliverables.length > 0) || service.detailedModalBody ? (
-            <details className="group rounded-2xl bg-white stripe-card overflow-hidden">
-              <summary className="cursor-pointer list-none px-6 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors">
+            <details className="group rounded-2xl bg-white dark:bg-[#0B1526] stripe-card overflow-hidden">
+              <summary className="cursor-pointer list-none px-6 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-4 hover:bg-slate-50/80 dark:hover:bg-[#101E36]/80 transition-colors">
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <span className="size-9 rounded-xl bg-blue-50 border border-blue-100 text-[#0052cb] flex items-center justify-center shrink-0">
+                  <span className="size-9 rounded-xl bg-blue-50 dark:bg-sky-500/15 border border-blue-100 dark:border-sky-400/25 text-[#0052cb] dark:text-sky-400 flex items-center justify-center shrink-0">
                     <FileText className="size-4" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <div className="font-bricolage text-base font-bold text-[#0A1628]">
+                    <div className="font-bricolage text-base font-bold text-[#0A1628] dark:text-white">
                       Technical specification for engineering reviewers
                     </div>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                       Deliverables breakdown, architectural scope, and review commitment
                     </p>
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F8FAFC] border border-slate-200 font-mono text-xs font-semibold text-[#0052cb] shrink-0">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200 dark:border-white/15 font-mono text-xs font-semibold text-[#0052cb] dark:text-sky-400 shrink-0">
                   <span className="group-open:hidden">Expand</span>
                   <span className="hidden group-open:inline">Collapse</span>
                   <ChevronDown
@@ -404,12 +404,12 @@ function ServiceDetailPage() {
                   />
                 </span>
               </summary>
-              <div className="px-6 pb-6 pt-4 space-y-6 border-t border-slate-100">
+              <div className="px-6 pb-6 pt-4 space-y-6 border-t border-slate-100 dark:border-white/10">
                 {safeSummary ? (
-                  <p className="text-sm text-[#425466] leading-relaxed">{safeSummary}</p>
+                  <p className="text-sm text-[#425466] dark:text-slate-300 leading-relaxed">{safeSummary}</p>
                 ) : null}
                 {safeSla ? (
-                  <div className="rounded-xl bg-blue-50 border border-blue-200 px-4 py-3 flex items-center gap-2 text-xs md:text-sm font-medium text-[#0052cb]">
+                  <div className="rounded-xl bg-blue-50 dark:bg-sky-500/15 border border-blue-200 dark:border-sky-400/30 px-4 py-3 flex items-center gap-2 text-xs md:text-sm font-medium text-[#0052cb] dark:text-sky-300">
                     <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
                     <span>Delivery commitment: {safeSla}</span>
                   </div>
@@ -417,12 +417,12 @@ function ServiceDetailPage() {
                 {service.deliverables && service.deliverables.length > 0 ? (
                   <div className={`grid ${getBalancedGridClass(service.deliverables.length, 3)} gap-4`}>
                     {service.deliverables.map((d, idx) => (
-                      <div key={`${d.label}-${idx}`} className="rounded-xl bg-[#F8FAFC] border border-slate-200/90 p-4 space-y-1.5">
-                        <div className="font-bricolage text-sm font-bold text-[#0A1628]">
+                      <div key={`${d.label}-${idx}`} className="rounded-xl bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200/90 dark:border-white/15 p-4 space-y-1.5">
+                        <div className="font-bricolage text-sm font-bold text-[#0A1628] dark:text-white">
                           {sanitizePublicClaimText(d.label)}
                         </div>
                         {d.detail ? (
-                          <p className="text-xs text-[#425466] leading-relaxed">
+                          <p className="text-xs text-[#425466] dark:text-slate-300 leading-relaxed">
                             {sanitizePublicClaimText(d.detail)}
                           </p>
                         ) : null}
@@ -440,13 +440,13 @@ function ServiceDetailPage() {
         <section id="proof" className="scroll-mt-32 space-y-6">
           <SectionEyebrow number="07" label="Proof" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div className="lg:col-span-7 rounded-3xl bg-white stripe-card p-6 sm:p-8 flex flex-col justify-between gap-5">
+            <div className="lg:col-span-7 rounded-3xl bg-white dark:bg-[#0B1526] stripe-card p-6 sm:p-8 flex flex-col justify-between gap-5">
               <div className="space-y-4 flex-1 flex flex-col">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {proofIsDirect ? 'Related delivery profiles' : 'Representative delivery profiles'}
                   </div>
-                  <span className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-100 font-mono text-[10px] font-bold text-[#0052cb]">
+                  <span className="px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-sky-500/15 border border-blue-100 dark:border-sky-400/25 font-mono text-[10px] font-bold text-[#0052cb] dark:text-sky-300">
                     Production Work
                   </span>
                 </div>
@@ -462,38 +462,38 @@ function ServiceDetailPage() {
                         <SmartLink
                           key={cs.slug}
                           href={`/case-studies/${cs.slug}`}
-                          className={`group rounded-2xl bg-[#F8FAFC] border border-slate-200/90 hover:border-[#0052cb]/50 hover:bg-blue-50/30 transition-colors flex flex-col justify-between gap-4 ${
+                          className={`group rounded-2xl bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200/90 dark:border-white/15 hover:border-[#0052cb]/50 dark:hover:border-sky-400/50 hover:bg-blue-50/30 dark:hover:bg-[#152847] transition-colors flex flex-col justify-between gap-4 ${
                             isSingleFeatured ? 'p-6 sm:p-7' : 'p-5'
                           }`}
                         >
                           <div className="space-y-3">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0052cb]">
+                              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0052cb] dark:text-sky-400">
                                 {safeStudy.industryLabel}
                               </span>
                               {safeStudy.metricValue ? (
-                                <span className="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 font-mono text-[10.5px] font-bold text-[#0A1628]">
+                                <span className="px-2.5 py-0.5 rounded-full bg-white dark:bg-[#0B1526] border border-slate-200 dark:border-white/15 font-mono text-[10.5px] font-bold text-[#0A1628] dark:text-white">
                                   {safeStudy.metricValue}
                                   {safeStudy.metricLabel ? ` · ${safeStudy.metricLabel}` : ''}
                                 </span>
                               ) : null}
                             </div>
                             <h3
-                              className={`font-bricolage font-bold text-[#0A1628] group-hover:text-[#0052cb] transition-colors leading-snug ${
+                              className={`font-bricolage font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-sky-400 transition-colors leading-snug ${
                                 isSingleFeatured ? 'text-lg sm:text-xl' : 'text-base'
                               }`}
                             >
                               {safeStudy.title}
                             </h3>
                             <p
-                              className={`text-[#425466] leading-relaxed ${
+                              className={`text-[#425466] dark:text-slate-300 leading-relaxed ${
                                 isSingleFeatured ? 'text-sm' : 'text-xs line-clamp-3'
                               }`}
                             >
                               {sanitizePublicClaimText(safeStudy.summary)}
                             </p>
                           </div>
-                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] pt-1">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-sky-400 pt-1">
                             <span>Read engagement profile</span>
                             <HoverArrow />
                           </span>
@@ -502,15 +502,15 @@ function ServiceDetailPage() {
                     })}
                   </div>
                 ) : (
-                  <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200/90 p-6 flex-1 flex items-center">
-                    <p className="text-sm text-[#425466]">
+                  <div className="rounded-2xl bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200/90 dark:border-white/15 p-6 flex-1 flex items-center">
+                    <p className="text-sm text-[#425466] dark:text-slate-300">
                       Approved delivery profiles are published here as clients grant permission.
                     </p>
                   </div>
                 )}
               </div>
 
-              <p className="pt-4 border-t border-dashed border-slate-200 text-[11.5px] font-mono text-slate-500">
+              <p className="pt-4 border-t border-dashed border-slate-200 dark:border-white/15 text-[11.5px] font-mono text-slate-500 dark:text-slate-400">
                 {proofIsDirect
                   ? 'Client identities are anonymised unless written approval is on file.'
                   : 'Profiles shown are from adjacent practices and illustrate how we work; client identities are anonymised unless written approval is on file.'}
@@ -518,26 +518,26 @@ function ServiceDetailPage() {
             </div>
 
             <div className="lg:col-span-5 flex flex-col justify-between gap-5">
-              <div className="rounded-3xl bg-white stripe-card p-6 sm:p-7 flex-1 flex flex-col justify-between gap-4">
+              <div className="rounded-3xl bg-white dark:bg-[#0B1526] stripe-card p-6 sm:p-7 flex-1 flex flex-col justify-between gap-4">
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       Sample deliverable
                     </div>
-                    <span className="size-8 rounded-lg bg-blue-50 border border-blue-100 text-[#0052cb] flex items-center justify-center shrink-0">
+                    <span className="size-8 rounded-lg bg-blue-50 dark:bg-sky-500/15 border border-blue-100 dark:border-sky-400/25 text-[#0052cb] dark:text-sky-400 flex items-center justify-center shrink-0">
                       <FileText className="size-4" aria-hidden="true" />
                     </span>
                   </div>
-                  <h3 className="font-bricolage text-lg font-bold text-[#0A1628] leading-snug">
+                  <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white leading-snug">
                     See how we scope and document this practice
                   </h3>
-                  <p className="text-sm text-[#425466] leading-relaxed">
+                  <p className="text-sm text-[#425466] dark:text-slate-300 leading-relaxed">
                     Request a sample architecture brief or a short walkthrough with the engineers who would lead your work.
                   </p>
                 </div>
                 <SmartLink
                   href={technicalHref}
-                  className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb]"
+                  className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-sky-400"
                 >
                   <span>Request a sample brief</span>
                   <HoverArrow />
@@ -547,10 +547,10 @@ function ServiceDetailPage() {
               {relatedProduct && relatedMaturity && standard.relatedProduct ? (
                 <SmartLink
                   href={`/saas/${relatedProduct.slug}`}
-                  className="group block rounded-3xl bg-[#F8FAFC] border border-slate-200/90 hover:border-[#0052cb]/50 p-6 sm:p-7 space-y-2.5 transition-colors"
+                  className="group block rounded-3xl bg-[#F8FAFC] dark:bg-[#0B1526] border border-slate-200/90 dark:border-white/15 hover:border-[#0052cb]/50 dark:hover:border-sky-400/50 p-6 sm:p-7 space-y-2.5 transition-colors"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       {standard.relatedProduct.caption}
                     </span>
                     <span
@@ -560,10 +560,10 @@ function ServiceDetailPage() {
                       {relatedMaturity.status}
                     </span>
                   </div>
-                  <div className="font-bricolage text-lg font-bold text-[#0A1628] group-hover:text-[#0052cb] transition-colors">
+                  <div className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-sky-400 transition-colors">
                     {relatedProduct.name}
                   </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb]">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-sky-400">
                     <span>{relatedMaturity.tailoredCta}</span>
                     <HoverArrow />
                   </span>
@@ -596,7 +596,7 @@ function ServiceDetailPage() {
         </section>
 
         {siblingServices.length > 0 ? (
-          <section className="space-y-5 border-t border-neutral-200 pt-10">
+          <section className="space-y-5 border-t border-neutral-200 dark:border-white/15 pt-10">
             <h2 className="font-bricolage text-2xl font-bold text-ink">Explore related practices</h2>
             <div className={`grid ${getBalancedGridClass(Math.min(siblingServices.length, 3), 3)} gap-4`}>
               {siblingServices.slice(0, 3).map((sib) => {
@@ -605,13 +605,13 @@ function ServiceDetailPage() {
                   <SmartLink
                     key={sib.slug}
                     href={`/services/${sib.slug}`}
-                    className="rounded-2xl bg-white border border-neutral-200 p-5 hover:border-[#0052cb] transition-colors space-y-1.5"
+                    className="rounded-2xl bg-white dark:bg-[#0B1526] border border-neutral-200 dark:border-white/15 p-5 hover:border-[#0052cb] dark:hover:border-sky-400 transition-colors space-y-1.5"
                   >
-                    <div className="font-mono text-xs text-[#0052cb] font-bold">
+                    <div className="font-mono text-xs text-[#0052cb] dark:text-sky-400 font-bold">
                       Practice {sib.serviceNumber || ''}
                     </div>
                     <div className="font-bricolage text-base font-bold text-ink">{sib.title}</div>
-                    <p className="text-xs text-neutral-600 line-clamp-2">{sibStandard.heroSummary}</p>
+                    <p className="text-xs text-neutral-600 dark:text-slate-300 line-clamp-2">{sibStandard.heroSummary}</p>
                   </SmartLink>
                 )
               })}

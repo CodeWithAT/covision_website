@@ -167,10 +167,10 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
   return (
     <section
       aria-label="CoVision Infotech Enterprise Hero"
-      className="relative bg-white text-[#0A1628] pt-[70px] overflow-hidden selection:bg-[#0052cb] selection:text-white"
+      className="relative bg-white dark:bg-[#050B14] text-[#0A1628] dark:text-slate-100 pt-[70px] overflow-hidden selection:bg-[#0052cb] selection:text-white"
     >
       {/* Top Executive Split Canvas with Subtle Architectural Guide Grid */}
-      <div className="relative overflow-hidden border-b border-slate-200/80 stripe-guide-bg">
+      <div className="relative overflow-hidden border-b border-slate-200/80 dark:border-white/10 stripe-guide-bg">
         {/* Crisp Architectural Backdrop + Subtle Brand Aura */}
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none select-none z-0">
           {heroMedia ? (
@@ -179,11 +179,11 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
               publicMediaBaseUrl={publicMediaBaseUrl}
               fallbackAlt={rawHeadline}
               priority
-              className="w-full h-full object-cover object-right opacity-[0.08]"
+              className="w-full h-full object-cover object-right opacity-[0.08] dark:opacity-[0.14]"
             />
           ) : null}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,82,203,0.09),transparent_55%)]" />
-          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-[#F8FAFC]/80" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,82,203,0.09),transparent_55%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(56,189,248,0.12),transparent_55%)]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-[#F8FAFC]/80 dark:from-[#050B14] dark:via-[#050B14]/95 dark:to-[#0A1628]/80" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
@@ -191,34 +191,34 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
             {/* Left Buyer-Focused Messaging Column */}
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-3">
-                <span className="h-[2px] w-7 bg-[#0052cb] rounded-full" aria-hidden="true" />
-                <span className="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#0052cb]">
+                <span className="h-[2px] w-7 bg-[#0052cb] dark:bg-sky-400 rounded-full" aria-hidden="true" />
+                <span className="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#0052cb] dark:text-sky-400">
                   {eyebrowText}
                 </span>
               </div>
 
-              <h1 className="font-bricolage text-4xl sm:text-5xl lg:text-[4rem] xl:text-[4.35rem] font-bold tracking-[-0.035em] text-[#0A1628] leading-[1.03]">
+              <h1 className="font-bricolage text-4xl sm:text-5xl lg:text-[4rem] xl:text-[4.35rem] font-bold tracking-[-0.035em] text-[#0A1628] dark:text-white leading-[1.03]">
                 {lead}{' '}
                 {highlight ? (
-                  <span className="font-editorial italic font-normal text-[#0052cb]">
+                  <span className="font-editorial italic font-normal text-[#0052cb] dark:text-sky-400">
                     {highlight}
                   </span>
                 ) : null}
               </h1>
 
-              <p className="text-base sm:text-[18px] text-[#425466] leading-relaxed max-w-xl">
+              <p className="text-base sm:text-[18px] text-[#425466] dark:text-slate-300 leading-relaxed max-w-xl">
                 CoVision Infotech designs and builds intelligent software, AI-enabled workflows and cloud platforms that help organisations modernise operations, launch digital products and scale with confidence.
               </p>
 
               {/* Concise Core Offerings Strip */}
-              <div className="pt-1 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs sm:text-[13px] text-[#0A1628] font-medium">
+              <div className="pt-1 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs sm:text-[13px] text-[#0A1628] dark:text-slate-200 font-medium">
                 {[
                   'Custom Software & SaaS Products',
                   'Practical AI & Smart Automation',
                   'Secure, Portable Cloud Systems',
                 ].map((label) => (
                   <span key={label} className="inline-flex items-center gap-2">
-                    <CheckCircle2 className="size-4 text-[#0052cb]" aria-hidden="true" />
+                    <CheckCircle2 className="size-4 text-[#0052cb] dark:text-sky-400" aria-hidden="true" />
                     <span>{label}</span>
                   </span>
                 ))}
@@ -231,9 +231,9 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
                 initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full max-w-[395px] rounded-2xl bg-white border border-slate-200/90 shadow-[0_24px_60px_-15px_rgba(10,22,40,0.12)] overflow-hidden"
+                className="w-full max-w-[395px] rounded-2xl bg-white dark:bg-[#0B1526] border border-slate-200/90 dark:border-white/15 shadow-[0_24px_60px_-15px_rgba(10,22,40,0.12)] dark:shadow-[0_24px_60px_-15px_rgba(2,6,23,0.7)] overflow-hidden"
               >
-                <div className="px-5 py-3.5 bg-[#0A1628] text-white flex items-center justify-between">
+                <div className="px-5 py-3.5 bg-[#0A1628] dark:bg-[#08101E] text-white flex items-center justify-between border-b border-white/10">
                   <div className="flex items-center gap-2">
                     <span className="size-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
                     <History className="size-4 text-sky-300" aria-hidden="true" />
@@ -256,28 +256,28 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
                   )}
                 </div>
 
-                <div className="p-3 space-y-2 bg-white">
+                <div className="p-3 space-y-2 bg-white dark:bg-[#0B1526]">
                   {recentItems.slice(0, 3).map((item) => {
                     const Icon = getHeroRecentIcon(item.category)
                     return (
                       <SmartLink
                         key={item.path}
                         href={item.path}
-                        className="flex items-center gap-3.5 p-2.5 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50/40 transition-all group"
+                        className="flex items-center gap-3.5 p-2.5 rounded-xl border border-slate-100 dark:border-white/10 hover:border-blue-200 dark:hover:border-sky-400/40 hover:bg-blue-50/40 dark:hover:bg-[#101E36] transition-all group"
                       >
-                        <div className="size-10 rounded-xl bg-[#F8FAFC] border border-slate-200/90 text-[#0052cb] group-hover:bg-[#0052cb] group-hover:text-white group-hover:border-[#0052cb] flex items-center justify-center shrink-0 transition-colors">
+                        <div className="size-10 rounded-xl bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200/90 dark:border-white/15 text-[#0052cb] dark:text-sky-400 group-hover:bg-[#0052cb] group-hover:text-white group-hover:border-[#0052cb] flex items-center justify-center shrink-0 transition-colors">
                           <Icon className="size-4.5" aria-hidden="true" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="font-bricolage text-[13.5px] font-bold text-[#0A1628] group-hover:text-[#0052cb] truncate transition-colors">
+                          <div className="font-bricolage text-[13.5px] font-bold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-sky-400 truncate transition-colors">
                             {item.title}
                           </div>
-                          <div className="text-[11.5px] text-slate-500 line-clamp-1 leading-snug mt-0.5">
+                          <div className="text-[11.5px] text-slate-500 dark:text-slate-400 line-clamp-1 leading-snug mt-0.5">
                             {item.subtitle}
                           </div>
                         </div>
                         <ChevronRight
-                          className="size-4 text-slate-400 group-hover:text-[#0052cb] group-hover:translate-x-0.5 transition-all shrink-0"
+                          className="size-4 text-slate-400 dark:text-slate-500 group-hover:text-[#0052cb] dark:group-hover:text-sky-400 group-hover:translate-x-0.5 transition-all shrink-0"
                           aria-hidden="true"
                         />
                       </SmartLink>
@@ -285,10 +285,10 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
                   })}
                 </div>
 
-                <div className="px-5 py-3 border-t border-slate-100 bg-[#F8FAFC] text-center">
+                <div className="px-5 py-3 border-t border-slate-100 dark:border-white/10 bg-[#F8FAFC] dark:bg-[#08101E] text-center">
                   <SmartLink
                     href="/services"
-                    className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] hover:underline"
+                    className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-sky-400 hover:underline"
                   >
                     <span>View All Capabilities &amp; Pages</span>
                     <HoverArrow />
@@ -299,25 +299,25 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
           </div>
 
           {/* Sleek Stripe-Style Buyer Pathways Dock */}
-          <div className="mt-9 lg:mt-11 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-xs overflow-hidden">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-slate-200/80">
+          <div className="mt-9 lg:mt-11 rounded-2xl bg-white/95 dark:bg-[#0B1526]/95 backdrop-blur-md border border-slate-200/90 dark:border-white/15 shadow-xs overflow-hidden">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-slate-200/80 dark:divide-white/10">
               {AUDIENCE_PATHWAYS.map((item) => {
                 const Icon = item.icon
                 return (
                   <SmartLink
                     key={item.audience}
                     href={item.href}
-                    className="group px-4 py-3.5 sm:px-5 sm:py-4 hover:bg-blue-50/35 transition-colors flex flex-col justify-between gap-2"
+                    className="group px-4 py-3.5 sm:px-5 sm:py-4 hover:bg-blue-50/35 dark:hover:bg-[#101E36] transition-colors flex flex-col justify-between gap-2"
                   >
                     <div className="flex items-center gap-2">
-                      <span className="size-7 rounded-lg bg-blue-50 border border-blue-100 text-[#0052cb] flex items-center justify-center shrink-0">
+                      <span className="size-7 rounded-lg bg-blue-50 dark:bg-sky-500/15 border border-blue-100 dark:border-sky-400/25 text-[#0052cb] dark:text-sky-400 flex items-center justify-center shrink-0">
                         <Icon className="size-3.5" aria-hidden="true" />
                       </span>
-                      <span className="text-xs font-semibold text-slate-500 group-hover:text-[#0A1628] transition-colors leading-tight">
+                      <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 group-hover:text-[#0A1628] dark:group-hover:text-slate-200 transition-colors leading-tight">
                         {item.audience}
                       </span>
                     </div>
-                    <div className="inline-flex items-center justify-between gap-2 font-bricolage text-[13px] font-bold text-[#0A1628] group-hover:text-[#0052cb] transition-colors">
+                    <div className="inline-flex items-center justify-between gap-2 font-bricolage text-[13px] font-bold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-sky-400 transition-colors">
                       <span>{item.cta}</span>
                       <HoverArrow />
                     </div>
@@ -330,7 +330,7 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
       </div>
 
       {/* High-Contrast Dark Enterprise Commitments Band */}
-      <div className="bg-[#0A1628] text-white py-9 sm:py-10 border-b border-white/10">
+      <div className="bg-[#0A1628] dark:bg-[#08101E] text-white py-9 sm:py-10 border-b border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 divide-y sm:divide-y-0 lg:divide-x lg:divide-white/10">
             {TRUST_PILLARS.map((pillar, idx) => {

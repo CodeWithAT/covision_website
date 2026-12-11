@@ -12,7 +12,7 @@ export const CmsErrorBanner: React.FC<{
     role="alert"
     className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6"
   >
-    <div className="rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4 flex items-start gap-3 text-amber-950">
+    <div className="rounded-2xl border border-amber-300 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/40 px-5 py-4 flex items-start gap-3 text-amber-950 dark:text-amber-100">
       <AlertTriangle className="size-5 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />
       <div className="space-y-1">
         <p className="font-bricolage text-sm font-semibold">{title}</p>
@@ -28,13 +28,13 @@ export const CmsEmptyState: React.FC<{
   description: string
   action?: React.ReactNode
 }> = ({ badge = 'CoVision Editorial Desk', title, description, action }) => (
-  <div className="rounded-3xl border border-neutral-200/90 bg-white/85 p-8 md:p-10 text-center space-y-4 shadow-sm">
-    <div className="inline-flex items-center gap-2 rounded-full bg-neutral-100 border border-neutral-200 px-3.5 py-1 text-[11px] font-mono uppercase tracking-wider text-neutral-600">
-      <Info className="size-3.5 text-[#0052cb]" aria-hidden="true" />
+  <div className="rounded-3xl border border-neutral-200/90 dark:border-white/15 bg-white/85 dark:bg-[#0B1526]/90 p-8 md:p-10 text-center space-y-4 shadow-sm">
+    <div className="inline-flex items-center gap-2 rounded-full bg-neutral-100 dark:bg-[#101E36] border border-neutral-200 dark:border-white/15 px-3.5 py-1 text-[11px] font-mono uppercase tracking-wider text-neutral-600 dark:text-slate-300">
+      <Info className="size-3.5 text-[#0052cb] dark:text-sky-400" aria-hidden="true" />
       <span>{badge}</span>
     </div>
     <h3 className="font-bricolage text-xl md:text-2xl font-bold text-ink">{title}</h3>
-    <p className="mx-auto max-w-2xl font-inter-tight text-sm md:text-base text-neutral-600 leading-relaxed">
+    <p className="mx-auto max-w-2xl font-inter-tight text-sm md:text-base text-neutral-600 dark:text-slate-300 leading-relaxed">
       {description}
     </p>
     {action ? <div className="pt-2 flex justify-center">{action}</div> : null}

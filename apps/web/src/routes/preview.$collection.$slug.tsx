@@ -178,7 +178,7 @@ function UniversalPreviewCanvas({
 
   return (
     <article className="mx-auto max-w-4xl px-4 py-12 space-y-6">
-      <div className="rounded-xl bg-amber-50 border border-amber-300 px-4 py-3 text-xs font-mono text-amber-900 flex flex-wrap items-center justify-between gap-2">
+      <div className="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/60 px-4 py-3 text-xs font-mono text-amber-900 dark:text-amber-100 flex flex-wrap items-center justify-between gap-2">
         <span>
           AUTHORIZED DRAFT PREVIEW • {collection} ({sessionRole || 'editor'} • Verification:{' '}
           {verificationStatus})
@@ -190,7 +190,7 @@ function UniversalPreviewCanvas({
           <button
             type="button"
             onClick={handleExitPreview}
-            className="rounded border border-amber-400 bg-white px-2.5 py-1 text-[11px] font-semibold text-amber-900 hover:bg-amber-100"
+            className="rounded border border-amber-400 dark:border-amber-600 bg-white dark:bg-[#0B1526] px-2.5 py-1 text-[11px] font-semibold text-amber-900 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-900/50"
           >
             Exit Preview
           </button>
@@ -198,12 +198,12 @@ function UniversalPreviewCanvas({
       </div>
 
       <section className="space-y-4">
-        <h1 className="text-3xl font-bold text-[#0E1116]">{title}</h1>
-        {description ? <p className="text-base text-slate-600">{description}</p> : null}
+        <h1 className="text-3xl font-bold text-[#0E1116] dark:text-white">{title}</h1>
+        {description ? <p className="text-base text-slate-600 dark:text-slate-300">{description}</p> : null}
       </section>
 
       {media ? (
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#0B1526] shadow-sm">
           <img
             src={media.url}
             alt={media.alt}
@@ -213,28 +213,28 @@ function UniversalPreviewCanvas({
       ) : null}
 
       {richContent?.root ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-6">
+        <div className="rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#0B1526] p-6">
           <LexicalRenderer content={richContent as Parameters<typeof LexicalRenderer>[0]['content']} />
         </div>
       ) : null}
 
       {Array.isArray(activeDoc.sections) && activeDoc.sections.length > 0 ? (
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 space-y-4">
-          <h2 className="text-xs font-mono uppercase tracking-wider text-slate-500 font-bold">
+        <div className="rounded-2xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-[#0B1526] p-6 space-y-4">
+          <h2 className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold">
             Page Builder Blocks ({activeDoc.sections.length})
           </h2>
           {activeDoc.sections.map((section: Record<string, unknown>, idx: number) => (
-            <div key={String(section.id || idx)} className="rounded-xl bg-white p-4 border border-slate-200 space-y-1">
-              <div className="text-[11px] font-mono uppercase text-[#0052cb] font-semibold">
+            <div key={String(section.id || idx)} className="rounded-xl bg-white dark:bg-[#101E36] p-4 border border-slate-200 dark:border-white/15 space-y-1">
+              <div className="text-[11px] font-mono uppercase text-[#0052cb] dark:text-sky-400 font-semibold">
                 {String(section.blockType || 'block')}
               </div>
               {section.heading || section.headline ? (
-                <div className="font-semibold text-[#0E1116]">
+                <div className="font-semibold text-[#0E1116] dark:text-white">
                   {String(section.heading ?? section.headline)}
                 </div>
               ) : null}
               {section.subheadline || section.intro || section.description ? (
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-slate-600 dark:text-slate-300">
                   {String(section.subheadline ?? section.intro ?? section.description)}
                 </p>
               ) : null}
@@ -252,11 +252,11 @@ function PreviewCollectionRoute() {
   if (!result.authorized) {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center space-y-3">
-        <div className="inline-flex rounded-full bg-rose-50 px-3 py-1 text-xs font-mono font-bold text-rose-700 border border-rose-200">
+        <div className="inline-flex rounded-full bg-rose-50 dark:bg-rose-950/50 px-3 py-1 text-xs font-mono font-bold text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
           HTTP 401 • UNAUTHORIZED PREVIEW
         </div>
-        <h1 className="text-2xl font-bold text-[#0E1116]">Preview Authorization Required</h1>
-        <p className="text-sm text-slate-600">
+        <h1 className="text-2xl font-bold text-[#0E1116] dark:text-white">Preview Authorization Required</h1>
+        <p className="text-sm text-slate-600 dark:text-slate-300">
           Missing, expired, or invalid preview session cookie. Launch preview from Payload CMS admin.
         </p>
       </div>
@@ -266,7 +266,7 @@ function PreviewCollectionRoute() {
   if (!result.docJson) {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center space-y-3">
-        <h1 className="text-2xl font-bold text-[#0E1116]">Draft Record Not Found</h1>
+        <h1 className="text-2xl font-bold text-[#0E1116] dark:text-white">Draft Record Not Found</h1>
       </div>
     )
   }

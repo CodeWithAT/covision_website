@@ -157,7 +157,7 @@ function InsightsHubPage() {
 
         {/* Format & Category Navigation */}
         <div className="space-y-4">
-          <div className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-full bg-white border border-slate-200/90 shadow-xs">
+          <div className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-full bg-white dark:bg-[#0B1526] border border-slate-200/90 dark:border-white/15 shadow-xs">
             {(
               [
                 ['all', `All Content (${posts.length + videos.length + resources.length})`],
@@ -173,7 +173,7 @@ function InsightsHubPage() {
                   type="button"
                   onClick={() => setActiveTab(tabKey)}
                   className={`relative rounded-full px-4 py-2 text-xs md:text-sm font-semibold transition-colors cursor-pointer ${
-                    isSelected ? 'text-white' : 'text-[#425466] hover:text-ink'
+                    isSelected ? 'text-white' : 'text-[#425466] dark:text-slate-300 hover:text-ink'
                   }`}
                 >
                   {isSelected ? (
@@ -191,14 +191,14 @@ function InsightsHubPage() {
 
           {categories.length > 0 ? (
             <div className="flex flex-wrap items-center gap-2 pt-1">
-              <span className="font-mono text-[11px] uppercase tracking-wider text-neutral-500 mr-1">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-neutral-500 dark:text-slate-400 mr-1">
                 Topics:
               </span>
               {categories.map((cat) => (
                 <SmartLink
                   key={cat.slug}
                   href={`/categories/${cat.slug}`}
-                  className="rounded-full bg-[#F8FAFC] border border-slate-200 px-3 py-1 text-xs font-medium text-neutral-700 hover:border-[#0052cb] hover:text-[#0052cb] transition-colors"
+                  className="rounded-full bg-[#F8FAFC] dark:bg-[#0B1526] border border-slate-200 dark:border-white/15 px-3 py-1 text-xs font-medium text-neutral-700 dark:text-slate-300 hover:border-[#0052cb] dark:hover:border-sky-400 hover:text-[#0052cb] dark:hover:text-sky-400 transition-colors"
                 >
                   {cat.name}
                 </SmartLink>
@@ -218,7 +218,7 @@ function InsightsHubPage() {
               <section className="space-y-6">
                 <div className="flex items-center justify-between">
                   <SectionEyebrow number="01" label="Technical Articles & Engineering Blog" />
-                  <SmartLink href="/blog" className="text-xs font-semibold text-[#0052cb] hover:underline">
+                  <SmartLink href="/blog" className="text-xs font-semibold text-[#0052cb] dark:text-sky-400 hover:underline">
                     View Blog Index →
                   </SmartLink>
                 </div>
@@ -239,10 +239,10 @@ function InsightsHubPage() {
                         <SmartLink
                           key={post.slug}
                           href={`/blog/${post.slug}`}
-                          className="group rounded-3xl bg-white stripe-card overflow-hidden flex flex-col justify-between"
+                          className="group rounded-3xl bg-white dark:bg-[#0B1526] stripe-card overflow-hidden flex flex-col justify-between"
                         >
                           {hasCover ? (
-                            <div className="aspect-[16/10] bg-[#F8FAFC]">
+                            <div className="aspect-[16/10] bg-[#F8FAFC] dark:bg-[#101E36]">
                               <SafeMediaImage
                                 media={post.coverImage}
                                 publicMediaBaseUrl={publicMediaBaseUrl}
@@ -259,16 +259,16 @@ function InsightsHubPage() {
                           )}
                           <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
                             <div className="space-y-2">
-                              <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase text-[#0052cb]">
+                              <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase text-[#0052cb] dark:text-sky-400">
                                 <BookOpen className="size-3.5" aria-hidden="true" />
                                 <span>Article</span>
                               </div>
-                              <h2 className="font-bricolage text-xl font-bold text-ink group-hover:text-[#0052cb] transition-colors">
+                              <h2 className="font-bricolage text-xl font-bold text-ink group-hover:text-[#0052cb] dark:group-hover:text-sky-400 transition-colors">
                                 {post.title}
                               </h2>
-                              <p className="text-sm text-neutral-600 line-clamp-3">{post.excerpt}</p>
+                              <p className="text-sm text-neutral-600 dark:text-slate-300 line-clamp-3">{post.excerpt}</p>
                             </div>
-                            <div className="pt-3 border-t border-dashed border-slate-200 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb]">
+                            <div className="pt-3 border-t border-dashed border-slate-200 dark:border-white/15 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-sky-400">
                               <span>Read Article</span>
                               <HoverArrow />
                             </div>
@@ -285,7 +285,7 @@ function InsightsHubPage() {
               <section className="space-y-6">
                 <div className="flex items-center justify-between">
                   <SectionEyebrow number="02" label="Video Briefings & Architecture Demos" />
-                  <SmartLink href="/videos" className="text-xs font-semibold text-[#0052cb] hover:underline">
+                  <SmartLink href="/videos" className="text-xs font-semibold text-[#0052cb] dark:text-sky-400 hover:underline">
                     View Videos Index →
                   </SmartLink>
                 </div>
@@ -304,14 +304,14 @@ function InsightsHubPage() {
                       <SmartLink
                         key={vid.slug}
                         href={`/videos/${vid.slug}`}
-                        className="rounded-3xl bg-white border border-neutral-200 p-6 space-y-3 hover:border-[#0052cb] transition-all"
+                        className="rounded-3xl bg-white dark:bg-[#0B1526] border border-neutral-200 dark:border-white/15 p-6 space-y-3 hover:border-[#0052cb] dark:hover:border-sky-400 transition-all"
                       >
-                        <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase text-[#0052cb]">
+                        <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase text-[#0052cb] dark:text-sky-400">
                           <Video className="size-3.5" aria-hidden="true" />
                           <span>Video</span>
                         </div>
                         <h3 className="font-bricolage text-xl font-bold text-ink">{vid.title}</h3>
-                        <p className="text-sm text-neutral-600 line-clamp-3">{vid.summary}</p>
+                        <p className="text-sm text-neutral-600 dark:text-slate-300 line-clamp-3">{vid.summary}</p>
                       </SmartLink>
                     ))}
                   </div>
@@ -323,7 +323,7 @@ function InsightsHubPage() {
               <section className="space-y-6">
                 <div className="flex items-center justify-between">
                   <SectionEyebrow number="03" label="Whitepapers, Checklists & Datasheets" />
-                  <SmartLink href="/resources" className="text-xs font-semibold text-[#0052cb] hover:underline">
+                  <SmartLink href="/resources" className="text-xs font-semibold text-[#0052cb] dark:text-sky-400 hover:underline">
                     View Resources Index →
                   </SmartLink>
                 </div>
@@ -342,14 +342,14 @@ function InsightsHubPage() {
                       <SmartLink
                         key={res.slug}
                         href={`/resources/${res.slug}`}
-                        className="rounded-3xl bg-white border border-neutral-200 p-6 space-y-3 hover:border-[#0052cb] transition-all"
+                        className="rounded-3xl bg-white dark:bg-[#0B1526] border border-neutral-200 dark:border-white/15 p-6 space-y-3 hover:border-[#0052cb] dark:hover:border-sky-400 transition-all"
                       >
-                        <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase text-[#0052cb]">
+                        <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase text-[#0052cb] dark:text-sky-400">
                           <FileText className="size-3.5" aria-hidden="true" />
                           <span>{res.resourceType}</span>
                         </div>
                         <h3 className="font-bricolage text-xl font-bold text-ink">{res.title}</h3>
-                        <p className="text-sm text-neutral-600 line-clamp-3">{res.summary}</p>
+                        <p className="text-sm text-neutral-600 dark:text-slate-300 line-clamp-3">{res.summary}</p>
                       </SmartLink>
                     ))}
                   </div>
@@ -360,7 +360,7 @@ function InsightsHubPage() {
         )}
 
         {/* Section 13 Topic Authority Pillars & Direct Service/Product Links */}
-        <section className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-8 space-y-6">
+        <section className="rounded-3xl bg-white dark:bg-[#0B1526] border border-slate-200/90 dark:border-white/15 p-6 sm:p-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1.5">
               <SectionEyebrow number="04" label="Core Focus Pillars" />
@@ -370,7 +370,7 @@ function InsightsHubPage() {
             </div>
             <SmartLink
               href="/about#faq"
-              className="text-xs font-semibold text-[#0052cb] hover:underline shrink-0"
+              className="text-xs font-semibold text-[#0052cb] dark:text-sky-400 hover:underline shrink-0"
             >
               Read Engineering FAQs →
             </SmartLink>
@@ -380,15 +380,15 @@ function InsightsHubPage() {
               <SmartLink
                 key={pillar.id}
                 href={pillar.href}
-                className="group rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-4 flex flex-col justify-between gap-3 hover:border-[#0052cb] hover:bg-white transition-all"
+                className="group rounded-2xl bg-[#F8FAFC] dark:bg-[#101E36] border border-slate-200/80 dark:border-white/15 p-4 flex flex-col justify-between gap-3 hover:border-[#0052cb] dark:hover:border-sky-400 hover:bg-white dark:hover:bg-[#152847] transition-all"
               >
                 <div className="space-y-1.5">
-                  <h3 className="font-bricolage text-sm font-bold text-ink group-hover:text-[#0052cb] transition-colors">
+                  <h3 className="font-bricolage text-sm font-bold text-ink group-hover:text-[#0052cb] dark:group-hover:text-sky-400 transition-colors">
                     {pillar.title}
                   </h3>
-                  <p className="text-xs text-neutral-600 leading-relaxed">{pillar.topics}</p>
+                  <p className="text-xs text-neutral-600 dark:text-slate-300 leading-relaxed">{pillar.topics}</p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0052cb]">
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0052cb] dark:text-sky-400">
                   {pillar.cta} <HoverArrow />
                 </span>
               </SmartLink>

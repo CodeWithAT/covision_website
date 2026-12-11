@@ -78,7 +78,7 @@ function ResourcesIndexPage() {
               className={`rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
                 typeFilter === t
                   ? 'bg-[#0052cb] text-white'
-                  : 'bg-white border border-neutral-200 text-neutral-700 hover:border-[#0052cb]'
+                  : 'bg-white dark:bg-[#0B1526] border border-neutral-200 dark:border-white/15 text-neutral-700 dark:text-slate-300 hover:border-[#0052cb] dark:hover:border-sky-400'
               }`}
             >
               {t}
@@ -101,14 +101,14 @@ function ResourcesIndexPage() {
               <SmartLink
                 key={res.slug}
                 href={`/resources/${res.slug}`}
-                className="rounded-3xl bg-white stripe-card p-6 space-y-3"
+                className="rounded-3xl bg-white dark:bg-[#0B1526] stripe-card p-6 space-y-3"
               >
-                <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase text-[#0052cb]">
+                <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase text-[#0052cb] dark:text-sky-400">
                   <FileText className="size-3.5" aria-hidden="true" />
                   <span>{res.resourceType}</span>
                 </div>
                 <h2 className="font-bricolage text-xl font-bold text-ink">{res.title}</h2>
-                <p className="text-sm text-neutral-600 line-clamp-3">{res.summary}</p>
+                <p className="text-sm text-neutral-600 dark:text-slate-300 line-clamp-3">{res.summary}</p>
               </SmartLink>
             ))}
           </div>

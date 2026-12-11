@@ -78,7 +78,7 @@ function BlogIndexPage() {
               <SmartLink
                 key={cat.slug}
                 href={`/categories/${cat.slug}`}
-                className="rounded-full bg-white border border-neutral-200 px-3.5 py-1.5 text-xs font-medium text-neutral-700 hover:border-[#0052cb] hover:text-[#0052cb]"
+                className="rounded-full bg-white dark:bg-[#0B1526] border border-neutral-200 dark:border-white/15 px-3.5 py-1.5 text-xs font-medium text-neutral-700 dark:text-slate-300 hover:border-[#0052cb] dark:hover:border-sky-400 hover:text-[#0052cb] dark:hover:text-sky-400"
               >
                 {cat.name}
               </SmartLink>
@@ -104,10 +104,10 @@ function BlogIndexPage() {
               return (
                 <article
                   key={post.slug}
-                  className="rounded-3xl bg-white stripe-card overflow-hidden flex flex-col justify-between"
+                  className="rounded-3xl bg-white dark:bg-[#0B1526] stripe-card overflow-hidden flex flex-col justify-between"
                 >
                   {hasCover ? (
-                    <div className="aspect-[16/10] bg-[#F8FAFC]">
+                    <div className="aspect-[16/10] bg-[#F8FAFC] dark:bg-[#101E36]">
                       <SafeMediaImage
                         media={post.coverImage}
                         publicMediaBaseUrl={publicMediaBaseUrl}
@@ -124,7 +124,7 @@ function BlogIndexPage() {
                   )}
                   <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
                     <div className="space-y-2.5">
-                      <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-neutral-500">
+                      <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-neutral-500 dark:text-slate-400">
                         {post.publishedAt ? (
                           <span>
                             {new Date(post.publishedAt).toLocaleDateString('en-US', {
@@ -144,29 +144,29 @@ function BlogIndexPage() {
                       <h2 className="font-bricolage text-xl font-bold text-ink">
                         <SmartLink
                           href={`/blog/${post.slug}`}
-                          className="hover:text-[#0052cb] transition-colors"
+                          className="hover:text-[#0052cb] dark:hover:text-sky-400 transition-colors"
                         >
                           {post.title}
                         </SmartLink>
                       </h2>
-                      <p className="text-sm text-neutral-600 line-clamp-3 leading-relaxed">
+                      <p className="text-sm text-neutral-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
                         {post.excerpt}
                       </p>
                     </div>
-                    <div className="pt-4 border-t border-neutral-100 flex items-center justify-between gap-2 text-xs">
+                    <div className="pt-4 border-t border-neutral-100 dark:border-white/10 flex items-center justify-between gap-2 text-xs">
                       {authorObj ? (
                         <SmartLink
                           href={`/authors/${authorObj.slug}`}
-                          className="font-semibold text-neutral-700 hover:text-[#0052cb]"
+                          className="font-semibold text-neutral-700 dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-sky-400"
                         >
                           {authorObj.fullName}
                         </SmartLink>
                       ) : (
-                        <span className="text-neutral-500">CoVision Editorial</span>
+                        <span className="text-neutral-500 dark:text-slate-400">CoVision Editorial</span>
                       )}
                       <SmartLink
                         href={`/blog/${post.slug}`}
-                        className="group inline-flex items-center gap-1.5 font-semibold text-[#0052cb] hover:underline"
+                        className="group inline-flex items-center gap-1.5 font-semibold text-[#0052cb] dark:text-sky-400 hover:underline"
                       >
                         <span>Read</span>
                         <HoverArrow />

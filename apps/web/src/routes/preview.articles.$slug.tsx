@@ -122,7 +122,7 @@ function LivePreviewCanvas({
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 space-y-6">
-      <div className="rounded-xl bg-amber-50 border border-amber-300 px-4 py-3 text-xs font-mono text-amber-900 flex flex-wrap items-center justify-between gap-2">
+      <div className="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/60 px-4 py-3 text-xs font-mono text-amber-900 dark:text-amber-100 flex flex-wrap items-center justify-between gap-2">
         <span>
           AUTHORIZED DRAFT PREVIEW SESSION ({sessionRole || 'editor'} • HttpOnly Cookie • postMessage Ready)
         </span>
@@ -131,7 +131,7 @@ function LivePreviewCanvas({
           <button
             type="button"
             onClick={handleExitPreview}
-            className="rounded border border-amber-400 bg-white px-2.5 py-1 text-[11px] font-semibold text-amber-900 hover:bg-amber-100"
+            className="rounded border border-amber-400 dark:border-amber-600 bg-white dark:bg-[#0B1526] px-2.5 py-1 text-[11px] font-semibold text-amber-900 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-900/50"
           >
             Exit Preview
           </button>
@@ -140,7 +140,7 @@ function LivePreviewCanvas({
 
       <nav
         aria-label="Preview sections"
-        className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#0052cb] border-b border-slate-200 pb-3"
+        className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#0052cb] dark:text-sky-400 border-b border-slate-200 dark:border-white/15 pb-3"
       >
         <a href="#preview-overview" className="hover:underline">Overview</a>
         <a href="#preview-media" className="hover:underline">Cover Media</a>
@@ -149,13 +149,13 @@ function LivePreviewCanvas({
       </nav>
 
       <section id="preview-overview" className="space-y-4">
-        <h1 className="text-3xl font-bold text-[#0E1116]">{activeDoc.title}</h1>
-        <p className="text-base text-slate-600">{activeDoc.excerpt}</p>
+        <h1 className="text-3xl font-bold text-[#0E1116] dark:text-white">{activeDoc.title}</h1>
+        <p className="text-base text-slate-600 dark:text-slate-300">{activeDoc.excerpt}</p>
       </section>
 
       <section id="preview-media">
         {mediaUrl ? (
-          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#0B1526] shadow-sm">
             <img
               src={mediaUrl}
               alt={
@@ -167,20 +167,20 @@ function LivePreviewCanvas({
             />
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-xs text-slate-500">
+          <div className="rounded-2xl border border-dashed border-slate-300 dark:border-white/20 bg-slate-50 dark:bg-[#0B1526] px-4 py-3 text-xs text-slate-500 dark:text-slate-400">
             No cover image attached to this draft.
           </div>
         )}
       </section>
 
-      <section id="preview-body" className="rounded-2xl border border-slate-200 bg-white p-6">
+      <section id="preview-body" className="rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#0B1526] p-6">
         <LexicalRenderer content={activeDoc.content} />
       </section>
 
-      <section id="preview-seo" className="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-2 text-xs">
-        <div className="font-mono font-bold uppercase tracking-wider text-slate-500">SEO Preview</div>
-        <div className="font-semibold text-[#0052cb]">{activeDoc.seo?.metaTitle || activeDoc.title}</div>
-        <div className="text-slate-600">{activeDoc.seo?.metaDescription || activeDoc.excerpt}</div>
+      <section id="preview-seo" className="rounded-2xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-[#0B1526] p-5 space-y-2 text-xs">
+        <div className="font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">SEO Preview</div>
+        <div className="font-semibold text-[#0052cb] dark:text-sky-400">{activeDoc.seo?.metaTitle || activeDoc.title}</div>
+        <div className="text-slate-600 dark:text-slate-300">{activeDoc.seo?.metaDescription || activeDoc.excerpt}</div>
       </section>
     </article>
   )
@@ -192,11 +192,11 @@ function PreviewArticleRoute() {
   if (!result.authorized) {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center space-y-3">
-        <div className="inline-flex rounded-full bg-rose-50 px-3 py-1 text-xs font-mono font-bold text-rose-700 border border-rose-200">
+        <div className="inline-flex rounded-full bg-rose-50 dark:bg-rose-950/50 px-3 py-1 text-xs font-mono font-bold text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
           HTTP 401 • UNAUTHORIZED PREVIEW
         </div>
-        <h1 className="text-2xl font-bold text-[#0E1116]">Preview Authorization Required</h1>
-        <p className="text-sm text-slate-600">
+        <h1 className="text-2xl font-bold text-[#0E1116] dark:text-white">Preview Authorization Required</h1>
+        <p className="text-sm text-slate-600 dark:text-slate-300">
           Missing, expired, or invalid preview session cookie. Launch preview cleanly from an authenticated Payload CMS session.
         </p>
       </div>
@@ -206,7 +206,7 @@ function PreviewArticleRoute() {
   if (!result.article) {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center space-y-3">
-        <h1 className="text-2xl font-bold text-[#0E1116]">Draft Article Not Found</h1>
+        <h1 className="text-2xl font-bold text-[#0E1116] dark:text-white">Draft Article Not Found</h1>
       </div>
     )
   }
