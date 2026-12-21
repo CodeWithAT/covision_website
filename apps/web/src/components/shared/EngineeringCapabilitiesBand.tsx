@@ -252,7 +252,7 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
                   onClick={() => setActiveId(pillar.id)}
                   className={`relative w-full text-left rounded-2xl p-5 transition-all cursor-pointer border ${
                     isSelected
-                      ? 'bg-white dark:bg-[#1C2541] border-[#0052cb] dark:border-[#7CD5C7]/55 shadow-[0_18px_38px_-14px_rgba(0,82,203,0.16)]'
+                      ? 'bg-white dark:bg-[#1C2541] border-[#0052cb] dark:border-[#7CD5C7]/55 shadow-[0_18px_38px_-14px_rgba(0,82,203,0.16)] dark:shadow-[0_18px_38px_-14px_rgba(4,9,24,0.68)]'
                       : 'bg-white/85 dark:bg-[#1C2541] border-slate-200/90 dark:border-[#3A506B]/85 hover:bg-white dark:hover:bg-[#1C2541]/80 hover:border-slate-300 dark:hover:border-[#7CD5C7]/60'
                   }`}
                 >

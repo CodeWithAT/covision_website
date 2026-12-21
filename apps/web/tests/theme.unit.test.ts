@@ -154,8 +154,8 @@ describe('Dark & Light Theme Shift Architecture', () => {
     const tsxFiles = collectTsxFiles(srcRoot)
     const contrastTraps: string[] = []
     const aiBlueRegressions: string[] = []
-    const forbiddenBlueRe = /#050B14|#0B1526|#101E36|#060E1B|#0D2552|\bsky-(?:300|400|500)\b|#38bdf8|rgba\(0,102,255|\bblur-[23]xl\b|dark:bg-\[#0052cb\]|dark:border-\[#0052cb\]|dark:hover:bg-\[#003da8\]/i
-    const unguardedDarkBgBlueRe = /\bbg-\[#0052cb\]/
+    const forbiddenBlueRe = /#050B14|#0B1526|#101E36|#060E1B|#0D2552|\bsky-(?:300|400|500)\b|#38bdf8|rgba\(0,102,255|\bblur-[23]xl\b|dark:bg-\[#0052cb\]|dark:border-\[#0052cb\]|dark:hover:bg-\[#003da8\]|<body[^>]*dark:bg-\[#7CD5C7\]/i
+    const unguardedDarkBgBlueRe = /(?:^|[\s"'`])bg-\[#0052cb\]/
 
     for (const file of tsxFiles) {
       const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/)
@@ -167,6 +167,12 @@ describe('Dark & Light Theme Shift Architecture', () => {
           aiBlueRegressions.push(`${path.relative(srcRoot, file)}:${idx + 1}`)
         }
         if (unguardedDarkBgBlueRe.test(line) && !line.includes('dark:bg-') && !line.includes('dark:!bg-')) {
+          aiBlueRegressions.push(`${path.relative(srcRoot, file)}:${idx + 1}`)
+        }
+        if (/selection:bg-\[#0052cb\]/.test(line) && !line.includes('dark:selection:bg-')) {
+          aiBlueRegressions.push(`${path.relative(srcRoot, file)}:${idx + 1}`)
+        }
+        if (/focus:bg-\[#0052cb\]/.test(line) && !line.includes('dark:focus:bg-')) {
           aiBlueRegressions.push(`${path.relative(srcRoot, file)}:${idx + 1}`)
         }
       })

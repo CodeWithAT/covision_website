@@ -235,7 +235,7 @@ function RootLayout() {
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-screen bg-paper text-ink flex flex-col font-inter-tight antialiased selection:bg-[#0052cb] dark:bg-[#7CD5C7] selection:text-white dark:text-[#0B132B] dark:selection:bg-[#7CD5C7] dark:selection:text-[#0B132B] transition-colors duration-200">
+      <body className="min-h-screen bg-paper text-ink flex flex-col font-inter-tight antialiased selection:bg-[#0052cb] selection:text-white dark:selection:bg-[#7CD5C7] dark:selection:text-[#0B132B] transition-colors duration-200">
         <MotionConfig reducedMotion="user">
           {!isPreviewRoute ? (
             <>
@@ -246,7 +246,7 @@ function RootLayout() {
               />
               <a
                 href="#main-content"
-                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-full focus:bg-[#0052cb] dark:bg-[#7CD5C7] dark:focus:bg-[#7CD5C7] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white dark:text-[#0B132B] dark:focus:text-[#0B132B] focus:shadow-lg"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-full focus:bg-[#0052cb] dark:focus:bg-[#7CD5C7] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white dark:focus:text-[#0B132B] focus:shadow-lg"
               >
                 Skip to main content
               </a>
