@@ -137,7 +137,7 @@ function SaaSIndexPage() {
               <SectionEyebrow number="02" label="Platform Bento Directory" />
               <h2 className="mt-4 font-bricolage text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#0A1628] dark:text-white leading-[1.06]">
                 Explore Every{' '}
-                <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
+                <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">
                   Enterprise Platform.
                 </span>
               </h2>
@@ -148,7 +148,7 @@ function SaaSIndexPage() {
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
               <a
                 href="#compare"
-                className="group inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#5BC0BE] dark:hover:bg-[#72d2d0] dark:text-[#0B132B] text-xs font-semibold transition-colors"
+                className="group inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#7CD5C7] dark:hover:bg-[#91DFD3] dark:text-[#0B132B] text-xs font-semibold transition-colors"
               >
                 <span>Compare Side-by-Side</span>
                 <HoverArrow />
@@ -202,14 +202,14 @@ function SaaSIndexPage() {
                     type="button"
                     onClick={() => setSelectedFilter(key)}
                     className={`relative rounded-full px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                      isSelected ? 'text-white' : 'text-[#425466] dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#5BC0BE]'
+                      isSelected ? 'text-white dark:text-[#0B132B]' : 'text-[#425466] dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#7CD5C7]'
                     }`}
                   >
                     {isSelected ? (
                       <motion.span
                         layoutId="saas-filter-pill"
                         transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                        className="absolute inset-0 rounded-full bg-[#0052cb] shadow-xs"
+                        className="absolute inset-0 rounded-full bg-[#0052cb] dark:bg-[#7CD5C7] shadow-xs"
                       />
                     ) : null}
                     <span className="relative z-10">{label}</span>
@@ -229,7 +229,7 @@ function SaaSIndexPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedFilter('all')}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#0052cb] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#003da8] cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#0052cb] dark:bg-[#7CD5C7] px-6 py-2.5 text-xs font-semibold text-white dark:text-[#0B132B] hover:bg-[#003da8] dark:hover:bg-[#91DFD3] cursor-pointer"
                   >
                     Show All {products.length} Platforms
                   </button>
@@ -277,7 +277,7 @@ function SaaSIndexPage() {
                   >
                     <div className="space-y-4">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[0.65625rem] font-bold uppercase tracking-[0.14em] text-[#0052cb] dark:text-[#5BC0BE]">
+                        <span className="font-mono text-[0.65625rem] font-bold uppercase tracking-[0.14em] text-[#0052cb] dark:text-[#7CD5C7]">
                           {prod.badge || maturity.offeringType}
                         </span>
                       </div>
@@ -297,7 +297,7 @@ function SaaSIndexPage() {
                         </div>
 
                         <div className={isWideBento ? 'sm:col-span-7 space-y-2' : 'space-y-2'}>
-                          <h3 className="font-bricolage text-xl sm:text-2xl font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors">
+                          <h3 className="font-bricolage text-xl sm:text-2xl font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors">
                             {prod.name}
                           </h3>
                           {safeTagline ? (
@@ -332,7 +332,7 @@ function SaaSIndexPage() {
                       </SmartLink>
                       <SmartLink
                         href={`/contact?intent=demo&product=${encodeURIComponent(prod.slug)}&service=${encodeURIComponent(prod.name)}`}
-                        className="text-[0.6875rem] font-semibold text-slate-700 dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors"
+                        className="text-[0.6875rem] font-semibold text-slate-700 dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors"
                       >
                         {maturity.tailoredCta} &rarr;
                       </SmartLink>

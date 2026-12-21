@@ -21,16 +21,16 @@ export const CtaPill: React.FC<CtaPillProps> = ({
   icon,
 }) => {
   const variantStyles = {
-    dark: 'bg-[#0A1628] dark:bg-[#5BC0BE] text-white dark:text-[#0B132B] hover:bg-[#0052cb] dark:hover:bg-[#72d2d0]',
+    dark: 'bg-[#0A1628] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B] hover:bg-[#0052cb] dark:hover:bg-[#91DFD3]',
     light: 'bg-white dark:bg-[#1C2541] text-[#0A1628] dark:text-slate-100 hover:bg-neutral-100 dark:hover:bg-[#3A506B] shadow-sm border border-neutral-200 dark:border-[#3A506B]',
-    brand: 'btn-shimmer-cobalt text-white dark:!bg-[#5BC0BE] dark:hover:!bg-[#72d2d0] dark:!text-[#0B132B]',
+    brand: 'btn-shimmer-cobalt text-white dark:!bg-[#7CD5C7] dark:hover:!bg-[#91DFD3] dark:!text-[#0B132B]',
     glass: 'bg-white/15 text-white backdrop-blur-xl hover:bg-white/25 border border-white/25',
   }
 
   const iconContainerStyles = {
-    dark: 'bg-white dark:bg-[#0B132B] text-[#0A1628] dark:text-[#5BC0BE]',
-    light: 'bg-[#0A1628] dark:bg-[#5BC0BE] text-white dark:text-[#0B132B]',
-    brand: 'bg-white text-[#0052cb] dark:bg-[#0B132B] dark:text-[#5BC0BE]',
+    dark: 'bg-white dark:bg-[#0B132B] text-[#0A1628] dark:text-[#7CD5C7]',
+    light: 'bg-[#0A1628] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B]',
+    brand: 'bg-white text-[#0052cb] dark:bg-[#0B132B] dark:text-[#7CD5C7]',
     glass: 'bg-white text-[#0A1628]',
   }
 

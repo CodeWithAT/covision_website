@@ -175,7 +175,7 @@ function SecurityTrustPage() {
           </div>
           <SmartLink
             href="/about#commercial"
-            className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-[#1C2541] border border-amber-300 dark:border-amber-500/40 px-4 py-2 text-xs font-semibold text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors"
+            className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-[#1C2541] border border-amber-300 dark:border-amber-500/40 px-4 py-2 text-xs font-semibold text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors"
           >
             <span>Commercial &amp; Delivery Terms</span>
           </SmartLink>
@@ -232,14 +232,14 @@ function SecurityTrustPage() {
               <button
                 type="button"
                 onClick={openCookiePreferences}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0A1628] dark:bg-white px-5 py-2.5 text-xs font-semibold text-white dark:text-[#0A1628] hover:bg-[#0052cb] dark:hover:bg-[#72d2d0] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0A1628] dark:bg-[#7CD5C7] px-5 py-2.5 text-xs font-semibold text-white dark:text-[#0B132B] hover:bg-[#0052cb] dark:hover:bg-[#91DFD3] transition-colors cursor-pointer"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Update Consent Choices</span>
               </button>
               <SmartLink
                 href="/legal/privacy-policy"
-                className="inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] px-5 py-2.5 text-xs font-semibold text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] px-5 py-2.5 text-xs font-semibold text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors"
               >
                 <span>Read Privacy Policy</span>
               </SmartLink>
@@ -384,19 +384,19 @@ function SecurityTrustPage() {
             <div className="mt-8 pt-6 border-t border-slate-200 dark:border-[#3A506B]/85 flex flex-wrap gap-3">
               <SmartLink
                 href="/contact?intent=technical"
-                className="inline-flex items-center gap-2 rounded-full bg-[#0052cb] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#0044aa] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0052cb] dark:bg-[#7CD5C7] px-5 py-2.5 text-xs font-semibold text-white dark:text-[#0B132B] hover:bg-[#0044aa] dark:hover:bg-[#91DFD3] transition-colors"
               >
                 <span>Open Technical Intake</span>
               </SmartLink>
               <SmartLink
                 href="/about#company-facts"
-                className="inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] px-5 py-2.5 text-xs font-semibold text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] px-5 py-2.5 text-xs font-semibold text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors"
               >
                 <span>Verified Company Identity</span>
               </SmartLink>
               <a
                 href="/.well-known/security.txt"
-                className="inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] px-5 py-2.5 text-xs font-semibold text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] px-5 py-2.5 text-xs font-semibold text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors"
               >
                 <span>security.txt (RFC 9116)</span>
               </a>
@@ -420,11 +420,11 @@ function SecurityTrustPage() {
               <SmartLink
                 key={policy.slug}
                 href={policy.href}
-                className="group rounded-2xl border border-slate-200 dark:border-[#3A506B]/85 bg-slate-50/70 dark:bg-[#1C2541] hover:bg-white dark:hover:bg-[#1C2541] hover:border-[#0052cb]/50 dark:hover:border-[#5BC0BE]/70 p-6 transition-all flex flex-col justify-between"
+                className="group rounded-2xl border border-slate-200 dark:border-[#3A506B]/85 bg-slate-50/70 dark:bg-[#1C2541] hover:bg-white dark:hover:bg-[#1C2541] hover:border-[#0052cb]/50 dark:hover:border-[#7CD5C7]/70 p-6 transition-all flex flex-col justify-between"
               >
                 <div>
                   <FileText className="w-5 h-5 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
-                  <h3 className="mt-4 font-bricolage text-lg font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors">
+                  <h3 className="mt-4 font-bricolage text-lg font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors">
                     {policy.label}
                   </h3>
                   <p className="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{policy.shortSummary}</p>

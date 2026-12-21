@@ -77,8 +77,8 @@ function ResourcesIndexPage() {
               onClick={() => setTypeFilter(t)}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
                 typeFilter === t
-                  ? 'bg-[#0052cb] text-white'
-                  : 'bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 text-neutral-700 dark:text-slate-300 hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70'
+                  ? 'bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B]'
+                  : 'bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 text-neutral-700 dark:text-slate-300 hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70'
               }`}
             >
               {t}

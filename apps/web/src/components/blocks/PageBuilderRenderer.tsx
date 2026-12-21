@@ -167,7 +167,7 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
               >
                 <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
                   <div className="max-w-2xl space-y-3">
-                    <div className="inline-flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-blue-300">
+                    <div className="inline-flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-blue-300 dark:text-[#7CD5C7]">
                       <Sparkles className="size-3.5" aria-hidden="true" />
                       <span>Enterprise Architecture Consultation</span>
                     </div>
@@ -231,7 +231,7 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
                       className="w-full h-full object-cover opacity-50"
                     />
                     <div className="absolute inset-0 flex flex-col items-center justify-center text-white p-6 text-center">
-                      <Play className="size-10 text-blue-400 mb-2" aria-hidden="true" />
+                      <Play className="size-10 text-blue-400 dark:text-[#7CD5C7] mb-2" aria-hidden="true" />
                       <p className="font-inter-tight text-sm text-neutral-200">
                         {block.caption || 'Video stream preview unavailable'}
                       </p>
@@ -282,7 +282,7 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
                         <SmartLink
                           key={slug}
                           href={`/services/${slug}`}
-                          className="group rounded-3xl bg-white dark:bg-[#1C2541] border border-neutral-200/90 dark:border-[#3A506B]/85 p-6 shadow-xs hover:shadow-md hover:border-[#0052cb]/40 dark:hover:border-[#5BC0BE]/70 transition-all flex flex-col justify-between gap-5"
+                          className="group rounded-3xl bg-white dark:bg-[#1C2541] border border-neutral-200/90 dark:border-[#3A506B]/85 p-6 shadow-xs hover:shadow-md hover:border-[#0052cb]/40 dark:hover:border-[#7CD5C7]/70 transition-all flex flex-col justify-between gap-5"
                         >
                           <div className="space-y-3">
                             <div className="flex items-center justify-between text-xs font-mono text-neutral-500 dark:text-slate-300">
@@ -290,11 +290,11 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
                                 {String(srv.serviceNumber || `0${sIdx + 1}`)}
                               </span>
                               <ArrowUpRight
-                                className="size-4 text-neutral-400 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors"
+                                className="size-4 text-neutral-400 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors"
                                 aria-hidden="true"
                               />
                             </div>
-                            <h3 className="font-bricolage text-xl font-bold text-ink group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors">
+                            <h3 className="font-bricolage text-xl font-bold text-ink group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors">
                               {String(srv.title || '')}
                             </h3>
                             <p className="font-inter-tight text-sm text-neutral-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
@@ -350,7 +350,7 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
                       <SmartLink
                         key={String(prod.slug || pIdx)}
                         href={`/saas/${String(prod.slug)}`}
-                        className="rounded-3xl bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 p-6 hover:border-[#0052cb]/40 dark:hover:border-[#5BC0BE]/70 transition-all space-y-3"
+                        className="rounded-3xl bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 p-6 hover:border-[#0052cb]/40 dark:hover:border-[#7CD5C7]/70 transition-all space-y-3"
                       >
                         {prod.badge ? (
                           <span className="inline-block rounded-full bg-blue-50 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-slate-300 px-3 py-1 text-[0.6875rem] font-mono font-semibold">
@@ -475,7 +475,7 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
                       <SmartLink
                         key={String(cs.slug || csIdx)}
                         href={`/case-studies/${String(cs.slug)}`}
-                        className="rounded-3xl bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 p-6 hover:border-[#0052cb]/40 dark:hover:border-[#5BC0BE]/70 transition-all space-y-3"
+                        className="rounded-3xl bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 p-6 hover:border-[#0052cb]/40 dark:hover:border-[#7CD5C7]/70 transition-all space-y-3"
                       >
                         {cs.metricValue ? (
                           <div className="font-bricolage text-2xl font-extrabold text-[#0052cb] dark:text-slate-200">
@@ -607,7 +607,7 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
                       <SmartLink
                         key={String(res.slug || rIdx)}
                         href={`/resources/${String(res.slug)}`}
-                        className="rounded-3xl bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 p-6 hover:border-[#0052cb]/40 dark:hover:border-[#5BC0BE]/70 transition-all space-y-2"
+                        className="rounded-3xl bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 p-6 hover:border-[#0052cb]/40 dark:hover:border-[#7CD5C7]/70 transition-all space-y-2"
                       >
                         <span className="inline-block rounded-full bg-neutral-100 dark:bg-[#1C2541] px-2.5 py-0.5 text-[0.6875rem] font-mono uppercase text-neutral-600 dark:text-slate-300">
                           {String(res.resourceType || 'guide')}

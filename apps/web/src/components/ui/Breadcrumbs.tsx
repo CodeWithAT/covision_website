@@ -87,10 +87,10 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
                 {item.href && !isLast ? (
                   <SmartLink
                     href={item.href}
-                    className={`inline-flex items-center gap-1.5 transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb] ${
+                    className={`inline-flex items-center gap-1.5 transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb] dark:focus-visible:ring-[#7CD5C7] ${
                       isDark
                         ? 'text-white/80 hover:text-white'
-                        : 'text-slate-600 dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-[#5BC0BE]'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-[#7CD5C7]'
                     }`}
                   >
                     {isFirst && item.label.toLowerCase() === 'home' ? (

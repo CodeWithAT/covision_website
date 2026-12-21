@@ -25,7 +25,7 @@ export const TestimonialsAndProofSection: React.FC<TestimonialsAndProofSectionPr
           </div>
           <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0A1628] dark:text-white tracking-[-0.03em] leading-[1.08]">
             Executive Perspectives &amp;{' '}
-            <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
+            <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">
               Delivery Accountability
             </span>
           </h2>

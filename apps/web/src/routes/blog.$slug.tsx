@@ -123,7 +123,7 @@ function BlogPostDetailPage() {
           {authorObj ? (
             <SmartLink
               href={`/authors/${authorObj.slug}`}
-              className="inline-flex items-center gap-1.5 font-semibold text-ink hover:text-[#0052cb] dark:hover:text-[#5BC0BE]"
+              className="inline-flex items-center gap-1.5 font-semibold text-ink hover:text-[#0052cb] dark:hover:text-[#7CD5C7]"
             >
               <User className="size-3.5 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
               <span>{authorObj.fullName}</span>
@@ -156,7 +156,7 @@ function BlogPostDetailPage() {
                 <SmartLink
                   key={cat.slug}
                   href={`/categories/${cat.slug}`}
-                  className="rounded-full bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 px-3 py-0.5 text-[0.6875rem] font-medium text-neutral-700 dark:text-slate-300 hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70"
+                  className="rounded-full bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 px-3 py-0.5 text-[0.6875rem] font-medium text-neutral-700 dark:text-slate-300 hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70"
                 >
                   {cat.name}
                 </SmartLink>
@@ -177,7 +177,7 @@ function BlogPostDetailPage() {
         ) : null}
 
         {post.excerpt ? (
-          <blockquote className="rounded-2xl bg-[#F8FAFC] dark:bg-[#1C2541] border-l-4 border-[#0052cb] dark:border-[#5BC0BE]/55 p-5 sm:p-6 font-editorial italic text-lg text-[#0A1628] dark:text-slate-100 leading-relaxed">
+          <blockquote className="rounded-2xl bg-[#F8FAFC] dark:bg-[#1C2541] border-l-4 border-[#0052cb] dark:border-[#7CD5C7]/55 p-5 sm:p-6 font-editorial italic text-lg text-[#0A1628] dark:text-slate-100 leading-relaxed">
             &ldquo;{post.excerpt}&rdquo;
           </blockquote>
         ) : null}

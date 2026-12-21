@@ -145,7 +145,7 @@ export const EnterpriseCredibilityBand: React.FC<EnterpriseCredibilityBandProps>
             />
             <h2 className="font-bricolage text-3xl sm:text-5xl lg:text-[3.35rem] font-semibold tracking-[-0.03em] leading-[1.04] text-[#0A1628] dark:text-white">
               Designed for leaders who measure{' '}
-              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
+              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">
                 lasting business value.
               </span>
             </h2>
@@ -180,14 +180,14 @@ export const EnterpriseCredibilityBand: React.FC<EnterpriseCredibilityBandProps>
                   aria-pressed={isSelected}
                   className={`text-left rounded-2xl p-5 border transition-all duration-200 cursor-pointer flex items-start gap-4 ${
                     isSelected
-                      ? 'bg-[#F8FAFC] dark:bg-[#1C2541] border-[#0052cb] dark:border-[#5BC0BE]/55 shadow-md shadow-blue-900/5 border-l-4'
-                      : 'bg-white dark:bg-[#1C2541] border-slate-200/90 dark:border-[#3A506B]/85 hover:border-slate-300 dark:hover:border-[#5BC0BE]/60 hover:bg-slate-50/70 dark:hover:bg-[#1C2541]/70'
+                      ? 'bg-[#F8FAFC] dark:bg-[#1C2541] border-[#0052cb] dark:border-[#7CD5C7]/55 shadow-md shadow-blue-900/5 dark:shadow-none border-l-4'
+                      : 'bg-white dark:bg-[#1C2541] border-slate-200/90 dark:border-[#3A506B]/85 hover:border-slate-300 dark:hover:border-[#7CD5C7]/60 hover:bg-slate-50/70 dark:hover:bg-[#1C2541]/70'
                   }`}
                 >
                   <div
                     className={`size-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                       isSelected
-                        ? 'bg-[#0052cb] text-white'
+                        ? 'bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B]'
                         : 'bg-blue-50 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-slate-200 border border-blue-100 dark:border-[#3A506B]/85'
                     }`}
                   >
@@ -242,9 +242,9 @@ export const EnterpriseCredibilityBand: React.FC<EnterpriseCredibilityBandProps>
                   </div>
 
                   {/* Accenture-Inspired Editorial Serif Callout Quote */}
-                  <blockquote className="rounded-2xl bg-white/[0.06] border-l-2 border-[#5BC0BE] p-5 space-y-2">
+                  <blockquote className="rounded-2xl bg-white/[0.06] border-l-2 border-[#7CD5C7] p-5 space-y-2">
                     <div className="flex items-start gap-3">
-                      <Quote className="size-5 text-[#5BC0BE] shrink-0 mt-1" aria-hidden="true" />
+                      <Quote className="size-5 text-[#7CD5C7] shrink-0 mt-1" aria-hidden="true" />
                       <p className="font-editorial italic text-base sm:text-lg text-white/95 leading-relaxed">
                         &ldquo;{active.quote}&rdquo;
                       </p>
@@ -271,7 +271,7 @@ export const EnterpriseCredibilityBand: React.FC<EnterpriseCredibilityBandProps>
                   </span>
                   <SmartLink
                     href="/contact"
-                    className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0052cb] hover:bg-[#0066ff] text-white text-xs font-semibold transition-colors shadow-md shadow-blue-600/25"
+                    className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0052cb] dark:bg-[#7CD5C7] hover:bg-[#0066ff] dark:hover:bg-[#91DFD3] text-white dark:text-[#0B132B] text-xs font-semibold transition-colors shadow-md shadow-blue-600/25 dark:shadow-none"
                   >
                     <span>Discuss Your Initiative</span>
                     <HoverArrow />

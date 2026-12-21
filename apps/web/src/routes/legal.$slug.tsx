@@ -159,7 +159,7 @@ function LegalPage() {
           </div>
           <SmartLink
             href="/about#company-facts"
-            className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-[#1C2541] border border-amber-300 dark:border-amber-500/40 px-4 py-2 text-xs font-semibold text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors"
+            className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-[#1C2541] border border-amber-300 dark:border-amber-500/40 px-4 py-2 text-xs font-semibold text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors"
           >
             <span>Company Identity</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -197,7 +197,7 @@ function LegalPage() {
                     <button
                       type="button"
                       onClick={openCookiePreferences}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#0052cb] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#0044aa] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#0052cb] dark:bg-[#7CD5C7] px-5 py-2.5 text-xs font-semibold text-white dark:text-[#0B132B] hover:bg-[#0044aa] dark:hover:bg-[#91DFD3] transition-colors cursor-pointer"
                     >
                       <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Manage Cookie Preferences</span>
@@ -255,13 +255,13 @@ function LegalPage() {
                 <div className="flex flex-wrap gap-2 pt-2">
                   <SmartLink
                     href="/security"
-                    className="inline-flex items-center gap-1 rounded-full bg-[#0A1628] dark:bg-white px-4 py-2 text-white dark:text-[#0A1628] hover:bg-[#0052cb] dark:hover:bg-[#72d2d0] transition-colors"
+                    className="inline-flex items-center gap-1 rounded-full bg-[#0A1628] dark:bg-[#7CD5C7] px-4 py-2 text-white dark:text-[#0B132B] hover:bg-[#0052cb] dark:hover:bg-[#91DFD3] transition-colors"
                   >
                     <span>Security Overview</span>
                   </SmartLink>
                   <SmartLink
                     href="/contact?intent=technical"
-                    className="inline-flex items-center gap-1 rounded-full border border-slate-300 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] px-4 py-2 text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors"
+                    className="inline-flex items-center gap-1 rounded-full border border-slate-300 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] px-4 py-2 text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors"
                   >
                     <span>Contact Team</span>
                   </SmartLink>

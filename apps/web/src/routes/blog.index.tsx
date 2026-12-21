@@ -78,7 +78,7 @@ function BlogIndexPage() {
               <SmartLink
                 key={cat.slug}
                 href={`/categories/${cat.slug}`}
-                className="rounded-full bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 px-3.5 py-1.5 text-xs font-medium text-neutral-700 dark:text-slate-300 hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 hover:text-[#0052cb] dark:hover:text-[#5BC0BE]"
+                className="rounded-full bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 px-3.5 py-1.5 text-xs font-medium text-neutral-700 dark:text-slate-300 hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 hover:text-[#0052cb] dark:hover:text-[#7CD5C7]"
               >
                 {cat.name}
               </SmartLink>
@@ -144,7 +144,7 @@ function BlogIndexPage() {
                       <h2 className="font-bricolage text-xl font-bold text-ink">
                         <SmartLink
                           href={`/blog/${post.slug}`}
-                          className="hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors"
+                          className="hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors"
                         >
                           {post.title}
                         </SmartLink>
@@ -157,7 +157,7 @@ function BlogIndexPage() {
                       {authorObj ? (
                         <SmartLink
                           href={`/authors/${authorObj.slug}`}
-                          className="font-semibold text-neutral-700 dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-[#5BC0BE]"
+                          className="font-semibold text-neutral-700 dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-[#7CD5C7]"
                         >
                           {authorObj.fullName}
                         </SmartLink>

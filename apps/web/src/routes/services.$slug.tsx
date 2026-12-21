@@ -200,7 +200,7 @@ function ServiceDetailPage() {
               <li key={part.id}>
                 <a
                   href={`#${part.id}`}
-                  className="inline-flex items-center min-h-[34px] px-3.5 rounded-full hover:bg-blue-50 dark:hover:bg-[#1C2541] hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb]"
+                  className="inline-flex items-center min-h-[34px] px-3.5 rounded-full hover:bg-blue-50 dark:hover:bg-[#3A506B]/60 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb] dark:focus-visible:ring-[#7CD5C7]"
                 >
                   <span>{part.label}</span>
                 </a>
@@ -462,7 +462,7 @@ function ServiceDetailPage() {
                         <SmartLink
                           key={cs.slug}
                           href={`/case-studies/${cs.slug}`}
-                          className={`group rounded-2xl bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 hover:border-[#0052cb]/50 dark:hover:border-[#5BC0BE]/70 hover:bg-blue-50/30 dark:hover:bg-[#3A506B] transition-colors flex flex-col justify-between gap-4 ${
+                          className={`group rounded-2xl bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 hover:border-[#0052cb]/50 dark:hover:border-[#7CD5C7]/70 hover:bg-blue-50/30 dark:hover:bg-[#3A506B] transition-colors flex flex-col justify-between gap-4 ${
                             isSingleFeatured ? 'p-6 sm:p-7' : 'p-5'
                           }`}
                         >
@@ -479,7 +479,7 @@ function ServiceDetailPage() {
                               ) : null}
                             </div>
                             <h3
-                              className={`font-bricolage font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors leading-snug ${
+                              className={`font-bricolage font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors leading-snug ${
                                 isSingleFeatured ? 'text-lg sm:text-xl' : 'text-base'
                               }`}
                             >
@@ -547,7 +547,7 @@ function ServiceDetailPage() {
               {relatedProduct && relatedMaturity && standard.relatedProduct ? (
                 <SmartLink
                   href={`/saas/${relatedProduct.slug}`}
-                  className="group block rounded-3xl bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 hover:border-[#0052cb]/50 dark:hover:border-[#5BC0BE]/70 p-6 sm:p-7 space-y-2.5 transition-colors"
+                  className="group block rounded-3xl bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 hover:border-[#0052cb]/50 dark:hover:border-[#7CD5C7]/70 p-6 sm:p-7 space-y-2.5 transition-colors"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-[0.6875rem] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">
@@ -560,7 +560,7 @@ function ServiceDetailPage() {
                       {relatedMaturity.status}
                     </span>
                   </div>
-                  <div className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors">
+                  <div className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors">
                     {relatedProduct.name}
                   </div>
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-slate-200">
@@ -605,7 +605,7 @@ function ServiceDetailPage() {
                   <SmartLink
                     key={sib.slug}
                     href={`/services/${sib.slug}`}
-                    className="rounded-2xl bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 p-5 hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 transition-colors space-y-1.5"
+                    className="rounded-2xl bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 p-5 hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 transition-colors space-y-1.5"
                   >
                     <div className="font-mono text-xs text-[#0052cb] dark:text-slate-200 font-bold">
                       Practice {sib.serviceNumber || ''}

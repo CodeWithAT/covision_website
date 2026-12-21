@@ -227,7 +227,7 @@ function AiAutomationPage() {
             <div className="lg:col-span-6">
               <h2 className="font-bricolage text-3xl sm:text-5xl lg:text-[2.75rem] font-semibold text-ink tracking-[-0.03em] leading-[1.06]">
                 Practical Artificial Intelligence Built for{' '}
-                <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
+                <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">
                   Enterprise Value.
                 </span>
               </h2>
@@ -276,14 +276,14 @@ function AiAutomationPage() {
                     onClick={() => setActiveLayerId(layer.id)}
                     className={`text-left p-5 rounded-2xl border transition-all cursor-pointer flex items-start gap-3.5 ${
                       isSelected
-                        ? 'bg-white dark:bg-[#1C2541] border-[#0052cb] dark:border-[#5BC0BE]/55 shadow-md ring-1 ring-[#0052cb]/15 dark:ring-[#5BC0BE]/30'
-                        : 'bg-white/80 dark:bg-[#1C2541] border-slate-200 dark:border-[#3A506B]/85 hover:border-slate-300 dark:hover:border-[#5BC0BE]/60'
+                        ? 'bg-white dark:bg-[#1C2541] border-[#0052cb] dark:border-[#7CD5C7]/55 shadow-md ring-1 ring-[#0052cb]/15 dark:ring-[#7CD5C7]/30'
+                        : 'bg-white/80 dark:bg-[#1C2541] border-slate-200 dark:border-[#3A506B]/85 hover:border-slate-300 dark:hover:border-[#7CD5C7]/60'
                     }`}
                   >
                     <div
                       className={`size-10 rounded-xl flex items-center justify-center shrink-0 ${
                         isSelected
-                          ? 'bg-[#0052cb] text-white'
+                          ? 'bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B]'
                           : 'bg-blue-50 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-slate-200 border border-blue-100 dark:border-[#3A506B]/85'
                       }`}
                     >
@@ -325,7 +325,7 @@ function AiAutomationPage() {
               </div>
 
               <div className="pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
-                <span className="font-editorial italic text-sm text-[#5BC0BE]">
+                <span className="font-editorial italic text-sm text-[#7CD5C7]">
                   Built to earn enterprise trust from initial workshop through daily operations.
                 </span>
                 <SmartLink
@@ -509,14 +509,14 @@ function AiAutomationPage() {
                       type="button"
                       onClick={() => setSelectedCategory(filterKey)}
                       className={`relative px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
-                        isActive ? 'text-white' : 'text-[#425466] dark:text-slate-300 hover:text-ink'
+                        isActive ? 'text-white dark:text-[#0B132B]' : 'text-[#425466] dark:text-slate-300 hover:text-ink'
                       }`}
                     >
                       {isActive ? (
                         <motion.span
                           layoutId="ai-category-pill"
                           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                          className="absolute inset-0 rounded-xl bg-[#0052cb] shadow-xs"
+                          className="absolute inset-0 rounded-xl bg-[#0052cb] dark:bg-[#7CD5C7] shadow-xs"
                         />
                       ) : null}
                       <span className="relative z-10">{label}</span>
@@ -561,7 +561,7 @@ function AiAutomationPage() {
                               />
                             </div>
                             <div className="p-6 space-y-2.5">
-                              <h3 className="font-bricolage text-xl font-bold text-ink group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors">
+                              <h3 className="font-bricolage text-xl font-bold text-ink group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors">
                                 {cap.heading}
                               </h3>
                               <p className="text-sm text-neutral-600 dark:text-slate-300 leading-relaxed">
@@ -611,7 +611,7 @@ function AiAutomationPage() {
                           viewport={{ once: true, amount: 0.1 }}
                           transition={{ duration: 0.55, delay: idx * 0.1 }}
                           className={`rounded-3xl overflow-hidden bg-white dark:bg-[#1C2541] stripe-card flex flex-col justify-between group ${
-                            isEng ? 'border-l-4 border-l-[#0052cb] dark:border-l-[#5BC0BE]' : ''
+                            isEng ? 'border-l-4 border-l-[#0052cb] dark:border-l-[#7CD5C7]' : ''
                           }`}
                         >
                           <div>
@@ -628,7 +628,7 @@ function AiAutomationPage() {
                                 <Sparkles className="size-3 text-[#0052cb] dark:text-slate-300" aria-hidden="true" />
                                 <span>{isEng ? 'Core Engineering • Capability (g)' : 'Growth & Acquisition Engine'}</span>
                               </div>
-                              <h3 className="font-bricolage text-2xl sm:text-3xl font-bold text-ink mb-2 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors">
+                              <h3 className="font-bricolage text-2xl sm:text-3xl font-bold text-ink mb-2 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors">
                                 {cap.heading}
                               </h3>
                               <p className="text-sm sm:text-base text-neutral-600 dark:text-slate-300 leading-relaxed mb-5">

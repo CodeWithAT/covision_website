@@ -157,7 +157,7 @@ export const CookieConsentBanner: React.FC = () => {
           >
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 sm:py-5 lg:py-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5 lg:gap-8">
               <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-                <div className="hidden sm:flex size-10 2xl:size-11 rounded-xl bg-blue-50 dark:bg-[#0B132B]/70 border border-blue-100 dark:border-[#3A506B] text-[#0052cb] dark:text-[#5BC0BE] items-center justify-center shrink-0">
+                <div className="hidden sm:flex size-10 2xl:size-11 rounded-xl bg-blue-50 dark:bg-[#0B132B]/70 border border-blue-100 dark:border-[#3A506B] text-[#0052cb] dark:text-[#7CD5C7] items-center justify-center shrink-0">
                   <Cookie className="size-5 2xl:size-5.5" aria-hidden="true" />
                 </div>
                 <div className="space-y-1 min-w-0">
@@ -195,7 +195,7 @@ export const CookieConsentBanner: React.FC = () => {
                     setShowDeclaration(false)
                     setShowModal(true)
                   }}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-2.5 sm:px-4 py-2.5 rounded-lg border border-slate-300 dark:border-[#3A506B] bg-white dark:bg-[#1C2541] hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 text-slate-700 dark:text-slate-200 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] text-xs sm:text-[0.8125rem] font-semibold transition-colors cursor-pointer sm:whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-2.5 sm:px-4 py-2.5 rounded-lg border border-slate-300 dark:border-[#3A506B] bg-white dark:bg-[#1C2541] hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 text-slate-700 dark:text-slate-200 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] text-xs sm:text-[0.8125rem] font-semibold transition-colors cursor-pointer sm:whitespace-nowrap"
                 >
                   <SlidersHorizontal className="size-3.5" aria-hidden="true" />
                   <span>Customize</span>
@@ -210,7 +210,7 @@ export const CookieConsentBanner: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleAcceptAll}
-                  className="col-span-2 sm:col-auto inline-flex items-center justify-center gap-1.5 min-h-[40px] px-2.5 sm:px-5 py-2.5 rounded-lg bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#5BC0BE] dark:hover:bg-[#72d2d0] dark:text-[#0B132B] text-xs sm:text-[0.8125rem] font-semibold shadow-sm shadow-blue-600/25 transition-colors cursor-pointer sm:whitespace-nowrap"
+                  className="col-span-2 sm:col-auto inline-flex items-center justify-center gap-1.5 min-h-[40px] px-2.5 sm:px-5 py-2.5 rounded-lg bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#7CD5C7] dark:hover:bg-[#91DFD3] dark:text-[#0B132B] text-xs sm:text-[0.8125rem] font-semibold shadow-sm shadow-blue-600/25 dark:shadow-none transition-colors cursor-pointer sm:whitespace-nowrap"
                 >
                   <Check className="size-3.5" aria-hidden="true" />
                   <span>Accept All</span>
@@ -296,7 +296,7 @@ export const CookieConsentBanner: React.FC = () => {
                   </div>
                   <div
                     aria-hidden="true"
-                    className="w-11 h-6 rounded-full bg-[#0052cb] flex items-center justify-end px-1 shrink-0 opacity-75"
+                    className="w-11 h-6 rounded-full bg-[#0052cb] dark:bg-[#7CD5C7] flex items-center justify-end px-1 shrink-0 opacity-75"
                   >
                     <span className="size-4 rounded-full bg-white shadow-xs" />
                   </div>
@@ -435,14 +435,14 @@ export const CookieConsentBanner: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleSaveCustom}
-                    className="px-4 py-2.5 rounded-lg bg-[#0A1628] dark:bg-white hover:bg-slate-800 dark:hover:bg-[#72d2d0] text-white dark:text-[#0A1628] text-xs font-semibold cursor-pointer transition-colors"
+                    className="px-4 py-2.5 rounded-lg bg-[#0A1628] dark:bg-[#7CD5C7] hover:bg-slate-800 dark:hover:bg-[#91DFD3] text-white dark:text-[#0B132B] text-xs font-semibold cursor-pointer transition-colors"
                   >
                     Save Preferences
                   </button>
                   <button
                     type="button"
                     onClick={handleAcceptAll}
-                    className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#5BC0BE] dark:hover:bg-[#72d2d0] dark:text-[#0B132B] text-xs font-semibold shadow-sm shadow-blue-600/25 cursor-pointer transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#7CD5C7] dark:hover:bg-[#91DFD3] dark:text-[#0B132B] text-xs font-semibold shadow-sm shadow-blue-600/25 dark:shadow-none cursor-pointer transition-colors"
                   >
                     <Check className="size-3.5" aria-hidden="true" />
                     <span>Accept All</span>

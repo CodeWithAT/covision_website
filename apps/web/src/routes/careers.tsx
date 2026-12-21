@@ -264,7 +264,7 @@ function CareersPage() {
 
             <h1 className="font-bricolage text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] leading-[1.03] text-white">
               Create meaningful technology that{' '}
-              <span className="font-editorial italic font-normal text-[#5BC0BE]">
+              <span className="font-editorial italic font-normal text-[#7CD5C7]">
                 moves industries forward.
               </span>
             </h1>
@@ -276,7 +276,7 @@ function CareersPage() {
             <div className="pt-2 flex flex-wrap items-center gap-3.5">
               <a
                 href="#open-positions"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0052cb] hover:bg-[#0066ff] text-white text-sm font-semibold shadow-lg shadow-blue-600/30 transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0052cb] dark:bg-[#7CD5C7] hover:bg-[#0066ff] dark:hover:bg-[#91DFD3] text-white dark:text-[#0B132B] text-sm font-semibold shadow-lg shadow-blue-600/30 dark:shadow-none transition-all"
               >
                 <span>Explore Open Positions</span>
                 <ArrowRight className="size-4" aria-hidden="true" />
@@ -318,7 +318,7 @@ function CareersPage() {
             <SectionEyebrow number="01" label="Engineering Culture" tone="dark" className="mb-4" />
             <h2 className="font-bricolage text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#0A1628] dark:text-white leading-[1.06]">
               Built for people who care about{' '}
-              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
+              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">
                 lasting craft &amp; client impact.
               </span>
             </h2>
@@ -372,14 +372,14 @@ function CareersPage() {
                     type="button"
                     onClick={() => setSelectedDept(dept)}
                     className={`relative px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                      isActive ? 'text-white' : 'text-[#425466] dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-[#5BC0BE]'
+                      isActive ? 'text-white dark:text-[#0B132B]' : 'text-[#425466] dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-[#7CD5C7]'
                     }`}
                   >
                     {isActive ? (
                       <motion.span
                         layoutId="career-dept-pill"
                         transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                        className="absolute inset-0 rounded-full bg-[#0052cb] shadow-sm shadow-blue-600/25"
+                        className="absolute inset-0 rounded-full bg-[#0052cb] dark:bg-[#7CD5C7] shadow-sm shadow-blue-600/25 dark:shadow-none"
                       />
                     ) : null}
                     <span className="relative z-10">{dept}</span>
@@ -398,7 +398,7 @@ function CareersPage() {
                   className={`rounded-2xl bg-white dark:bg-[#1C2541] border transition-all duration-200 overflow-hidden ${
                     isOpen
                       ? 'border-[#0052cb]/50 dark:border-[#3A506B] shadow-md'
-                      : 'border-slate-200/90 dark:border-[#3A506B]/85 hover:border-slate-300 dark:hover:border-[#5BC0BE]/60 shadow-2xs'
+                      : 'border-slate-200/90 dark:border-[#3A506B]/85 hover:border-slate-300 dark:hover:border-[#7CD5C7]/60 shadow-2xs'
                   }`}
                 >
                   <button
@@ -493,7 +493,7 @@ function CareersPage() {
 
                               <SmartLink
                                 href={`/contact?service=${encodeURIComponent(`Careers - ${role.title}`)}`}
-                                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#5BC0BE] dark:hover:bg-[#72d2d0] dark:text-[#0B132B] text-xs font-semibold shadow-sm transition-colors"
+                                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#7CD5C7] dark:hover:bg-[#91DFD3] dark:text-[#0B132B] text-xs font-semibold shadow-sm transition-colors"
                               >
                                 <Briefcase className="size-3.5" aria-hidden="true" />
                                 <span>Apply for This Role</span>
@@ -528,7 +528,7 @@ function CareersPage() {
                 key={stage.step}
                 className="rounded-2xl bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200/80 dark:border-[#3A506B]/85 p-6 space-y-3"
               >
-                <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-[#0A1628] dark:bg-[#0052cb] text-white font-mono text-xs font-bold">
+                <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-[#0A1628] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B] font-mono text-xs font-bold">
                   {stage.step}
                 </span>
                 <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white">{stage.title}</h3>
@@ -553,7 +553,7 @@ function CareersPage() {
             </div>
             <SmartLink
               href="/contact?service=Careers%20-%20Open%20Application"
-              className="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0052cb] hover:bg-[#0066ff] text-white text-sm font-semibold transition-colors"
+              className="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0052cb] dark:bg-[#7CD5C7] hover:bg-[#0066ff] dark:hover:bg-[#91DFD3] text-white dark:text-[#0B132B] text-sm font-semibold transition-colors"
             >
               <span>Introduce Yourself</span>
               <ArrowRight className="size-4" aria-hidden="true" />

@@ -47,7 +47,7 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
             <SectionEyebrow number={sectionNumber} label="Product Comparison Matrix" />
             <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#0A1628] dark:text-white leading-[1.06]">
               Compare platforms side-by-side before{' '}
-              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
+              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">
                 booking a demo.
               </span>
             </h2>
@@ -74,8 +74,8 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
             aria-pressed={selectedSlugs.length === 0}
             className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer border ${
               selectedSlugs.length === 0
-                ? 'bg-[#0A1628] dark:bg-[#5BC0BE] text-white dark:text-[#0B132B] border-[#0A1628] dark:border-white'
-                : 'bg-white dark:bg-[#1C2541] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-[#3A506B]/85 hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70'
+                ? 'bg-[#0A1628] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B] border-[#0A1628] dark:border-white'
+                : 'bg-white dark:bg-[#1C2541] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-[#3A506B]/85 hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70'
             }`}
           >
             All Platforms ({products.length})
@@ -92,8 +92,8 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                 aria-pressed={isActive}
                 className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer border ${
                   isActive
-                    ? 'bg-[#0052cb] text-white border-[#0052cb] shadow-xs'
-                    : 'bg-white dark:bg-[#1C2541] text-[#0A1628] dark:text-slate-200 border-slate-200 dark:border-[#3A506B]/85 hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70'
+                    ? 'bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B] border-[#0052cb] dark:border-[#7CD5C7] shadow-xs'
+                    : 'bg-white dark:bg-[#1C2541] text-[#0A1628] dark:text-slate-200 border-slate-200 dark:border-[#3A506B]/85 hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70'
                 }`}
               >
                 <span
@@ -312,14 +312,14 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                         <div className="flex flex-col gap-2">
                           <SmartLink
                             href={`/contact?intent=demo&product=${encodeURIComponent(prod.slug)}&service=${encodeURIComponent(prod.name)}`}
-                            className="group inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#5BC0BE] dark:hover:bg-[#72d2d0] dark:text-[#0B132B] font-semibold text-xs px-3.5 py-2.5 text-center transition-colors"
+                            className="group inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#7CD5C7] dark:hover:bg-[#91DFD3] dark:text-[#0B132B] font-semibold text-xs px-3.5 py-2.5 text-center transition-colors"
                           >
                             <span>{maturity.tailoredCta}</span>
                             <HoverArrow />
                           </SmartLink>
                           <SmartLink
                             href={`/saas/${prod.slug}`}
-                            className="inline-flex items-center justify-center text-[0.6875rem] font-semibold text-slate-600 dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] py-1"
+                            className="inline-flex items-center justify-center text-[0.6875rem] font-semibold text-slate-600 dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] py-1"
                           >
                             Read full product dossier &rarr;
                           </SmartLink>
@@ -407,7 +407,7 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                 <div className="pt-3 border-t border-slate-100 dark:border-[#3A506B]/65 flex flex-wrap items-center justify-between gap-2">
                   <SmartLink
                     href={`/contact?intent=demo&product=${encodeURIComponent(prod.slug)}&service=${encodeURIComponent(prod.name)}`}
-                    className="group inline-flex items-center gap-1.5 rounded-xl bg-[#0052cb] text-white font-semibold text-xs px-4 py-2.5"
+                    className="group inline-flex items-center gap-1.5 rounded-xl bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B] font-semibold text-xs px-4 py-2.5"
                   >
                     <span>{maturity.tailoredCta}</span>
                     <HoverArrow />

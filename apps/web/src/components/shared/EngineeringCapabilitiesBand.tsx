@@ -218,7 +218,7 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
             <SectionEyebrow number={sectionNumber} label={contextLabel} tone="dark" />
             <h2 className="font-bricolage text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#0A1628] dark:text-white leading-[1.08]">
               Engineering disciplines behind every{' '}
-              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
+              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">
                 measurable transformation.
               </span>
             </h2>
@@ -231,7 +231,7 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
 
           <SmartLink
             href="/case-studies"
-            className="group shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 text-xs sm:text-sm font-semibold text-[#0A1628] dark:text-white shadow-xs transition-all"
+            className="group shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 text-xs sm:text-sm font-semibold text-[#0A1628] dark:text-white shadow-xs transition-all"
           >
             <span>See Proven Client Outcomes</span>
             <HoverArrow />
@@ -252,14 +252,14 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
                   onClick={() => setActiveId(pillar.id)}
                   className={`relative w-full text-left rounded-2xl p-5 transition-all cursor-pointer border ${
                     isSelected
-                      ? 'bg-white dark:bg-[#1C2541] border-[#0052cb] dark:border-[#5BC0BE]/55 shadow-[0_18px_38px_-14px_rgba(0,82,203,0.16)]'
-                      : 'bg-white/85 dark:bg-[#1C2541] border-slate-200/90 dark:border-[#3A506B]/85 hover:bg-white dark:hover:bg-[#1C2541]/80 hover:border-slate-300 dark:hover:border-[#5BC0BE]/60'
+                      ? 'bg-white dark:bg-[#1C2541] border-[#0052cb] dark:border-[#7CD5C7]/55 shadow-[0_18px_38px_-14px_rgba(0,82,203,0.16)]'
+                      : 'bg-white/85 dark:bg-[#1C2541] border-slate-200/90 dark:border-[#3A506B]/85 hover:bg-white dark:hover:bg-[#1C2541]/80 hover:border-slate-300 dark:hover:border-[#7CD5C7]/60'
                   }`}
                 >
                   {isSelected ? (
                     <motion.span
                       layoutId="engx-pillar-active-rail"
-                      className="absolute left-0 top-4 bottom-4 w-1 rounded-r-full bg-[#0052cb] dark:bg-[#5BC0BE]"
+                      className="absolute left-0 top-4 bottom-4 w-1 rounded-r-full bg-[#0052cb] dark:bg-[#7CD5C7]"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                     />
                   ) : null}
@@ -269,7 +269,7 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
                       <span
                         className={`inline-flex items-center justify-center size-9 rounded-xl border shrink-0 transition-colors ${
                           isSelected
-                            ? 'bg-[#0052cb] text-white border-[#0052cb]'
+                            ? 'bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B] border-[#0052cb] dark:border-[#7CD5C7]'
                             : 'bg-blue-50/70 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-slate-200 border-blue-100 dark:border-[#3A506B]/85'
                         }`}
                       >
@@ -306,7 +306,7 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
               >
                 <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex items-center justify-center size-10 rounded-xl bg-white/[0.06] border border-white/15 text-[#5BC0BE]">
+                    <span className="inline-flex items-center justify-center size-10 rounded-xl bg-white/[0.06] border border-white/15 text-[#7CD5C7]">
                       <ActiveIcon className="size-5" aria-hidden="true" />
                     </span>
                     <div>
@@ -356,7 +356,7 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
                     <ul className="space-y-1.5">
                       {activePillar.podComposition.map((role) => (
                         <li key={role} className="text-xs text-slate-200 flex items-center gap-2">
-                          <span className="size-1.5 rounded-full bg-[#5BC0BE] shrink-0" />
+                          <span className="size-1.5 rounded-full bg-[#7CD5C7] shrink-0" />
                           <span>{role}</span>
                         </li>
                       ))}
@@ -402,7 +402,7 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
                 <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
                   <SmartLink
                     href={serviceHref}
-                    className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0052cb] hover:bg-[#0066FF] text-white text-xs sm:text-sm font-semibold transition-all"
+                    className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0052cb] dark:bg-[#7CD5C7] hover:bg-[#0066FF] dark:hover:bg-[#91DFD3] text-white dark:text-[#0B132B] text-xs sm:text-sm font-semibold transition-all"
                   >
                     <span>
                       {matchedService ? `Explore ${matchedService.title}` : 'Explore Practice Area'}
@@ -412,7 +412,7 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
 
                   <SmartLink
                     href={`/contact?service=${encodeURIComponent(activePillar.title)}`}
-                    className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#5BC0BE] hover:text-white transition-colors"
+                    className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#7CD5C7] hover:text-white transition-colors"
                   >
                     <span>Book Architecture Review</span>
                     <HoverArrow />

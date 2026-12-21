@@ -40,7 +40,7 @@ const DELIVERY_PILLARS: DeliveryPillar[] = [
     description:
       'We build dependable, portable cloud foundations so your business platforms scale smoothly for global demand without locking you into a single cloud provider.',
     imagePath: '/api/media/file/images_services_cloud_infrastructure_isometric.webp',
-    accentBg: 'bg-blue-50 text-[#0052cb] border border-blue-200/80',
+    accentBg: 'bg-blue-50 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-[#7CD5C7] border border-blue-200/80 dark:border-[#3A506B]',
     highlights: [
       {
         title: 'AWS Architecture & EKS',
@@ -218,7 +218,7 @@ export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps>
 
           <h2 className="font-bricolage text-3xl sm:text-5xl lg:text-[3.35rem] font-semibold tracking-[-0.03em] text-ink leading-[1.05]">
             Enterprise Delivery Framework &amp;{' '}
-            <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
+            <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">
               Governance Standards
             </span>
           </h2>
@@ -235,8 +235,8 @@ export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps>
             onClick={() => setActiveFilter('all')}
             className={`shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
               activeFilter === 'all'
-                ? 'bg-[#0052cb] text-white shadow-sm'
-                : 'bg-white dark:bg-[#1C2541] text-neutral-700 dark:text-slate-300 hover:text-black dark:hover:text-[#5BC0BE] border border-ink-line hover:border-neutral-400 dark:hover:border-[#5BC0BE]/70'
+                ? 'bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B] shadow-sm dark:shadow-none'
+                : 'bg-white dark:bg-[#1C2541] text-neutral-700 dark:text-slate-300 hover:text-black dark:hover:text-[#7CD5C7] border border-ink-line hover:border-neutral-400 dark:hover:border-[#7CD5C7]/70'
             }`}
           >
             <Sparkles className="size-3.5" aria-hidden="true" />
@@ -252,8 +252,8 @@ export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps>
                 onClick={() => setActiveFilter(pillar.id)}
                 className={`shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#0052cb] text-white shadow-sm'
-                    : 'bg-white dark:bg-[#1C2541] text-neutral-700 dark:text-slate-300 hover:text-black dark:hover:text-[#5BC0BE] border border-ink-line hover:border-neutral-400 dark:hover:border-[#5BC0BE]/70'
+                    ? 'bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B] shadow-sm dark:shadow-none'
+                    : 'bg-white dark:bg-[#1C2541] text-neutral-700 dark:text-slate-300 hover:text-black dark:hover:text-[#7CD5C7] border border-ink-line hover:border-neutral-400 dark:hover:border-[#7CD5C7]/70'
                 }`}
               >
                 <span className="font-mono text-[0.625rem] opacity-75">{pillar.number}.</span>
@@ -310,7 +310,7 @@ export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps>
                           {pillar.highlights.map((item) => (
                             <div
                               key={item.title}
-                              className="p-3.5 rounded-2xl bg-paper border border-ink-line hover:border-slate-300 dark:hover:border-[#5BC0BE]/60 transition-colors"
+                              className="p-3.5 rounded-2xl bg-paper border border-ink-line hover:border-slate-300 dark:hover:border-[#7CD5C7]/60 transition-colors"
                             >
                               <div className="flex items-center justify-between gap-2 mb-1.5">
                                 <h4 className="font-bricolage text-xs sm:text-sm font-bold text-ink truncate">
@@ -352,7 +352,7 @@ export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps>
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
                         <div className="absolute bottom-4 left-4 right-4 text-white">
-                          <div className="text-[0.625rem] font-mono uppercase tracking-wider text-blue-300 font-bold">
+                          <div className="text-[0.625rem] font-mono uppercase tracking-wider text-blue-300 dark:text-[#7CD5C7] font-bold">
                             Production Architecture
                           </div>
                           <div className="font-bricolage text-sm font-bold truncate">
@@ -393,7 +393,7 @@ export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps>
                     <span className="text-[0.625rem] font-mono font-bold px-2.5 py-1 rounded-full bg-blue-50 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-slate-300 border border-blue-200/80 dark:border-[#3A506B]/85">
                       {model.tag}
                     </span>
-                    <Building2 className="size-4 text-neutral-400 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors" aria-hidden="true" />
+                    <Building2 className="size-4 text-neutral-400 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors" aria-hidden="true" />
                   </div>
 
                   <h4 className="font-bricolage text-lg font-bold text-ink">{model.title}</h4>
@@ -412,7 +412,7 @@ export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps>
                 <div className="mt-6 pt-4 border-t border-ink-line/80">
                   <SmartLink
                     href="/contact"
-                    className="group inline-flex items-center gap-1.5 text-xs font-bold text-[#0052cb] dark:text-slate-200 hover:text-blue-800 dark:hover:text-[#5BC0BE] transition-colors"
+                    className="group inline-flex items-center gap-1.5 text-xs font-bold text-[#0052cb] dark:text-slate-200 hover:text-blue-800 dark:hover:text-[#7CD5C7] transition-colors"
                   >
                     <span>Discuss Engagement Scope</span>
                     <HoverArrow />

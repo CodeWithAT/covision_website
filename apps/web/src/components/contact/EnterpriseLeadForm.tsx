@@ -89,7 +89,7 @@ function generateIdempotencyKey(): string {
 
 const LABEL_CLASS = 'block text-[0.65625rem] font-medium uppercase tracking-[0.12em] text-slate-600 dark:text-slate-300'
 const INPUT_BASE =
-  'w-full rounded-xl border bg-white dark:bg-[#1C2541] border-slate-200 dark:border-[#3A506B]/85 px-3 py-2 text-base sm:text-sm text-[#0A1628] dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400 transition-colors focus:border-[#0052cb] dark:focus:border-[#5BC0BE] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb]/20'
+  'w-full rounded-xl border bg-white dark:bg-[#1C2541] border-slate-200 dark:border-[#3A506B]/85 px-3 py-2 text-base sm:text-sm text-[#0A1628] dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400 transition-colors focus:border-[#0052cb] dark:focus:border-[#7CD5C7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb]/20 dark:focus-visible:ring-[#7CD5C7]/30'
 
 export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
   services = [],
@@ -710,7 +710,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
               type="button"
               onClick={() => setShowSlotPicker((prev) => !prev)}
               aria-expanded={showSlotPicker}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors cursor-pointer"
             >
               <Calendar className="size-3.5 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
               <span>
@@ -754,8 +754,8 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                       }}
                       className={`rounded-lg border px-1.5 py-1.5 text-center transition-colors cursor-pointer ${
                         active
-                          ? 'bg-[#0052cb] border-[#0052cb] text-white'
-                          : 'bg-white dark:bg-[#1C2541] border-slate-200 dark:border-[#3A506B]/85 text-[#0A1628] dark:text-slate-100 hover:border-[#0052cb]/50 dark:hover:border-[#5BC0BE]/70'
+                          ? 'bg-[#0052cb] dark:bg-[#7CD5C7] border-[#0052cb] dark:border-[#7CD5C7] text-white dark:text-[#0B132B]'
+                          : 'bg-white dark:bg-[#1C2541] border-slate-200 dark:border-[#3A506B]/85 text-[#0A1628] dark:text-slate-100 hover:border-[#0052cb]/50 dark:hover:border-[#7CD5C7]/70'
                       }`}
                     >
                       <div className="text-[0.625rem] font-mono uppercase">{day.dayShort}</div>
@@ -777,8 +777,8 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                       }}
                       className={`rounded-lg border px-2 py-1.5 text-left transition-colors cursor-pointer ${
                         active
-                          ? 'bg-[#0A1628] dark:bg-[#0052cb] border-[#0A1628] dark:border-[#0052cb] text-white'
-                          : 'bg-white dark:bg-[#1C2541] border-slate-200 dark:border-[#3A506B]/85 text-[#0A1628] dark:text-slate-100 hover:border-[#0052cb]/50 dark:hover:border-[#5BC0BE]/70'
+                          ? 'bg-[#0A1628] dark:bg-[#7CD5C7] border-[#0A1628] dark:border-[#7CD5C7] text-white dark:text-[#0B132B]'
+                          : 'bg-white dark:bg-[#1C2541] border-slate-200 dark:border-[#3A506B]/85 text-[#0A1628] dark:text-slate-100 hover:border-[#0052cb]/50 dark:hover:border-[#7CD5C7]/70'
                       }`}
                     >
                       <div className="text-[0.6875rem] font-semibold">{slot.label}</div>
@@ -815,15 +815,15 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
               setConsentAccepted(e.target.checked)
               handleFieldChange()
             }}
-            className={`size-4 rounded text-[#0052cb] focus:ring-[#0052cb] ${
+            className={`size-4 rounded text-[#0052cb] dark:text-[#7CD5C7] accent-[#0052cb] dark:accent-[#7CD5C7] focus:ring-[#0052cb] dark:focus:ring-[#7CD5C7] ${
               invalidField === 'consentAccepted'
                 ? 'border-rose-500 ring-2 ring-rose-200'
-                : 'border-slate-300'
+                : 'border-slate-300 dark:border-[#3A506B]'
             }`}
           />
           <span>
             I agree to CoVision Infotech processing this enquiry per the{' '}
-            <SmartLink href="/legal/privacy-policy" className="text-[#0052cb] dark:text-slate-200 font-semibold hover:underline">
+            <SmartLink href="/legal/privacy-policy" className="text-[#0052cb] dark:text-[#7CD5C7] font-semibold hover:underline">
               Privacy Policy
             </SmartLink>
             .
@@ -835,7 +835,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
           <button
             type="submit"
             disabled={submitting}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#0F1117] dark:bg-white hover:bg-[#0052cb] dark:hover:bg-[#72d2d0] px-6 py-3 text-sm font-semibold text-white dark:text-[#0A1628] transition-colors disabled:opacity-60 cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#0F1117] dark:bg-[#7CD5C7] hover:bg-[#0052cb] dark:hover:bg-[#91DFD3] px-6 py-3 text-sm font-semibold text-white dark:text-[#0B132B] transition-colors disabled:opacity-60 cursor-pointer"
           >
             {submitting ? (
               <>

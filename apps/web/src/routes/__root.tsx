@@ -99,7 +99,7 @@ function GlobalErrorView({ error }: { error?: unknown }) {
           <div className="flex flex-wrap justify-center gap-3 pt-1">
             <a
               href="/"
-              className="inline-flex items-center justify-center rounded-full bg-[#0A1628] dark:bg-[#0052cb] hover:bg-[#0052cb] dark:hover:bg-[#003da8] px-5 py-2.5 text-xs font-semibold text-white transition-colors"
+              className="inline-flex items-center justify-center rounded-full bg-[#0A1628] dark:bg-[#7CD5C7] hover:bg-[#0052cb] dark:hover:bg-[#91DFD3] px-5 py-2.5 text-xs font-semibold text-white dark:text-[#0B132B] transition-colors"
             >
               Return Home
             </a>
@@ -235,18 +235,18 @@ function RootLayout() {
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-screen bg-paper text-ink flex flex-col font-inter-tight antialiased selection:bg-[#0052cb] selection:text-white transition-colors duration-200">
+      <body className="min-h-screen bg-paper text-ink flex flex-col font-inter-tight antialiased selection:bg-[#0052cb] dark:bg-[#7CD5C7] selection:text-white dark:text-[#0B132B] dark:selection:bg-[#7CD5C7] dark:selection:text-[#0B132B] transition-colors duration-200">
         <MotionConfig reducedMotion="user">
           {!isPreviewRoute ? (
             <>
               <motion.div
                 aria-hidden="true"
-                className="fixed top-0 left-0 right-0 h-[2.5px] bg-[#0052cb] origin-left z-[100] shadow-sm shadow-blue-500/50 pointer-events-none"
+                className="fixed top-0 left-0 right-0 h-[2.5px] bg-[#0052cb] dark:bg-[#7CD5C7] origin-left z-[100] shadow-sm shadow-blue-500/50 dark:shadow-none pointer-events-none"
                 style={{ scaleX: scrollYProgress }}
               />
               <a
                 href="#main-content"
-                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-full focus:bg-[#0052cb] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-lg"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-full focus:bg-[#0052cb] dark:bg-[#7CD5C7] dark:focus:bg-[#7CD5C7] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white dark:text-[#0B132B] dark:focus:text-[#0B132B] focus:shadow-lg"
               >
                 Skip to main content
               </a>

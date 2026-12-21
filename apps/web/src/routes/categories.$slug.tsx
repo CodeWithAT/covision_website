@@ -116,7 +116,7 @@ function CategoryDetailPage() {
               <SmartLink
                 key={p.slug}
                 href={`/blog/${p.slug}`}
-                className="rounded-2xl bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 p-5 hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 space-y-2"
+                className="rounded-2xl bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 p-5 hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 space-y-2"
               >
                 <div className="font-mono text-[0.6875rem] uppercase text-[#0052cb] dark:text-slate-200">Article</div>
                 <h2 className="font-bricolage text-lg font-bold text-ink">{p.title}</h2>
@@ -127,7 +127,7 @@ function CategoryDetailPage() {
               <SmartLink
                 key={v.slug}
                 href={`/videos/${v.slug}`}
-                className="rounded-2xl bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 p-5 hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 space-y-2"
+                className="rounded-2xl bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 p-5 hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 space-y-2"
               >
                 <div className="font-mono text-[0.6875rem] uppercase text-[#0052cb] dark:text-slate-200">Video</div>
                 <h2 className="font-bricolage text-lg font-bold text-ink">{v.title}</h2>
@@ -138,7 +138,7 @@ function CategoryDetailPage() {
               <SmartLink
                 key={r.slug}
                 href={`/resources/${r.slug}`}
-                className="rounded-2xl bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 p-5 hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 space-y-2"
+                className="rounded-2xl bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 p-5 hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 space-y-2"
               >
                 <div className="font-mono text-[0.6875rem] uppercase text-[#0052cb] dark:text-slate-200">
                   {r.resourceType}

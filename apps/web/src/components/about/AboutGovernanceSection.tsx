@@ -97,7 +97,7 @@ export function AboutGovernanceSection({ companyInfo }: AboutGovernanceSectionPr
             </div>
             <SmartLink
               href="/security"
-              className="shrink-0 inline-flex items-center gap-2 rounded-full bg-white dark:bg-[#1C2541] border border-slate-300 dark:border-[#3A506B]/85 px-5 py-2.5 text-xs font-semibold text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors"
+              className="shrink-0 inline-flex items-center gap-2 rounded-full bg-white dark:bg-[#1C2541] border border-slate-300 dark:border-[#3A506B]/85 px-5 py-2.5 text-xs font-semibold text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors"
             >
               <ShieldCheck className="w-4 h-4 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
               <span>View Security &amp; Trust Center</span>
@@ -185,13 +185,13 @@ export function AboutGovernanceSection({ companyInfo }: AboutGovernanceSectionPr
             <div className="flex flex-wrap gap-3">
               <SmartLink
                 href="/case-studies"
-                className="inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] px-4 py-2 text-xs font-semibold text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] px-4 py-2 text-xs font-semibold text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors"
               >
                 <span>Selected Case Studies</span>
               </SmartLink>
               <SmartLink
                 href="/careers"
-                className="inline-flex items-center gap-2 rounded-full bg-[#0A1628] dark:bg-white px-4 py-2 text-xs font-semibold text-white dark:text-[#0A1628] hover:bg-[#0052cb] dark:hover:bg-[#72d2d0] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0A1628] dark:bg-[#7CD5C7] px-4 py-2 text-xs font-semibold text-white dark:text-[#0B132B] hover:bg-[#0052cb] dark:hover:bg-[#91DFD3] transition-colors"
               >
                 <span>Open Engineering Roles</span>
               </SmartLink>
@@ -314,7 +314,7 @@ export function AboutGovernanceSection({ companyInfo }: AboutGovernanceSectionPr
                       {policy.label} →
                     </SmartLink>
                   ))}
-                  <SmartLink href="/security" className="text-sm font-semibold text-[#0A1628] dark:text-white hover:text-[#0052cb] dark:hover:text-[#5BC0BE]">
+                  <SmartLink href="/security" className="text-sm font-semibold text-[#0A1628] dark:text-white hover:text-[#0052cb] dark:hover:text-[#7CD5C7]">
                     Security &amp; Responsible Disclosure →
                   </SmartLink>
                 </div>

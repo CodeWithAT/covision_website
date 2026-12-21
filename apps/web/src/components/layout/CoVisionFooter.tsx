@@ -163,7 +163,7 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
           {/* Brand Info (5 cols matching original Footer.tsx) */}
           <div className="lg:col-span-5">
             <Link to="/" className="mb-3 inline-flex items-center gap-2.5 group">
-              <div className="size-5 rounded-full bg-[#0052cb] transition-transform group-hover:scale-110" />
+              <div className="size-5 rounded-full bg-[#0052cb] dark:bg-[#7CD5C7] transition-transform group-hover:scale-110" />
               <span className="font-bricolage text-2xl font-bold tracking-tight text-ink">
                 {siteName}
               </span>
@@ -205,7 +205,7 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
                         href={safeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="rounded-full border border-ink-line bg-white dark:bg-[#1C2541] px-3.5 py-1 text-xs font-medium text-neutral-700 dark:text-slate-200 hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors"
+                        className="rounded-full border border-ink-line bg-white dark:bg-[#1C2541] px-3.5 py-1 text-xs font-medium text-neutral-700 dark:text-slate-200 hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors"
                       >
                         {profile.platform}
                       </a>
@@ -232,7 +232,7 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
                       <li key={`${safeHref}-${linkIdx}`}>
                         <SmartLink
                           href={safeHref}
-                          className="inline-block text-neutral-600 dark:text-slate-300 transition-colors duration-200 hover:text-[#0052cb] dark:hover:text-[#5BC0BE]"
+                          className="inline-block text-neutral-600 dark:text-slate-300 transition-colors duration-200 hover:text-[#0052cb] dark:hover:text-[#7CD5C7]"
                         >
                           {normalizeFooterColumnLabel(linkItem.label)}
                         </SmartLink>
@@ -259,15 +259,15 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
             <SmartLink
               key={route.href}
               href={route.href}
-              className="group flex items-center justify-between gap-2 rounded-xl border border-ink-line bg-white dark:bg-[#0B132B] px-3.5 py-2 hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 hover:bg-blue-50/40 dark:hover:bg-[#1C2541] transition-colors"
+              className="group flex items-center justify-between gap-2 rounded-xl border border-ink-line bg-white dark:bg-[#0B132B] px-3.5 py-2 hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 hover:bg-blue-50/40 dark:hover:bg-[#1C2541] transition-colors"
             >
               <div className="min-w-0">
-                <div className="text-[0.8125rem] font-semibold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE]">
+                <div className="text-[0.8125rem] font-semibold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7]">
                   {route.label}
                 </div>
                 <div className="text-[0.6875rem] text-slate-500 dark:text-slate-300 truncate">{route.detail}</div>
               </div>
-              <span className="text-sm text-slate-400 dark:text-slate-300 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] shrink-0" aria-hidden="true">
+              <span className="text-sm text-slate-400 dark:text-slate-300 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] shrink-0" aria-hidden="true">
                 &rarr;
               </span>
             </SmartLink>

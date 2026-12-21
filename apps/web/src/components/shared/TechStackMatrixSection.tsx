@@ -55,15 +55,15 @@ export const TechStackMatrixSection: React.FC<TechStackMatrixSectionProps> = ({
                   onClick={() => setActiveTechCat(catKey)}
                   className={`relative rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                     isSelected
-                      ? 'text-white'
-                      : 'bg-paper border border-ink-line text-[#425466] dark:text-slate-300 hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70'
+                      ? 'text-white dark:text-[#0B132B]'
+                      : 'bg-paper border border-ink-line text-[#425466] dark:text-slate-300 hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70'
                   }`}
                 >
                   {isSelected ? (
                     <motion.span
                       layoutId="tech-cat-pill"
                       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute inset-0 rounded-full bg-[#0052cb]"
+                      className="absolute inset-0 rounded-full bg-[#0052cb] dark:bg-[#7CD5C7]"
                     />
                   ) : null}
                   <span className="relative z-10">{catLabel}</span>

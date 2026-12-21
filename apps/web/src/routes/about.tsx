@@ -162,7 +162,7 @@ function AboutPage() {
             <SectionEyebrow number="01" label="Corporate Identity & Leadership" tone="dark" className="mb-6" />
             <h2 className="font-bricolage text-4xl sm:text-6xl font-semibold text-ink tracking-[-0.03em] leading-[1.02]">
               About{' '}
-              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
+              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">
                 CoVision Infotech.
               </span>
             </h2>
@@ -264,7 +264,7 @@ function AboutPage() {
                   <div className="mt-12 text-center">
                     <SmartLink
                       href="/contact"
-                      className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0052cb] text-white font-semibold text-xs sm:text-sm shadow-md hover:bg-[#003da8] transition-all"
+                      className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B] font-semibold text-xs sm:text-sm shadow-md hover:bg-[#003da8] dark:hover:bg-[#91DFD3] transition-all"
                     >
                       <span>Speak With Our Leadership Team</span>
                       <HoverArrow />
@@ -288,7 +288,7 @@ function AboutPage() {
                 </div>
                 <h2 className="font-bricolage text-3xl sm:text-5xl font-bold text-slate-900 dark:text-white tracking-[-0.03em]">
                   Frequently Asked{' '}
-                  <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">Questions</span>
+                  <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">Questions</span>
                 </h2>
                 <p className="mt-4 text-base text-slate-600 dark:text-slate-300">
                   Straightforward answers covering how we partner, protect your intellectual property, and deliver lasting value.
@@ -302,7 +302,7 @@ function AboutPage() {
                   onChange={(e) => setFaqQuery(e.target.value)}
                   aria-label="Search frequently asked questions"
                   placeholder="Search questions by keyword..."
-                  className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 text-base sm:text-sm text-slate-800 dark:text-white placeholder-slate-500 dark:placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0052cb] dark:focus:ring-[#5BC0BE]/45 focus:bg-white dark:focus:bg-[#3A506B] transition-all"
+                  className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 text-base sm:text-sm text-slate-800 dark:text-white placeholder-slate-500 dark:placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0052cb] dark:focus:ring-[#7CD5C7]/45 focus:bg-white dark:focus:bg-[#3A506B] transition-all"
                 />
               </div>
 
@@ -315,7 +315,7 @@ function AboutPage() {
                       onClick={() => setFaqCategory(cat)}
                       className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold capitalize transition-all cursor-pointer ${
                         faqCategory === cat
-                          ? 'bg-[#0052cb] text-white shadow-sm'
+                          ? 'bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B] shadow-sm dark:shadow-none'
                           : 'bg-slate-100 dark:bg-[#1C2541] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#3A506B]'
                       }`}
                     >

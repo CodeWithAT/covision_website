@@ -23,7 +23,7 @@ export const SectionEyebrow: React.FC<SectionEyebrowProps> = ({
       <span
         aria-hidden="true"
         className={`h-[2px] w-7 rounded-full shrink-0 ${
-          isDarkTone ? 'bg-[#0052cb] dark:bg-[#5BC0BE]' : 'bg-[#5BC0BE]'
+          isDarkTone ? 'bg-[#0052cb] dark:bg-[#7CD5C7]' : 'bg-[#7CD5C7]'
         }`}
       />
       <span className="font-semibold tracking-[0.18em]">{label}</span>

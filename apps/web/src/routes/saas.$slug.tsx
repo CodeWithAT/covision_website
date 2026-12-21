@@ -188,7 +188,7 @@ function SaaSDetailPage() {
           >
             {safeMetrics.slice(0, 3).map((m, idx) => (
               <div key={`${m.label}-${idx}`} className="p-5 sm:p-6">
-                <div className="font-mono text-[0.625rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#5BC0BE]">
+                <div className="font-mono text-[0.625rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
                   {m.label}
                 </div>
                 <div className="font-bricolage text-xl sm:text-2xl font-extrabold text-[#0A1628] dark:text-white mt-1 tabular-nums">
@@ -248,7 +248,7 @@ function SaaSDetailPage() {
                   </p>
                   {dossier.businessImpact ? (
                     <p className="text-xs sm:text-[0.8125rem] font-medium text-[#0A1628] dark:text-slate-100 pt-1.5 border-t border-slate-200/70 dark:border-[#3A506B]/65">
-                      <span className="font-mono text-[0.6875rem] uppercase tracking-wider text-[#0052cb] dark:text-[#5BC0BE] mr-1.5">
+                      <span className="font-mono text-[0.6875rem] uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7] mr-1.5">
                         Business Impact:
                       </span>
                       {dossier.businessImpact}
@@ -285,7 +285,7 @@ function SaaSDetailPage() {
 
             <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5">
               <div className="space-y-2.5">
-                <div className="font-mono text-[0.6875rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#5BC0BE]">
+                <div className="font-mono text-[0.6875rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
                   Business Impact
                 </div>
                 <p className="text-sm sm:text-base font-medium text-[#0A1628] dark:text-slate-100 leading-relaxed">
@@ -297,14 +297,14 @@ function SaaSDetailPage() {
               <div className="pt-4 border-t border-dashed border-slate-200 dark:border-[#3A506B]/85 flex flex-wrap items-center gap-3">
                 <SmartLink
                   href={demoHref}
-                  className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#5BC0BE] dark:hover:bg-[#72d2d0] dark:text-[#0B132B] text-xs sm:text-sm font-semibold transition-colors"
+                  className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#7CD5C7] dark:hover:bg-[#91DFD3] dark:text-[#0B132B] text-xs sm:text-sm font-semibold transition-colors"
                 >
                   <span>{maturity.tailoredCta}</span>
                   <HoverArrow />
                 </SmartLink>
                 <SmartLink
                   href="/contact?intent=technical"
-                  className="text-xs font-semibold text-[#425466] dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors"
+                  className="text-xs font-semibold text-[#425466] dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors"
                 >
                   Request architecture brief &rarr;
                 </SmartLink>
@@ -364,7 +364,7 @@ function SaaSDetailPage() {
               <SectionEyebrow number="03" label="Supported Integrations" />
               <h2 className="font-bricolage text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#0A1628] dark:text-white">
                 Native connectors vs.{' '}
-                <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
+                <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">
                   custom integration services.
                 </span>
               </h2>
@@ -395,8 +395,8 @@ function SaaSDetailPage() {
                     onClick={() => setIntegrationFilter(mode)}
                     className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                       selected
-                        ? 'bg-[#0052cb] text-white'
-                        : 'text-slate-600 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#5BC0BE]'
+                        ? 'bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B]'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#7CD5C7]'
                     }`}
                   >
                     {label}
@@ -464,7 +464,7 @@ function SaaSDetailPage() {
               <SectionEyebrow number="04" label="Onboarding, FAQs & Release Readiness" />
               <h2 className="font-bricolage text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#0A1628] dark:text-white">
                 Everything buyers need to{' '}
-                <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
+                <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">
                   evaluate and adopt safely.
                 </span>
               </h2>
@@ -492,13 +492,13 @@ function SaaSDetailPage() {
                     aria-selected={isSelected}
                     onClick={() => setReadinessTab(key)}
                     className={`relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                      isSelected ? 'text-white' : 'text-slate-600 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#5BC0BE]'
+                      isSelected ? 'text-white dark:text-[#0B132B]' : 'text-slate-600 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#7CD5C7]'
                     }`}
                   >
                     {isSelected ? (
                       <motion.span
                         layoutId="saas-readiness-tab-pill"
-                        className="absolute inset-0 rounded-xl bg-[#0052cb] shadow-xs"
+                        className="absolute inset-0 rounded-xl bg-[#0052cb] dark:bg-[#7CD5C7] shadow-xs"
                         transition={{ duration: 0.18 }}
                       />
                     ) : null}
@@ -627,7 +627,7 @@ function SaaSDetailPage() {
                 <div className="pt-2">
                   <SmartLink
                     href={demoHref}
-                    className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#5BC0BE] dark:hover:bg-[#72d2d0] dark:text-[#0B132B] text-xs font-semibold transition-colors"
+                    className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#7CD5C7] dark:hover:bg-[#91DFD3] dark:text-[#0B132B] text-xs font-semibold transition-colors"
                   >
                     <span>{maturity.tailoredCta}</span>
                     <HoverArrow />
@@ -657,7 +657,7 @@ function SaaSDetailPage() {
                   </SmartLink>
                   <SmartLink
                     href="/contact?intent=technical"
-                    className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#5BC0BE]"
+                    className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#7CD5C7]"
                   >
                     Request architecture docs &rarr;
                   </SmartLink>
@@ -717,10 +717,10 @@ function SaaSDetailPage() {
                     className="group rounded-2xl bg-white dark:bg-[#1C2541] stripe-card vercel-grid-frame p-6 flex flex-col justify-between space-y-4"
                   >
                     <div className="space-y-2">
-                      <div className="font-mono text-[0.65625rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#5BC0BE]">
+                      <div className="font-mono text-[0.65625rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
                         {sib.badge || sibMaturity.offeringType}
                       </div>
-                      <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors">
+                      <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors">
                         {sib.name}
                       </h3>
                       <p className="text-xs text-[#425466] dark:text-slate-300 line-clamp-2 leading-relaxed">

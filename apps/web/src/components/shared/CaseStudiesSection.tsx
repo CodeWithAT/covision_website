@@ -108,7 +108,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous Case Study"
-                className="size-9 rounded-full bg-white dark:bg-[#1C2541] border border-ink-line flex items-center justify-center text-ink hover:bg-neutral-100 dark:hover:bg-[#1C2541] hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 transition-colors cursor-pointer shadow-2xs"
+                className="size-9 rounded-full bg-white dark:bg-[#1C2541] border border-ink-line flex items-center justify-center text-ink hover:bg-neutral-100 dark:hover:bg-[#1C2541] hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 transition-colors cursor-pointer shadow-2xs"
               >
                 <ChevronLeft className="size-4" aria-hidden="true" />
               </button>
@@ -116,7 +116,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                 type="button"
                 onClick={handleNext}
                 aria-label="Next Case Study"
-                className="size-9 rounded-full bg-white dark:bg-[#1C2541] border border-ink-line flex items-center justify-center text-ink hover:bg-neutral-100 dark:hover:bg-[#1C2541] hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 transition-colors cursor-pointer shadow-2xs"
+                className="size-9 rounded-full bg-white dark:bg-[#1C2541] border border-ink-line flex items-center justify-center text-ink hover:bg-neutral-100 dark:hover:bg-[#1C2541] hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 transition-colors cursor-pointer shadow-2xs"
               >
                 <ChevronRight className="size-4" aria-hidden="true" />
               </button>
@@ -144,7 +144,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                   {isSelected ? (
                     <motion.span
                       layoutId="case-study-tab-pill"
-                      className="absolute inset-0 rounded-xl bg-[#0052cb] shadow-sm shadow-blue-600/25"
+                      className="absolute inset-0 rounded-xl bg-[#0052cb] dark:bg-[#7CD5C7] shadow-sm shadow-blue-600/25 dark:shadow-none"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                     />
                   ) : null}
@@ -251,7 +251,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                   {architectureText ? (
                     <div className="p-4 rounded-2xl bg-blue-50/60 dark:bg-[#1C1C22] border border-blue-200/70 dark:border-[#3A506B]/85">
                       <div className="text-[0.6875rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-300 mb-1 flex items-center gap-1.5">
-                        <span className="size-1.5 rounded-full bg-[#0052cb] dark:bg-[#5BC0BE]" />
+                        <span className="size-1.5 rounded-full bg-[#0052cb] dark:bg-[#7CD5C7]" />
                         <span>How CoVision Solved It</span>
                       </div>
                       <div className="text-xs sm:text-sm text-neutral-800 dark:text-slate-200 font-medium leading-relaxed">
@@ -310,7 +310,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                 <div className="pt-2 flex flex-wrap items-center gap-3">
                   <SmartLink
                     href={`/case-studies/${activeStudy.slug}`}
-                    className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0052cb] text-white font-bold text-xs hover:bg-[#003da8] transition-colors shadow-sm"
+                    className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B] font-bold text-xs hover:bg-[#003da8] dark:hover:bg-[#91DFD3] transition-colors shadow-sm"
                   >
                     <span>Read Full Case Story</span>
                     <HoverArrow />
@@ -319,7 +319,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => setArchitectureModalOpen(true)}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-paper text-ink font-bold text-xs border border-ink-line hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-paper text-ink font-bold text-xs border border-ink-line hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors cursor-pointer"
                   >
                     <Layers className="size-4 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
                     <span>View Solution Overview</span>
@@ -392,7 +392,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => setArchitectureModalOpen(false)}
-                    className="px-4 py-2 rounded-xl bg-[#0A1628] dark:bg-[#5BC0BE] text-white dark:text-[#0B132B] text-xs font-semibold hover:bg-[#0052cb] dark:hover:bg-[#72d2d0] transition-colors cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#0A1628] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B] text-xs font-semibold hover:bg-[#0052cb] dark:hover:bg-[#91DFD3] transition-colors cursor-pointer"
                   >
                     Close
                   </button>

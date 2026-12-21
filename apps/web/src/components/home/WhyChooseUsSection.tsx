@@ -31,7 +31,7 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({
 
           <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.05] tracking-[-0.03em] text-[#0A1628] dark:text-white">
             Clear communication. Thoughtful architecture.{' '}
-            <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
+            <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">
               Reliable delivery.
             </span>
           </h2>

@@ -77,7 +77,7 @@ export const HomeInsightsSection: React.FC<HomeInsightsSectionProps> = ({
             <SectionEyebrow number={sectionNumber} label="Insights & Technical Resources" tone="dark" />
             <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.025em] text-[#0A1628] dark:text-white leading-[1.06]">
               Practical engineering{' '}
-              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
+              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">
                 insights &amp; guides.
               </span>
             </h2>
@@ -88,7 +88,7 @@ export const HomeInsightsSection: React.FC<HomeInsightsSectionProps> = ({
 
           <SmartLink
             href="/insights"
-            className="group shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 text-xs sm:text-sm font-semibold text-[#0A1628] dark:text-slate-100 transition-colors shadow-2xs"
+            className="group shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 text-xs sm:text-sm font-semibold text-[#0A1628] dark:text-slate-100 transition-colors shadow-2xs"
           >
             <span>Browse All Insights</span>
             <HoverArrow />
@@ -134,7 +134,7 @@ export const HomeInsightsSection: React.FC<HomeInsightsSectionProps> = ({
                       </span>
                     </div>
 
-                    <h3 className="font-bricolage text-lg sm:text-xl font-bold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors leading-snug">
+                    <h3 className="font-bricolage text-lg sm:text-xl font-bold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors leading-snug">
                       {sanitizePublicClaimText(post.title)}
                     </h3>
                     <p className="text-xs sm:text-sm text-[#425466] dark:text-slate-300 line-clamp-3 leading-relaxed">
@@ -170,7 +170,7 @@ export const HomeInsightsSection: React.FC<HomeInsightsSectionProps> = ({
                     </span>
                   </div>
 
-                  <h3 className="font-bricolage text-lg sm:text-xl font-bold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors leading-snug">
+                  <h3 className="font-bricolage text-lg sm:text-xl font-bold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors leading-snug">
                     {card.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-[#425466] dark:text-slate-300 leading-relaxed">

@@ -90,7 +90,7 @@ function VideosIndexPage() {
                     className="w-full h-full object-cover opacity-80"
                   />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="size-12 rounded-full bg-[#0052cb] text-white grid place-items-center shadow-lg group-hover:scale-105 transition-transform">
+                    <span className="size-12 rounded-full bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B] grid place-items-center shadow-lg group-hover:scale-105 transition-transform">
                       <Play className="size-5" aria-hidden="true" />
                     </span>
                   </div>

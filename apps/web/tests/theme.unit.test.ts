@@ -122,7 +122,7 @@ describe('Dark & Light Theme Shift Architecture', () => {
     expect(css).toContain('--color-paper: #0B132B')
     expect(css).toContain('--color-paper-deep: #1C2541')
     expect(css).toContain('--color-slate-surface: #3A506B')
-    expect(css).toContain('--color-accent-cyan: #5BC0BE')
+    expect(css).toContain('--color-accent-cyan: #7CD5C7')
     expect(css).toContain('--color-ink: #F8FAFC')
     expect(css).toContain('--color-ink-secondary: #CBD5E1')
     expect(css).not.toContain('#050B14')
@@ -148,13 +148,14 @@ describe('Dark & Light Theme Shift Architecture', () => {
 
   it('keeps explicit dark-safe surface contrast on CtaPill and across all TSX files without navy/cyan AI glow regressions', () => {
     const ctaSrc = fs.readFileSync(path.resolve(__dirname, '../src/components/ui/CtaPill.tsx'), 'utf8')
-    expect(ctaSrc).toContain('bg-[#0A1628] dark:bg-[#5BC0BE] text-white dark:text-[#0B132B]')
+    expect(ctaSrc).toContain('bg-[#0A1628] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B]')
 
     const srcRoot = path.resolve(__dirname, '../src')
     const tsxFiles = collectTsxFiles(srcRoot)
     const contrastTraps: string[] = []
     const aiBlueRegressions: string[] = []
-    const forbiddenBlueRe = /#050B14|#0B1526|#101E36|#060E1B|#0D2552|\bsky-(?:300|400|500)\b|#38bdf8|rgba\(0,102,255|\bblur-[23]xl\b/i
+    const forbiddenBlueRe = /#050B14|#0B1526|#101E36|#060E1B|#0D2552|\bsky-(?:300|400|500)\b|#38bdf8|rgba\(0,102,255|\bblur-[23]xl\b|dark:bg-\[#0052cb\]|dark:border-\[#0052cb\]|dark:hover:bg-\[#003da8\]/i
+    const unguardedDarkBgBlueRe = /\bbg-\[#0052cb\]/
 
     for (const file of tsxFiles) {
       const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/)
@@ -163,6 +164,9 @@ describe('Dark & Light Theme Shift Architecture', () => {
           contrastTraps.push(`${path.relative(srcRoot, file)}:${idx + 1}`)
         }
         if (forbiddenBlueRe.test(line)) {
+          aiBlueRegressions.push(`${path.relative(srcRoot, file)}:${idx + 1}`)
+        }
+        if (unguardedDarkBgBlueRe.test(line) && !line.includes('dark:bg-') && !line.includes('dark:!bg-')) {
           aiBlueRegressions.push(`${path.relative(srcRoot, file)}:${idx + 1}`)
         }
       })

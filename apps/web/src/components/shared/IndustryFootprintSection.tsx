@@ -38,7 +38,7 @@ export const IndustryFootprintSection: React.FC<IndustryFootprintSectionProps> =
           <div className="relative mt-6 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <h2 className="max-w-3xl font-bricolage text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.04] tracking-[-0.03em] text-white">
               Enterprise software built for your{' '}
-              <span className="font-editorial italic font-normal text-[#5BC0BE]">industry.</span>
+              <span className="font-editorial italic font-normal text-[#7CD5C7]">industry.</span>
             </h2>
             <p className="max-w-md font-inter-tight text-sm sm:text-base leading-relaxed text-white/75">
               Every sector operates under distinct compliance, performance, and customer expectations. We design dependable, purpose-built platforms aligned with how your industry moves.
@@ -66,7 +66,7 @@ export const IndustryFootprintSection: React.FC<IndustryFootprintSectionProps> =
                     ) : null}
                     <span
                       className={`relative font-inter-tight text-xs tabular-nums transition-colors duration-300 ${
-                        isSelected ? 'text-[#5BC0BE] font-bold' : 'text-zinc-400 group-hover:text-white'
+                        isSelected ? 'text-[#7CD5C7] font-bold' : 'text-zinc-400 group-hover:text-white'
                       }`}
                     >
                       0{idx + 1}
@@ -116,7 +116,7 @@ export const IndustryFootprintSection: React.FC<IndustryFootprintSectionProps> =
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {active.specs.map((spec, sIdx) => (
                           <div key={`${spec.label}-${sIdx}`} className="flex items-center gap-2.5 text-xs text-white/80">
-                            <span className="size-1.5 rounded-full bg-[#0052cb] shrink-0" />
+                            <span className="size-1.5 rounded-full bg-[#0052cb] dark:bg-[#7CD5C7] shrink-0" />
                             <span>{sanitizePublicClaimText(spec.label)}</span>
                           </div>
                         ))}
@@ -128,7 +128,7 @@ export const IndustryFootprintSection: React.FC<IndustryFootprintSectionProps> =
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-4 border-t border-white/10">
                       {active.metrics!.map((m, mIdx) => (
                         <div key={`${m.label}-${mIdx}`} className="rounded-xl bg-white/[0.05] p-3 border border-white/10">
-                          <div className="font-bricolage text-xl font-bold text-[#5BC0BE]">
+                          <div className="font-bricolage text-xl font-bold text-[#7CD5C7]">
                             {sanitizePublicClaimText(m.value)}
                           </div>
                           <div className="text-[0.6875rem] text-slate-300 mt-0.5">
@@ -142,7 +142,7 @@ export const IndustryFootprintSection: React.FC<IndustryFootprintSectionProps> =
                   <div className="pt-2">
                     <SmartLink
                       href={`/contact?service=${encodeURIComponent(`${active.title} Architecture Consultation`)}`}
-                      className="group inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white text-[#0A1628] text-xs font-semibold hover:bg-[#0052cb] hover:text-white transition-all"
+                      className="group inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white text-[#0A1628] text-xs font-semibold hover:bg-[#0052cb] hover:text-white dark:bg-[#7CD5C7] dark:text-[#0B132B] dark:hover:bg-[#91DFD3] transition-all"
                     >
                       <span>Consult {active.title.split(' ')[0]} Specialist</span>
                       <HoverArrow />
@@ -193,7 +193,7 @@ export const IndustryFootprintSection: React.FC<IndustryFootprintSectionProps> =
                         <div className="space-y-1.5 pt-2">
                           {ind.specs.map((s, sIdx) => (
                             <div key={`${s.label}-${sIdx}`} className="flex items-center gap-2 text-xs text-white/80">
-                              <span className="size-1 rounded-full bg-[#0052cb] shrink-0" />
+                              <span className="size-1 rounded-full bg-[#0052cb] dark:bg-[#7CD5C7] shrink-0" />
                               <span>{sanitizePublicClaimText(s.label)}</span>
                             </div>
                           ))}

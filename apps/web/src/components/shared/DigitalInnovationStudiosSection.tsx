@@ -230,7 +230,7 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
             <SectionEyebrow number={sectionNumber} label={contextLabel} tone="dark" />
             <h2 className="font-bricolage text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.04] text-[#0A1628] dark:text-white">
               Digital Innovation Built Around{' '}
-              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
+              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">
                 Studios, Pods &amp; Trust.
               </span>
             </h2>
@@ -261,15 +261,15 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
                   onClick={() => setMode(tabId)}
                   className={`relative px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                     isSelected
-                      ? 'text-white'
-                      : 'text-[#425466] dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#5BC0BE]'
+                      ? 'text-white dark:text-[#0B132B]'
+                      : 'text-[#425466] dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#7CD5C7]'
                   }`}
                 >
                   {isSelected ? (
                     <motion.span
                       layoutId="innovation-mode-pill"
                       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute inset-0 rounded-xl bg-[#0052cb] shadow-sm"
+                      className="absolute inset-0 rounded-xl bg-[#0052cb] dark:bg-[#7CD5C7] shadow-sm"
                     />
                   ) : null}
                   <span className="relative z-10">{tabLabel}</span>
@@ -302,14 +302,14 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
                       onClick={() => setSelectedStudioId(studio.id)}
                       className={`text-left p-5 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-1 items-center gap-4 ${
                         isActive
-                          ? 'bg-white dark:bg-[#1C2541] border-[#0052cb] dark:border-[#5BC0BE]/55 shadow-md ring-1 ring-[#0052cb]/20 dark:ring-[#5BC0BE]/30'
-                          : 'bg-white/75 dark:bg-[#1C2541] border-slate-200/90 dark:border-[#3A506B]/85 hover:bg-white dark:hover:bg-[#1C2541]/80 hover:border-slate-300 dark:hover:border-[#5BC0BE]/60'
+                          ? 'bg-white dark:bg-[#1C2541] border-[#0052cb] dark:border-[#7CD5C7]/55 shadow-md ring-1 ring-[#0052cb]/20 dark:ring-[#7CD5C7]/30'
+                          : 'bg-white/75 dark:bg-[#1C2541] border-slate-200/90 dark:border-[#3A506B]/85 hover:bg-white dark:hover:bg-[#1C2541]/80 hover:border-slate-300 dark:hover:border-[#7CD5C7]/60'
                       }`}
                     >
                       <div
                         className={`size-11 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                           isActive
-                            ? 'bg-[#0052cb] text-white'
+                            ? 'bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B]'
                             : 'bg-blue-50 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-slate-200 border border-blue-100 dark:border-[#3A506B]/85'
                         }`}
                       >
@@ -388,7 +388,7 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
                 </div>
 
                 <div className="relative z-10 mt-8 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <p className="font-editorial italic text-sm text-[#5BC0BE] max-w-md">
+                  <p className="font-editorial italic text-sm text-[#7CD5C7] max-w-md">
                     {activeStudio.outcomeHighlight}
                   </p>
                   <SmartLink
@@ -453,7 +453,7 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
                   </div>
                   <SmartLink
                     href="/contact?service=Dedicated+Innovation+Pod"
-                    className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0052cb] hover:bg-[#0066ff] text-white text-xs font-semibold transition-colors shrink-0"
+                    className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0052cb] dark:bg-[#7CD5C7] hover:bg-[#0066ff] dark:hover:bg-[#91DFD3] text-white dark:text-[#0B132B] text-xs font-semibold transition-colors shrink-0"
                   >
                     <span>Scope a Dedicated Pod</span>
                     <HoverArrow />

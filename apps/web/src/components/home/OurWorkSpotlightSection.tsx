@@ -38,7 +38,7 @@ export const OurWorkSpotlightSection: React.FC<OurWorkSpotlightSectionProps> = (
 
             <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.025em] text-[#0A1628] dark:text-white leading-[1.06]">
               Real solutions.{' '}
-              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
+              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">
                 Lasting impact.
               </span>
             </h2>
@@ -53,7 +53,7 @@ export const OurWorkSpotlightSection: React.FC<OurWorkSpotlightSectionProps> = (
 
           <SmartLink
             href="/case-studies"
-            className="group shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#5BC0BE] dark:hover:bg-[#72d2d0] dark:text-[#0B132B] text-xs sm:text-sm font-semibold shadow-2xs transition-colors"
+            className="group shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#7CD5C7] dark:hover:bg-[#91DFD3] dark:text-[#0B132B] text-xs sm:text-sm font-semibold shadow-2xs transition-colors"
           >
             <span>Explore All Case Studies</span>
             <HoverArrow />
@@ -97,7 +97,7 @@ export const OurWorkSpotlightSection: React.FC<OurWorkSpotlightSectionProps> = (
 
                   <div className="p-5 sm:p-6 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-[0.6875rem] font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#5BC0BE]">
+                      <span className="inline-flex items-center gap-1.5 text-[0.6875rem] font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
                         <Icon className="size-3.5 shrink-0" aria-hidden="true" />
                         <span>{safeStudy.industryLabel}</span>
                       </span>
@@ -111,7 +111,7 @@ export const OurWorkSpotlightSection: React.FC<OurWorkSpotlightSectionProps> = (
                       {safeStudy.clientName}
                     </div>
 
-                    <h3 className="font-bricolage text-[1.0625rem] sm:text-lg font-bold leading-snug text-[#0A1628] dark:text-slate-100 line-clamp-3 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors">
+                    <h3 className="font-bricolage text-[1.0625rem] sm:text-lg font-bold leading-snug text-[#0A1628] dark:text-slate-100 line-clamp-3 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors">
                       {safeStudy.title}
                     </h3>
 

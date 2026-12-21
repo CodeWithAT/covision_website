@@ -132,7 +132,7 @@ function CaseStudiesIndexPage() {
                   />
                   <h2 className="font-bricolage text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#0A1628] dark:text-white">
                     Browse Every Client{' '}
-                    <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
+                    <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">
                       Transformation
                     </span>
                   </h2>
@@ -152,13 +152,13 @@ function CaseStudiesIndexPage() {
                           type="button"
                           onClick={() => setActiveIndustry(industry)}
                           className={`relative px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
-                            isSelected ? 'text-white' : 'text-[#425466] dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#5BC0BE]'
+                            isSelected ? 'text-white dark:text-[#0B132B]' : 'text-[#425466] dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#7CD5C7]'
                           }`}
                         >
                           {isSelected ? (
                             <motion.span
                               layoutId="cs-hub-industry-pill"
-                              className="absolute inset-0 rounded-xl bg-[#0052cb]"
+                              className="absolute inset-0 rounded-xl bg-[#0052cb] dark:bg-[#7CD5C7]"
                               transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                             />
                           ) : null}
@@ -200,7 +200,7 @@ function CaseStudiesIndexPage() {
                         </div>
                         <div className="p-6 sm:p-7 space-y-3">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="text-[0.6875rem] font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#5BC0BE]">
+                            <span className="text-[0.6875rem] font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
                               {safeStudy.industryLabel}
                             </span>
                             {safeStudy.metricValue ? (
@@ -212,7 +212,7 @@ function CaseStudiesIndexPage() {
                           <div className="text-[0.6875rem] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-300">
                             {safeStudy.clientName}
                           </div>
-                          <h3 className="font-bricolage text-xl font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors leading-snug">
+                          <h3 className="font-bricolage text-xl font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors leading-snug">
                             {safeStudy.title}
                           </h3>
                           <p className="text-sm text-[#425466] dark:text-slate-300 line-clamp-3 leading-relaxed">

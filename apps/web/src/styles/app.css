@@ -20,7 +20,7 @@
   --color-accent: #0052cb;
   --color-accent-hover: #003da8;
   --color-accent-light: #2563eb;
-  --color-accent-cyan: #5BC0BE;
+  --color-accent-cyan: #7CD5C7;
   --color-slate-surface: #F8FAFC;
   --color-dark-void: #0B132B;
   --color-dark-surface: #1C2541;
@@ -52,6 +52,12 @@ html.dark {
   --color-ink-muted: rgba(226, 232, 240, 0.78);
   --color-ink-line: rgba(58, 80, 107, 0.62);
   --color-slate-surface: #3A506B;
+  --color-brand-primary: #7CD5C7;
+  --color-cobalt: #7CD5C7;
+  --color-electric: #7CD5C7;
+  --color-accent: #7CD5C7;
+  --color-accent-hover: #91DFD3;
+  --color-accent-light: #7CD5C7;
   color-scheme: dark;
 }
 
@@ -89,7 +95,7 @@ html.dark {
   html.dark summary:focus-visible,
   html.dark [role="button"]:focus-visible,
   html.dark [role="tab"]:focus-visible {
-    outline-color: #5BC0BE;
+    outline-color: #7CD5C7;
   }
 
   body {
@@ -169,7 +175,7 @@ html.dark .stripe-card {
   border-color: rgba(58, 80, 107, 0.7);
   box-shadow:
     0 12px 28px -10px rgba(4, 9, 24, 0.65),
-    inset 0 1px 0 0 rgba(91, 192, 190, 0.06);
+    inset 0 1px 0 0 rgba(124, 213, 199, 0.06);
 }
 
 .stripe-card:hover {
@@ -181,17 +187,17 @@ html.dark .stripe-card {
 }
 
 html.dark .stripe-card:hover {
-  border-color: rgba(91, 192, 190, 0.45);
+  border-color: rgba(124, 213, 199, 0.45);
   box-shadow:
     0 16px 32px -12px rgba(4, 9, 24, 0.8),
-    inset 0 1px 0 0 rgba(91, 192, 190, 0.14);
+    inset 0 1px 0 0 rgba(124, 213, 199, 0.14);
 }
 
 .stripe-card-dark {
   border: 1px solid rgba(58, 80, 107, 0.65);
   box-shadow:
     0 16px 36px -14px rgba(4, 9, 24, 0.55),
-    inset 0 1px 0 0 rgba(91, 192, 190, 0.08);
+    inset 0 1px 0 0 rgba(124, 213, 199, 0.08);
   transition:
     transform 0.24s var(--ease-premium),
     box-shadow 0.24s var(--ease-premium),
@@ -200,10 +206,10 @@ html.dark .stripe-card:hover {
 
 .stripe-card-dark:hover {
   transform: translateY(-1.5px);
-  border-color: rgba(91, 192, 190, 0.5);
+  border-color: rgba(124, 213, 199, 0.5);
   box-shadow:
     0 20px 40px -14px rgba(4, 9, 24, 0.72),
-    inset 0 1px 0 0 rgba(91, 192, 190, 0.16);
+    inset 0 1px 0 0 rgba(124, 213, 199, 0.16);
 }
 
 .stripe-input {
@@ -224,11 +230,11 @@ html.dark .stripe-card:hover {
 }
 
 html.dark .stripe-input:focus {
-  border-color: #5BC0BE;
+  border-color: #7CD5C7;
   background-color: #1C2541;
   box-shadow:
     0 1px 2px rgba(4, 9, 24, 0.45),
-    0 0 0 2px rgba(91, 192, 190, 0.24);
+    0 0 0 2px rgba(124, 213, 199, 0.24);
 }
 
 .ease-premium {
@@ -248,7 +254,7 @@ html.dark .vercel-grid-frame {
   border-color: rgba(58, 80, 107, 0.7);
   box-shadow:
     0 24px 56px -22px rgba(4, 9, 24, 0.76),
-    inset 0 1px 0 0 rgba(91, 192, 190, 0.08);
+    inset 0 1px 0 0 rgba(124, 213, 199, 0.08);
 }
 
 .vercel-window {
@@ -256,7 +262,7 @@ html.dark .vercel-grid-frame {
   border: 1px solid rgba(58, 80, 107, 0.7);
   box-shadow:
     0 24px 56px -18px rgba(4, 9, 24, 0.78),
-    inset 0 1px 0 0 rgba(91, 192, 190, 0.1);
+    inset 0 1px 0 0 rgba(124, 213, 199, 0.1);
 }
 
 .vercel-kbd {
@@ -273,7 +279,7 @@ html.dark .vercel-grid-frame {
 html.dark .vercel-kbd {
   border-color: #3A506B;
   background: #1C2541;
-  color: #5BC0BE;
+  color: #7CD5C7;
 }
 
 /* Marquee animations matching original keyframes & smooth GPU acceleration */
@@ -385,7 +391,7 @@ html.dark .bg-grid-pattern {
 }
 
 html.dark .bg-dots-pattern {
-  background-image: radial-gradient(rgba(91, 192, 190, 0.16) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(124, 213, 199, 0.16) 1px, transparent 1px);
 }
 
 html.dark .bg-radial-glow,
@@ -413,7 +419,7 @@ html.dark ::-webkit-scrollbar-thumb {
 }
 
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #5BC0BE;
+  background: #7CD5C7;
 }
 
 .glass-card-hover {
@@ -423,6 +429,10 @@ html.dark ::-webkit-scrollbar-thumb:hover {
 .glass-card-hover:hover {
   transform: translateY(-1.5px);
   box-shadow: 0 12px 24px -10px rgba(10, 22, 40, 0.12), 0 0 0 1px rgba(0, 82, 203, 0.28);
+}
+
+html.dark .glass-card-hover:hover {
+  box-shadow: 0 14px 28px -10px rgba(4, 9, 24, 0.75), 0 0 0 1px rgba(124, 213, 199, 0.48);
 }
 
 .glass-pill-light {
@@ -448,6 +458,21 @@ html.dark ::-webkit-scrollbar-thumb:hover {
 .btn-shimmer-cobalt:focus-visible {
   outline: 2px solid #0052cb;
   outline-offset: 2px;
+}
+
+html.dark .btn-shimmer-cobalt {
+  background-color: #7CD5C7;
+  color: #0B132B;
+  box-shadow: 0 1px 2px 0 rgba(4, 9, 24, 0.35);
+}
+
+html.dark .btn-shimmer-cobalt:hover {
+  background-color: #91DFD3;
+  box-shadow: 0 2px 8px -1px rgba(4, 9, 24, 0.45);
+}
+
+html.dark .btn-shimmer-cobalt:focus-visible {
+  outline-color: #7CD5C7;
 }
 
 .no-scrollbar::-webkit-scrollbar,

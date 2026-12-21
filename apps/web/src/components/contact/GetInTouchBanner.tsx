@@ -81,7 +81,7 @@ export const GetInTouchBanner: React.FC<GetInTouchBannerProps> = ({
         <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7 space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] text-xs font-semibold text-zinc-200 font-inter-tight border border-white/15">
-              <Sparkles className="size-3.5 text-[#5BC0BE]" aria-hidden="true" />
+              <Sparkles className="size-3.5 text-[#7CD5C7]" aria-hidden="true" />
               <span>Start Your Next Project</span>
             </div>
 
@@ -89,7 +89,7 @@ export const GetInTouchBanner: React.FC<GetInTouchBannerProps> = ({
               {headline.includes("what's next") ? (
                 <>
                   Let’s shape{' '}
-                  <span className="font-editorial italic font-normal text-[#5BC0BE]">
+                  <span className="font-editorial italic font-normal text-[#7CD5C7]">
                     what’s next
                   </span>{' '}
                   for your business.
@@ -125,7 +125,7 @@ export const GetInTouchBanner: React.FC<GetInTouchBannerProps> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter work email for consultation"
-                className="flex-1 bg-transparent px-4 py-3 text-base sm:text-sm text-white placeholder-zinc-400 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5BC0BE] min-w-0"
+                className="flex-1 bg-transparent px-4 py-3 text-base sm:text-sm text-white placeholder-zinc-400 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7CD5C7] min-w-0"
               />
               <button
                 type="submit"

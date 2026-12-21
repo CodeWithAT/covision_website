@@ -87,7 +87,7 @@ export const PillarClientsSection: React.FC<PillarClientsSectionProps> = ({
 
             <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#0A1628] dark:text-white tracking-[-0.03em] leading-[1.06]">
               Enterprise sectors &amp;{' '}
-              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
+              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">
                 production ecosystems.
               </span>
             </h2>
@@ -117,13 +117,13 @@ export const PillarClientsSection: React.FC<PillarClientsSectionProps> = ({
                   type="button"
                   onClick={() => setActiveSector(key)}
                   className={`relative px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
-                    isSelected ? 'text-white' : 'text-[#425466] dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#5BC0BE]'
+                    isSelected ? 'text-white dark:text-[#0B132B]' : 'text-[#425466] dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#7CD5C7]'
                   }`}
                 >
                   {isSelected ? (
                     <motion.span
                       layoutId="pillar-sector-filter-pill"
-                      className="absolute inset-0 rounded-xl bg-[#0052cb]"
+                      className="absolute inset-0 rounded-xl bg-[#0052cb] dark:bg-[#7CD5C7]"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                     />
                   ) : null}
@@ -167,7 +167,7 @@ export const PillarClientsSection: React.FC<PillarClientsSectionProps> = ({
           <div className="space-y-1.5 text-center md:text-left">
             <h3 className="font-bricolage text-xl sm:text-2xl font-bold">
               Need references relevant to your{' '}
-              <span className="font-editorial italic font-normal text-[#5BC0BE]">
+              <span className="font-editorial italic font-normal text-[#7CD5C7]">
                 industry &amp; compliance scope?
               </span>
             </h3>
@@ -178,7 +178,7 @@ export const PillarClientsSection: React.FC<PillarClientsSectionProps> = ({
 
           <SmartLink
             href="/contact?intent=project"
-            className="group px-6 py-3.5 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#5BC0BE] dark:hover:bg-[#72d2d0] dark:text-[#0B132B] font-semibold text-xs sm:text-sm transition-colors shadow-sm whitespace-nowrap shrink-0 inline-flex items-center gap-2"
+            className="group px-6 py-3.5 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#7CD5C7] dark:hover:bg-[#91DFD3] dark:text-[#0B132B] font-semibold text-xs sm:text-sm transition-colors shadow-sm whitespace-nowrap shrink-0 inline-flex items-center gap-2"
           >
             <span>Discuss your project</span>
             <HoverArrow />

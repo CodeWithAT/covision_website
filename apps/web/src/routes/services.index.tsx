@@ -111,7 +111,7 @@ function ServicesPage() {
               <SectionEyebrow number="01" label="Our practices" tone="dark" />
               <h2 className="mt-3 font-bricolage text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink leading-[1.08]">
                 Six practices,{' '}
-                <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">one delivery team.</span>
+                <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">one delivery team.</span>
               </h2>
             </div>
 
@@ -139,7 +139,7 @@ function ServicesPage() {
                         <Icon className="size-4" aria-hidden="true" />
                         <span>Practice {num}</span>
                       </div>
-                      <h3 className="mt-2.5 font-bricolage text-xl font-bold leading-snug text-ink transition-colors group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE]">
+                      <h3 className="mt-2.5 font-bricolage text-xl font-bold leading-snug text-ink transition-colors group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7]">
                         {card.title}
                       </h3>
                       <p className="mt-2 flex-1 text-sm leading-relaxed text-neutral-600 dark:text-slate-300">{summary}</p>

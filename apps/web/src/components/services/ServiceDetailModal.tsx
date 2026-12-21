@@ -54,7 +54,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
             type="button"
             aria-label="Close service dossier"
             onClick={onClose}
-            className="absolute top-6 right-6 p-2 rounded-full bg-white dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 text-slate-500 dark:text-slate-300 hover:text-slate-800 dark:hover:text-[#5BC0BE] hover:bg-slate-50 dark:hover:bg-[#3A506B] transition-colors cursor-pointer"
+            className="absolute top-6 right-6 p-2 rounded-full bg-white dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 text-slate-500 dark:text-slate-300 hover:text-slate-800 dark:hover:text-[#7CD5C7] hover:bg-slate-50 dark:hover:bg-[#3A506B] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -148,7 +148,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
           <SmartLink
             href={`/contact?intent=${getServicePageStandard(service.slug).nextStep.intent}&service=${encodeURIComponent(service.title)}`}
             onClick={onClose}
-            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#5BC0BE] dark:hover:bg-[#72d2d0] dark:text-[#0B132B] text-xs sm:text-sm font-bold shadow-md shadow-blue-600/20 transition-all shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#7CD5C7] dark:hover:bg-[#91DFD3] dark:text-[#0B132B] text-xs sm:text-sm font-bold shadow-md shadow-blue-600/20 dark:shadow-none transition-all shrink-0"
           >
             <span>Request Scope for this Service</span>
             <ArrowRight className="size-4" aria-hidden="true" />

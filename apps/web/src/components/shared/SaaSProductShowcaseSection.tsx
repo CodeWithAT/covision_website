@@ -59,7 +59,7 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
             />
             <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#0A1628] dark:text-white leading-[1.06]">
               Ready-to-deploy software products,{' '}
-              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
+              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">
                 engineered like developer platforms.
               </span>
             </h2>
@@ -72,7 +72,7 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <SmartLink
               href="/saas#compare"
-              className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#F8FAFC] dark:bg-[#1C2541] hover:bg-blue-50 dark:hover:bg-[#3A506B] border border-slate-200 dark:border-[#3A506B]/85 hover:border-[#0052cb]/40 dark:hover:border-[#5BC0BE]/70 text-xs font-semibold text-[#0A1628] dark:text-slate-100 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors"
+              className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#F8FAFC] dark:bg-[#1C2541] hover:bg-blue-50 dark:hover:bg-[#3A506B] border border-slate-200 dark:border-[#3A506B]/85 hover:border-[#0052cb]/40 dark:hover:border-[#7CD5C7]/70 text-xs font-semibold text-[#0A1628] dark:text-slate-100 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors"
             >
               <span>Compare All {products.length} Platforms</span>
               <HoverArrow />
@@ -81,7 +81,7 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
             {compactOnHome ? (
               <SmartLink
                 href="/saas"
-                className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0A1628] dark:bg-[#5BC0BE] hover:bg-[#0052cb] dark:hover:bg-[#72d2d0] text-white dark:text-[#0B132B] text-xs font-semibold transition-colors"
+                className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0A1628] dark:bg-[#7CD5C7] hover:bg-[#0052cb] dark:hover:bg-[#91DFD3] text-white dark:text-[#0B132B] text-xs font-semibold transition-colors"
               >
                 <span>Open Full SaaS Hub</span>
                 <HoverArrow />
@@ -108,7 +108,7 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
                   >
                     <span
                       className={`size-1.5 rounded-full ${
-                        isSelected ? 'bg-[#0052cb] dark:bg-[#5BC0BE]' : 'bg-slate-300 dark:bg-[#3A506B]'
+                        isSelected ? 'bg-[#0052cb] dark:bg-[#7CD5C7]' : 'bg-slate-300 dark:bg-[#3A506B]'
                       }`}
                       aria-hidden="true"
                     />
@@ -116,7 +116,7 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
                     {isSelected ? (
                       <motion.span
                         layoutId="vercel-saas-tab-indicator"
-                        className="absolute inset-x-2 bottom-0 h-[2px] bg-[#0052cb] dark:bg-[#5BC0BE] rounded-full"
+                        className="absolute inset-x-2 bottom-0 h-[2px] bg-[#0052cb] dark:bg-[#7CD5C7] rounded-full"
                         transition={{ type: 'spring', stiffness: 450, damping: 34 }}
                       />
                     ) : null}
@@ -140,7 +140,7 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
               <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-6 bg-white dark:bg-[#1C2541]">
                 <div className="space-y-5">
                   <div>
-                    <div className="text-[0.6875rem] font-mono uppercase tracking-[0.16em] text-[#0052cb] dark:text-[#5BC0BE] font-semibold">
+                    <div className="text-[0.6875rem] font-mono uppercase tracking-[0.16em] text-[#0052cb] dark:text-[#7CD5C7] font-semibold">
                       {activeProduct.badge || maturity.offeringType}
                     </div>
                     <h3 className="mt-2 font-bricolage text-2xl sm:text-3xl font-bold text-[#0A1628] dark:text-white tracking-tight">
@@ -167,7 +167,7 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
                           }`}
                         >
                           <CheckCircle2
-                            className="size-4 text-[#0052cb] dark:text-[#5BC0BE] shrink-0 mt-0.5"
+                            className="size-4 text-[#0052cb] dark:text-[#7CD5C7] shrink-0 mt-0.5"
                             aria-hidden="true"
                           />
                           <div className="font-bricolage text-xs sm:text-[0.8125rem] font-bold text-[#0A1628] dark:text-slate-100 leading-snug">
@@ -196,7 +196,7 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
                 <div className="pt-4 border-t border-dashed border-slate-200 dark:border-[#3A506B]/85 flex flex-wrap items-center justify-between gap-3">
                   <SmartLink
                     href={`/saas/${activeProduct.slug}`}
-                    className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#5BC0BE] dark:hover:bg-[#72d2d0] dark:text-[#0B132B] text-xs sm:text-sm font-semibold shadow-2xs transition-colors"
+                    className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#7CD5C7] dark:hover:bg-[#91DFD3] dark:text-[#0B132B] text-xs sm:text-sm font-semibold shadow-2xs transition-colors"
                   >
                     <span>Inspect Platform Specs</span>
                     <HoverArrow />
@@ -210,7 +210,7 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
                         cta_location: 'home_showcase',
                       })
                     }
-                    className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A1628] dark:text-slate-200 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors"
+                    className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A1628] dark:text-slate-200 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors"
                   >
                     <span>{maturity.tailoredCta}</span>
                     <HoverArrow />

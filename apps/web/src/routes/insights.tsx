@@ -130,7 +130,7 @@ function InsightsHubPage() {
             </span>
             <h2 className="font-bricolage text-2xl sm:text-3xl font-bold text-white leading-tight">
               From Idea to Supervised{' '}
-              <span className="font-editorial italic font-normal text-[#5BC0BE]">
+              <span className="font-editorial italic font-normal text-[#7CD5C7]">
                 Enterprise AI.
               </span>
             </h2>
@@ -141,7 +141,7 @@ function InsightsHubPage() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <SmartLink
               href="/ai"
-              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0052cb] hover:bg-[#0066ff] text-white text-xs font-bold transition-colors"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0052cb] dark:bg-[#7CD5C7] hover:bg-[#0066ff] dark:hover:bg-[#91DFD3] text-white dark:text-[#0B132B] text-xs font-bold transition-colors"
             >
               <span>Explore AI Hub</span>
               <HoverArrow />
@@ -173,14 +173,14 @@ function InsightsHubPage() {
                   type="button"
                   onClick={() => setActiveTab(tabKey)}
                   className={`relative rounded-full px-4 py-2 text-xs md:text-sm font-semibold transition-colors cursor-pointer ${
-                    isSelected ? 'text-white' : 'text-[#425466] dark:text-slate-300 hover:text-ink'
+                    isSelected ? 'text-white dark:text-[#0B132B]' : 'text-[#425466] dark:text-slate-300 hover:text-ink'
                   }`}
                 >
                   {isSelected ? (
                     <motion.span
                       layoutId="insights-tab-pill"
                       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute inset-0 rounded-full bg-[#0052cb]"
+                      className="absolute inset-0 rounded-full bg-[#0052cb] dark:bg-[#7CD5C7]"
                     />
                   ) : null}
                   <span className="relative z-10">{label}</span>
@@ -198,7 +198,7 @@ function InsightsHubPage() {
                 <SmartLink
                   key={cat.slug}
                   href={`/categories/${cat.slug}`}
-                  className="rounded-full bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 px-3 py-1 text-xs font-medium text-neutral-700 dark:text-slate-300 hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors"
+                  className="rounded-full bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 px-3 py-1 text-xs font-medium text-neutral-700 dark:text-slate-300 hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors"
                 >
                   {cat.name}
                 </SmartLink>
@@ -263,7 +263,7 @@ function InsightsHubPage() {
                                 <BookOpen className="size-3.5" aria-hidden="true" />
                                 <span>Article</span>
                               </div>
-                              <h2 className="font-bricolage text-xl font-bold text-ink group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors">
+                              <h2 className="font-bricolage text-xl font-bold text-ink group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors">
                                 {post.title}
                               </h2>
                               <p className="text-sm text-neutral-600 dark:text-slate-300 line-clamp-3">{post.excerpt}</p>
@@ -304,7 +304,7 @@ function InsightsHubPage() {
                       <SmartLink
                         key={vid.slug}
                         href={`/videos/${vid.slug}`}
-                        className="rounded-3xl bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 p-6 space-y-3 hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 transition-all"
+                        className="rounded-3xl bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 p-6 space-y-3 hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 transition-all"
                       >
                         <div className="inline-flex items-center gap-1.5 font-mono text-[0.6875rem] uppercase text-[#0052cb] dark:text-slate-200">
                           <Video className="size-3.5" aria-hidden="true" />
@@ -342,7 +342,7 @@ function InsightsHubPage() {
                       <SmartLink
                         key={res.slug}
                         href={`/resources/${res.slug}`}
-                        className="rounded-3xl bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 p-6 space-y-3 hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 transition-all"
+                        className="rounded-3xl bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 p-6 space-y-3 hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 transition-all"
                       >
                         <div className="inline-flex items-center gap-1.5 font-mono text-[0.6875rem] uppercase text-[#0052cb] dark:text-slate-200">
                           <FileText className="size-3.5" aria-hidden="true" />
@@ -380,10 +380,10 @@ function InsightsHubPage() {
               <SmartLink
                 key={pillar.id}
                 href={pillar.href}
-                className="group rounded-2xl bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200/80 dark:border-[#3A506B]/85 p-4 flex flex-col justify-between gap-3 hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 hover:bg-white dark:hover:bg-[#3A506B] transition-all"
+                className="group rounded-2xl bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200/80 dark:border-[#3A506B]/85 p-4 flex flex-col justify-between gap-3 hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 hover:bg-white dark:hover:bg-[#3A506B] transition-all"
               >
                 <div className="space-y-1.5">
-                  <h3 className="font-bricolage text-sm font-bold text-ink group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors">
+                  <h3 className="font-bricolage text-sm font-bold text-ink group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors">
                     {pillar.title}
                   </h3>
                   <p className="text-xs text-neutral-600 dark:text-slate-300 leading-relaxed">{pillar.topics}</p>

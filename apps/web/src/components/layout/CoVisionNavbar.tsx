@@ -221,12 +221,12 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
           <Link
             to="/"
             aria-label={`${prefix}${suffix ? ` ${suffix}` : ''} — Home`}
-            className="flex items-center gap-2 sm:gap-2.5 group min-w-0 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb] rounded-lg"
+            className="flex items-center gap-2 sm:gap-2.5 group min-w-0 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb] dark:focus-visible:ring-[#7CD5C7] rounded-lg"
           >
             <svg
               aria-hidden="true"
               viewBox="0 0 36 24"
-              className="h-5 w-8 sm:h-6 sm:w-9 2xl:h-7 2xl:w-[2.625rem] text-[#0052cb] dark:text-[#5BC0BE] transition-transform duration-300 group-hover:scale-105 shrink-0"
+              className="h-5 w-8 sm:h-6 sm:w-9 2xl:h-7 2xl:w-[2.625rem] text-[#0052cb] dark:text-[#7CD5C7] transition-transform duration-300 group-hover:scale-105 shrink-0"
               fill="none"
             >
               <path
@@ -266,8 +266,8 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                 aria-haspopup="true"
                 className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                   isServicesActive
-                    ? 'text-[#0052cb] dark:text-[#5BC0BE] font-semibold bg-blue-50/70 dark:bg-[#3A506B]/65'
-                    : 'hover:text-[#0A1628] dark:hover:text-[#5BC0BE] hover:bg-slate-100/70 dark:hover:bg-[#3A506B]/45'
+                    ? 'text-[#0052cb] dark:text-[#7CD5C7] font-semibold bg-blue-50/70 dark:bg-[#3A506B]/65'
+                    : 'hover:text-[#0A1628] dark:hover:text-[#7CD5C7] hover:bg-slate-100/70 dark:hover:bg-[#3A506B]/45'
                 }`}
               >
                 <span>Services</span>
@@ -297,7 +297,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                         <SmartLink
                           href="/services"
                           onClick={() => setDropdown(null)}
-                          className="text-[0.6875rem] font-semibold text-slate-500 dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-[#5BC0BE]"
+                          className="text-[0.6875rem] font-semibold text-slate-500 dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-[#7CD5C7]"
                         >
                           All Services &rarr;
                         </SmartLink>
@@ -312,13 +312,13 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                             className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg hover:bg-blue-50/70 dark:hover:bg-[#3A506B]/45 transition-colors group"
                           >
                             <div className="min-w-0">
-                              <div className="text-[0.8125rem] font-semibold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors truncate">
+                              <div className="text-[0.8125rem] font-semibold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors truncate">
                                 {child.label}
                               </div>
                               <div className="text-[0.6875rem] text-slate-500 dark:text-slate-300 truncate">{child.desc}</div>
                             </div>
                             <ChevronRight
-                              className="size-3.5 text-slate-300 dark:text-slate-300 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] group-hover:translate-x-0.5 transition-all shrink-0"
+                              className="size-3.5 text-slate-300 dark:text-slate-300 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] group-hover:translate-x-0.5 transition-all shrink-0"
                               aria-hidden="true"
                             />
                           </SmartLink>
@@ -336,7 +336,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                               <Cpu className="size-3.5" aria-hidden="true" />
                             </span>
                             <div className="min-w-0">
-                              <div className="text-xs font-bold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE]">
+                              <div className="text-xs font-bold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7]">
                                 AI &amp; Automation Practice
                               </div>
                               <div className="text-[0.6875rem] text-slate-500 dark:text-slate-300 truncate">
@@ -368,8 +368,8 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                 aria-haspopup="true"
                 className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                   isProductsActive
-                    ? 'text-[#0052cb] dark:text-[#5BC0BE] font-semibold bg-blue-50/70 dark:bg-[#3A506B]/65'
-                    : 'hover:text-[#0A1628] dark:hover:text-[#5BC0BE] hover:bg-slate-100/70 dark:hover:bg-[#3A506B]/45'
+                    ? 'text-[#0052cb] dark:text-[#7CD5C7] font-semibold bg-blue-50/70 dark:bg-[#3A506B]/65'
+                    : 'hover:text-[#0A1628] dark:hover:text-[#7CD5C7] hover:bg-slate-100/70 dark:hover:bg-[#3A506B]/45'
                 }`}
               >
                 <span>Products</span>
@@ -417,7 +417,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                                 className="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-[#3A506B]/45 transition-colors group border border-transparent hover:border-slate-200/70 dark:hover:border-white/10"
                               >
                                 <div className="min-w-0">
-                                  <div className="text-[0.8125rem] font-semibold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors truncate">
+                                  <div className="text-[0.8125rem] font-semibold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors truncate">
                                     {prod.name}
                                   </div>
                                   <div className="text-[0.6875rem] text-slate-500 dark:text-slate-300 truncate">
@@ -425,7 +425,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                                   </div>
                                 </div>
                                 <ChevronRight
-                                  className="size-3.5 text-slate-300 dark:text-slate-300 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] group-hover:translate-x-0.5 transition-all shrink-0"
+                                  className="size-3.5 text-slate-300 dark:text-slate-300 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] group-hover:translate-x-0.5 transition-all shrink-0"
                                   aria-hidden="true"
                                 />
                               </SmartLink>
@@ -437,7 +437,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                             onClick={() => setDropdown(null)}
                             className="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-[#3A506B]/45 transition-colors group"
                           >
-                            <span className="text-[0.8125rem] font-medium text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE]">
+                            <span className="text-[0.8125rem] font-medium text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7]">
                               Explore SaaS Products
                             </span>
                             <ChevronRight className="size-3.5 text-slate-300 dark:text-slate-300" aria-hidden="true" />
@@ -465,8 +465,8 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
               aria-current={isIndustriesActive ? 'page' : undefined}
               className={`px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                 isIndustriesActive
-                  ? 'text-[#0052cb] dark:text-[#5BC0BE] font-semibold bg-blue-50/70 dark:bg-[#3A506B]/65'
-                  : 'hover:text-[#0A1628] dark:hover:text-[#5BC0BE] hover:bg-slate-100/70 dark:hover:bg-[#3A506B]/45'
+                  ? 'text-[#0052cb] dark:text-[#7CD5C7] font-semibold bg-blue-50/70 dark:bg-[#3A506B]/65'
+                  : 'hover:text-[#0A1628] dark:hover:text-[#7CD5C7] hover:bg-slate-100/70 dark:hover:bg-[#3A506B]/45'
               }`}
             >
               Industries
@@ -487,8 +487,8 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                 aria-haspopup="true"
                 className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                   isWorkActive
-                    ? 'text-[#0052cb] dark:text-[#5BC0BE] font-semibold bg-blue-50/70 dark:bg-[#3A506B]/65'
-                    : 'hover:text-[#0A1628] dark:hover:text-[#5BC0BE] hover:bg-slate-100/70 dark:hover:bg-[#3A506B]/45'
+                    ? 'text-[#0052cb] dark:text-[#7CD5C7] font-semibold bg-blue-50/70 dark:bg-[#3A506B]/65'
+                    : 'hover:text-[#0A1628] dark:hover:text-[#7CD5C7] hover:bg-slate-100/70 dark:hover:bg-[#3A506B]/45'
                 }`}
               >
                 <span>Our Work</span>
@@ -518,13 +518,13 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                           className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg hover:bg-blue-50/70 dark:hover:bg-[#3A506B]/45 transition-colors group"
                         >
                           <div className="min-w-0">
-                            <div className="text-[0.8125rem] font-semibold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors">
+                            <div className="text-[0.8125rem] font-semibold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors">
                               {item.label}
                             </div>
                             <div className="text-[0.6875rem] text-slate-500 dark:text-slate-300 truncate">{item.desc}</div>
                           </div>
                           <ChevronRight
-                            className="size-3.5 text-slate-300 dark:text-slate-300 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] group-hover:translate-x-0.5 transition-all shrink-0"
+                            className="size-3.5 text-slate-300 dark:text-slate-300 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] group-hover:translate-x-0.5 transition-all shrink-0"
                             aria-hidden="true"
                           />
                         </SmartLink>
@@ -550,8 +550,8 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                 aria-haspopup="true"
                 className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                   isResourcesActive
-                    ? 'text-[#0052cb] dark:text-[#5BC0BE] font-semibold bg-blue-50/70 dark:bg-[#3A506B]/65'
-                    : 'hover:text-[#0A1628] dark:hover:text-[#5BC0BE] hover:bg-slate-100/70 dark:hover:bg-[#3A506B]/45'
+                    ? 'text-[#0052cb] dark:text-[#7CD5C7] font-semibold bg-blue-50/70 dark:bg-[#3A506B]/65'
+                    : 'hover:text-[#0A1628] dark:hover:text-[#7CD5C7] hover:bg-slate-100/70 dark:hover:bg-[#3A506B]/45'
                 }`}
               >
                 <span>Resources</span>
@@ -581,13 +581,13 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                           className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg hover:bg-blue-50/70 dark:hover:bg-[#3A506B]/45 transition-colors group"
                         >
                           <div className="min-w-0">
-                            <div className="text-[0.8125rem] font-semibold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors">
+                            <div className="text-[0.8125rem] font-semibold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors">
                               {item.label}
                             </div>
                             <div className="text-[0.6875rem] text-slate-500 dark:text-slate-300 truncate">{item.desc}</div>
                           </div>
                           <ChevronRight
-                            className="size-3.5 text-slate-300 dark:text-slate-300 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] group-hover:translate-x-0.5 transition-all shrink-0"
+                            className="size-3.5 text-slate-300 dark:text-slate-300 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] group-hover:translate-x-0.5 transition-all shrink-0"
                             aria-hidden="true"
                           />
                         </SmartLink>
@@ -613,8 +613,8 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                 aria-haspopup="true"
                 className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                   isCompanyActive
-                    ? 'text-[#0052cb] dark:text-[#5BC0BE] font-semibold bg-blue-50/70 dark:bg-[#3A506B]/65'
-                    : 'hover:text-[#0A1628] dark:hover:text-[#5BC0BE] hover:bg-slate-100/70 dark:hover:bg-[#3A506B]/45'
+                    ? 'text-[#0052cb] dark:text-[#7CD5C7] font-semibold bg-blue-50/70 dark:bg-[#3A506B]/65'
+                    : 'hover:text-[#0A1628] dark:hover:text-[#7CD5C7] hover:bg-slate-100/70 dark:hover:bg-[#3A506B]/45'
                 }`}
               >
                 <span>Company</span>
@@ -644,13 +644,13 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                           className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg hover:bg-blue-50/70 dark:hover:bg-[#3A506B]/45 transition-colors group"
                         >
                           <div className="min-w-0">
-                            <div className="text-[0.8125rem] font-semibold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors">
+                            <div className="text-[0.8125rem] font-semibold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors">
                               {item.label}
                             </div>
                             <div className="text-[0.6875rem] text-slate-500 dark:text-slate-300 truncate">{item.desc}</div>
                           </div>
                           <ChevronRight
-                            className="size-3.5 text-slate-300 dark:text-slate-300 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] group-hover:translate-x-0.5 transition-all shrink-0"
+                            className="size-3.5 text-slate-300 dark:text-slate-300 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] group-hover:translate-x-0.5 transition-all shrink-0"
                             aria-hidden="true"
                           />
                         </SmartLink>
@@ -668,9 +668,9 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
               type="button"
               onClick={openSearch}
               aria-label="Open global search"
-              className="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200/90 dark:border-[#3A506B]/85 bg-[#F8FAFC] dark:bg-[#1C2541] hover:bg-white dark:hover:bg-[#3A506B] hover:border-[#0052cb]/50 dark:hover:border-[#5BC0BE]/70 text-slate-600 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#5BC0BE] text-xs font-medium transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200/90 dark:border-[#3A506B]/85 bg-[#F8FAFC] dark:bg-[#1C2541] hover:bg-white dark:hover:bg-[#3A506B] hover:border-[#0052cb]/50 dark:hover:border-[#7CD5C7]/70 text-slate-600 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#7CD5C7] text-xs font-medium transition-colors cursor-pointer"
             >
-              <Search className="size-3.5 2xl:size-4 text-[#0052cb] dark:text-[#5BC0BE]" aria-hidden="true" />
+              <Search className="size-3.5 2xl:size-4 text-[#0052cb] dark:text-[#7CD5C7]" aria-hidden="true" />
               <span className="hidden xl:inline">Search</span>
               <kbd className="vercel-kbd text-[0.625rem]">⌘K</kbd>
             </button>
@@ -681,14 +681,14 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
               aria-label="Open global search"
               className="sm:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-lg border border-slate-200 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] p-2 text-[#0A1628] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-[#3A506B] cursor-pointer"
             >
-              <Search className="size-4.5 text-[#0052cb] dark:text-[#5BC0BE]" aria-hidden="true" />
+              <Search className="size-4.5 text-[#0052cb] dark:text-[#7CD5C7]" aria-hidden="true" />
             </button>
 
             <ThemeToggleButton variant="icon" className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:size-9 2xl:size-10" />
 
             <SmartLink
               href={ctaHref}
-              className="hidden sm:inline-flex items-center gap-2 px-4 md:px-5 py-2.5 rounded-lg bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#5BC0BE] dark:hover:bg-[#72d2d0] dark:text-[#0B132B] font-semibold text-[0.8125rem] xl:text-[0.875rem] shadow-sm shadow-blue-600/25 dark:shadow-none transition-all group whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-2 px-4 md:px-5 py-2.5 rounded-lg bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#7CD5C7] dark:hover:bg-[#91DFD3] dark:text-[#0B132B] font-semibold text-[0.8125rem] xl:text-[0.875rem] shadow-sm shadow-blue-600/25 dark:shadow-none transition-all group whitespace-nowrap"
             >
               <span>Let&apos;s talk</span>
               <HoverArrow />
@@ -739,7 +739,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                         href={child.href}
                         className="flex flex-col justify-center min-h-[40px] rounded-lg px-2.5 py-1.5 hover:bg-blue-50/70 dark:hover:bg-[#3A506B]/45 group"
                       >
-                        <span className="text-xs font-semibold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE]">
+                        <span className="text-xs font-semibold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7]">
                           {child.label}
                         </span>
                         <span className="text-[0.6875rem] text-slate-500 dark:text-slate-300 truncate">{child.desc}</span>
@@ -768,7 +768,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                       <SmartLink
                         key={`m-prod-${prod.slug}`}
                         href={`/saas/${prod.slug}`}
-                        className="flex items-center justify-between min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-blue-50/70 dark:hover:bg-[#3A506B]/45 hover:text-[#0052cb] dark:hover:text-[#5BC0BE]"
+                        className="flex items-center justify-between min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-blue-50/70 dark:hover:bg-[#3A506B]/45 hover:text-[#0052cb] dark:hover:text-[#7CD5C7]"
                       >
                         <span>{prod.name}</span>
                         <span className="font-mono text-[0.625rem] text-slate-500 dark:text-slate-300">
@@ -870,7 +870,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                 <ThemeToggleButton variant="row" />
                 <SmartLink
                   href={ctaHref}
-                  className="group w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-lg bg-[#0052cb] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#003da8]"
+                  className="group w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-lg bg-[#0052cb] dark:bg-[#7CD5C7] px-4 py-2.5 text-sm font-semibold text-white dark:text-[#0B132B] hover:bg-[#003da8] dark:hover:bg-[#91DFD3]"
                 >
                   <span>Let&apos;s talk</span>
                   <HoverArrow />

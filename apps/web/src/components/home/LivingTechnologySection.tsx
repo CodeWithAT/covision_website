@@ -40,7 +40,7 @@ export const LivingTechnologySection: React.FC<LivingTechnologySectionProps> = (
             Technology that{' '}
             <span
               className={`font-editorial italic font-normal ${
-                isDark ? 'text-[#5BC0BE]' : 'text-[#0052cb] dark:text-[#5BC0BE]'
+                isDark ? 'text-[#7CD5C7]' : 'text-[#0052cb] dark:text-[#7CD5C7]'
               }`}
             >
               adapts
@@ -63,7 +63,7 @@ export const LivingTechnologySection: React.FC<LivingTechnologySectionProps> = (
               className={`group inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-sm font-semibold transition-colors ${
                 isDark
                   ? 'bg-white hover:bg-zinc-200 text-[#0A1628] shadow-lg'
-                  : 'bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#5BC0BE] dark:hover:bg-[#72d2d0] dark:text-[#0B132B]'
+                  : 'bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#7CD5C7] dark:hover:bg-[#91DFD3] dark:text-[#0B132B]'
               }`}
             >
               <span>How Living Technology works</span>

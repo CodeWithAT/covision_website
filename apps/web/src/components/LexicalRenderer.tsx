@@ -54,8 +54,8 @@ function renderInlineNodes(
       }
       const isExternal = safeHref.startsWith('http://') || safeHref.startsWith('https://')
       const linkClass = isLightOnDark
-        ? 'text-blue-300 underline hover:text-white transition-colors'
-        : 'text-[#0052cb] dark:text-slate-200 underline hover:text-blue-800 dark:hover:text-[#5BC0BE] transition-colors'
+        ? 'text-blue-300 dark:text-[#7CD5C7] underline hover:text-white transition-colors'
+        : 'text-[#0052cb] dark:text-slate-200 underline hover:text-blue-800 dark:hover:text-[#7CD5C7] transition-colors'
 
       if (isExternal) {
         return (
@@ -151,7 +151,7 @@ export const LexicalRenderer: React.FC<{
           return (
             <blockquote
               key={key}
-              className={`border-l-4 border-[#0052cb] dark:border-[#5BC0BE]/55 pl-4 italic ${
+              className={`border-l-4 border-[#0052cb] dark:border-[#7CD5C7]/55 pl-4 italic ${
                 isLightOnDark ? 'text-neutral-200' : 'text-neutral-600 dark:text-slate-300'
               }`}
             >

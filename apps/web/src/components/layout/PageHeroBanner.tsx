@@ -69,7 +69,7 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
             canonicalBaseUrl={canonicalBaseUrl}
           />
           <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] backdrop-blur-md px-3.5 py-1 text-[0.6875rem] font-mono font-semibold uppercase tracking-wider text-zinc-200">
-            <span className="size-1.5 rounded-full bg-[#5BC0BE]" aria-hidden="true" />
+            <span className="size-1.5 rounded-full bg-[#7CD5C7]" aria-hidden="true" />
             <span>{eyebrow}</span>
           </span>
         </div>

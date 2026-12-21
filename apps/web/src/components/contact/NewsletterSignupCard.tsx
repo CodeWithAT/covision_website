@@ -84,7 +84,7 @@ export const NewsletterSignupCard: React.FC<NewsletterSignupCardProps> = ({
       }`}
     >
       <div className="space-y-2">
-        <div className="inline-flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-wider text-blue-400 font-semibold">
+        <div className="inline-flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-wider text-blue-400 dark:text-[#7CD5C7] font-semibold">
           <Mail className="size-3.5" aria-hidden="true" />
           <span>CoVision Architecture Dispatch</span>
         </div>
@@ -159,7 +159,7 @@ export const NewsletterSignupCard: React.FC<NewsletterSignupCardProps> = ({
             type="checkbox"
             checked={consentAccepted}
             onChange={(e) => setConsentAccepted(e.target.checked)}
-            className="mt-0.5 size-4 rounded border-neutral-400 text-[#0052cb]"
+            className="mt-0.5 size-4 rounded border-neutral-400 text-[#0052cb] dark:text-[#7CD5C7] accent-[#0052cb] dark:accent-[#7CD5C7]"
           />
           <span>I agree to receive technical briefings from CoVision Infotech (unsubscribe anytime).</span>
         </label>
@@ -167,7 +167,7 @@ export const NewsletterSignupCard: React.FC<NewsletterSignupCardProps> = ({
         <button
           type="submit"
           disabled={submitting}
-          className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#0052cb] hover:bg-[#0066ff] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors disabled:opacity-60 cursor-pointer"
+          className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#0052cb] dark:bg-[#7CD5C7] hover:bg-[#0066ff] dark:hover:bg-[#91DFD3] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white dark:text-[#0B132B] transition-colors disabled:opacity-60 cursor-pointer"
         >
           {submitting ? (
             <>

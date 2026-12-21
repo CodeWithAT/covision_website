@@ -165,7 +165,7 @@ function CaseStudyDetailPage() {
         </section>
 
         {safeStudy.summary ? (
-          <blockquote className="rounded-3xl bg-[#F8FAFC] dark:bg-[#1C2541] border-l-4 border-[#0052cb] dark:border-[#5BC0BE]/55 p-6 sm:p-8 font-editorial italic text-lg sm:text-xl text-[#0A1628] dark:text-slate-100 leading-relaxed">
+          <blockquote className="rounded-3xl bg-[#F8FAFC] dark:bg-[#1C2541] border-l-4 border-[#0052cb] dark:border-[#7CD5C7]/55 p-6 sm:p-8 font-editorial italic text-lg sm:text-xl text-[#0A1628] dark:text-slate-100 leading-relaxed">
             &ldquo;{safeStudy.summary}&rdquo;
           </blockquote>
         ) : null}
@@ -291,7 +291,7 @@ function CaseStudyDetailPage() {
                       />
                       {safeRel.metricValue ? (
                         <div className="absolute top-3 right-3 rounded-xl bg-[#0A1628]/90 border border-white/15 px-3 py-1 text-right text-white">
-                          <div className="font-bricolage text-sm font-extrabold text-[#5BC0BE] leading-none">
+                          <div className="font-bricolage text-sm font-extrabold text-[#7CD5C7] leading-none">
                             {safeRel.metricValue}
                           </div>
                           {safeRel.metricLabel ? (
@@ -306,7 +306,7 @@ function CaseStudyDetailPage() {
                       <div className="text-[0.6875rem] font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-200">
                         {safeRel.clientName} • {safeRel.industryLabel}
                       </div>
-                      <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors leading-snug">
+                      <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors leading-snug">
                         {safeRel.title}
                       </h3>
                       <p className="text-xs sm:text-sm text-[#425466] dark:text-slate-300 line-clamp-2">

@@ -271,7 +271,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                 }}
                 placeholder="Search products, services, industries, case studies, or FAQs..."
                 aria-label="Search CoVision Infotech"
-                className="flex-1 min-w-0 bg-transparent text-base text-[#0A1628] dark:text-slate-100 placeholder-slate-500 dark:placeholder-zinc-500 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb]"
+                className="flex-1 min-w-0 bg-transparent text-base text-[#0A1628] dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb] dark:focus-visible:ring-[#7CD5C7]"
               />
               {query ? (
                 <button
@@ -281,7 +281,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                     setActiveIndex(0)
                     inputRef.current?.focus()
                   }}
-                  className="text-xs font-semibold text-slate-500 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#5BC0BE] px-2 py-1 rounded cursor-pointer shrink-0"
+                  className="text-xs font-semibold text-slate-500 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#7CD5C7] px-2 py-1 rounded cursor-pointer shrink-0"
                 >
                   Clear
                 </button>
@@ -290,7 +290,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                 type="button"
                 onClick={handleClose}
                 aria-label="Close global search"
-                className="size-8 shrink-0 rounded-lg text-slate-600 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#5BC0BE] hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center cursor-pointer transition-colors"
+                className="size-8 shrink-0 rounded-lg text-slate-600 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#7CD5C7] hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center cursor-pointer transition-colors"
               >
                 <X className="size-4" aria-hidden="true" />
               </button>
@@ -311,8 +311,8 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                     }}
                     className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                       isSelected
-                        ? 'bg-[#0052cb] text-white'
-                        : 'bg-white dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 text-slate-600 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#5BC0BE]'
+                        ? 'bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B]'
+                        : 'bg-white dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 text-slate-600 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#7CD5C7]'
                     }`}
                   >
                     {cat}
@@ -348,7 +348,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                       setFetchError(false)
                       setRetryCount((c) => c + 1)
                     }}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#5BC0BE] dark:hover:bg-[#72d2d0] dark:text-[#0B132B] text-xs font-semibold cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#7CD5C7] dark:hover:bg-[#91DFD3] dark:text-[#0B132B] text-xs font-semibold cursor-pointer transition-colors"
                   >
                     <RefreshCw className="size-3.5" aria-hidden="true" />
                     Retry
@@ -388,7 +388,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                         <span
                           className={`mt-0.5 size-8 rounded-lg flex items-center justify-center shrink-0 ${
                             isHighlighted
-                              ? 'bg-[#0052cb] text-white'
+                              ? 'bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B]'
                               : 'bg-slate-100 dark:bg-[#1C2541] text-[#0052cb] dark:text-slate-200'
                           }`}
                         >

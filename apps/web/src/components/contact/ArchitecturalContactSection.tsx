@@ -42,7 +42,7 @@ export const ArchitecturalContactSection: React.FC<ArchitecturalContactSectionPr
             className="lg:col-span-5 space-y-5"
           >
             <div className="inline-flex items-center gap-3">
-              <span className="size-1.5 rounded-[2px] bg-[#0052cb] dark:bg-[#5BC0BE]" aria-hidden="true" />
+              <span className="size-1.5 rounded-[2px] bg-[#0052cb] dark:bg-[#7CD5C7]" aria-hidden="true" />
               <span className="h-px w-8 bg-slate-300 dark:bg-white/20" aria-hidden="true" />
               <span className="text-[0.6875rem] font-mono font-medium uppercase tracking-[0.2em] text-slate-600 dark:text-slate-300">
                 Contact Us
@@ -70,7 +70,7 @@ export const ArchitecturalContactSection: React.FC<ArchitecturalContactSectionPr
                 Prefer email? Write to us at{' '}
                 <a
                   href={`mailto:${contactEmail}`}
-                  className="font-semibold text-[#0A1628] dark:text-slate-100 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors"
+                  className="font-semibold text-[#0A1628] dark:text-slate-100 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors"
                 >
                   {contactEmail}
                 </a>
