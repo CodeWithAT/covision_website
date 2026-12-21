@@ -189,7 +189,7 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             {/* Left Buyer-Focused Messaging Column */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-7 min-w-0 space-y-6">
               <div className="inline-flex items-center gap-3">
                 <span className="h-[2px] w-7 bg-[#0052cb] dark:bg-[#E5C07B] rounded-full" aria-hidden="true" />
                 <span className="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#0052cb] dark:text-zinc-300">
@@ -226,7 +226,7 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
             </div>
 
             {/* Right Executive "Recently Viewed" Command Card (Vercel-sharp hairline frame) */}
-            <div className="lg:col-span-5 flex lg:justify-end">
+            <div className="lg:col-span-5 min-w-0 flex lg:justify-end">
               <motion.div
                 initial={false}
                 animate={{ opacity: 1, y: 0 }}

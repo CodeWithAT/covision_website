@@ -125,7 +125,7 @@ export const IndustryFootprintSection: React.FC<IndustryFootprintSectionProps> =
                   ) : null}
 
                   {showActiveMetrics ? (
-                    <div className="grid grid-cols-3 gap-4 pt-4 border-t border-white/10">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-4 border-t border-white/10">
                       {active.metrics!.map((m, mIdx) => (
                         <div key={`${m.label}-${mIdx}`} className="rounded-xl bg-white/[0.05] p-3 border border-white/10">
                           <div className="font-bricolage text-xl font-bold text-[#E5C07B]">

@@ -188,14 +188,14 @@ export const CookieConsentBanner: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 sm:flex sm:flex-nowrap items-center gap-2 sm:gap-3 shrink-0">
+              <div className="grid grid-cols-2 sm:flex sm:flex-nowrap items-center gap-2 sm:gap-3 shrink-0">
                 <button
                   type="button"
                   onClick={() => {
                     setShowDeclaration(false)
                     setShowModal(true)
                   }}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-2.5 sm:px-4 py-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#18181C] hover:border-[#0052cb] dark:hover:border-white/30 text-slate-700 dark:text-zinc-200 hover:text-[#0052cb] dark:hover:text-[#E5C07B] text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-2.5 sm:px-4 py-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#18181C] hover:border-[#0052cb] dark:hover:border-white/30 text-slate-700 dark:text-zinc-200 hover:text-[#0052cb] dark:hover:text-[#E5C07B] text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer sm:whitespace-nowrap"
                 >
                   <SlidersHorizontal className="size-3.5" aria-hidden="true" />
                   <span>Customize</span>
@@ -203,14 +203,14 @@ export const CookieConsentBanner: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleRejectOptional}
-                  className="min-h-[40px] px-2.5 sm:px-4 py-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#18181C] hover:bg-slate-100 dark:hover:bg-[#222228] text-[#0A1628] dark:text-zinc-100 text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                  className="min-h-[40px] px-2.5 sm:px-4 py-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#18181C] hover:bg-slate-100 dark:hover:bg-[#222228] text-[#0A1628] dark:text-zinc-100 text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer sm:whitespace-nowrap"
                 >
                   Reject Optional
                 </button>
                 <button
                   type="button"
                   onClick={handleAcceptAll}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-2.5 sm:px-5 py-2.5 rounded-lg bg-[#0052cb] hover:bg-[#003da8] text-white text-xs sm:text-[13px] font-semibold shadow-sm shadow-blue-600/25 transition-colors cursor-pointer whitespace-nowrap"
+                  className="col-span-2 sm:col-auto inline-flex items-center justify-center gap-1.5 min-h-[40px] px-2.5 sm:px-5 py-2.5 rounded-lg bg-[#0052cb] hover:bg-[#003da8] text-white text-xs sm:text-[13px] font-semibold shadow-sm shadow-blue-600/25 transition-colors cursor-pointer sm:whitespace-nowrap"
                 >
                   <Check className="size-3.5" aria-hidden="true" />
                   <span>Accept All</span>

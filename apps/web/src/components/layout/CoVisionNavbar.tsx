@@ -216,17 +216,17 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-[4.375rem] items-center justify-between gap-4">
+        <div className="flex h-[4.375rem] items-center justify-between gap-2 sm:gap-4">
           {/* Brand Mark */}
           <Link
             to="/"
             aria-label={`${prefix}${suffix ? ` ${suffix}` : ''} — Home`}
-            className="flex items-center gap-2.5 group shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb] rounded-lg"
+            className="flex items-center gap-2 sm:gap-2.5 group min-w-0 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052cb] rounded-lg"
           >
             <svg
               aria-hidden="true"
               viewBox="0 0 36 24"
-              className="h-6 w-9 text-[#0052cb] dark:text-zinc-200 transition-transform duration-300 group-hover:scale-105"
+              className="h-5 w-8 sm:h-6 sm:w-9 text-[#0052cb] dark:text-zinc-200 transition-transform duration-300 group-hover:scale-105 shrink-0"
               fill="none"
             >
               <path
@@ -235,7 +235,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
               />
             </svg>
             <div className="flex flex-col leading-none">
-              <span className="font-bricolage text-[19px] sm:text-[21px] font-bold tracking-tight text-[#0A1628] dark:text-zinc-100">
+              <span className="font-bricolage text-[18px] sm:text-[21px] font-bold tracking-tight text-[#0A1628] dark:text-zinc-100">
                 {prefix}
               </span>
               {suffix ? (
@@ -663,7 +663,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
           </nav>
 
           {/* Right Search Trigger (⌘K) + Theme Switcher + Action CTA */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={openSearch}
@@ -675,8 +675,6 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
               <kbd className="vercel-kbd text-[10px]">⌘K</kbd>
             </button>
 
-            <ThemeToggleButton variant="icon" className="hidden sm:inline-flex size-9" />
-
             <button
               type="button"
               onClick={openSearch}
@@ -686,7 +684,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
               <Search className="size-4.5 text-[#0052cb] dark:text-zinc-200" aria-hidden="true" />
             </button>
 
-            <ThemeToggleButton variant="icon" className="sm:hidden min-h-[44px] min-w-[44px]" />
+            <ThemeToggleButton variant="icon" className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:size-9" />
 
             <SmartLink
               href={ctaHref}
