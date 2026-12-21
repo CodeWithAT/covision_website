@@ -44,7 +44,7 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
   return (
     <section
       aria-label={headline}
-      className="relative w-full min-h-[280px] md:h-[310px] overflow-hidden bg-[#09090B] border-b border-white/10 text-white font-inter-tight"
+      className="relative w-full min-h-[17.5rem] md:h-[19.375rem] overflow-hidden bg-[#09090B] border-b border-white/10 text-white font-inter-tight"
     >
       {/* Background Architectural Artwork + Clean Neutral Matte Scrim (Zero Blue AI Glow) */}
       <div className="absolute inset-0 pointer-events-none select-none">

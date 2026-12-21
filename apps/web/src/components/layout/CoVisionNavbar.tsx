@@ -216,7 +216,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-[70px] items-center justify-between gap-4">
+        <div className="flex h-[4.375rem] items-center justify-between gap-4">
           {/* Brand Mark */}
           <Link
             to="/"
@@ -249,7 +249,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
           {/* 6 Top-Level Enterprise Navigation Choices */}
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-0.5 xl:gap-1 text-[14px] font-medium text-slate-700 dark:text-zinc-300"
+            className="hidden lg:flex items-center gap-0.5 xl:gap-1 text-[13px] xl:text-[14px] font-medium text-slate-700 dark:text-zinc-300"
           >
             {/* 1. Services Mega Menu */}
             <div
@@ -722,7 +722,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.16 }}
-              className="lg:hidden pb-4 pt-2 border-t border-slate-100 dark:border-white/10 space-y-2.5 max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain"
+              className="lg:hidden pb-4 pt-2 border-t border-slate-100 dark:border-white/10 space-y-2.5 mobile-drawer-scroll overflow-y-auto overscroll-contain"
             >
               <nav aria-label="Mobile navigation" className="space-y-2.5">
                 {/* Services Group */}

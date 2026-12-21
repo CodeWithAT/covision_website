@@ -37,6 +37,24 @@
   color-scheme: light;
 }
 
+@media (min-width: 1536px) {
+  :root {
+    --container-7xl: 90rem;
+  }
+}
+
+@media (min-width: 1850px) {
+  :root {
+    --container-7xl: 98rem;
+  }
+}
+
+@media (min-width: 2300px) {
+  :root {
+    --container-7xl: 106rem;
+  }
+}
+
 html.dark {
   --color-paper: #09090B;
   --color-paper-deep: #111114;
@@ -56,9 +74,28 @@ html.dark {
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior-x: none;
     overflow-x: clip;
+  }
+
+  @media (min-width: 1536px) {
+    html {
+      font-size: 16.5px;
+    }
+  }
+
+  @media (min-width: 1850px) {
+    html {
+      font-size: 17.5px;
+    }
+  }
+
+  @media (min-width: 2300px) {
+    html {
+      font-size: 19px;
+    }
   }
 
   a:focus-visible,
@@ -436,13 +473,20 @@ html.dark ::-webkit-scrollbar-thumb:hover {
   outline-offset: 2px;
 }
 
-.no-scrollbar::-webkit-scrollbar {
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
   display: none;
 }
 
-.no-scrollbar {
+.no-scrollbar,
+.scrollbar-none {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.mobile-drawer-scroll {
+  max-height: calc(100vh - 4.5rem);
+  max-height: calc(100dvh - 4.5rem);
 }
 
 ::-webkit-scrollbar {

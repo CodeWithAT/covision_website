@@ -167,7 +167,7 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
   return (
     <section
       aria-label="CoVision Infotech Enterprise Hero"
-      className="relative bg-white dark:bg-[#09090B] text-[#0A1628] dark:text-zinc-100 pt-[70px] overflow-hidden selection:bg-[#0052cb] selection:text-white"
+      className="relative bg-white dark:bg-[#09090B] text-[#0A1628] dark:text-zinc-100 pt-[4.375rem] overflow-hidden selection:bg-[#0052cb] selection:text-white"
     >
       {/* Top Executive Split Canvas with Subtle Architectural Guide Grid */}
       <div className="relative overflow-hidden border-b border-slate-200/80 dark:border-white/10 stripe-guide-bg">
@@ -206,7 +206,7 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
                 ) : null}
               </h1>
 
-              <p className="text-base sm:text-[18px] text-[#425466] dark:text-zinc-400 leading-relaxed max-w-xl">
+              <p className="text-base sm:text-[1.125rem] text-[#425466] dark:text-zinc-400 leading-relaxed max-w-xl xl:max-w-2xl">
                 CoVision Infotech designs and builds intelligent software, AI-enabled workflows and cloud platforms that help organisations modernise operations, launch digital products and scale with confidence.
               </p>
 
@@ -231,7 +231,7 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
                 initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full max-w-[395px] rounded-2xl bg-white dark:bg-[#111114] border border-slate-200/90 dark:border-white/10 shadow-[0_24px_60px_-15px_rgba(10,22,40,0.12)] dark:shadow-[0_24px_60px_-15px_rgba(0,0,0,0.75)] overflow-hidden"
+                className="w-full max-w-[26rem] xl:max-w-[28.5rem] rounded-2xl bg-white dark:bg-[#111114] border border-slate-200/90 dark:border-white/10 shadow-[0_24px_60px_-15px_rgba(10,22,40,0.12)] dark:shadow-[0_24px_60px_-15px_rgba(0,0,0,0.75)] overflow-hidden"
               >
                 <div className="px-5 py-3.5 bg-[#0A1628] dark:bg-[#18181C] text-white flex items-center justify-between border-b border-white/10">
                   <div className="flex items-center gap-2">
@@ -300,14 +300,16 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
 
           {/* Sleek Stripe-Style Buyer Pathways Dock */}
           <div className="mt-9 lg:mt-11 rounded-2xl bg-white/95 dark:bg-[#111114]/95 backdrop-blur-md border border-slate-200/90 dark:border-white/10 shadow-xs overflow-hidden">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-slate-200/80 dark:divide-white/10">
-              {AUDIENCE_PATHWAYS.map((item) => {
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px bg-slate-200/80 dark:bg-white/10">
+              {AUDIENCE_PATHWAYS.map((item, idx) => {
                 const Icon = item.icon
                 return (
                   <SmartLink
                     key={item.audience}
                     href={item.href}
-                    className="group px-4 py-3.5 sm:px-5 sm:py-4 hover:bg-blue-50/35 dark:hover:bg-[#18181C] transition-colors flex flex-col justify-between gap-2"
+                    className={`group bg-white dark:bg-[#111114] px-4 py-3.5 sm:px-5 sm:py-4 hover:bg-blue-50/35 dark:hover:bg-[#18181C] transition-colors flex flex-col justify-between gap-2 ${
+                      idx === 4 ? 'sm:col-span-2 lg:col-span-1' : ''
+                    }`}
                   >
                     <div className="flex items-center gap-2">
                       <span className="size-7 rounded-lg bg-blue-50 dark:bg-white/[0.06] border border-blue-100 dark:border-white/15 text-[#0052cb] dark:text-zinc-300 flex items-center justify-center shrink-0">
@@ -338,7 +340,7 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
               return (
                 <div
                   key={pillar.title}
-                  className={`flex items-start gap-3.5 pt-4 sm:pt-0 ${idx > 0 ? 'lg:pl-7' : ''}`}
+                  className={`flex items-start gap-3.5 pt-4 pb-2 sm:py-0 ${idx > 0 ? 'lg:pl-7' : ''}`}
                 >
                   <div className="size-10 rounded-xl bg-white/[0.07] border border-white/15 text-[#E5C07B] flex items-center justify-center shrink-0">
                     <Icon className="size-4.5" aria-hidden="true" />
