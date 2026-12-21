@@ -424,18 +424,10 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                                     {maturity.offeringType}
                                   </div>
                                 </div>
-                                <div className="flex items-center gap-1.5 shrink-0">
-                                  <span
-                                    className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full border text-[10px] font-mono font-semibold ${maturity.badgeClasses}`}
-                                  >
-                                    <span className={`size-1.5 rounded-full ${maturity.dotClass}`} />
-                                    {maturity.status}
-                                  </span>
-                                  <ChevronRight
-                                    className="size-3.5 text-slate-300 dark:text-zinc-400 group-hover:text-[#0052cb] dark:group-hover:text-[#E5C07B] group-hover:translate-x-0.5 transition-all"
-                                    aria-hidden="true"
-                                  />
-                                </div>
+                                <ChevronRight
+                                  className="size-3.5 text-slate-300 dark:text-zinc-400 group-hover:text-[#0052cb] dark:group-hover:text-[#E5C07B] group-hover:translate-x-0.5 transition-all shrink-0"
+                                  aria-hidden="true"
+                                />
                               </SmartLink>
                             )
                           })

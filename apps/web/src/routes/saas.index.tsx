@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
-import { ShieldCheck } from 'lucide-react'
 import { motion } from 'framer-motion'
-import { isPubliclyRenderable, PageBuilderBlockSchema } from '@covision/shared'
+import { PageBuilderBlockSchema } from '@covision/shared'
 import { ArchitecturalContactSection } from '../components/contact/ArchitecturalContactSection'
 import { PageBuilderRenderer } from '../components/blocks/PageBuilderRenderer'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
@@ -20,7 +19,6 @@ import {
   filterPublicTechnologies,
   getProductMaturity,
   sanitizePublicClaimText,
-  sanitizeSaasMetrics,
 } from '../lib/credibility-governance'
 import { resolvePublicMediaBaseUrl } from '../lib/media-url'
 import { buildHeadMeta } from '../lib/seo'
@@ -156,8 +154,7 @@ function SaaSIndexPage() {
                 <HoverArrow />
               </a>
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-[#111114] border border-slate-200 dark:border-white/15 text-xs font-mono font-semibold text-slate-700 dark:text-zinc-200 shadow-2xs">
-                <span className="size-2 rounded-full bg-[#0052cb] dark:bg-[#E5C07B]" aria-hidden="true" />
-                <span>{products.length} Software Platforms</span>
+                <span>{products.length} Production Platforms</span>
               </div>
             </div>
           </div>
@@ -265,11 +262,6 @@ function SaaSIndexPage() {
                           : 'md:col-span-2'
                         : 'md:col-span-2'
                 const isWideBento = colSpanClass === 'md:col-span-3' || colSpanClass === 'md:col-span-6'
-                const isVerifiedProduct = isPubliclyRenderable(prod, { requireVerified: true })
-                const isVerifiedUrl = isVerifiedProduct && Boolean(prod.productUrl)
-                const routeLabel = isVerifiedUrl
-                  ? prod.productUrl!.replace(/^https?:\/\//, '').replace(/\/+$/, '')
-                  : `saas/${prod.slug}`
                 const maturity = getProductMaturity(prod.slug)
                 const safeTagline = sanitizePublicClaimText(prod.tagline)
                 const safeSummary = sanitizePublicClaimText(prod.summary)
@@ -277,8 +269,6 @@ function SaaSIndexPage() {
                   .filter((t): t is Exclude<typeof t, string | number> => Boolean(t) && typeof t === 'object')
                   .slice(0, 3)
                   .map((t) => t.name)
-                const safeMetrics = sanitizeSaasMetrics(prod.metrics)
-                const topMetric = safeMetrics[0] ?? null
 
                 return (
                   <article
@@ -286,24 +276,9 @@ function SaaSIndexPage() {
                     className={`${colSpanClass} group bg-white dark:bg-[#111114] rounded-3xl stripe-card vercel-grid-frame p-6 sm:p-7 flex flex-col justify-between overflow-hidden`}
                   >
                     <div className="space-y-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span
-                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-mono font-bold ${maturity.badgeClasses}`}
-                          >
-                            <span className={`size-1.5 rounded-full ${maturity.dotClass}`} aria-hidden="true" />
-                            <span>{maturity.status}</span>
-                          </span>
-                          {prod.badge ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-[#18181C] border border-slate-200 dark:border-white/15 text-slate-700 dark:text-zinc-200 text-[11px] font-semibold">
-                              <ShieldCheck className="size-3 text-[#0052cb] dark:text-zinc-200" aria-hidden="true" />
-                              <span>{prod.badge}</span>
-                            </span>
-                          ) : null}
-                        </div>
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F8FAFC] dark:bg-[#18181C] border border-slate-200 dark:border-white/15 text-[11px] font-mono text-slate-600 dark:text-zinc-300 truncate max-w-[190px]">
-                          <span className={`size-1.5 rounded-full ${maturity.dotClass} shrink-0`} />
-                          <span>{routeLabel}</span>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#0052cb] dark:text-[#E5C07B]">
+                          {prod.badge || maturity.offeringType}
                         </span>
                       </div>
 
@@ -319,14 +294,6 @@ function SaaSIndexPage() {
                             fallbackAlt={prod.name}
                             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                           />
-                          {topMetric ? (
-                            <div className="absolute bottom-2.5 left-2.5 rounded-lg bg-[#09090B]/90 backdrop-blur-md border border-white/15 px-2.5 py-1 text-white">
-                              <span className="font-mono text-[10px] text-[#E5C07B] font-bold">
-                                {topMetric.value}
-                              </span>{' '}
-                              <span className="text-[10px] text-slate-300">{topMetric.label}</span>
-                            </div>
-                          ) : null}
                         </div>
 
                         <div className={isWideBento ? 'sm:col-span-7 space-y-2' : 'space-y-2'}>

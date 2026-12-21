@@ -221,7 +221,7 @@ function ServiceDetailPage() {
               </h2>
               <p className="text-base text-[#425466] dark:text-zinc-300 leading-relaxed">{standard.businessProblem.body}</p>
             </div>
-            <div className="lg:col-span-5 rounded-2xl bg-[#0A1628] dark:bg-[#18181C] border border-transparent dark:border-white/15 text-white p-6 space-y-4 flex flex-col justify-center">
+            <div className="lg:col-span-5 rounded-2xl bg-[#111114] dark:bg-[#18181C] border border-white/10 text-white p-6 space-y-4 flex flex-col justify-center">
               <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-300">
                 Common enterprise signals
               </div>

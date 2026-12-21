@@ -90,28 +90,25 @@ export const OurWorkSpotlightSection: React.FC<OurWorkSpotlightSectionProps> = (
                         media={cs.coverImage}
                         publicMediaBaseUrl={publicMediaBaseUrl}
                         fallbackAlt={safeStudy.title}
-                        className="w-full h-full object-cover opacity-90 transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                       />
                     ) : null}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#09090B]/75 via-transparent to-transparent" />
-                    <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#09090B]/85 backdrop-blur-sm border border-white/15 px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-zinc-200">
-                        <Icon className="size-3 text-zinc-300" aria-hidden="true" />
-                        <span>{safeStudy.industryLabel}</span>
-                      </span>
-                    </div>
                   </div>
 
                   <div className="p-5 sm:p-6 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-zinc-200">
-                        {safeStudy.clientName}
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#E5C07B]">
+                        <Icon className="size-3.5 shrink-0" aria-hidden="true" />
+                        <span>{safeStudy.industryLabel}</span>
                       </span>
                       {safeStudy.metricValue ? (
                         <span className="rounded-md bg-blue-50 dark:bg-white/[0.06] border border-blue-100 dark:border-white/15 px-2 py-0.5 text-[11px] font-semibold text-[#0052cb] dark:text-zinc-300">
                           {safeStudy.metricValue}
                         </span>
                       ) : null}
+                    </div>
+                    <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                      {safeStudy.clientName}
                     </div>
 
                     <h3 className="font-bricolage text-[17px] sm:text-lg font-bold leading-snug text-[#0A1628] dark:text-zinc-100 line-clamp-3 group-hover:text-[#0052cb] dark:group-hover:text-[#E5C07B] transition-colors">

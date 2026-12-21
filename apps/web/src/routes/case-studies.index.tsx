@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { motion } from 'framer-motion'
-import { CheckCircle2 } from 'lucide-react'
 import { ArchitecturalContactSection } from '../components/contact/ArchitecturalContactSection'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { CaseStudiesSection } from '../components/shared/CaseStudiesSection'
@@ -198,28 +197,20 @@ function CaseStudiesIndexPage() {
                             fallbackAlt={safeStudy.title}
                             className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
                           />
-                          {safeStudy.metricValue ? (
-                            <div className="absolute top-3.5 right-3.5 rounded-xl bg-[#0A1628]/90 backdrop-blur-md border border-white/15 px-3 py-1.5 text-right text-white shadow-md">
-                              <div className="font-bricolage text-sm font-extrabold leading-none text-[#E5C07B]">
-                                {safeStudy.metricValue}
-                              </div>
-                              {safeStudy.metricLabel ? (
-                                <div className="text-[10px] font-medium text-slate-200 mt-0.5 max-w-[145px] truncate">
-                                  {safeStudy.metricLabel}
-                                </div>
-                              ) : null}
-                            </div>
-                          ) : null}
                         </div>
                         <div className="p-6 sm:p-7 space-y-3">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 dark:bg-white/[0.06] text-[#0052cb] dark:text-zinc-300 text-[11px] font-semibold">
-                              <CheckCircle2 className="size-3" aria-hidden="true" />
-                              <span>{safeStudy.industryLabel}</span>
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#E5C07B]">
+                              {safeStudy.industryLabel}
                             </span>
-                            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                              {safeStudy.clientName}
-                            </span>
+                            {safeStudy.metricValue ? (
+                              <span className="rounded-md bg-blue-50 dark:bg-white/[0.06] border border-blue-100 dark:border-white/15 px-2 py-0.5 text-[11px] font-semibold text-[#0052cb] dark:text-zinc-200">
+                                {safeStudy.metricValue}
+                              </span>
+                            ) : null}
+                          </div>
+                          <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                            {safeStudy.clientName}
                           </div>
                           <h3 className="font-bricolage text-xl font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#E5C07B] transition-colors leading-snug">
                             {safeStudy.title}

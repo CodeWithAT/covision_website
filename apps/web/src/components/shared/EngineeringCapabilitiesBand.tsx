@@ -302,7 +302,7 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                className="rounded-3xl bg-[#0A1628] text-white p-7 sm:p-9 stripe-card-dark space-y-7 relative overflow-hidden"
+                className="rounded-3xl bg-[#111114] border border-white/10 text-white p-7 sm:p-9 stripe-card-dark space-y-7 relative overflow-hidden"
               >
                 <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
                   <div className="flex items-center gap-3">

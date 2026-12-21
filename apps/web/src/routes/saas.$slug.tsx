@@ -6,21 +6,19 @@ import { motion } from 'framer-motion'
 import {
   CheckCircle2,
   ChevronDown,
-  Globe,
   HelpCircle,
   Layers,
   LifeBuoy,
   Milestone,
   Plug,
   Rocket,
-  ShieldCheck,
-  Terminal,
 } from 'lucide-react'
-import { isPubliclyRenderable, serializeJsonLdSafe } from '@covision/shared'
+import { serializeJsonLdSafe } from '@covision/shared'
 import { LexicalRenderer } from '../components/LexicalRenderer'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { CmsEmptyState } from '../components/ui/CmsStates'
 import { HoverArrow } from '../components/ui/HoverArrow'
+import { SafeMediaImage } from '../components/ui/SafeMediaImage'
 import { SectionEyebrow } from '../components/ui/SectionEyebrow'
 import { SmartLink } from '../components/ui/SmartLink'
 import {
@@ -87,7 +85,6 @@ export const Route = createFileRoute('/saas/$slug')({
 
 function SaaSDetailPage() {
   const { chrome, product, relatedProducts } = Route.useLoaderData()
-  const [configTab, setConfigTab] = useState<'env' | 'api' | 'audit'>('env')
   const [integrationFilter, setIntegrationFilter] = useState<'all' | 'Native' | 'Custom Service'>(
     'all',
   )
@@ -108,11 +105,6 @@ function SaaSDetailPage() {
   }
 
   const publicMediaBaseUrl = chrome.publicMediaBaseUrl
-  const isVerifiedProduct = isPubliclyRenderable(product, { requireVerified: true })
-  const isVerifiedUrl = isVerifiedProduct && Boolean(product.productUrl)
-  const routeDisplay = isVerifiedUrl
-    ? product.productUrl!.replace(/^https?:\/\//, '').replace(/\/+$/, '')
-    : `saas/${product.slug}`
   const maturity = getProductMaturity(product.slug)
   const dossier = getSaasProductDossier(product.slug)
   const safeTagline = sanitizePublicClaimText(product.tagline)
@@ -171,7 +163,7 @@ function SaaSDetailPage() {
       ) : null}
 
       <PageHeroBanner
-        eyebrow={`${maturity.status} • ${product.badge || 'SaaS Platform'}`}
+        eyebrow={product.badge || maturity.offeringType}
         headline={product.name}
         subheadline={safeTagline || safeSummary}
         heroMedia={product.heroImage || product.logo}
@@ -189,47 +181,23 @@ function SaaSDetailPage() {
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-12">
-        {/* Top Telemetry & Maturity Spec Bar */}
-        <section className="rounded-3xl bg-white dark:bg-[#111114] vercel-grid-frame grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x sm:divide-dashed divide-slate-200 dark:divide-white/15 overflow-hidden">
-          <div className="p-5 sm:p-6">
-            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-              Current Maturity Status
-            </div>
-            <div className="mt-1.5">
-              <span
-                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-mono font-bold ${maturity.badgeClasses}`}
-              >
-                <span className={`size-2 rounded-full ${maturity.dotClass}`} aria-hidden="true" />
-                <span>{maturity.status}</span>
-              </span>
-            </div>
-            <div className="text-[11px] text-[#425466] dark:text-zinc-300 mt-1.5">{maturity.offeringType}</div>
-          </div>
-
-          {safeMetrics.slice(0, 2).map((m, idx) => (
-            <div key={`${m.label}-${idx}`} className="p-5 sm:p-6">
-              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0052cb] dark:text-zinc-200">
-                {m.label}
+        {/* Clean Key Platform Profile Strip */}
+        {safeMetrics.length > 0 ? (
+          <section
+            className={`rounded-3xl bg-white dark:bg-[#111114] vercel-grid-frame grid ${getBalancedDividerGridClass(safeMetrics.length, 3)} divide-y sm:divide-y-0 sm:divide-x sm:divide-dashed divide-slate-200 dark:divide-white/15 overflow-hidden`}
+          >
+            {safeMetrics.slice(0, 3).map((m, idx) => (
+              <div key={`${m.label}-${idx}`} className="p-5 sm:p-6">
+                <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#E5C07B]">
+                  {m.label}
+                </div>
+                <div className="font-bricolage text-xl sm:text-2xl font-extrabold text-[#0A1628] dark:text-white mt-1 tabular-nums">
+                  {m.value}
+                </div>
               </div>
-              <div className="font-bricolage text-xl sm:text-2xl font-extrabold text-[#0A1628] dark:text-white mt-1 tabular-nums">
-                {m.value}
-              </div>
-              <div className="text-[10px] font-mono text-slate-500 dark:text-zinc-400 mt-0.5">
-                Production platform profile
-              </div>
-            </div>
-          ))}
-
-          <div className="p-5 sm:p-6 bg-[#F8FAFC] dark:bg-[#18181C]">
-            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-              Platform Endpoint
-            </div>
-            <div className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#0A1628] dark:text-white break-all">
-              <Globe className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
-              <span>{routeDisplay}</span>
-            </div>
-          </div>
-        </section>
+            ))}
+          </section>
+        ) : null}
 
         {/* Section 01: 6-Question Buyer Fit Overview + Interactive Config Window */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
@@ -305,86 +273,42 @@ function SaaSDetailPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-3xl vercel-window text-white overflow-hidden flex flex-col justify-between">
-            <div className="px-5 py-3.5 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 bg-white/[0.02]">
-              <div className="flex items-center gap-2 font-mono text-[11px] text-[#E5C07B] font-bold">
-                <Terminal className="size-3.5" aria-hidden="true" />
-                <span>{product.slug}.config</span>
-              </div>
-              <div className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-white/[0.06] border border-white/10">
-                {(
-                  [
-                    ['env', 'VPC'],
-                    ['api', 'Hooks'],
-                    ['audit', 'Governance'],
-                  ] as const
-                ).map(([k, label]) => {
-                  const active = configTab === k
-                  return (
-                    <button
-                      key={k}
-                      type="button"
-                      onClick={() => setConfigTab(k)}
-                      className={`relative px-2.5 py-1 rounded-md text-[10px] font-mono font-semibold transition-colors cursor-pointer ${
-                        active ? 'text-[#0A1628]' : 'text-slate-300 hover:text-white'
-                      }`}
-                    >
-                      {active ? (
-                        <motion.span
-                          layoutId="saas-detail-term-pill"
-                          className="absolute inset-0 rounded-md bg-white"
-                          transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                        />
-                      ) : null}
-                      <span className="relative z-10">{label}</span>
-                    </button>
-                  )
-                })}
-              </div>
+          <div className="lg:col-span-5 rounded-3xl bg-white dark:bg-[#111114] vercel-grid-frame overflow-hidden flex flex-col justify-between">
+            <div className="relative aspect-[16/10] w-full bg-[#09090B] overflow-hidden border-b border-slate-200/80 dark:border-white/10">
+              <SafeMediaImage
+                media={product.heroImage || product.logo}
+                publicMediaBaseUrl={publicMediaBaseUrl}
+                fallbackAlt={product.name}
+                className="w-full h-full object-cover"
+              />
             </div>
 
-            <div className="p-5 sm:p-6 font-mono text-xs text-slate-300 space-y-2 leading-relaxed my-auto">
-              {configTab === 'env' ? (
-                <>
-                  <div className="text-[#E5C07B]">// Illustrative deployment profile (confirmed during discovery)</div>
-                  <div>platform: &quot;{product.name}&quot;</div>
-                  <div>slug: &quot;{product.slug}&quot;</div>
-                  <div>offering: &quot;{maturity.offeringType}&quot;</div>
-                  <div>tenantIsolation: &quot;private-vpc&quot;</div>
-                  <div>rolloutStrategy: &quot;staged-blue-green&quot;</div>
-                  <div className="text-emerald-300 pt-1">maturity: &quot;{maturity.status}&quot;</div>
-                </>
-              ) : null}
-              {configTab === 'api' ? (
-                <>
-                  <div className="text-[#E5C07B]">// Extensible Enterprise Integrations</div>
-                  <div>auth: [&quot;SSO (scoped per deployment)&quot;, &quot;RBAC&quot;]</div>
-                  <div>webhooks: &quot;signed webhooks&quot;</div>
-                  <div>
-                    stack: [
-                    {techs
-                      .slice(0, 3)
-                      .map((t) => `"${t.name}"`)
-                      .join(', ') || '"API-First Core"'}
-                    ]
-                  </div>
-                  <div className="text-emerald-300 pt-1">compatibility: REST / GRAPHQL / EVENTS</div>
-                </>
-              ) : null}
-              {configTab === 'audit' ? (
-                <>
-                  <div className="text-[#E5C07B]">// Ownership &amp; Compliance Guardrails</div>
-                  <div>ipRights: &quot;client-owned (per contract)&quot;</div>
-                  <div>encryptionAtRest: &quot;confirmed per deployment&quot;</div>
-                  <div>auditLogs: &quot;activity logging (scoped per deployment)&quot;</div>
-                  <div className="text-emerald-300 pt-1">ndaGovernance: AVAILABLE_FROM_DAY_ONE</div>
-                </>
-              ) : null}
-            </div>
+            <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5">
+              <div className="space-y-2.5">
+                <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#E5C07B]">
+                  Business Impact
+                </div>
+                <p className="text-sm sm:text-base font-medium text-[#0A1628] dark:text-zinc-100 leading-relaxed">
+                  {dossier.businessImpact ||
+                    'Built for multi-team operational reliability, clean governance, and predictable enterprise scaling.'}
+                </p>
+              </div>
 
-            <div className="px-5 py-3 border-t border-white/10 bg-white/[0.02] flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span>CoVision Managed Delivery</span>
-              <span className="text-emerald-300">● {maturity.status}</span>
+              <div className="pt-4 border-t border-dashed border-slate-200 dark:border-white/15 flex flex-wrap items-center gap-3">
+                <SmartLink
+                  href={demoHref}
+                  className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white text-xs sm:text-sm font-semibold transition-colors"
+                >
+                  <span>{maturity.tailoredCta}</span>
+                  <HoverArrow />
+                </SmartLink>
+                <SmartLink
+                  href="/contact?intent=technical"
+                  className="text-xs font-semibold text-[#425466] dark:text-zinc-300 hover:text-[#0052cb] dark:hover:text-[#E5C07B] transition-colors"
+                >
+                  Request architecture brief &rarr;
+                </SmartLink>
+              </div>
             </div>
           </div>
         </section>
@@ -743,37 +667,10 @@ function SaaSDetailPage() {
           ) : null}
         </section>
 
-        {/* Section 05: Architecture & Performance Targets */}
-        {safeMetrics.length > 0 ? (
-          <section className="rounded-3xl bg-white dark:bg-[#111114] vercel-grid-frame p-6 sm:p-10 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <SectionEyebrow number="05" label="Architecture & Performance Targets" />
-              <span className="text-[11px] font-mono text-slate-500 dark:text-zinc-400">
-                Benchmarked per workload &amp; cloud deployment
-              </span>
-            </div>
-            <div
-              className={`grid ${getBalancedDividerGridClass(safeMetrics.length, 4)} rounded-2xl border border-slate-200 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#18181C] divide-y sm:divide-y-0 sm:divide-x sm:divide-dashed divide-slate-200 dark:divide-white/15 overflow-hidden`}
-            >
-              {safeMetrics.map((m, idx) => (
-                <div key={`${m.label}-${idx}`} className="p-5 sm:p-6">
-                  <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#0052cb] dark:text-zinc-200">
-                    <ShieldCheck className="size-3.5" aria-hidden="true" />
-                    <span>{m.label}</span>
-                  </div>
-                  <div className="font-bricolage text-xl sm:text-2xl font-extrabold text-[#0A1628] dark:text-white mt-1 tabular-nums">
-                    {m.value}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
-        {/* Section 06: System Architecture & Underlying Technologies */}
+        {/* Section 05: System Architecture & Technology Stack */}
         {product.architectureSummary || techs.length > 0 ? (
           <section className="rounded-3xl bg-white dark:bg-[#111114] vercel-grid-frame p-6 sm:p-10 space-y-6">
-            <SectionEyebrow number="06" label="System Architecture & Technology Stack" />
+            <SectionEyebrow number="05" label="System Architecture & Technology Stack" />
             {product.architectureSummary ? (
               <LexicalRenderer content={product.architectureSummary} />
             ) : null}
@@ -797,7 +694,7 @@ function SaaSDetailPage() {
         {relatedProducts.length > 0 ? (
           <section className="space-y-5 pt-2">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <SectionEyebrow number="07" label="Explore Companion SaaS Platforms" />
+              <SectionEyebrow number="06" label="Explore Companion SaaS Platforms" />
               <SmartLink
                 href="/saas#compare"
                 className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-zinc-200"
@@ -820,14 +717,8 @@ function SaaSDetailPage() {
                     className="group rounded-2xl bg-white dark:bg-[#111114] stripe-card vercel-grid-frame p-6 flex flex-col justify-between space-y-4"
                   >
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border font-mono text-[10px] font-bold ${sibMaturity.badgeClasses}`}
-                        >
-                          <span className={`size-1.5 rounded-full ${sibMaturity.dotClass}`} />
-                          <span>{sibMaturity.status}</span>
-                        </span>
-                        <span className="font-mono text-[10px] text-slate-600 dark:text-zinc-400">saas/{sib.slug}</span>
+                      <div className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#E5C07B]">
+                        {sib.badge || sibMaturity.offeringType}
                       </div>
                       <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#E5C07B] transition-colors">
                         {sib.name}
