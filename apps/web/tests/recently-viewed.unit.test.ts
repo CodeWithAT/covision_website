@@ -35,7 +35,7 @@ describe('Phase 5 Recently Viewed Privacy & Capping Rules (Roadmap Section 9.1)'
 
   it('resolves clean metadata for public services, industries, products, case studies, and insights', () => {
     expect(resolveRecentMeta('/industries')?.title).toBe('Industries We Serve')
-    expect(resolveRecentMeta('/saas/cocommerce')?.category).toBe('saas')
+    expect(resolveRecentMeta('/saas/multi-tenant-crm')?.category).toBe('saas')
     expect(resolveRecentMeta('/services/software-engineering')?.title).toBe(
       'Custom Software Development',
     )

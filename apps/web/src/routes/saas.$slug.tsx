@@ -215,7 +215,7 @@ function SaaSDetailPage() {
                 {m.value}
               </div>
               <div className="text-[10px] font-mono text-slate-500 dark:text-zinc-400 mt-0.5">
-                Architectural target
+                Production platform profile
               </div>
             </div>
           ))}
@@ -242,6 +242,26 @@ function SaaSDetailPage() {
 
               {/* Plain-Language Answers to Key Buyer Questions (Roadmap Section 8) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                {dossier.clientDomain ? (
+                  <div className="sm:col-span-2 rounded-2xl bg-[#F8FAFC] dark:bg-[#18181C] border border-slate-200/80 dark:border-white/15 p-4 flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-zinc-200">
+                      Client Domain
+                    </span>
+                    <span className="text-xs sm:text-sm font-semibold text-[#0A1628] dark:text-white">
+                      {dossier.clientDomain}
+                    </span>
+                  </div>
+                ) : null}
+
+                <div className="rounded-2xl bg-[#F8FAFC] dark:bg-[#18181C] border border-slate-200/80 dark:border-white/15 p-4 space-y-1.5">
+                  <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-zinc-200">
+                    The Challenge (Problem)
+                  </div>
+                  <p className="text-xs sm:text-[13px] text-[#425466] dark:text-zinc-300 leading-relaxed">
+                    {dossier.problemSolved}
+                  </p>
+                </div>
+
                 <div className="rounded-2xl bg-[#F8FAFC] dark:bg-[#18181C] border border-slate-200/80 dark:border-white/15 p-4 space-y-1.5">
                   <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-zinc-200">
                     Who It Is For
@@ -251,22 +271,21 @@ function SaaSDetailPage() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl bg-[#F8FAFC] dark:bg-[#18181C] border border-slate-200/80 dark:border-white/15 p-4 space-y-1.5">
-                  <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-zinc-200">
-                    Problem It Solves
-                  </div>
-                  <p className="text-xs sm:text-[13px] text-[#425466] dark:text-zinc-300 leading-relaxed">
-                    {dossier.problemSolved}
-                  </p>
-                </div>
-
                 <div className="sm:col-span-2 rounded-2xl bg-[#F8FAFC] dark:bg-[#18181C] border border-slate-200/80 dark:border-white/15 p-4 space-y-1.5">
                   <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-zinc-200">
-                    How It Works &amp; Current Scope ({maturity.status})
+                    The Solution &amp; Current Scope ({maturity.status})
                   </div>
                   <p className="text-xs sm:text-[13px] text-[#425466] dark:text-zinc-300 leading-relaxed">
                     {dossier.howItWorks}
                   </p>
+                  {dossier.businessImpact ? (
+                    <p className="text-xs sm:text-[13px] font-medium text-[#0A1628] dark:text-zinc-100 pt-1.5 border-t border-slate-200/70 dark:border-white/10">
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-[#0052cb] dark:text-[#E5C07B] mr-1.5">
+                        Business Impact:
+                      </span>
+                      {dossier.businessImpact}
+                    </p>
+                  ) : null}
                   <p className="text-[11.5px] font-mono text-slate-500 dark:text-zinc-400 pt-1">
                     Availability note: {maturity.readinessNote}
                   </p>
@@ -379,11 +398,21 @@ function SaaSDetailPage() {
                 Core Capabilities &amp; Architecture Modules
               </h2>
             </div>
-            <div className="rounded-3xl border border-slate-200 dark:border-white/15 bg-slate-200/80 dark:bg-white/10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden shadow-xs">
+            <div
+              className={`rounded-3xl border border-slate-200 dark:border-white/15 bg-slate-200/80 dark:bg-white/10 grid ${
+                product.capabilities.length === 4
+                  ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-4'
+                  : getBalancedGridClass(product.capabilities.length, 3)
+              } gap-px overflow-hidden shadow-xs`}
+            >
               {product.capabilities.map((cap, idx) => (
                 <div
                   key={`${cap.title}-${idx}`}
-                  className="bg-white dark:bg-[#111114] p-6 sm:p-7 space-y-2.5 flex flex-col justify-between"
+                  className={`bg-white dark:bg-[#111114] p-6 sm:p-7 space-y-2.5 flex flex-col justify-between ${
+                    product.capabilities && product.capabilities.length === 5 && idx === 4
+                      ? 'md:col-span-2 lg:col-span-2'
+                      : ''
+                  }`}
                 >
                   <div className="space-y-2">
                     <span className="inline-flex size-8 rounded-lg bg-blue-50 dark:bg-white/[0.06] border border-blue-100 dark:border-white/15 text-[#0052cb] dark:text-zinc-200 items-center justify-center">

@@ -27,9 +27,11 @@ export interface ProductReleaseNote {
 
 export interface SaasProductDossier {
   slug: string
+  clientDomain?: string
   intendedUsers: string
   problemSolved: string
   howItWorks: string
+  businessImpact?: string
   deploymentOptions: string[]
   demoWalkthrough: string
   supportRouteNote: string
@@ -41,611 +43,371 @@ export interface SaasProductDossier {
 }
 
 const DOSSIERS: Record<string, SaasProductDossier> = {
-  cocommerce: {
-    slug: 'cocommerce',
+  'multi-tenant-crm': {
+    slug: 'multi-tenant-crm',
+    clientDomain: 'Financial & Accounting Firms (Chartered Accountants)',
     intendedUsers:
-      'Mid-market & enterprise retail merchants, omnichannel brand teams, and commerce engineering leaders managing multi-warehouse catalogues.',
+      'Chartered Accountants, tax & compliance advisory practices, multi-partner accounting firms, and client servicing agencies.',
     problemSolved:
-      'Replaces slow monolithic storefronts and brittle ERP sync scripts that stall during seasonal peaks or multi-region launches.',
+      'Accounting firms and agencies handle thousands of unstructured client messages across WhatsApp and emails, leading to missed deadlines, zero accountability, and slow ticket resolution.',
     howItWorks:
-      'Separates storefront presentation from catalogue, pricing, inventory, and order orchestration APIs so teams launch tailored web/mobile checkouts while syncing stock reliably with ERP and warehouse tools.',
+      'We engineered a multi-tenant, Jira-inspired CRM and ticket management platform tailored for Chartered Accountants. It centralizes client communications, turns requests into trackable tasks on a Kanban board, and automates approvals.',
+    businessImpact:
+      'Eliminated manual follow-ups on WhatsApp, significantly improved team response time, and enabled scalable multi-firm SaaS onboarding.',
     deploymentOptions: [
-      'Dedicated Single-Tenant Cloud VPC (AWS / Azure / GCP)',
-      'Headless Storefront + Existing ERP Hybrid',
-      'Client-Owned Codebase & Full IP Transfer Option',
+      'Isolated Multi-Tenant SaaS Onboarding per Firm',
+      'Dedicated Private VPC Deployment (PostgreSQL + Redis + Elastic Search)',
+      'Custom MCP Automation & ERP Workflow Connector Package',
     ],
     demoWalkthrough:
-      'Guided sandbox walkthrough covering multi-region catalogue filtering, real-time stock reservation, checkout flow, and order-management routing.',
+      'Live walkthrough showing the full-width Kanban ticket workflow, TipTap structured internal notes & replies, instant Elastic Search lookup, MCP approval hooks, and Razorpay subscription checkout.',
     supportRouteNote:
-      'Dedicated commerce implementation engineer during onboarding, plus scheduled release support windows.',
+      'Guided firm onboarding covering role-based permissions (RBAC), Elastic Search index setup, OAuth policies, and automated subscription billing.',
     keyComparisonPoints: [
-      'Headless storefront SDK (React / Next.js / mobile)',
-      'Multi-warehouse order & inventory orchestration',
-      'Traffic surge protection & checkout reliability patterns',
+      'Full-width Kanban workflow engine with role-based assignments',
+      'Contained scrollable messaging + TipTap rich-text notes & replies',
+      'Elastic Search instant ticket lookup, MCP automation & Razorpay billing',
     ],
     integrations: [
       {
-        name: 'Stripe & Adyen Payment APIs',
-        category: 'Payments & Checkout',
+        name: 'Elastic Search Global Indexing',
+        category: 'Search & Retrieval',
         mode: 'Native',
-        notes: 'Supported via standard tokenized checkout webhooks and refund reconciliation hooks.',
+        notes: 'Indexes tickets, client records, and structured message histories for fast cross-firm queries.',
       },
       {
-        name: 'Shopify Plus & Headless Storefront SDK',
-        category: 'Storefront & Catalogue',
+        name: 'Model Context Protocol (MCP) & In-App API Keys',
+        category: 'AI & Workflow Automation',
         mode: 'Native',
-        notes: 'Ready-to-connect GraphQL/REST storefront adapters for React, Next.js, and mobile apps.',
+        notes: 'Built-in MCP server tooling for in-app key management and automated ticket approval flows.',
       },
       {
-        name: 'REST / GraphQL Webhooks & Event Bus',
-        category: 'Developer APIs',
+        name: 'OAuth Authentication & Redis RBAC Session Cache',
+        category: 'Identity & Security',
         mode: 'Native',
-        notes: 'Signed HMAC webhooks for order lifecycle, pricing changes, and customer events.',
+        notes: 'Multi-tenant isolation paired with Redis-backed role caching and session deduplication.',
       },
       {
-        name: 'SAP S/4HANA, NetSuite & Microsoft Dynamics',
-        category: 'ERP & Finance',
+        name: 'Razorpay Subscription Checkout',
+        category: 'SaaS Billing',
+        mode: 'Native',
+        notes: 'Automated subscription plans, tenant billing lifecycle, and webhook reconciliation.',
+      },
+      {
+        name: 'WhatsApp Business & Legacy Email Ingestion',
+        category: 'Client Communication',
         mode: 'Custom Service',
-        notes: 'Tailored field mapping, batch/real-time sync rules, and reconciliation built around your ERP schema.',
-      },
-      {
-        name: 'Warehouse Management (WMS) & Regional Couriers',
-        category: 'Fulfillment & Logistics',
-        mode: 'Custom Service',
-        notes: 'Configured per regional carrier labels, split-shipment logic, and inventory cutoffs.',
+        notes: 'Configured per firm to route inbound client requests directly into Kanban intake queues.',
       },
     ],
     onboardingSteps: [
       {
         step: '01',
-        title: 'Catalogue & Checkout Discovery',
-        duration: 'Week 1–2',
-        detail: 'Audit SKUs, regional currencies, tax rules, payment gateways, and existing ERP/WMS contracts.',
-      },
-      {
-        step: '02',
-        title: 'Sandbox Storefront & ERP Connector Setup',
-        duration: 'Week 3–5',
-        detail: 'Provision an isolated staging tenant, connect sample catalogue feeds, and validate order sync workflows.',
-      },
-      {
-        step: '03',
-        title: 'Load Testing & Checkout QA',
-        duration: 'Week 6–7',
-        detail: 'Run automated checkout regression tests, accessibility checks, and peak-concurrency simulations.',
-      },
-      {
-        step: '04',
-        title: 'Staged Launch & Operations Handover',
-        duration: 'Week 8+',
-        detail: 'Roll out progressively by region or storefront channel with observability dashboards and team runbooks.',
-      },
-    ],
-    faqs: [
-      {
-        question: 'Can we adopt CoCommerce without replacing our existing ERP immediately?',
-        answer:
-          'Yes. CoCommerce is designed to sit cleanly between your customer-facing storefront and existing ERP or OMS, letting you modernise checkout and catalogue speed first without risky big-bang migrations.',
-      },
-      {
-        question: 'What does "Early Access" mean for CoCommerce today?',
-        answer:
-          'CoCommerce is available today through guided enterprise onboarding where our engineering team configures your dedicated environment, storefront connectors, and ERP sync rules alongside your stakeholders.',
-      },
-      {
-        question: 'Who owns the custom storefront code and customer data?',
-        answer:
-          'Your organisation retains full ownership of customer data, order records, and custom storefront extensions deployed inside your isolated cloud account.',
-      },
-    ],
-    releaseNotes: [
-      {
-        version: 'Early Access Scope',
-        stage: 'Current',
-        dateLabel: 'Available now',
-        summary: 'Guided enterprise onboarding build with modular checkout APIs and multi-warehouse routing.',
-        highlights: [
-          'Composable cart, promotions, and split-fulfillment order state machine',
-          'Signed webhook delivery queue with automatic retries and dead-letter inspection',
-          'Headless TypeScript SDK for React and mobile storefronts',
-        ],
-      },
-      {
-        version: 'General Availability Path',
-        stage: 'Upcoming',
-        dateLabel: 'Planned direction (subject to change)',
-        summary: 'Self-service merchant admin templates and expanded pre-built regional tax/shipping adapters.',
-        highlights: [
-          'Role-based merchandising console for promotions and localized pricing',
-          'Expanded connector library for regional shipping and tax engines',
-        ],
-      },
-    ],
-  },
-
-  'cogniflow-ai': {
-    slug: 'cogniflow-ai',
-    intendedUsers:
-      'Operations leaders, CIO/CTO teams, customer support managers, and internal automation squads looking for safe, auditable AI workflows.',
-    problemSolved:
-      'Eliminates repetitive manual triage, document extraction, and disconnected chatbots by embedding permission-aware AI steps inside real business workflows with human approval gates.',
-    howItWorks:
-      'Connects to approved internal knowledge sources and business APIs, runs structured agent workflows with explicit confidence thresholds, routes sensitive actions to human reviewers, and logs every prompt, retrieval, and decision for auditability.',
-    deploymentOptions: [
-      'Private Cloud / Dedicated VPC (Designed to Avoid External Model Training)',
-      'Model-Flexible LLM Routing (Commercial or Self-Hosted Models)',
-      'Scoped Pilot Environment Before Enterprise Rollout',
-    ],
-    demoWalkthrough:
-      'Live guided workflow showing document intake, permission-checked knowledge retrieval, human-in-the-loop approval screen, and an audit log.',
-    supportRouteNote:
-      'AI engineering pod handles guardrail tuning, evaluation datasets, and prompt-security reviews during onboarding.',
-    keyComparisonPoints: [
-      'Human-in-the-loop approval checkpoints & escalation rules',
-      'Private retrieval grounded strictly in role-authorized data',
-      'Full prompt, source-citation & tool-call audit trails',
-    ],
-    integrations: [
-      {
-        name: 'OpenAI, Anthropic, Gemini & Private Open-Weight Models',
-        category: 'Model Providers',
-        mode: 'Native',
-        notes: 'Model-agnostic routing layer so workloads are never locked to one vendor.',
-      },
-      {
-        name: 'PostgreSQL / pgvector & Private Document Stores',
-        category: 'Knowledge Retrieval',
-        mode: 'Native',
-        notes: 'Chunking, metadata filtering, and citation tracking over PDFs, DOCX, and structured tables.',
-      },
-      {
-        name: 'REST Webhooks, Slack & Email Notifications',
-        category: 'Human Approval & Alerts',
-        mode: 'Native',
-        notes: 'Routes review cards and escalations to operations owners before write actions execute.',
-      },
-      {
-        name: 'Salesforce, Zendesk, Jira & ServiceNow',
-        category: 'CRM & Ticketing',
-        mode: 'Custom Service',
-        notes: 'Configured with least-privilege API tokens and custom ticket/field governance rules.',
-      },
-      {
-        name: 'SAP, Internal ERPs & Legacy Databases',
-        category: 'Enterprise Back-Office',
-        mode: 'Custom Service',
-        notes: 'Scoped read/write bridges with sandbox validation and strict action allowlists.',
-      },
-    ],
-    onboardingSteps: [
-      {
-        step: '01',
-        title: 'Use-Case Selection & Risk Boundary Review',
+        title: 'Firm Structure & Ticket Workflow Mapping',
         duration: 'Week 1',
-        detail: 'Select 1–2 high-value workflows, define data sensitivity rules, and set clear human approval thresholds.',
+        detail: 'Define partner/staff RBAC roles, Kanban ticket stages, approval rules, and tenant hierarchy.',
       },
       {
         step: '02',
-        title: 'Private Knowledge Indexing & Guardrail Setup',
-        duration: 'Week 2–3',
-        detail: 'Connect approved documents and read-only systems inside an isolated tenant with role-based access.',
-      },
-      {
-        step: '03',
-        title: 'Golden-Set Evaluation & Shadow Run',
-        duration: 'Week 4–5',
-        detail: 'Test outputs alongside your team on historical cases to measure accuracy, citation quality, and exception handling.',
-      },
-      {
-        step: '04',
-        title: 'Supervised Production Rollout',
-        duration: 'Week 6+',
-        detail: 'Launch with human sign-off gates, continuous quality telemetry, and scheduled guardrail reviews.',
-      },
-    ],
-    faqs: [
-      {
-        question: 'Does CogniFlow AI train external public models on our company data?',
-        answer:
-          'The platform is designed so that customer documents, prompts, and outputs stay inside your designated environment and are not used to train external foundation models. Exact data-handling terms are confirmed in your agreement.',
-      },
-      {
-        question: 'How do you prevent autonomous agents from taking unintended actions?',
-        answer:
-          'Every workflow defines explicit tool allowlists, confidence thresholds, and mandatory human approval steps for high-impact actions such as financial updates or customer-facing commitments.',
-      },
-      {
-        question: 'Can we start with a narrow pilot before committing to a broad deployment?',
-        answer:
-          'Yes. Most teams start with a focused 4–6 week Early Access pilot targeting a single operational bottleneck such as ticket triage, contract review, or internal knowledge assistance.',
-      },
-    ],
-    releaseNotes: [
-      {
-        version: 'Early Access Scope',
-        stage: 'Current',
-        dateLabel: 'Available now',
-        summary: 'Supervised workflow orchestration with role-checked RAG citations and human approval queues.',
-        highlights: [
-          'Human-in-the-loop review inbox with side-by-side source citations',
-          'Multi-provider LLM routing with fallback and cost controls',
-          'Structured JSON audit log export for security and compliance teams',
-        ],
-      },
-      {
-        version: 'Evaluation & Governance Tooling',
-        stage: 'Upcoming',
-        dateLabel: 'Planned direction (subject to change)',
-        summary: 'Visual workflow builder and automated regression scoring across prompt and model updates.',
-        highlights: [
-          'Scheduled regression test suites before switching model versions',
-          'Expanded pre-built connectors for enterprise ITSM and CRM tools',
-        ],
-      },
-    ],
-  },
-
-  'coedge-fabric': {
-    slug: 'coedge-fabric',
-    intendedUsers:
-      'CTOs, platform engineering teams, and high-traffic media or retail operators seeking faster global page loads and resilient cloud edge caching.',
-    problemSolved:
-      'Resolves slow regional asset delivery, high origin bandwidth costs, and misconfigured caching rules across international web and mobile properties.',
-    howItWorks:
-      'Explicitly delivered as a Managed Edge Architecture & CDN Engineering Offering (not a standalone proprietary ISP network): we design, codify, and operate edge caching, image/media optimization, WAF protection, and observability on top of AWS CloudFront, Cloudflare, Azure Front Door, or Google Cloud CDN in your own cloud account.',
-    deploymentOptions: [
-      'Managed Infrastructure-as-Code inside Client AWS / Cloudflare / Azure / GCP Account',
-      'Origin Shielding + Media Optimization Pipeline',
-      'Architecture Advisory & Hands-On Migration Pilot',
-    ],
-    demoWalkthrough:
-      'Architecture review walking through multi-region cache policy blueprints, automated WebP/AVIF media pipelines, WAF rules, and real-time latency telemetry.',
-    supportRouteNote:
-      'Operated by CoVision cloud infrastructure engineers with transparent IaC templates (Terraform/OpenTofu) your team can inspect and own.',
-    keyComparisonPoints: [
-      'Managed edge architecture over AWS, Cloudflare, Azure, or GCP',
-      'Automated WebP/AVIF media optimization & cache invalidation',
-      'DDoS/WAF policy hardening & real-time edge observability',
-    ],
-    integrations: [
-      {
-        name: 'Cloudflare Workers, CDN & WAF',
-        category: 'Edge Provider',
-        mode: 'Native',
-        notes: 'Codified caching rules, edge routing, and WAF guardrails deployed in your Cloudflare account.',
-      },
-      {
-        name: 'AWS CloudFront, S3 & Lambda@Edge',
-        category: 'Edge Provider',
-        mode: 'Native',
-        notes: 'Terraform-managed distributions, origin access control, and regional cache policies.',
-      },
-      {
-        name: 'OpenTelemetry, Prometheus & CloudWatch',
-        category: 'Observability',
-        mode: 'Native',
-        notes: 'Real-time cache-hit ratio, origin latency, and edge error dashboards.',
-      },
-      {
-        name: 'Custom Origin CMS, Commerce & Media Storage',
-        category: 'Origin Integration',
-        mode: 'Custom Service',
-        notes: 'Surrogate-key cache invalidation hooks tailored to your CMS or commerce publishing pipeline.',
-      },
-      {
-        name: 'Multi-CDN Failover & Compliance Geo-Fencing',
-        category: 'Traffic Governance',
-        mode: 'Custom Service',
-        notes: 'Custom DNS health checks and regional routing policies for regulated jurisdictions.',
-      },
-    ],
-    onboardingSteps: [
-      {
-        step: '01',
-        title: 'Traffic, Origin & Core Web Vitals Audit',
-        duration: 'Week 1',
-        detail: 'Inspect current TTFB, asset payloads, cache-hit gaps, and regional traffic patterns.',
-      },
-      {
-        step: '02',
-        title: 'Edge Blueprint & IaC Policy Design',
+        title: 'Tenant Provisioning, OAuth & Razorpay Setup',
         duration: 'Week 2',
-        detail: 'Author reproducible Terraform/OpenTofu templates for CDN caching, WAF rules, and media transforms.',
+        detail: 'Provision isolated PostgreSQL schemas, Redis RBAC caching, OAuth login, and Razorpay subscription plans.',
       },
       {
         step: '03',
-        title: 'Staging Rollout & Cache Invalidation Testing',
+        title: 'Elastic Search Indexing & MCP Approval Rules',
         duration: 'Week 3',
-        detail: 'Validate dynamic content purge hooks, signed media URLs, and fallback behavior without touching live traffic.',
+        detail: 'Connect historical ticket search indices, TipTap note templates, and MCP API approval triggers.',
       },
       {
         step: '04',
-        title: 'Progressive DNS Cutover & Monitoring Handover',
+        title: 'Team Rollout & Client Intake Transition',
+        duration: 'Week 4+',
+        detail: 'Move firm teams off ad-hoc WhatsApp follow-ups onto trackable Kanban workflows.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'How does the platform keep multiple CA firms isolated?',
+        answer:
+          'Multi-tenant isolation enforces strict tenant boundaries across PostgreSQL/Drizzle ORM schemas, OAuth tokens, and Redis-backed RBAC session caching with deduplication.',
+      },
+      {
+        question: 'What does MCP integration do inside the CRM?',
+        answer:
+          'Integrated Model Context Protocol (MCP) support enables secure in-app API key management and automated ticket approval workflows across connected firm tooling.',
+      },
+      {
+        question: 'How fast can staff locate older client tickets or tax discussions?',
+        answer:
+          'Elastic Search powers instant global search across thousands of tickets, client records, and TipTap message histories in milliseconds.',
+      },
+    ],
+    releaseNotes: [
+      {
+        version: 'Production Platform Scope',
+        stage: 'Current',
+        dateLabel: 'Available now',
+        summary:
+          'Full React, TanStack Router/Query, Hono.js, Drizzle ORM, Elastic Search, TipTap, MCP, and Razorpay SaaS suite.',
+        highlights: [
+          'Full-width Kanban workflow engine with role-based assignments',
+          'TipTap rich-text client reply & internal note workspace',
+          'Redis-backed RBAC session deduplication and Razorpay billing',
+        ],
+      },
+      {
+        version: 'Extended Client Portal & Audit Exports',
+        stage: 'Upcoming',
+        dateLabel: 'Planned enhancements (subject to schedule)',
+        summary: 'Expanded self-service client document upload tracking and firm-wide compliance export packs.',
+        highlights: [
+          'Configurable tax-filing deadline reminders tied to Kanban due states',
+          'Downloadable partner audit bundles per client ticket lifecycle',
+        ],
+      },
+    ],
+  },
+
+  'enterprise-hrms-ats': {
+    slug: 'enterprise-hrms-ats',
+    clientDomain: 'Corporate Operations & Recruitment Teams',
+    intendedUsers:
+      'HR leaders, talent acquisition teams, department managers, and growing corporate operations replacing scattered spreadsheets.',
+    problemSolved:
+      'Growing organizations often rely on disconnected spreadsheets for hiring, employee onboarding, and daily HR operations, resulting in slow recruitment cycles and scattered employee data.',
+    howItWorks:
+      'We designed and built a unified, scalable HRMS and ATS platform that connects recruitment pipelines directly to employee lifecycle management within a single, high-speed web interface.',
+    businessImpact:
+      'Centralized HR operations into one platform, reduced hiring coordination overhead, and ensured reliable, automated production deployments.',
+    deploymentOptions: [
+      'Containerized Docker + CircleCI + Vercel Production Deployment',
+      'Decoupled React/Vite Frontend + Hono.js REST API Cluster',
+      'Dedicated Organization Instance with Custom RBAC Hierarchies',
+    ],
+    demoWalkthrough:
+      'Walkthrough covering visual ATS hiring stages, candidate-to-employee onboarding conversion, attendance & leave approval hierarchies, and RBAC department controls.',
+    supportRouteNote:
+      'Includes Docker deployment manifests, CircleCI/Vercel pipeline setup, and HR team onboarding guides.',
+    keyComparisonPoints: [
+      'Visual Applicant Tracking System (ATS) hiring & offer pipelines',
+      'Digital onboarding checklists, employee directory & RBAC',
+      'Leave/attendance approvals + Docker, CircleCI & Vercel CI/CD',
+    ],
+    integrations: [
+      {
+        name: 'Decoupled React + Vite & Hono.js REST API',
+        category: 'Core Architecture',
+        mode: 'Native',
+        notes: 'High-speed decoupled web interface backed by type-safe Hono.js + Drizzle ORM endpoints.',
+      },
+      {
+        name: 'PostgreSQL + Drizzle ORM Employee Schema',
+        category: 'Data Layer',
+        mode: 'Native',
+        notes: 'Unified relational data linking candidate ATS pipelines cleanly to employee directories and leave logs.',
+      },
+      {
+        name: 'Docker, CircleCI & Vercel Automated CI/CD',
+        category: 'DevOps & Delivery',
+        mode: 'Native',
+        notes: 'Containerized API workflows and automated build/release pipelines for staged updates.',
+      },
+      {
+        name: 'Payroll Accounting & Biometric Attendance Feeds',
+        category: 'External Systems',
+        mode: 'Custom Service',
+        notes: 'Scoped field mappings to export approved monthly attendance and leave ledgers to payroll tools.',
+      },
+      {
+        name: 'Corporate SSO & Custom Approval Hierarchies',
+        category: 'Identity & Governance',
+        mode: 'Custom Service',
+        notes: 'Tailored department reporting lines and enterprise single sign-on integration.',
+      },
+    ],
+    onboardingSteps: [
+      {
+        step: '01',
+        title: 'Department, RBAC & Hiring Stage Setup',
+        duration: 'Week 1',
+        detail: 'Configure departments, role permissions, ATS interview pipelines, and leave approval policies.',
+      },
+      {
+        step: '02',
+        title: 'Spreadsheet Migration & Employee Directory Import',
+        duration: 'Week 2',
+        detail: 'Consolidate scattered employee profiles and active job openings cleanly into PostgreSQL.',
+      },
+      {
+        step: '03',
+        title: 'Docker & CircleCI Pipeline Verification',
+        duration: 'Week 3',
+        detail: 'Provision isolated production API containers and automated Vercel frontend deployment hooks.',
+      },
+      {
+        step: '04',
+        title: 'HR & Recruitment Team Go-Live',
         duration: 'Week 4',
-        detail: 'Shift production traffic safely with automated alerts, runbooks, and full infrastructure ownership.',
+        detail: 'Transition recruiters and managers onto daily attendance, onboarding, and hiring dashboards.',
       },
     ],
     faqs: [
       {
-        question: 'Is CoEdge Fabric a proprietary physical CDN network owned by CoVision?',
+        question: 'How do recruitment (ATS) and HR operations stay connected?',
         answer:
-          'No—we believe in complete transparency. CoEdge Fabric is a managed edge architecture and engineering offering built on leading global cloud/CDN providers (such as Cloudflare, AWS CloudFront, Azure Front Door, or GCP Cloud CDN) inside your own cloud accounts.',
+          'When a candidate accepts an offer in the ATS pipeline, their profile transitions directly into digital employee onboarding checklists and the central directory without re-entering data.',
       },
       {
-        question: 'Why is CoEdge Fabric labelled "Pilot"?',
+        question: 'How is employee data permissioned across managers and HR?',
         answer:
-          'We currently deliver CoEdge Fabric as a structured pilot and managed architecture engagement tailored to each client’s origin stack, rather than a self-serve public SaaS console.',
+          'Granular role-based access control (RBAC) restricts sensitive employee records, offer details, and leave approvals strictly by department and role hierarchy.',
       },
       {
-        question: 'Do we keep full control of our cloud provider accounts and Terraform code?',
+        question: 'How are updates deployed safely to production?',
         answer:
-          'Yes. All infrastructure-as-code modules, edge scripts, and observability dashboards live in your repositories under your cloud billing and security policies.',
+          'The backend runs in containerized Docker environments and deploys via automated CircleCI and Vercel CI/CD pipelines for reliable, repeatable releases.',
       },
     ],
     releaseNotes: [
       {
-        version: 'Managed Pilot Blueprint',
+        version: 'Production Platform Scope',
         stage: 'Current',
         dateLabel: 'Available now',
-        summary: 'Standardized Terraform/OpenTofu edge modules for Cloudflare and AWS CloudFront with image optimization.',
+        summary: 'Unified HRMS, visual ATS pipelines, attendance workflows, and automated Docker/CircleCI/Vercel delivery.',
         highlights: [
-          'Reusable origin-shielding and surrogate-key cache purge modules',
-          'Automated WebP/AVIF media resizing pipeline templates',
-          'Baseline OWASP WAF rule sets and OpenTelemetry edge logging',
+          'Visual ATS job openings, candidate stage tracking, and offer workflows',
+          'Digital onboarding checklists, department directory, and RBAC',
+          'Leave request approval hierarchies and daily operational dashboards',
         ],
       },
       {
-        version: 'Multi-CDN Observability Pack',
+        version: 'Payroll Export & Performance Review Cycles',
         stage: 'Upcoming',
-        dateLabel: 'Planned direction (subject to change)',
-        summary: 'Unified edge telemetry pack combining CWV field signals with origin cost tracking.',
+        dateLabel: 'Planned enhancements (subject to schedule)',
+        summary: 'Quarterly appraisal workflows and scheduled payroll summary exports.',
         highlights: [
-          'Cross-provider cache efficiency comparison dashboards',
-          'Automated synthetic latency checks for key buyer regions',
+          'Configurable quarterly manager review templates',
+          'One-click monthly attendance summary export for finance teams',
         ],
       },
     ],
   },
 
-  'coui-studio': {
-    slug: 'coui-studio',
+  wealthfound: {
+    slug: 'wealthfound',
+    clientDomain: 'Wealth Management & FinTech',
     intendedUsers:
-      'Product design leads, frontend architects, and multi-product engineering teams standardising UI consistency and accessibility across web and mobile apps.',
+      'FinTech engineering teams, mutual fund distributors, wealth advisory platforms, and portfolio management operators.',
     problemSolved:
-      'Eliminates inconsistent interfaces, duplicated CSS/component code, and slow design-to-development handoffs across growing product portfolios.',
+      'Financial and mutual fund platforms require strict data accuracy, fast NAV/market data retrieval, and bulletproof transactional integrity under concurrent user loads.',
     howItWorks:
-      'Provides a shared token architecture (colour, typography, spacing, elevation, motion) paired with WCAG 2.2 AA-aligned React & Tailwind components, keyboard-accessible primitives, and Figma-to-code documentation.',
+      'We architected a production-grade FinTech backend engine designed to power mutual fund catalogs, investor portfolios, and secure transaction workflows with minimal latency.',
+    businessImpact:
+      'Delivered sub-second API response times for portfolio queries and established a rock-solid, scalable foundation for FinTech operations.',
     deploymentOptions: [
-      'Private NPM / Monorepo UI Package (Available Today)',
-      'Figma Token Kit + React / TypeScript Component Library',
-      'Brand-Themed Customization Workshop for Client Teams',
+      'Containerized Docker Microservices with Horizontal Scaling',
+      'Managed PostgreSQL + Redis Cluster inside Client Cloud VPC',
+      'API Engine Integration with Existing Distributor Frontend or Mobile App',
     ],
     demoWalkthrough:
-      'Interactive walkthrough of design tokens, accessible form/navigation/modal components, reduced-motion defaults, and dark/light theme adaptation.',
+      'Backend architecture walkthrough inspecting Hono.js REST API endpoints, Drizzle ORM ACID PostgreSQL ledger schemas, Redis NAV cache invalidation, and Docker deployment parity.',
     supportRouteNote:
-      'Available today for immediate adoption, with optional design-system customization sprints led by our UX/UI and frontend specialists.',
+      'Delivered with clean TypeScript API contracts, schema migration tooling, Redis cache runbooks, and Docker container configurations.',
     keyComparisonPoints: [
-      'Available today as React, TypeScript & Tailwind component library',
-      'WCAG 2.2 AA keyboard, focus, contrast & reduced-motion defaults',
-      'Design-token bridge aligning Figma libraries with production code',
+      'High-throughput type-safe Hono.js + TypeScript RESTful APIs',
+      'ACID-compliant PostgreSQL financial modeling via Drizzle ORM',
+      'Redis NAV & scheme metadata caching + containerized Docker scaling',
     ],
     integrations: [
       {
-        name: 'React 19, TypeScript & Tailwind CSS v4',
-        category: 'Frontend Frameworks',
+        name: 'Hono.js & TypeScript REST API Layer',
+        category: 'Core Backend',
         mode: 'Native',
-        notes: 'Tree-shakeable component primitives with strict TypeScript props and CSS token variables.',
+        notes: 'Lightweight, type-safe API routes handling portfolio valuation queries and order state transitions.',
       },
       {
-        name: 'Figma Variables & Style Dictionary Tokens',
-        category: 'Design Tooling',
+        name: 'PostgreSQL + Drizzle ORM Ledger Schemas',
+        category: 'Financial Database',
         mode: 'Native',
-        notes: 'Structured JSON token exports keeping typography, spacing, and brand colours synced.',
+        notes: 'Strict relational foreign keys and ACID transaction locks protecting order and holding histories.',
       },
       {
-        name: 'Storybook & Automated Accessibility Checks',
-        category: 'Documentation & QA',
+        name: 'Redis Mutual Fund & NAV Cache Layer',
+        category: 'Performance Caching',
         mode: 'Native',
-        notes: 'Interactive component specs paired with keyboard and contrast verification checks.',
+        notes: 'Caches frequently read mutual fund metadata, schemes, and NAV snapshots to keep DB load low.',
       },
       {
-        name: 'React Native / Cross-Platform Mobile Tokens',
-        category: 'Mobile UI',
+        name: 'RTA, BSE StAR MF & Payment Gateway Feeds',
+        category: 'Market Infrastructure',
         mode: 'Custom Service',
-        notes: 'Shared design-token mapping adapted for iOS and Android component libraries.',
-      },
-      {
-        name: 'Legacy Angular / Vue Migration Bridges',
-        category: 'Enterprise Modernization',
-        mode: 'Custom Service',
-        notes: 'Incremental styling and token bridges for teams modernising older portals.',
+        notes: 'Custom adapters connecting order execution webhooks, KYC status checks, and daily NAV sync jobs.',
       },
     ],
     onboardingSteps: [
       {
         step: '01',
-        title: 'UI Inventory & Brand Token Mapping',
+        title: 'Scheme Data & Order Flow Schema Review',
         duration: 'Week 1',
-        detail: 'Map your brand colours, typography scale, spacing density, and accessibility contrast targets.',
+        detail: 'Validate mutual fund metadata ingestion, investor account models, and ACID ledger requirements.',
       },
       {
         step: '02',
-        title: 'Component Package Installation & Theming',
+        title: 'PostgreSQL + Redis Cache Provisioning',
         duration: 'Week 2',
-        detail: 'Configure the Lattice token stylesheet and install core form, table, modal, and navigation primitives.',
+        detail: 'Deploy Drizzle ORM database migrations and tune Redis cache keys for NAV and scheme lookups.',
       },
       {
         step: '03',
-        title: 'Figma & Engineering Team Enablement',
+        title: 'Concurrency & Transaction Integrity Verification',
         duration: 'Week 3',
-        detail: 'Pair with designers and frontend developers to establish contribution rules and PR accessibility gates.',
+        detail: 'Verify idempotent order workflows and sub-second portfolio query responses under concurrent load.',
       },
       {
         step: '04',
-        title: 'Continuous Governance & Versioning',
-        duration: 'Ongoing',
-        detail: 'Roll out semantic component updates safely across multiple apps without visual regressions.',
+        title: 'Docker Production Rollout & Monitoring',
+        duration: 'Week 4',
+        detail: 'Deploy horizontally scalable Docker containers integrated with your web or mobile investment client.',
       },
     ],
     faqs: [
       {
-        question: 'Why is CoVision Lattice Studio marked "Available" today?',
+        question: 'How does Wealthfound ensure transaction accuracy under concurrent orders?',
         answer:
-          'Unlike early-access vertical suites, Lattice Studio’s design-token architecture and accessible React/Tailwind component primitives are built from the patterns used across CoVision web builds and are ready for adoption today.',
+          'Strict relational modeling in PostgreSQL with Drizzle ORM enforces ACID compliance across portfolio balances, order states, and append-only transaction logs.',
       },
       {
-        question: 'Does adopting Lattice Studio lock our app into CoVision’s visual branding?',
+        question: 'How does the engine achieve fast NAV and portfolio query responses?',
         answer:
-          'Not at all. Every colour, font family, corner radius, and spacing token is driven by CSS custom properties so the system adopts your organisation’s brand identity cleanly.',
+          'Frequently accessed mutual fund schemes, metadata, and NAV figures are served from a Redis caching layer, paired with lightweight Hono.js + TypeScript API handlers.',
       },
       {
-        question: 'Are accessibility standards built into the components?',
+        question: 'Can we run Wealthfound inside our own cloud infrastructure?',
         answer:
-          'Yes. Interactive components follow WCAG 2.2 AA conventions including keyboard focus rings, ARIA states, semantic landmarks, contrast ratios, and prefers-reduced-motion support.',
+          'Yes. All backend services are packaged in Docker containers for consistent environment parity and horizontal scaling inside your own cloud account.',
       },
     ],
     releaseNotes: [
       {
-        version: 'Available Component Library',
+        version: 'Production Backend Engine',
         stage: 'Current',
         dateLabel: 'Available now',
-        summary: 'Enterprise light/navy token architecture, accessible navigation/breadcrumbs, and reduced-motion guards.',
+        summary: 'Hono.js, TypeScript, PostgreSQL, Drizzle ORM, Redis, and Docker investment backend infrastructure.',
         highlights: [
-          'WCAG 2.2 AA focus-visible, ARIA breadcrumb, and modal Escape primitives',
-          'Global prefers-reduced-motion stylesheet guardrails',
-          'Tailwind CSS v4 theme variable architecture with clean semantic layers',
+          'Type-safe REST APIs for real-time portfolio calculations and order flows',
+          'ACID-compliant PostgreSQL financial data schemas via Drizzle ORM',
+          'Redis caching for mutual fund schemes and NAV retrieval',
         ],
       },
       {
-        version: 'Data Table & Chart Kit',
+        version: 'Batch SIP Reconciliation & Webhook Bus',
         stage: 'Upcoming',
-        dateLabel: 'Planned direction (subject to change)',
-        summary: 'Expanded accessible data tables, filter pills, and executive KPI visualization components.',
+        dateLabel: 'Planned enhancements (subject to schedule)',
+        summary: 'Automated SIP mandate reconciliation and downstream distributor webhook notifications.',
         highlights: [
-          'Keyboard-navigable sortable data tables with CSV export hooks',
-          'Standardized empty, loading, and error state patterns',
-        ],
-      },
-    ],
-  },
-
-  'datapulse-bi': {
-    slug: 'datapulse-bi',
-    intendedUsers:
-      'Operations directors, finance & growth leaders, and data engineering teams consolidating scattered spreadsheets and SaaS reports into one governed view.',
-    problemSolved:
-      'Eliminates conflicting department spreadsheets and delayed weekly exports by unifying operational, product, and revenue signals into role-based executive dashboards.',
-    howItWorks:
-      'Ingests scheduled or streaming data from your approved warehouses and operational databases, models consistent KPI definitions with role-based permissions, and delivers interactive executive dashboards with clean CSV/XLSX/PDF/API exports.',
-    deploymentOptions: [
-      'Private Warehouse-Native Deployment (BigQuery / Snowflake / PostgreSQL)',
-      'Managed Pilot Workspace with Role-Based Dashboards',
-      'Embedded Executive Analytics inside Existing Web Portals',
-    ],
-    demoWalkthrough:
-      'Walkthrough of sample executive KPI dashboards, drill-down cohort views, role-based access filtering, and scheduled report exports.',
-    supportRouteNote:
-      'Data engineers assist with initial warehouse modelling, metric definitions, and access governance during pilot onboarding.',
-    keyComparisonPoints: [
-      'Warehouse-native connectors (PostgreSQL, BigQuery, Snowflake)',
-      'Role-based executive dashboards & governed KPI definitions',
-      'Clean CSV, XLSX, PDF & API data exports with audit logging',
-    ],
-    integrations: [
-      {
-        name: 'PostgreSQL, Google BigQuery & Snowflake',
-        category: 'Data Warehouses',
-        mode: 'Native',
-        notes: 'Direct read-only SQL/warehouse connectors with scheduled refresh or incremental sync.',
-      },
-      {
-        name: 'dbt Semantic Models & SQL Views',
-        category: 'Data Transformation',
-        mode: 'Native',
-        notes: 'Consumes version-controlled metric models so finance and ops see identical numbers.',
-      },
-      {
-        name: 'CSV, Excel (XLSX), PDF & REST Export API',
-        category: 'Reporting & Export',
-        mode: 'Native',
-        notes: 'Role-scoped downloads and scheduled executive digests.',
-      },
-      {
-        name: 'Power BI / Looker Hybrid Coexistence',
-        category: 'BI Ecosystem',
-        mode: 'Custom Service',
-        notes: 'Shared warehouse metric layers allowing gradual migration alongside existing BI tools.',
-      },
-      {
-        name: 'Custom ERP, CRM & Proprietary Event Streams',
-        category: 'Ingestion Pipelines',
-        mode: 'Custom Service',
-        notes: 'Tailored ETL/streaming pipelines configured around your operational schemas.',
-      },
-    ],
-    onboardingSteps: [
-      {
-        step: '01',
-        title: 'KPI Dictionary & Source Audit',
-        duration: 'Week 1',
-        detail: 'Align stakeholders on core metric definitions, data freshness needs, and role visibility rules.',
-      },
-      {
-        step: '02',
-        title: 'Read-Only Warehouse Connection & Data Modelling',
-        duration: 'Week 2–3',
-        detail: 'Connect approved databases/warehouses using least-privilege credentials and build clean metric views.',
-      },
-      {
-        step: '03',
-        title: 'Pilot Dashboard Build & Number Reconciliation',
-        duration: 'Week 4–5',
-        detail: 'Validate dashboard metrics line-by-line against finance and operations ground-truth reports.',
-      },
-      {
-        step: '04',
-        title: 'Role Rollout & Scheduled Digest Setup',
-        duration: 'Week 6+',
-        detail: 'Enable SSO access by department, configure export permissions, and hand over documentation.',
-      },
-    ],
-    faqs: [
-      {
-        question: 'Does DataPulse BI copy all our raw data into a third-party multi-tenant database?',
-        answer:
-          'No. DataPulse BI is designed to query your governed PostgreSQL, BigQuery, or Snowflake warehouse directly—or run inside your dedicated cloud VPC—so sensitive business data stays under your control.',
-      },
-      {
-        question: 'What does "Pilot" status mean for DataPulse BI?',
-        answer:
-          'DataPulse BI is currently deployed through guided pilot engagements where our data engineers connect your warehouse, validate core KPI definitions, and configure role-based dashboards with your team.',
-      },
-      {
-        question: 'Can teams export underlying tables for board decks or finance reviews?',
-        answer:
-          'Yes. Authorised roles can export filtered tables to CSV or Excel (XLSX), generate summary PDFs, or consume governed metrics via REST API.',
-      },
-    ],
-    releaseNotes: [
-      {
-        version: 'Pilot Scope',
-        stage: 'Current',
-        dateLabel: 'Available now',
-        summary: 'Warehouse-native connector pack with role-based KPI views and audit-logged exports.',
-        highlights: [
-          'Read-only connectors for PostgreSQL, BigQuery, and Snowflake',
-          'Department-level RBAC scoping and export permission controls',
-          'Scheduled refresh pipelines with data-freshness indicators',
-        ],
-      },
-      {
-        version: 'Anomaly Alerts & Embedded SDK',
-        stage: 'Upcoming',
-        dateLabel: 'Planned direction (subject to change)',
-        summary: 'Threshold alerts and embeddable React chart modules for customer-facing SaaS portals.',
-        highlights: [
-          'Configurable metric threshold alerts via Slack and email',
-          'Embeddable dashboard widgets with signed tenant tokens',
+          'Scheduled SIP settlement reconciliation workers',
+          'Signed webhook events for portfolio valuation updates',
         ],
       },
     ],

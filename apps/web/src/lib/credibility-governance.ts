@@ -47,60 +47,46 @@ export interface ProductMaturityInfo {
 }
 
 const PRODUCT_MATURITY_MAP: Record<string, ProductMaturityInfo> = {
-  cocommerce: {
-    status: 'Early Access',
-    offeringType: 'Composable Commerce Platform',
-    readinessNote:
-      'Available for guided enterprise onboarding and tailored headless commerce deployments.',
-    badgeClasses: 'bg-blue-50 text-[#0052cb] border-blue-200',
-    dotClass: 'bg-[#0052cb]',
-    tailoredCta: 'Request a commerce demo',
-  },
-  'cogniflow-ai': {
-    status: 'Early Access',
-    offeringType: 'Enterprise AI Workflow Platform',
-    readinessNote:
-      'Available for scoped enterprise automation pilots with private data boundaries and human approval steps.',
-    badgeClasses: 'bg-blue-50 text-[#0052cb] border-blue-200',
-    dotClass: 'bg-[#0052cb]',
-    tailoredCta: 'Explore an AI workflow',
-  },
-  'coedge-fabric': {
-    status: 'Pilot',
-    offeringType: 'Managed Edge Architecture & CDN Service',
-    readinessNote:
-      'Delivered as a managed cloud & CDN edge architecture over AWS, Azure, GCP, or Cloudflare—not a standalone proprietary ISP network.',
-    badgeClasses: 'bg-amber-50 text-amber-800 border-amber-200',
-    dotClass: 'bg-amber-500',
-    tailoredCta: 'Discuss edge architecture',
-  },
-  'coui-studio': {
+  'multi-tenant-crm': {
     status: 'Available',
-    offeringType: 'Design System & Component Foundry',
+    offeringType: 'SaaS Product • Enterprise CRM',
     readinessNote:
-      'Available today as an accessible component library, design-token architecture, and engineering handoff system.',
-    badgeClasses: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+      'Production-ready multi-tenant CRM & ticket workflow platform engineered for Chartered Accountants and advisory firms.',
+    badgeClasses:
+      'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-700/60',
     dotClass: 'bg-emerald-500',
-    tailoredCta: 'View the component library',
+    tailoredCta: 'Request a CRM demo',
   },
-  'datapulse-bi': {
-    status: 'Pilot',
-    offeringType: 'Analytics & Attribution Platform',
+  'enterprise-hrms-ats': {
+    status: 'Available',
+    offeringType: 'Enterprise Web App • HR Tech',
     readinessNote:
-      'Available for pilot deployments connecting existing warehouses, operational pipelines, and executive dashboards.',
-    badgeClasses: 'bg-amber-50 text-amber-800 border-amber-200',
-    dotClass: 'bg-amber-500',
-    tailoredCta: 'Request a BI demo',
+      'Production-ready unified HRMS & Applicant Tracking System connecting recruitment pipelines with employee lifecycle operations.',
+    badgeClasses:
+      'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-700/60',
+    dotClass: 'bg-emerald-500',
+    tailoredCta: 'Request an HRMS demo',
+  },
+  wealthfound: {
+    status: 'Available',
+    offeringType: 'FinTech • Backend Architecture',
+    readinessNote:
+      'Production-grade mutual fund & investment backend engine with Hono.js, ACID PostgreSQL modeling, Redis NAV caching, and Docker portability.',
+    badgeClasses:
+      'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-700/60',
+    dotClass: 'bg-emerald-500',
+    tailoredCta: 'Discuss FinTech architecture',
   },
 }
 
 const DEFAULT_PRODUCT_MATURITY: ProductMaturityInfo = {
-  status: 'Early Access',
+  status: 'Available',
   offeringType: 'Enterprise Software Platform',
   readinessNote:
     'Available for guided discovery, architecture review, and tailored enterprise onboarding.',
-  badgeClasses: 'bg-blue-50 text-[#0052cb] border-blue-200',
-  dotClass: 'bg-[#0052cb]',
+  badgeClasses:
+    'bg-blue-50 dark:bg-white/[0.06] text-[#0052cb] dark:text-zinc-200 border-blue-200 dark:border-white/15',
+  dotClass: 'bg-[#0052cb] dark:bg-[#E5C07B]',
   tailoredCta: 'Request a product demo',
 }
 

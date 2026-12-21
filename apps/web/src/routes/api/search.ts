@@ -67,11 +67,12 @@ const SECONDARY_STATIC_ITEMS: SearchIndexItem[] = [
   {
     id: 'static-demo',
     title: 'Request a Guided Product Demo',
-    description: 'Schedule a tailored walkthrough of CoCommerce, CogniFlow AI, CoEdge Fabric, Lattice Studio, or DataPulse BI.',
+    description:
+      'Schedule a tailored walkthrough of Multi-Tenant CRM, Enterprise HRMS & ATS, or Wealthfound FinTech Engine.',
     href: '/contact?intent=demo',
     category: 'Products',
     badge: 'Contact',
-    keywords: ['demo', 'walkthrough', 'schedule', 'meeting', 'product'],
+    keywords: ['demo', 'walkthrough', 'schedule', 'meeting', 'product', 'crm', 'hrms', 'wealthfound'],
   },
   {
     id: 'static-about',

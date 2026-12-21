@@ -362,7 +362,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                       : `No pages listed in ${category}`}
                   </p>
                   <p className="text-xs text-slate-500 dark:text-zinc-400">
-                    Try searching for a product (CoCommerce, CogniFlow AI), service (Cloud, AI), or sector (FinTech, Retail).
+                    Try searching for a product (CRM, HRMS, Wealthfound), service (Cloud, AI), or sector (FinTech, CA).
                   </p>
                 </div>
               ) : (

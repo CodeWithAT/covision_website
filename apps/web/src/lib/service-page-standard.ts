@@ -160,7 +160,7 @@ const STANDARDS: Record<string, ServicePageStandard> = {
       { stage: 'Support', summary: 'Monitoring, fixes and planned improvements under an agreed support model.' },
     ],
     integrationFocus: ['ERP & finance systems', 'CRM & customer data', 'Payments & identity', 'Reporting & analytics'],
-    relatedProduct: { slug: 'cocommerce', caption: 'Building a commerce or order platform?' },
+    relatedProduct: { slug: 'multi-tenant-crm', caption: 'Looking for a multi-tenant workflow & CRM platform?' },
     nextStep: {
       label: 'Discuss your software project',
       intent: 'project',
@@ -246,7 +246,7 @@ const STANDARDS: Record<string, ServicePageStandard> = {
       { stage: 'Support', summary: 'OS updates, bug fixes and improvements under an agreed support plan.' },
     ],
     integrationFocus: ['Payments & checkout', 'Push notifications', 'Identity & sign-in', 'Back-office APIs'],
-    relatedProduct: { slug: 'cocommerce', caption: 'Building a shopping or ordering experience?' },
+    relatedProduct: { slug: 'enterprise-hrms-ats', caption: 'Looking for a unified web HRMS & ATS portal?' },
     nextStep: {
       label: 'Discuss your app idea',
       intent: 'project',
@@ -332,7 +332,7 @@ const STANDARDS: Record<string, ServicePageStandard> = {
       { stage: 'Support', summary: 'Monitor data quality, adjust definitions and extend coverage over time.' },
     ],
     integrationFocus: ['Data warehouses', 'ERP & CRM data', 'Product & web analytics', 'Spreadsheet & file sources'],
-    relatedProduct: { slug: 'datapulse-bi', caption: 'Looking for a ready analytics platform?' },
+    relatedProduct: { slug: 'wealthfound', caption: 'Building high-throughput financial portfolio & NAV pipelines?' },
     nextStep: {
       label: 'Request a data readiness conversation',
       intent: 'project',
@@ -418,7 +418,7 @@ const STANDARDS: Record<string, ServicePageStandard> = {
       { stage: 'Support', summary: 'Operate, patch and optimise under an agreed support and escalation model.' },
     ],
     integrationFocus: ['AWS, Azure & Google Cloud', 'Kubernetes & containers', 'Terraform / OpenTofu', 'CDN & edge providers'],
-    relatedProduct: { slug: 'coedge-fabric', caption: 'Need faster global content delivery?' },
+    relatedProduct: { slug: 'wealthfound', caption: 'Designing containerized Hono & Redis backend infrastructure?' },
     nextStep: {
       label: 'Request a cloud readiness review',
       intent: 'technical',
@@ -504,7 +504,7 @@ const STANDARDS: Record<string, ServicePageStandard> = {
       { stage: 'Support', summary: 'Review quality regularly, tune prompts and models, and extend carefully.' },
     ],
     integrationFocus: ['CRM & ticketing', 'Document stores', 'ERP & finance', 'Model providers'],
-    relatedProduct: { slug: 'cogniflow-ai', caption: 'Want a ready AI workflow platform?' },
+    relatedProduct: { slug: 'multi-tenant-crm', caption: 'Want MCP-powered workflow automation in your CRM?' },
     nextStep: {
       label: 'Explore an AI workflow',
       intent: 'project',
@@ -590,7 +590,7 @@ const STANDARDS: Record<string, ServicePageStandard> = {
       { stage: 'Support', summary: 'Iterate from real usage data and extend the design system as needs grow.' },
     ],
     integrationFocus: ['Figma & design tokens', 'React & component libraries', 'Analytics & feedback tools', 'Accessibility testing'],
-    relatedProduct: { slug: 'coui-studio', caption: 'Need a ready component library?' },
+    relatedProduct: { slug: 'enterprise-hrms-ats', caption: 'Designing multi-role hiring pipelines & employee portals?' },
     nextStep: {
       label: 'Request a UX review',
       intent: 'project',

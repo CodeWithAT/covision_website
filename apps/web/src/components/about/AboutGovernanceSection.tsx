@@ -65,8 +65,8 @@ const COMMERCIAL_MODELS = [
   },
   {
     title: 'SaaS Platform Evaluation & Pilot',
-    fit: 'Buyers assessing CoCommerce, CogniFlow AI, CoEdge Fabric, Lattice Studio, or DataPulse BI.',
-    structure: 'Guided sandbox walkthrough followed by scoped pilot configuration under written licensing terms.',
+    fit: 'Buyers assessing Multi-Tenant CRM, Enterprise HRMS & ATS, or Wealthfound FinTech Infrastructure.',
+    structure: 'Guided sandbox walkthrough followed by scoped onboarding configuration under written licensing terms.',
   },
 ] as const
 

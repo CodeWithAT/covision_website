@@ -85,7 +85,7 @@ describe('Phase 6 Service-Page Content Standard (Roadmap Section 10)', () => {
 
 describe('Phase 5/6 cross-audit: product dossiers stay honest (Roadmap Sections 4 and 8)', () => {
   it('does not invent version numbers, dated release promises or unqualified security claims', () => {
-    for (const slug of ['cocommerce', 'cogniflow-ai', 'coedge-fabric', 'coui-studio', 'datapulse-bi']) {
+    for (const slug of ['multi-tenant-crm', 'enterprise-hrms-ats', 'wealthfound']) {
       const dossier = getSaasProductDossier(slug)
       for (const rel of dossier.releaseNotes) {
         expect(rel.version).not.toMatch(/\bv\d/i)

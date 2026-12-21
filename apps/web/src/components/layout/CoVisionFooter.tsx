@@ -46,7 +46,7 @@ function normalizeFooterHref(rawHref: string, rawLabel: string): string {
     return '/about#ownership'
   }
   if (lowerLabel.includes('global edge') || lowerLabel.includes('edge network')) {
-    return '/saas/coedge-fabric'
+    return '/services/cloud-infrastructure'
   }
   if (lowerLabel.includes('why choose')) {
     return '/#why-choose-us'
@@ -59,7 +59,7 @@ function normalizeFooterHref(rawHref: string, rawLabel: string): string {
 
 function normalizeFooterColumnLabel(rawLabel: string): string {
   const cleaned = cleanPublicFooterLabel(rawLabel)
-  if (/global\s+edge\s+network/i.test(cleaned)) return 'CoEdge Fabric™ (Cloud & Edge)'
+  if (/global\s+edge\s+network/i.test(cleaned)) return 'Cloud & Edge Infrastructure'
   return sanitizePublicClaimText(cleaned)
 }
 

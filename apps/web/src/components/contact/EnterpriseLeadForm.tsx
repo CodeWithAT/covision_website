@@ -25,11 +25,9 @@ export function normalizeLeadIntent(raw?: string | null): LeadIntent {
 }
 
 const PRODUCT_SLUG_TO_NAME: Record<string, string> = {
-  cocommerce: 'CoCommerce™',
-  'cogniflow-ai': 'CogniFlow AI™',
-  'coedge-fabric': 'CoEdge Fabric™',
-  'coui-studio': 'CoVision Lattice Studio™',
-  'datapulse-bi': 'DataPulse BI™',
+  'multi-tenant-crm': 'Multi-Tenant CRM & Client Ticket Management Platform',
+  'enterprise-hrms-ats': 'Enterprise HRMS & ATS Platform',
+  wealthfound: 'Wealthfound — Mutual Fund & Investment Backend Engine',
 }
 
 interface IntentConfig {

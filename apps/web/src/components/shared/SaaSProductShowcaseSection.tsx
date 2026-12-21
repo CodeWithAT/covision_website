@@ -55,11 +55,11 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
   const maturity = getProductMaturity(activeProduct.slug)
   const safeTagline = sanitizePublicClaimText(activeProduct.tagline)
   const safeSummary = sanitizePublicClaimText(activeProduct.summary)
-  const capabilities = (activeProduct.capabilities || []).slice(0, 4)
+  const capabilities = (activeProduct.capabilities || []).slice(0, 5)
   const safeMetrics = sanitizeSaasMetrics(activeProduct.metrics)
   const technologies = filterPublicTechnologies(activeProduct.technologies)
     .filter((t): t is Exclude<typeof t, string | number> => Boolean(t) && typeof t === 'object')
-    .slice(0, 6)
+    .slice(0, 12)
 
   return (
     <section
@@ -82,9 +82,8 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
               </span>
             </h2>
             <p className="text-sm sm:text-base text-[#425466] dark:text-zinc-300 leading-relaxed max-w-2xl">
-              Explore software platforms designed to simplify commerce, automate workflows, improve
-              digital experiences and turn operational data into useful decisions. View each product
-              to understand its current capabilities and availability.
+              Explore production software platforms built to streamline client communication workflows,
+              unify HRMS and recruitment operations, and power scalable FinTech investment infrastructure.
             </p>
           </div>
 
@@ -201,7 +200,12 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
                   {capabilities.length > 0 ? (
                     <div className="rounded-2xl border border-slate-200 dark:border-white/15 bg-slate-200/80 dark:bg-white/10 grid grid-cols-1 sm:grid-cols-2 gap-px overflow-hidden">
                       {capabilities.map((cap, idx) => (
-                        <div key={`${cap.title}-${idx}`} className="bg-white dark:bg-[#18181C] p-3.5 flex items-start gap-2.5">
+                        <div
+                          key={`${cap.title}-${idx}`}
+                          className={`bg-white dark:bg-[#18181C] p-3.5 flex items-start gap-2.5 ${
+                            capabilities.length === 5 && idx === 4 ? 'sm:col-span-2' : ''
+                          }`}
+                        >
                           <CheckCircle2
                             className="size-4 text-[#0052cb] dark:text-zinc-200 shrink-0 mt-0.5"
                             aria-hidden="true"

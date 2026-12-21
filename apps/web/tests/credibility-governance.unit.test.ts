@@ -87,20 +87,15 @@ describe('Phase 1 Credibility Governance & Claim Register Controls', () => {
     expect(safeMetrics.every((m) => m.isArchitecturalTarget)).toBe(true)
   })
 
-  it('returns canonical Roadmap Section 8 maturity statuses for all 5 products', () => {
+  it('returns canonical maturity statuses for all 3 real products', () => {
     const allowed = new Set(['Available', 'Early Access', 'Pilot', 'Planned'])
-    for (const slug of [
-      'cocommerce',
-      'cogniflow-ai',
-      'coedge-fabric',
-      'coui-studio',
-      'datapulse-bi',
-    ]) {
+    for (const slug of ['multi-tenant-crm', 'enterprise-hrms-ats', 'wealthfound']) {
       const info = getProductMaturity(slug)
       expect(allowed.has(info.status)).toBe(true)
+      expect(info.status).toBe('Available')
       expect(info.tailoredCta.length).toBeGreaterThan(5)
     }
-    expect(getProductMaturity('coedge-fabric').readinessNote).toMatch(/managed cloud & CDN edge/i)
+    expect(getProductMaturity('wealthfound').readinessNote).toMatch(/PostgreSQL|Redis|Hono/i)
   })
 
   it('anonymises pending-permission enterprise brands, case studies, and executive testimonials', () => {

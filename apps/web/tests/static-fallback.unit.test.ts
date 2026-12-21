@@ -70,10 +70,15 @@ describe('Serverless Static CMS Snapshot Fallback', () => {
 
     const products = resolveStaticCmsPath('/api/saas-products?sort=sortOrder&depth=2&limit=50') as {
       ok: boolean
-      data: { docs: unknown[] }
+      data: { docs: Array<{ slug: string }> }
     }
     expect(products.ok).toBe(true)
-    expect(products.data.docs.length).toBeGreaterThanOrEqual(5)
+    expect(products.data.docs).toHaveLength(3)
+    expect(products.data.docs.map((p) => p.slug)).toEqual([
+      'multi-tenant-crm',
+      'enterprise-hrms-ats',
+      'wealthfound',
+    ])
 
     const singleService = resolveStaticCmsPath(
       '/api/services?where[slug][equals]=software-engineering&depth=2&limit=1',

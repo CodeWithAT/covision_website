@@ -75,7 +75,7 @@ describe('Roadmap Sections 4–20 & External Standards Full Sentence-Level Verif
     )
 
     const saas = readWebFile('src/components/shared/SaaSProductShowcaseSection.tsx')
-    expect(saas).toContain('Explore software platforms designed to simplify commerce, automate workflows')
+    expect(saas).toContain('Explore production software platforms built to streamline client communication workflows')
 
     const why = readWebFile('src/components/home/WhyChooseUsSection.tsx')
     expect(why).toContain('Clear communication. Thoughtful architecture.')
@@ -114,12 +114,10 @@ describe('Roadmap Sections 4–20 & External Standards Full Sentence-Level Verif
   })
 
   it('Section 8 & NN/g: distinguishes product maturity labels, managed scope and comparison matrix', () => {
-    expect(getProductMaturity('cocommerce').status).toBe('Early Access')
-    expect(getProductMaturity('cogniflow-ai').status).toBe('Early Access')
-    expect(getProductMaturity('coedge-fabric').status).toBe('Pilot')
-    expect(getProductMaturity('coedge-fabric').readinessNote).toMatch(/AWS|Azure|GCP|Cloudflare/i)
-    expect(getProductMaturity('coui-studio').status).toBe('Available')
-    expect(getProductMaturity('datapulse-bi').status).toBe('Pilot')
+    expect(getProductMaturity('multi-tenant-crm').status).toBe('Available')
+    expect(getProductMaturity('enterprise-hrms-ats').status).toBe('Available')
+    expect(getProductMaturity('wealthfound').status).toBe('Available')
+    expect(getProductMaturity('wealthfound').readinessNote).toMatch(/PostgreSQL|Redis|Hono/i)
 
     const saasIndex = readWebFile('src/routes/saas.index.tsx')
     expect(saasIndex).toContain('SaaSProductComparisonMatrix')
@@ -130,7 +128,7 @@ describe('Roadmap Sections 4–20 & External Standards Full Sentence-Level Verif
     for (const sensitive of ['/contact', '/admin', '/api/leads', '/preview/articles/test', '/login', '/checkout']) {
       expect(isExcludedRecentPath(sensitive)).toBe(true)
     }
-    expect(isExcludedRecentPath('/saas/cocommerce')).toBe(false)
+    expect(isExcludedRecentPath('/saas/multi-tenant-crm')).toBe(false)
 
     const days = getUpcomingBusinessDays(5)
     expect(days).toHaveLength(5)

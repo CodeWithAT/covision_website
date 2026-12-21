@@ -21349,7 +21349,7 @@
         "title": "SaaS Platforms Suite",
         "slug": "saas",
         "pageType": "standard",
-        "summary": "Battle-tested standalone digital platforms engineered for enterprise deployment, telemetry, multi-tenant isolation, and rapid scaling.",
+        "summary": "Production enterprise platforms spanning multi-tenant CRM & ticketing, unified HRMS & ATS operations, and mutual fund investment backend infrastructure.",
         "sections": [
           {
             "id": "6b114b934dcce90001b46efa",
@@ -21406,7 +21406,7 @@
           {
             "id": "6b114b934dcce90001b46efb",
             "sectionId": "saas-industry-overview",
-            "heading": "Standalone SaaS Suite & Six Core Industries",
+            "heading": "Production Enterprise Software Suite",
             "body": {
               "root": {
                 "type": "root",
@@ -21422,27 +21422,7 @@
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "CoVision Architects design five specialized platforms (CoCommerce™, CogniFlow AI™, CoEdge Fabric™, CoVision Lattice Studio™, DataPulse BI™) tailored across eCommerce, FinTech, Healthcare, Logistics, Media, and Manufacturing.",
-                        "type": "text",
-                        "style": "",
-                        "detail": 0,
-                        "format": 0,
-                        "version": 1
-                      }
-                    ],
-                    "direction": "ltr",
-                    "textStyle": "",
-                    "textFormat": 0
-                  },
-                  {
-                    "type": "paragraph",
-                    "format": "",
-                    "indent": 0,
-                    "version": 1,
-                    "children": [
-                      {
-                        "mode": "normal",
-                        "text": "Notice: Individual SaaS product records remain in draft status with internal /saas/<slug> routes while public subdomains and live telemetry benchmarks await owner sign-off.",
+                        "text": "CoVision builds three production-grade platforms: Multi-Tenant CRM & Client Ticket Management Platform for Chartered Accountants, Enterprise HRMS & ATS Platform for corporate operations, and Wealthfound — Mutual Fund & Investment Backend Engine for FinTech.",
                         "type": "text",
                         "style": "",
                         "detail": 0,
@@ -21468,7 +21448,7 @@
         "verificationNotes": "Page shell published; linked SaaSProducts remain drafts until subdomain deployment and performance figures are verified.",
         "seo": {
           "metaTitle": "Proprietary SaaS Platforms Suite | CoVision Infotech",
-          "metaDescription": "Enterprise multi-tenant platforms spanning commerce, AI orchestration, edge fabric, UI systems, and BI telemetry.",
+          "metaDescription": "Production software platforms engineered by CoVision Infotech: Multi-Tenant CRM & Client Ticket Management Platform, Enterprise HRMS & ATS Platform, and Wealthfound FinTech Backend Engine.",
           "canonicalUrl": "/saas",
           "ogImage": {
             "id": 32,
@@ -44875,66 +44855,183 @@
         "summary": "vLLM — extracted from CASE_STUDIES.aura-health-ai.",
         "updatedAt": "2026-12-03T10:59:27.576Z",
         "createdAt": "2026-12-03T05:44:41.487Z"
+      },
+      {
+        "id": 101,
+        "externalId": "tech-react",
+        "name": "React",
+        "slug": "react",
+        "category": "frontend",
+        "icon": null,
+        "summary": "React — enterprise technology stack component.",
+        "updatedAt": "2026-12-21T05:20:12.745Z",
+        "createdAt": "2026-12-21T05:20:12.745Z"
+      },
+      {
+        "id": 102,
+        "externalId": "tech-tanstack-router",
+        "name": "TanStack Router",
+        "slug": "tanstack-router",
+        "category": "frontend",
+        "icon": null,
+        "summary": "TanStack Router — enterprise technology stack component.",
+        "updatedAt": "2026-12-21T05:20:12.745Z",
+        "createdAt": "2026-12-21T05:20:12.745Z"
+      },
+      {
+        "id": 104,
+        "externalId": "tech-hono-js",
+        "name": "Hono.js",
+        "slug": "hono-js",
+        "category": "backend",
+        "icon": null,
+        "summary": "Hono.js — enterprise technology stack component.",
+        "updatedAt": "2026-12-21T05:20:12.745Z",
+        "createdAt": "2026-12-21T05:20:12.745Z"
+      },
+      {
+        "id": 105,
+        "externalId": "tech-drizzle-orm",
+        "name": "Drizzle ORM",
+        "slug": "drizzle-orm",
+        "category": "backend",
+        "icon": null,
+        "summary": "Drizzle ORM — enterprise technology stack component.",
+        "updatedAt": "2026-12-21T05:20:12.745Z",
+        "createdAt": "2026-12-21T05:20:12.745Z"
+      },
+      {
+        "id": 106,
+        "externalId": "tech-elastic-search",
+        "name": "Elastic Search",
+        "slug": "elastic-search",
+        "category": "database",
+        "icon": null,
+        "summary": "Elastic Search — enterprise technology stack component.",
+        "updatedAt": "2026-12-21T05:20:12.745Z",
+        "createdAt": "2026-12-21T05:20:12.745Z"
+      },
+      {
+        "id": 107,
+        "externalId": "tech-tiptap",
+        "name": "TipTap",
+        "slug": "tiptap",
+        "category": "frontend",
+        "icon": null,
+        "summary": "TipTap — enterprise technology stack component.",
+        "updatedAt": "2026-12-21T05:20:12.745Z",
+        "createdAt": "2026-12-21T05:20:12.745Z"
+      },
+      {
+        "id": 108,
+        "externalId": "tech-razorpay",
+        "name": "Razorpay",
+        "slug": "razorpay",
+        "category": "backend",
+        "icon": null,
+        "summary": "Razorpay — enterprise technology stack component.",
+        "updatedAt": "2026-12-21T05:20:12.745Z",
+        "createdAt": "2026-12-21T05:20:12.745Z"
+      },
+      {
+        "id": 109,
+        "externalId": "tech-vite",
+        "name": "Vite",
+        "slug": "vite",
+        "category": "frontend",
+        "icon": null,
+        "summary": "Vite — enterprise technology stack component.",
+        "updatedAt": "2026-12-21T05:20:12.745Z",
+        "createdAt": "2026-12-21T05:20:12.745Z"
+      },
+      {
+        "id": 110,
+        "externalId": "tech-circleci",
+        "name": "CircleCI",
+        "slug": "circleci",
+        "category": "cloud",
+        "icon": null,
+        "summary": "CircleCI — enterprise technology stack component.",
+        "updatedAt": "2026-12-21T05:20:12.745Z",
+        "createdAt": "2026-12-21T05:20:12.745Z"
+      },
+      {
+        "id": 111,
+        "externalId": "tech-vercel",
+        "name": "Vercel",
+        "slug": "vercel",
+        "category": "cloud",
+        "icon": null,
+        "summary": "Vercel — enterprise technology stack component.",
+        "updatedAt": "2026-12-21T05:20:12.745Z",
+        "createdAt": "2026-12-21T05:20:12.745Z"
       }
     ],
     "saas-products": [
       {
         "id": 1,
-        "externalId": "saas-cocommerce",
-        "name": "CoCommerce™",
-        "slug": "cocommerce",
-        "badge": "Flagship Platform",
+        "externalId": "saas-multi-tenant-crm",
+        "name": "Multi-Tenant CRM & Client Ticket Management Platform",
+        "slug": "multi-tenant-crm",
+        "badge": "SaaS Product • Enterprise CRM",
         "sortOrder": 1,
-        "tagline": "High-Performance Composable Commerce & Order Management",
-        "summary": "A modular, API-first commerce platform engineered for high-volume retail brands. Delivers lightning-fast checkout speeds, automated multi-warehouse inventory routing, and native multi-currency support.",
+        "tagline": "Streamlining high-volume client communication and automated workflows for professional firms.",
+        "summary": "A multi-tenant, Jira-inspired CRM and ticket management platform tailored for Chartered Accountants. Centralizes client communications, turns requests into trackable tasks on a Kanban board, and automates approvals.",
         "logo": null,
         "heroImage": {
-          "id": 72,
-          "alt": "High-concurrency commerce peak traffic load scaling visual",
-          "caption": "Referenced in archived E-Commerce scalability card",
-          "sourcePath": "/senior_image_catalog/06_eCommerce_and_Retail/09_peak_flash-sale_concurrency_hand.jpg",
-          "sha256": "12e3c7746ca410fc08cc367f6402ea505d2e5f66d975092b89a70a3f0f875fc6",
-          "originalSizeBytes": 22717,
+          "id": 40,
+          "alt": "Multi-tenant SaaS architecture platform visualization",
+          "caption": "Custom SaaS development practice portfolio visual",
+          "sourcePath": "/images/disciplines/saas_development.webp",
+          "sha256": "e18267255694674cb103117444e8512fa31ec479238739c80e412a61362e0bc2",
+          "originalSizeBytes": 218460,
           "aliasPaths": [],
           "verificationStatus": "VERIFIED",
           "_objectKey": null,
-          "updatedAt": "2026-12-03T05:41:58.862Z",
-          "createdAt": "2026-12-03T05:41:58.837Z",
-          "url": "/cms-media/senior_image_catalog_06_eCommerce_and_Retail_09_peak_flash-sale_concurrency_hand.jpg",
-          "thumbnailURL": "/cms-media/senior_image_catalog_06_eCommerce_and_Retail_09_peak_flash-sale_concurrency_hand-400x250.jpg",
-          "filename": "senior_image_catalog_06_eCommerce_and_Retail_09_peak_flash-sale_concurrency_hand.jpg",
-          "mimeType": "image/jpeg",
-          "filesize": 22717,
-          "width": 800,
-          "height": 533,
+          "updatedAt": "2026-12-03T05:41:54.633Z",
+          "createdAt": "2026-12-03T05:41:54.609Z",
+          "url": "/cms-media/images_disciplines_saas_development.webp",
+          "thumbnailURL": "/cms-media/images_disciplines_saas_development-400x250.webp",
+          "filename": "images_disciplines_saas_development.webp",
+          "mimeType": "image/webp",
+          "filesize": 112392,
+          "width": 2048,
+          "height": 1152,
           "focalX": 50,
           "focalY": 50,
           "sizes": {
             "thumbnail": {
-              "url": "/cms-media/senior_image_catalog_06_eCommerce_and_Retail_09_peak_flash-sale_concurrency_hand-400x250.jpg",
+              "url": "/cms-media/images_disciplines_saas_development-400x250.webp",
               "width": 400,
               "height": 250,
-              "mimeType": "image/jpeg",
-              "filesize": 7452,
-              "filename": "senior_image_catalog_06_eCommerce_and_Retail_09_peak_flash-sale_concurrency_hand-400x250.jpg"
+              "mimeType": "image/webp",
+              "filesize": 15844,
+              "filename": "images_disciplines_saas_development-400x250.webp"
             },
             "hero": {
-              "url": null,
-              "width": null,
-              "height": null,
-              "mimeType": null,
-              "filesize": null,
-              "filename": null
+              "url": "/cms-media/images_disciplines_saas_development-1200x630.webp",
+              "width": 1200,
+              "height": 630,
+              "mimeType": "image/webp",
+              "filesize": 63632,
+              "filename": "images_disciplines_saas_development-1200x630.webp"
             }
           }
         },
-        "productUrl": "/saas/cocommerce",
-        "legacyUnverifiedUrl": "https://commerce.covisioninfotech.com",
-        "legacyDemoUrl": "https://commerce.covisioninfotech.com",
-        "legacyDocsUrl": "https://docs.covisioninfotech.com/commerce",
+        "productUrl": "/saas/multi-tenant-crm",
         "verificationStatus": "VERIFIED",
-        "verificationNotes": "Quarantined unverified subdomain \"https://commerce.covisioninfotech.com\", docs/demo URLs, and performance/GMV metrics (\"Checkout Speed=< 150ms, Uptime on Sales Surges=99.99%, Annual GMV Powered=$240M+\"). Internal canonical route set to /saas/cocommerce.",
         "technologies": [
+          {
+            "id": 101,
+            "externalId": "tech-react",
+            "name": "React",
+            "slug": "react",
+            "category": "frontend",
+            "icon": null,
+            "summary": "React — enterprise technology stack component.",
+            "updatedAt": "2026-12-21T05:20:12.745Z",
+            "createdAt": "2026-12-21T05:20:12.745Z"
+          },
           {
             "id": 6,
             "externalId": "tech-typescript",
@@ -44947,15 +45044,59 @@
             "createdAt": "2026-12-03T05:44:39.084Z"
           },
           {
-            "id": 99,
-            "externalId": "tech-graphql",
-            "name": "GraphQL",
-            "slug": "graphql",
+            "id": 102,
+            "externalId": "tech-tanstack-router",
+            "name": "TanStack Router",
+            "slug": "tanstack-router",
+            "category": "frontend",
+            "icon": null,
+            "summary": "TanStack Router — enterprise technology stack component.",
+            "updatedAt": "2026-12-21T05:20:12.745Z",
+            "createdAt": "2026-12-21T05:20:12.745Z"
+          },
+          {
+            "id": 29,
+            "externalId": "tech-tanstack-query",
+            "name": "TanStack Query",
+            "slug": "tanstack-query",
+            "category": "frontend",
+            "icon": null,
+            "summary": "TanStack Query — extracted from TECHNOLOGY_SPECTRUM.frameworks.",
+            "updatedAt": "2026-12-03T10:59:25.512Z",
+            "createdAt": "2026-12-03T05:44:40.448Z"
+          },
+          {
+            "id": 104,
+            "externalId": "tech-hono-js",
+            "name": "Hono.js",
+            "slug": "hono-js",
             "category": "backend",
             "icon": null,
-            "summary": "GraphQL — extracted from SAAS_PRODUCTS.cocommerce.",
-            "updatedAt": "2026-12-03T10:59:27.274Z",
-            "createdAt": "2026-12-03T05:47:08.518Z"
+            "summary": "Hono.js — enterprise technology stack component.",
+            "updatedAt": "2026-12-21T05:20:12.745Z",
+            "createdAt": "2026-12-21T05:20:12.745Z"
+          },
+          {
+            "id": 50,
+            "externalId": "tech-postgresql",
+            "name": "PostgreSQL",
+            "slug": "postgresql",
+            "category": "database",
+            "icon": null,
+            "summary": "PostgreSQL — extracted from TECHNOLOGY_SPECTRUM.frameworks.",
+            "updatedAt": "2026-12-03T10:59:26.115Z",
+            "createdAt": "2026-12-03T05:44:40.875Z"
+          },
+          {
+            "id": 105,
+            "externalId": "tech-drizzle-orm",
+            "name": "Drizzle ORM",
+            "slug": "drizzle-orm",
+            "category": "backend",
+            "icon": null,
+            "summary": "Drizzle ORM — enterprise technology stack component.",
+            "updatedAt": "2026-12-21T05:20:12.745Z",
+            "createdAt": "2026-12-21T05:20:12.745Z"
           },
           {
             "id": 80,
@@ -44969,65 +45110,81 @@
             "createdAt": "2026-12-03T05:44:41.462Z"
           },
           {
-            "id": 100,
-            "externalId": "tech-cloudflare-edge",
-            "name": "Cloudflare Edge",
-            "slug": "cloudflare-edge",
-            "category": "cloud",
-            "icon": null,
-            "summary": "Cloudflare Edge — extracted from SAAS_PRODUCTS.cocommerce.",
-            "updatedAt": "2026-12-03T10:59:27.331Z",
-            "createdAt": "2026-12-03T05:47:08.584Z"
-          },
-          {
-            "id": 50,
-            "externalId": "tech-postgresql",
-            "name": "PostgreSQL",
-            "slug": "postgresql",
+            "id": 106,
+            "externalId": "tech-elastic-search",
+            "name": "Elastic Search",
+            "slug": "elastic-search",
             "category": "database",
             "icon": null,
-            "summary": "PostgreSQL — extracted from TECHNOLOGY_SPECTRUM.frameworks.",
-            "updatedAt": "2026-12-03T10:59:26.115Z",
-            "createdAt": "2026-12-03T05:44:40.875Z"
+            "summary": "Elastic Search — enterprise technology stack component.",
+            "updatedAt": "2026-12-21T05:20:12.745Z",
+            "createdAt": "2026-12-21T05:20:12.745Z"
+          },
+          {
+            "id": 107,
+            "externalId": "tech-tiptap",
+            "name": "TipTap",
+            "slug": "tiptap",
+            "category": "frontend",
+            "icon": null,
+            "summary": "TipTap — enterprise technology stack component.",
+            "updatedAt": "2026-12-21T05:20:12.745Z",
+            "createdAt": "2026-12-21T05:20:12.745Z"
+          },
+          {
+            "id": 108,
+            "externalId": "tech-razorpay",
+            "name": "Razorpay",
+            "slug": "razorpay",
+            "category": "backend",
+            "icon": null,
+            "summary": "Razorpay — enterprise technology stack component.",
+            "updatedAt": "2026-12-21T05:20:12.745Z",
+            "createdAt": "2026-12-21T05:20:12.745Z"
           }
         ],
         "metrics": [
           {
-            "id": "6b114b914dcce90001b46eb2",
-            "label": "Checkout Speed",
-            "value": "< 150ms"
+            "id": "crm-m1",
+            "label": "Client Domain",
+            "value": "CA & Advisory Firms"
           },
           {
-            "id": "6b114b914dcce90001b46eb3",
-            "label": "Uptime on Sales Surges",
-            "value": "99.99%"
+            "id": "crm-m2",
+            "label": "Search Engine",
+            "value": "Elastic Search"
           },
           {
-            "id": "6b114b914dcce90001b46eb4",
-            "label": "Annual GMV Powered",
-            "value": "$240M+"
+            "id": "crm-m3",
+            "label": "Security & Billing",
+            "value": "OAuth + Razorpay"
           }
         ],
         "capabilities": [
           {
-            "id": "6b114b914dcce90001b46eb5",
-            "title": "Universal ERP Integration (SAP, NetSuite, Oracle, Microsoft Dynamics)",
-            "description": "Universal ERP Integration (SAP, NetSuite, Oracle, Microsoft Dynamics)"
+            "id": "crm-c1",
+            "title": "Kanban Workflow Engine",
+            "description": "Clean, full-width Kanban board for tracking ticket lifecycles from intake to resolution with role-based assignments."
           },
           {
-            "id": "6b114b914dcce90001b46eb6",
-            "title": "High-Traffic Surge Queue with automated bot protection",
-            "description": "High-Traffic Surge Queue with automated bot protection"
+            "id": "crm-c2",
+            "title": "Centralized Communication & Rich Editor",
+            "description": "Contained, scrollable message panels integrated with a TipTap rich-text editor for structured internal notes and client replies."
           },
           {
-            "id": "6b114b914dcce90001b46eb7",
-            "title": "Unified Order Management across multiple fulfillment warehouses",
-            "description": "Unified Order Management across multiple fulfillment warehouses"
+            "id": "crm-c3",
+            "title": "Instant Global Search",
+            "description": "Powered by Elastic Search to query thousands of tickets, client records, and message histories cleanly at speed."
           },
           {
-            "id": "6b114b914dcce90001b46eb8",
-            "title": "Modern Storefront SDK for Next.js, React, and mobile apps",
-            "description": "Modern Storefront SDK for Next.js, React, and mobile apps"
+            "id": "crm-c4",
+            "title": "AI & Automation (MCP Integration)",
+            "description": "Integrated Model Context Protocol (MCP) for in-app API key management and automated ticket approval workflows."
+          },
+          {
+            "id": "crm-c5",
+            "title": "Security & Billing",
+            "description": "Multi-tenant isolation, OAuth authentication, Redis-backed RBAC (Role-Based Access Control) caching with session deduplication, and automated Razorpay subscription checkout."
           }
         ],
         "architectureSummary": {
@@ -45036,64 +45193,43 @@
             "format": "",
             "indent": 0,
             "version": 1,
+            "direction": "ltr",
             "children": [
               {
-                "tag": "h2",
-                "type": "heading",
+                "type": "paragraph",
                 "format": "",
                 "indent": 0,
                 "version": 1,
+                "direction": "ltr",
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "CoCommerce™ — High-Performance Composable Commerce & Order Management",
+                    "text": "Built for Financial & Accounting Firms (Chartered Accountants) replacing scattered client WhatsApp threads and email chains with a structured, auditable ticket workflow.",
                     "type": "text",
                     "style": "",
                     "detail": 0,
                     "format": 0,
                     "version": 1
                   }
-                ],
-                "direction": "ltr"
+                ]
               },
               {
                 "type": "paragraph",
                 "format": "",
                 "indent": 0,
                 "version": 1,
-                "children": [
-                  {
-                    "mode": "normal",
-                    "text": "A modular, API-first commerce platform engineered for high-volume retail brands. Delivers lightning-fast checkout speeds, automated multi-warehouse inventory routing, and native multi-currency support.",
-                    "type": "text",
-                    "style": "",
-                    "detail": 0,
-                    "format": 0,
-                    "version": 1
-                  }
-                ],
                 "direction": "ltr",
-                "textStyle": "",
-                "textFormat": 0
-              },
-              {
-                "tag": "h3",
-                "type": "heading",
-                "format": "",
-                "indent": 0,
-                "version": 1,
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "Platform Capabilities",
+                    "text": "Frontend powered by React, TypeScript, TanStack Router, TanStack Query, and TipTap, paired with a Hono.js + PostgreSQL + Drizzle ORM backend, Redis RBAC caching, Elastic Search indexing, MCP workflow automation, and Razorpay billing.",
                     "type": "text",
                     "style": "",
                     "detail": 0,
                     "format": 0,
                     "version": 1
                   }
-                ],
-                "direction": "ltr"
+                ]
               },
               {
                 "tag": "ul",
@@ -45102,6 +45238,8 @@
                 "format": "",
                 "indent": 0,
                 "version": 1,
+                "listType": "bullet",
+                "direction": "ltr",
                 "children": [
                   {
                     "type": "listitem",
@@ -45109,18 +45247,18 @@
                     "format": "",
                     "indent": 0,
                     "version": 1,
+                    "direction": "ltr",
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "Universal ERP Integration (SAP, NetSuite, Oracle, Microsoft Dynamics)",
+                        "text": "Eliminated manual follow-ups on WhatsApp and lost email requests",
                         "type": "text",
                         "style": "",
                         "detail": 0,
                         "format": 0,
                         "version": 1
                       }
-                    ],
-                    "direction": "ltr"
+                    ]
                   },
                   {
                     "type": "listitem",
@@ -45128,18 +45266,18 @@
                     "format": "",
                     "indent": 0,
                     "version": 1,
+                    "direction": "ltr",
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "High-Traffic Surge Queue with automated bot protection",
+                        "text": "Significantly improved team accountability and client response time",
                         "type": "text",
                         "style": "",
                         "detail": 0,
                         "format": 0,
                         "version": 1
                       }
-                    ],
-                    "direction": "ltr"
+                    ]
                   },
                   {
                     "type": "listitem",
@@ -45147,135 +45285,113 @@
                     "format": "",
                     "indent": 0,
                     "version": 1,
+                    "direction": "ltr",
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "Unified Order Management across multiple fulfillment warehouses",
+                        "text": "Enabled scalable multi-firm SaaS onboarding with strict tenant isolation",
                         "type": "text",
                         "style": "",
                         "detail": 0,
                         "format": 0,
                         "version": 1
                       }
-                    ],
-                    "direction": "ltr"
-                  },
-                  {
-                    "type": "listitem",
-                    "value": 4,
-                    "format": "",
-                    "indent": 0,
-                    "version": 1,
-                    "children": [
-                      {
-                        "mode": "normal",
-                        "text": "Modern Storefront SDK for Next.js, React, and mobile apps",
-                        "type": "text",
-                        "style": "",
-                        "detail": 0,
-                        "format": 0,
-                        "version": 1
-                      }
-                    ],
-                    "direction": "ltr"
+                    ]
                   }
-                ],
-                "listType": "bullet",
-                "direction": "ltr"
+                ]
               }
-            ],
-            "direction": "ltr"
+            ]
           }
         },
         "seo": {
-          "metaTitle": "CoCommerce™ — Enterprise Composable Commerce | CoVision Infotech",
-          "metaDescription": "A modular, API-first commerce platform engineered for high-volume retail brands. Delivers lightning-fast checkout speeds, automated multi-warehouse inventory routing, and native multi-currency support.",
-          "canonicalUrl": "/saas/cocommerce",
+          "metaTitle": "Multi-Tenant CRM & Client Ticket Management Platform | CoVision Infotech",
+          "metaDescription": "Streamlining high-volume client communication and automated workflows for Chartered Accountants and professional firms with Kanban workflows, Elastic Search, TipTap, MCP, and Razorpay.",
+          "canonicalUrl": "/saas/multi-tenant-crm",
           "ogImage": {
-            "id": 72,
-            "alt": "High-concurrency commerce peak traffic load scaling visual",
-            "caption": "Referenced in archived E-Commerce scalability card",
-            "sourcePath": "/senior_image_catalog/06_eCommerce_and_Retail/09_peak_flash-sale_concurrency_hand.jpg",
-            "sha256": "12e3c7746ca410fc08cc367f6402ea505d2e5f66d975092b89a70a3f0f875fc6",
-            "originalSizeBytes": 22717,
+            "id": 40,
+            "alt": "Multi-tenant SaaS architecture platform visualization",
+            "caption": "Custom SaaS development practice portfolio visual",
+            "sourcePath": "/images/disciplines/saas_development.webp",
+            "sha256": "e18267255694674cb103117444e8512fa31ec479238739c80e412a61362e0bc2",
+            "originalSizeBytes": 218460,
             "aliasPaths": [],
             "verificationStatus": "VERIFIED",
             "_objectKey": null,
-            "updatedAt": "2026-12-03T05:41:58.862Z",
-            "createdAt": "2026-12-03T05:41:58.837Z",
-            "url": "/cms-media/senior_image_catalog_06_eCommerce_and_Retail_09_peak_flash-sale_concurrency_hand.jpg",
-            "thumbnailURL": "/cms-media/senior_image_catalog_06_eCommerce_and_Retail_09_peak_flash-sale_concurrency_hand-400x250.jpg",
-            "filename": "senior_image_catalog_06_eCommerce_and_Retail_09_peak_flash-sale_concurrency_hand.jpg",
-            "mimeType": "image/jpeg",
-            "filesize": 22717,
-            "width": 800,
-            "height": 533,
+            "updatedAt": "2026-12-03T05:41:54.633Z",
+            "createdAt": "2026-12-03T05:41:54.609Z",
+            "url": "/cms-media/images_disciplines_saas_development.webp",
+            "thumbnailURL": "/cms-media/images_disciplines_saas_development-400x250.webp",
+            "filename": "images_disciplines_saas_development.webp",
+            "mimeType": "image/webp",
+            "filesize": 112392,
+            "width": 2048,
+            "height": 1152,
             "focalX": 50,
             "focalY": 50,
             "sizes": {
               "thumbnail": {
-                "url": "/cms-media/senior_image_catalog_06_eCommerce_and_Retail_09_peak_flash-sale_concurrency_hand-400x250.jpg",
+                "url": "/cms-media/images_disciplines_saas_development-400x250.webp",
                 "width": 400,
                 "height": 250,
-                "mimeType": "image/jpeg",
-                "filesize": 7452,
-                "filename": "senior_image_catalog_06_eCommerce_and_Retail_09_peak_flash-sale_concurrency_hand-400x250.jpg"
+                "mimeType": "image/webp",
+                "filesize": 15844,
+                "filename": "images_disciplines_saas_development-400x250.webp"
               },
               "hero": {
-                "url": null,
-                "width": null,
-                "height": null,
-                "mimeType": null,
-                "filesize": null,
-                "filename": null
+                "url": "/cms-media/images_disciplines_saas_development-1200x630.webp",
+                "width": 1200,
+                "height": 630,
+                "mimeType": "image/webp",
+                "filesize": 63632,
+                "filename": "images_disciplines_saas_development-1200x630.webp"
               }
             }
           },
           "noIndex": false
         },
-        "updatedAt": "2026-12-04T07:12:30.308Z",
-        "createdAt": "2026-12-03T05:47:10.351Z",
+        "updatedAt": "2026-12-21T05:20:12.745Z",
+        "createdAt": "2026-12-21T05:20:12.745Z",
         "_status": "published"
       },
       {
         "id": 2,
-        "externalId": "saas-cogniflow-ai",
-        "name": "CogniFlow AI™",
-        "slug": "cogniflow-ai",
-        "badge": "Cognitive Engine",
+        "externalId": "saas-enterprise-hrms-ats",
+        "name": "Enterprise HRMS & ATS Platform",
+        "slug": "enterprise-hrms-ats",
+        "badge": "Enterprise Web App • HR Tech",
         "sortOrder": 2,
-        "tagline": "Autonomous Enterprise AI & Multi-Agent Workflow Engine",
-        "summary": "A secure enterprise AI platform that automates routine workflows, extracts intelligence from unstructured business documents, and provides 24/7 customer assistance with strict data privacy.",
+        "tagline": "An all-in-one Human Resource Management and Applicant Tracking System for modern teams.",
+        "summary": "A unified, scalable HRMS and ATS platform connecting visual recruitment pipelines directly to employee lifecycle management, onboarding checklists, attendance operations, and role-based access in a high-speed interface.",
         "logo": null,
         "heroImage": {
-          "id": 66,
-          "alt": "Synthetic intelligence neural compute core visualization",
-          "caption": "Referenced in CogniFlow AI & AIAutomationSection capability cards",
-          "sourcePath": "/senior_image_catalog/05_Enterprise_AI_and_Robotics/04_synthetic_intelligence_core_proc.jpg",
-          "sha256": "4e5d24c7665e58223789fcd087041d0427f49a2eb2de8387ae2466d040e4016c",
-          "originalSizeBytes": 34556,
+          "id": 77,
+          "alt": "Cross-functional engineering pod collaboration studio",
+          "caption": "Referenced in About / Delivery pod cards & AI integration card",
+          "sourcePath": "/senior_image_catalog/09_Agile_Synergy_and_Pods/01_cross-functional_pod_synergy_des.jpg",
+          "sha256": "fdd2408f14eca0df600b772c829719f94eae2e4f0c2e9a96fd2678739da098de",
+          "originalSizeBytes": 72154,
           "aliasPaths": [],
           "verificationStatus": "VERIFIED",
           "_objectKey": null,
-          "updatedAt": "2026-12-03T05:41:58.357Z",
-          "createdAt": "2026-12-03T05:41:58.339Z",
-          "url": "/cms-media/senior_image_catalog_05_Enterprise_AI_and_Robotics_04_synthetic_intelligence_core_proc.jpg",
-          "thumbnailURL": "/cms-media/senior_image_catalog_05_Enterprise_AI_and_Robotics_04_synthetic_intelligence_core_proc-400x250.jpg",
-          "filename": "senior_image_catalog_05_Enterprise_AI_and_Robotics_04_synthetic_intelligence_core_proc.jpg",
+          "updatedAt": "2026-12-03T05:41:59.320Z",
+          "createdAt": "2026-12-03T05:41:59.299Z",
+          "url": "/cms-media/senior_image_catalog_09_Agile_Synergy_and_Pods_01_cross-functional_pod_synergy_des.jpg",
+          "thumbnailURL": "/cms-media/senior_image_catalog_09_Agile_Synergy_and_Pods_01_cross-functional_pod_synergy_des-400x250.jpg",
+          "filename": "senior_image_catalog_09_Agile_Synergy_and_Pods_01_cross-functional_pod_synergy_des.jpg",
           "mimeType": "image/jpeg",
-          "filesize": 34556,
+          "filesize": 72154,
           "width": 800,
           "height": 533,
           "focalX": 50,
           "focalY": 50,
           "sizes": {
             "thumbnail": {
-              "url": "/cms-media/senior_image_catalog_05_Enterprise_AI_and_Robotics_04_synthetic_intelligence_core_proc-400x250.jpg",
+              "url": "/cms-media/senior_image_catalog_09_Agile_Synergy_and_Pods_01_cross-functional_pod_synergy_des-400x250.jpg",
               "width": 400,
               "height": 250,
               "mimeType": "image/jpeg",
-              "filesize": 12584,
-              "filename": "senior_image_catalog_05_Enterprise_AI_and_Robotics_04_synthetic_intelligence_core_proc-400x250.jpg"
+              "filesize": 21982,
+              "filename": "senior_image_catalog_09_Agile_Synergy_and_Pods_01_cross-functional_pod_synergy_des-400x250.jpg"
             },
             "hero": {
               "url": null,
@@ -45287,106 +45403,151 @@
             }
           }
         },
-        "productUrl": "/saas/cogniflow-ai",
-        "legacyUnverifiedUrl": "https://ai.covisioninfotech.com",
-        "legacyDemoUrl": "https://ai.covisioninfotech.com",
-        "legacyDocsUrl": "https://docs.covisioninfotech.com/cogniflow",
+        "productUrl": "/saas/enterprise-hrms-ats",
         "verificationStatus": "VERIFIED",
-        "verificationNotes": "Quarantined unverified subdomain \"https://ai.covisioninfotech.com\", docs/demo URLs, and performance/GMV metrics (\"Workflow Automation=88%, Query Response=< 400ms, Response Accuracy=99.8%\"). Internal canonical route set to /saas/cogniflow-ai.",
         "technologies": [
           {
-            "id": 10,
-            "externalId": "tech-python",
-            "name": "Python",
-            "slug": "python",
-            "category": "ai_data",
+            "id": 101,
+            "externalId": "tech-react",
+            "name": "React",
+            "slug": "react",
+            "category": "frontend",
             "icon": null,
-            "summary": "Python — extracted from TECHNOLOGY_SPECTRUM.languages.",
-            "updatedAt": "2026-12-03T10:59:24.956Z",
-            "createdAt": "2026-12-03T05:44:39.177Z"
+            "summary": "React — enterprise technology stack component.",
+            "updatedAt": "2026-12-21T05:20:12.745Z",
+            "createdAt": "2026-12-21T05:20:12.745Z"
           },
           {
-            "id": 94,
-            "externalId": "tech-langchain",
-            "name": "LangChain",
-            "slug": "langchain",
-            "category": "ai_data",
+            "id": 109,
+            "externalId": "tech-vite",
+            "name": "Vite",
+            "slug": "vite",
+            "category": "frontend",
             "icon": null,
-            "summary": "LangChain — extracted from IT_SERVICES_DATA.ai-ml-integration.",
-            "updatedAt": "2026-12-03T10:59:27.141Z",
-            "createdAt": "2026-12-03T05:47:08.016Z"
+            "summary": "Vite — enterprise technology stack component.",
+            "updatedAt": "2026-12-21T05:20:12.745Z",
+            "createdAt": "2026-12-21T05:20:12.745Z"
           },
           {
-            "id": 93,
-            "externalId": "tech-fastapi",
-            "name": "FastAPI",
-            "slug": "fastapi",
+            "id": 6,
+            "externalId": "tech-typescript",
+            "name": "TypeScript",
+            "slug": "typescript",
+            "category": "frontend",
+            "icon": null,
+            "summary": "TypeScript — extracted from TECHNOLOGY_SPECTRUM.languages.",
+            "updatedAt": "2026-12-03T10:59:24.835Z",
+            "createdAt": "2026-12-03T05:44:39.084Z"
+          },
+          {
+            "id": 104,
+            "externalId": "tech-hono-js",
+            "name": "Hono.js",
+            "slug": "hono-js",
             "category": "backend",
             "icon": null,
-            "summary": "FastAPI — extracted from IT_SERVICES_DATA.ai-ml-integration.",
-            "updatedAt": "2026-12-03T10:59:27.120Z",
-            "createdAt": "2026-12-03T05:47:07.919Z"
+            "summary": "Hono.js — enterprise technology stack component.",
+            "updatedAt": "2026-12-21T05:20:12.745Z",
+            "createdAt": "2026-12-21T05:20:12.745Z"
           },
           {
-            "id": 101,
-            "externalId": "tech-vector-db",
-            "name": "Vector DB",
-            "slug": "vector-db",
-            "category": "ai_data",
+            "id": 50,
+            "externalId": "tech-postgresql",
+            "name": "PostgreSQL",
+            "slug": "postgresql",
+            "category": "database",
             "icon": null,
-            "summary": "Vector DB — extracted from SAAS_PRODUCTS.cogniflow-ai.",
-            "updatedAt": "2026-12-03T10:59:27.356Z",
-            "createdAt": "2026-12-03T05:47:08.655Z"
+            "summary": "PostgreSQL — extracted from TECHNOLOGY_SPECTRUM.frameworks.",
+            "updatedAt": "2026-12-03T10:59:26.115Z",
+            "createdAt": "2026-12-03T05:44:40.875Z"
           },
           {
-            "id": 41,
-            "externalId": "tech-pytorch",
-            "name": "PyTorch",
-            "slug": "pytorch",
-            "category": "ai_data",
+            "id": 105,
+            "externalId": "tech-drizzle-orm",
+            "name": "Drizzle ORM",
+            "slug": "drizzle-orm",
+            "category": "backend",
             "icon": null,
-            "summary": "PyTorch — extracted from TECHNOLOGY_SPECTRUM.frameworks.",
-            "updatedAt": "2026-12-03T10:59:25.867Z",
-            "createdAt": "2026-12-03T05:44:40.691Z"
+            "summary": "Drizzle ORM — enterprise technology stack component.",
+            "updatedAt": "2026-12-21T05:20:12.745Z",
+            "createdAt": "2026-12-21T05:20:12.745Z"
+          },
+          {
+            "id": 48,
+            "externalId": "tech-docker",
+            "name": "Docker",
+            "slug": "docker",
+            "category": "cloud",
+            "icon": null,
+            "summary": "Docker — extracted from TECHNOLOGY_SPECTRUM.frameworks.",
+            "updatedAt": "2026-12-03T10:59:26.065Z",
+            "createdAt": "2026-12-03T05:44:40.825Z"
+          },
+          {
+            "id": 110,
+            "externalId": "tech-circleci",
+            "name": "CircleCI",
+            "slug": "circleci",
+            "category": "cloud",
+            "icon": null,
+            "summary": "CircleCI — enterprise technology stack component.",
+            "updatedAt": "2026-12-21T05:20:12.745Z",
+            "createdAt": "2026-12-21T05:20:12.745Z"
+          },
+          {
+            "id": 111,
+            "externalId": "tech-vercel",
+            "name": "Vercel",
+            "slug": "vercel",
+            "category": "cloud",
+            "icon": null,
+            "summary": "Vercel — enterprise technology stack component.",
+            "updatedAt": "2026-12-21T05:20:12.745Z",
+            "createdAt": "2026-12-21T05:20:12.745Z"
           }
         ],
         "metrics": [
           {
-            "id": "6b114b914dcce90001b46eb9",
-            "label": "Workflow Automation",
-            "value": "88%"
+            "id": "hrms-m1",
+            "label": "Client Domain",
+            "value": "Corporate & HR"
           },
           {
-            "id": "6b114b914dcce90001b46eba",
-            "label": "Query Response",
-            "value": "< 400ms"
+            "id": "hrms-m2",
+            "label": "Backend Stack",
+            "value": "Hono.js + Drizzle"
           },
           {
-            "id": "6b114b914dcce90001b46ebb",
-            "label": "Response Accuracy",
-            "value": "99.8%"
+            "id": "hrms-m3",
+            "label": "Automated DevOps",
+            "value": "Docker + CircleCI"
           }
         ],
         "capabilities": [
           {
-            "id": "6b114b914dcce90001b46ebc",
-            "title": "Self-healing automated task execution and smart escalation",
-            "description": "Self-healing automated task execution and smart escalation"
+            "id": "hrms-c1",
+            "title": "Applicant Tracking System (ATS)",
+            "description": "Visual hiring pipelines to manage job openings, candidate profiles, interview stages, and offer tracking."
           },
           {
-            "id": "6b114b914dcce90001b46ebd",
-            "title": "Dedicated private knowledge base with zero public data leaks",
-            "description": "Dedicated private knowledge base with zero public data leaks"
+            "id": "hrms-c2",
+            "title": "Employee Lifecycle & Onboarding",
+            "description": "Centralized employee directories, digital onboarding checklists, role-based access control (RBAC), and department management."
           },
           {
-            "id": "6b114b914dcce90001b46ebe",
-            "title": "Automated visual quality control and intelligent OCR scanning",
-            "description": "Automated visual quality control and intelligent OCR scanning"
+            "id": "hrms-c3",
+            "title": "Operations & Attendance",
+            "description": "Streamlined leave requests, approval hierarchies, and daily operational dashboards."
           },
           {
-            "id": "6b114b914dcce90001b46ebf",
-            "title": "Pre-built integrations for Salesforce, Zendesk, Jira & SAP",
-            "description": "Pre-built integrations for Salesforce, Zendesk, Jira & SAP"
+            "id": "hrms-c4",
+            "title": "Modular Architecture",
+            "description": "Decoupled frontend (React + Vite) and ultra-fast REST API backend (Hono.js + Drizzle ORM) engineered for high availability."
+          },
+          {
+            "id": "hrms-c5",
+            "title": "Automated DevOps",
+            "description": "Fully containerized with Docker and deployed via automated CI/CD pipelines using CircleCI and Vercel for staged low-disruption updates."
           }
         ],
         "architectureSummary": {
@@ -45395,64 +45556,43 @@
             "format": "",
             "indent": 0,
             "version": 1,
+            "direction": "ltr",
             "children": [
               {
-                "tag": "h2",
-                "type": "heading",
+                "type": "paragraph",
                 "format": "",
                 "indent": 0,
                 "version": 1,
+                "direction": "ltr",
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "CogniFlow AI™ — Autonomous Enterprise AI & Multi-Agent Workflow Engine",
+                    "text": "Designed for Corporate Operations & Recruitment Teams outgrowing disconnected hiring spreadsheets and scattered employee records.",
                     "type": "text",
                     "style": "",
                     "detail": 0,
                     "format": 0,
                     "version": 1
                   }
-                ],
-                "direction": "ltr"
+                ]
               },
               {
                 "type": "paragraph",
                 "format": "",
                 "indent": 0,
                 "version": 1,
-                "children": [
-                  {
-                    "mode": "normal",
-                    "text": "A secure enterprise AI platform that automates routine workflows, extracts intelligence from unstructured business documents, and provides 24/7 customer assistance with strict data privacy.",
-                    "type": "text",
-                    "style": "",
-                    "detail": 0,
-                    "format": 0,
-                    "version": 1
-                  }
-                ],
                 "direction": "ltr",
-                "textStyle": "",
-                "textFormat": 0
-              },
-              {
-                "tag": "h3",
-                "type": "heading",
-                "format": "",
-                "indent": 0,
-                "version": 1,
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "Platform Capabilities",
+                    "text": "Decoupled React + Vite frontend communicates with an ultra-fast Hono.js + PostgreSQL + Drizzle ORM REST API, packaged in Docker and deployed continuously through CircleCI and Vercel.",
                     "type": "text",
                     "style": "",
                     "detail": 0,
                     "format": 0,
                     "version": 1
                   }
-                ],
-                "direction": "ltr"
+                ]
               },
               {
                 "tag": "ul",
@@ -45461,6 +45601,8 @@
                 "format": "",
                 "indent": 0,
                 "version": 1,
+                "listType": "bullet",
+                "direction": "ltr",
                 "children": [
                   {
                     "type": "listitem",
@@ -45468,18 +45610,18 @@
                     "format": "",
                     "indent": 0,
                     "version": 1,
+                    "direction": "ltr",
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "Self-healing automated task execution and smart escalation",
+                        "text": "Centralized end-to-end hiring and HR operations into a single unified platform",
                         "type": "text",
                         "style": "",
                         "detail": 0,
                         "format": 0,
                         "version": 1
                       }
-                    ],
-                    "direction": "ltr"
+                    ]
                   },
                   {
                     "type": "listitem",
@@ -45487,18 +45629,18 @@
                     "format": "",
                     "indent": 0,
                     "version": 1,
+                    "direction": "ltr",
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "Dedicated private knowledge base with zero public data leaks",
+                        "text": "Reduced hiring coordination overhead across interview and offer stages",
                         "type": "text",
                         "style": "",
                         "detail": 0,
                         "format": 0,
                         "version": 1
                       }
-                    ],
-                    "direction": "ltr"
+                    ]
                   },
                   {
                     "type": "listitem",
@@ -45506,79 +45648,57 @@
                     "format": "",
                     "indent": 0,
                     "version": 1,
+                    "direction": "ltr",
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "Automated visual quality control and intelligent OCR scanning",
+                        "text": "Automated production deployments with reproducible container parity",
                         "type": "text",
                         "style": "",
                         "detail": 0,
                         "format": 0,
                         "version": 1
                       }
-                    ],
-                    "direction": "ltr"
-                  },
-                  {
-                    "type": "listitem",
-                    "value": 4,
-                    "format": "",
-                    "indent": 0,
-                    "version": 1,
-                    "children": [
-                      {
-                        "mode": "normal",
-                        "text": "Pre-built integrations for Salesforce, Zendesk, Jira & SAP",
-                        "type": "text",
-                        "style": "",
-                        "detail": 0,
-                        "format": 0,
-                        "version": 1
-                      }
-                    ],
-                    "direction": "ltr"
+                    ]
                   }
-                ],
-                "listType": "bullet",
-                "direction": "ltr"
+                ]
               }
-            ],
-            "direction": "ltr"
+            ]
           }
         },
         "seo": {
-          "metaTitle": "CogniFlow AI™ — Enterprise AI & Automation | CoVision Infotech",
-          "metaDescription": "A secure enterprise AI platform that automates routine workflows, extracts intelligence from unstructured business documents, and provides 24/7 customer assistance with strict data privacy.",
-          "canonicalUrl": "/saas/cogniflow-ai",
+          "metaTitle": "Enterprise HRMS & ATS Platform | CoVision Infotech",
+          "metaDescription": "All-in-one Human Resource Management and Applicant Tracking System built with React, Vite, TypeScript, Hono.js, PostgreSQL, Drizzle ORM, Docker, CircleCI, and Vercel.",
+          "canonicalUrl": "/saas/enterprise-hrms-ats",
           "ogImage": {
-            "id": 66,
-            "alt": "Synthetic intelligence neural compute core visualization",
-            "caption": "Referenced in CogniFlow AI & AIAutomationSection capability cards",
-            "sourcePath": "/senior_image_catalog/05_Enterprise_AI_and_Robotics/04_synthetic_intelligence_core_proc.jpg",
-            "sha256": "4e5d24c7665e58223789fcd087041d0427f49a2eb2de8387ae2466d040e4016c",
-            "originalSizeBytes": 34556,
+            "id": 77,
+            "alt": "Cross-functional engineering pod collaboration studio",
+            "caption": "Referenced in About / Delivery pod cards & AI integration card",
+            "sourcePath": "/senior_image_catalog/09_Agile_Synergy_and_Pods/01_cross-functional_pod_synergy_des.jpg",
+            "sha256": "fdd2408f14eca0df600b772c829719f94eae2e4f0c2e9a96fd2678739da098de",
+            "originalSizeBytes": 72154,
             "aliasPaths": [],
             "verificationStatus": "VERIFIED",
             "_objectKey": null,
-            "updatedAt": "2026-12-03T05:41:58.357Z",
-            "createdAt": "2026-12-03T05:41:58.339Z",
-            "url": "/cms-media/senior_image_catalog_05_Enterprise_AI_and_Robotics_04_synthetic_intelligence_core_proc.jpg",
-            "thumbnailURL": "/cms-media/senior_image_catalog_05_Enterprise_AI_and_Robotics_04_synthetic_intelligence_core_proc-400x250.jpg",
-            "filename": "senior_image_catalog_05_Enterprise_AI_and_Robotics_04_synthetic_intelligence_core_proc.jpg",
+            "updatedAt": "2026-12-03T05:41:59.320Z",
+            "createdAt": "2026-12-03T05:41:59.299Z",
+            "url": "/cms-media/senior_image_catalog_09_Agile_Synergy_and_Pods_01_cross-functional_pod_synergy_des.jpg",
+            "thumbnailURL": "/cms-media/senior_image_catalog_09_Agile_Synergy_and_Pods_01_cross-functional_pod_synergy_des-400x250.jpg",
+            "filename": "senior_image_catalog_09_Agile_Synergy_and_Pods_01_cross-functional_pod_synergy_des.jpg",
             "mimeType": "image/jpeg",
-            "filesize": 34556,
+            "filesize": 72154,
             "width": 800,
             "height": 533,
             "focalX": 50,
             "focalY": 50,
             "sizes": {
               "thumbnail": {
-                "url": "/cms-media/senior_image_catalog_05_Enterprise_AI_and_Robotics_04_synthetic_intelligence_core_proc-400x250.jpg",
+                "url": "/cms-media/senior_image_catalog_09_Agile_Synergy_and_Pods_01_cross-functional_pod_synergy_des-400x250.jpg",
                 "width": 400,
                 "height": 250,
                 "mimeType": "image/jpeg",
-                "filesize": 12584,
-                "filename": "senior_image_catalog_05_Enterprise_AI_and_Robotics_04_synthetic_intelligence_core_proc-400x250.jpg"
+                "filesize": 21982,
+                "filename": "senior_image_catalog_09_Agile_Synergy_and_Pods_01_cross-functional_pod_synergy_des-400x250.jpg"
               },
               "hero": {
                 "url": null,
@@ -45592,855 +45712,167 @@
           },
           "noIndex": false
         },
-        "updatedAt": "2026-12-04T07:12:30.227Z",
-        "createdAt": "2026-12-03T05:47:10.450Z",
+        "updatedAt": "2026-12-21T05:20:12.745Z",
+        "createdAt": "2026-12-21T05:20:12.745Z",
         "_status": "published"
       },
       {
         "id": 3,
-        "externalId": "saas-coedge-fabric",
-        "name": "CoEdge Fabric™",
-        "slug": "coedge-fabric",
-        "badge": "Edge Platform",
+        "externalId": "saas-wealthfound",
+        "name": "Wealthfound — Mutual Fund & Investment Backend Engine",
+        "slug": "wealthfound",
+        "badge": "FinTech • Backend Architecture",
         "sortOrder": 3,
-        "tagline": "Global Anycast Edge Network & Instant Media Optimization",
-        "summary": "Built on tier-1 global Anycast routing with enterprise edge integration to deliver sub-15ms worldwide loading times across 120+ Points of Presence. Automatically compresses images and protects against DDoS attacks.",
+        "tagline": "High-reliability financial infrastructure for mutual fund distribution and portfolio management.",
+        "summary": "Production-grade FinTech backend engine powering mutual fund catalogs, real-time portfolio calculations, cached NAV lookups, and ACID-compliant investment order workflows with minimal latency.",
         "logo": null,
         "heroImage": {
-          "id": 65,
-          "alt": "Global anycast edge computing facility visual",
-          "caption": "Referenced in AIAutomationSection & SaaS infrastructure",
-          "sourcePath": "/senior_image_catalog/01_Cloud_and_Datacenter/05_global_anycast_edge_facility.jpg",
-          "sha256": "824dd9384400cf000a2d38941856a6c7829f6fb11ab0de4638f8cd243e79e877",
-          "originalSizeBytes": 152247,
+          "id": 74,
+          "alt": "Financial and enterprise BI telemetry command hub",
+          "caption": "Referenced in DataPulse BI & Analytics showcase",
+          "sourcePath": "/senior_image_catalog/07_Data_Analytics_and_BI/01_financial_bi_telemetry_hub.jpg",
+          "sha256": "a12610540dc61ce2e4ad296cb850cc18edfd7c7cda1c890fcf1bcd3fbcc70c25",
+          "originalSizeBytes": 580836,
           "aliasPaths": [],
           "verificationStatus": "VERIFIED",
           "_objectKey": null,
-          "updatedAt": "2026-12-03T05:41:58.294Z",
-          "createdAt": "2026-12-03T05:41:58.266Z",
-          "url": "/cms-media/senior_image_catalog_01_Cloud_and_Datacenter_05_global_anycast_edge_facility.jpg",
-          "thumbnailURL": "/cms-media/senior_image_catalog_01_Cloud_and_Datacenter_05_global_anycast_edge_facility-400x250.jpg",
-          "filename": "senior_image_catalog_01_Cloud_and_Datacenter_05_global_anycast_edge_facility.jpg",
+          "updatedAt": "2026-12-03T05:41:59.064Z",
+          "createdAt": "2026-12-03T05:41:59.033Z",
+          "url": "/cms-media/senior_image_catalog_07_Data_Analytics_and_BI_01_financial_bi_telemetry_hub.jpg",
+          "thumbnailURL": "/cms-media/senior_image_catalog_07_Data_Analytics_and_BI_01_financial_bi_telemetry_hub-400x250.jpg",
+          "filename": "senior_image_catalog_07_Data_Analytics_and_BI_01_financial_bi_telemetry_hub.jpg",
           "mimeType": "image/jpeg",
-          "filesize": 152247,
-          "width": 800,
-          "height": 1200,
+          "filesize": 580836,
+          "width": 1920,
+          "height": 1080,
           "focalX": 50,
           "focalY": 50,
           "sizes": {
             "thumbnail": {
-              "url": "/cms-media/senior_image_catalog_01_Cloud_and_Datacenter_05_global_anycast_edge_facility-400x250.jpg",
+              "url": "/cms-media/senior_image_catalog_07_Data_Analytics_and_BI_01_financial_bi_telemetry_hub-400x250.jpg",
               "width": 400,
               "height": 250,
               "mimeType": "image/jpeg",
-              "filesize": 30709,
-              "filename": "senior_image_catalog_01_Cloud_and_Datacenter_05_global_anycast_edge_facility-400x250.jpg"
+              "filesize": 23117,
+              "filename": "senior_image_catalog_07_Data_Analytics_and_BI_01_financial_bi_telemetry_hub-400x250.jpg"
             },
             "hero": {
-              "url": "/cms-media/senior_image_catalog_01_Cloud_and_Datacenter_05_global_anycast_edge_facility-1200x630.jpg",
+              "url": "/cms-media/senior_image_catalog_07_Data_Analytics_and_BI_01_financial_bi_telemetry_hub-1200x630.jpg",
               "width": 1200,
               "height": 630,
               "mimeType": "image/jpeg",
-              "filesize": 142120,
-              "filename": "senior_image_catalog_01_Cloud_and_Datacenter_05_global_anycast_edge_facility-1200x630.jpg"
+              "filesize": 134411,
+              "filename": "senior_image_catalog_07_Data_Analytics_and_BI_01_financial_bi_telemetry_hub-1200x630.jpg"
             }
           }
         },
-        "productUrl": "/saas/coedge-fabric",
-        "legacyUnverifiedUrl": "https://edge.covisioninfotech.com",
-        "legacyDemoUrl": "https://edge.covisioninfotech.com",
-        "legacyDocsUrl": "https://docs.covisioninfotech.com/coedge",
+        "productUrl": "/saas/wealthfound",
         "verificationStatus": "VERIFIED",
-        "verificationNotes": "Quarantined unverified subdomain \"https://edge.covisioninfotech.com\", docs/demo URLs, and performance/GMV metrics (\"Global Loading Time=< 15ms, Bandwidth Saved=78%, Global Edge PoPs=120+\"). Internal canonical route set to /saas/coedge-fabric.",
         "technologies": [
-          {
-            "id": 102,
-            "externalId": "tech-global-anycast-edge",
-            "name": "Global Anycast Edge",
-            "slug": "global-anycast-edge",
-            "category": "cloud",
-            "icon": null,
-            "summary": "Global Anycast Edge — extracted from SAAS_PRODUCTS.coedge-fabric.",
-            "updatedAt": "2026-12-03T10:59:27.381Z",
-            "createdAt": "2026-12-03T05:47:08.739Z"
-          },
-          {
-            "id": 12,
-            "externalId": "tech-rust",
-            "name": "Rust",
-            "slug": "rust",
-            "category": "backend",
-            "icon": null,
-            "summary": "Rust — extracted from TECHNOLOGY_SPECTRUM.languages.",
-            "updatedAt": "2026-12-03T10:59:25.011Z",
-            "createdAt": "2026-12-03T05:44:39.223Z"
-          },
-          {
-            "id": 103,
-            "externalId": "tech-webassembly",
-            "name": "WebAssembly",
-            "slug": "webassembly",
-            "category": "frontend",
-            "icon": null,
-            "summary": "WebAssembly — extracted from SAAS_PRODUCTS.coedge-fabric.",
-            "updatedAt": "2026-12-03T10:59:27.409Z",
-            "createdAt": "2026-12-03T05:47:08.828Z"
-          },
           {
             "id": 104,
-            "externalId": "tech-http-3",
-            "name": "HTTP/3",
-            "slug": "http-3",
-            "category": "cloud",
+            "externalId": "tech-hono-js",
+            "name": "Hono.js",
+            "slug": "hono-js",
+            "category": "backend",
             "icon": null,
-            "summary": "HTTP/3 — extracted from SAAS_PRODUCTS.coedge-fabric.",
-            "updatedAt": "2026-12-03T10:59:27.440Z",
-            "createdAt": "2026-12-03T05:47:08.884Z"
-          }
-        ],
-        "metrics": [
-          {
-            "id": "6b114b914dcce90001b46ec0",
-            "label": "Global Loading Time",
-            "value": "< 15ms"
+            "summary": "Hono.js — enterprise technology stack component.",
+            "updatedAt": "2026-12-21T05:20:12.745Z",
+            "createdAt": "2026-12-21T05:20:12.745Z"
           },
           {
-            "id": "6b114b914dcce90001b46ec1",
-            "label": "Bandwidth Saved",
-            "value": "78%"
-          },
-          {
-            "id": "6b114b914dcce90001b46ec2",
-            "label": "Global Edge PoPs",
-            "value": "120+"
-          }
-        ],
-        "capabilities": [
-          {
-            "id": "6b114b914dcce90001b46ec3",
-            "title": "High-speed NVMe edge tiering with 99.8% cache hit ratio",
-            "description": "High-speed NVMe edge tiering with 99.8% cache hit ratio"
-          },
-          {
-            "id": "6b114b914dcce90001b46ec4",
-            "title": "Real-time automated WebP and AVIF image compression",
-            "description": "Real-time automated WebP and AVIF image compression"
-          },
-          {
-            "id": "6b114b914dcce90001b46ec5",
-            "title": "Enterprise DDoS mitigation protecting origin web servers",
-            "description": "Enterprise DDoS mitigation protecting origin web servers"
-          },
-          {
-            "id": "6b114b914dcce90001b46ec6",
-            "title": "Instant global cache purge completed in under 250 milliseconds",
-            "description": "Instant global cache purge completed in under 250 milliseconds"
-          }
-        ],
-        "architectureSummary": {
-          "root": {
-            "type": "root",
-            "format": "",
-            "indent": 0,
-            "version": 1,
-            "children": [
-              {
-                "tag": "h2",
-                "type": "heading",
-                "format": "",
-                "indent": 0,
-                "version": 1,
-                "children": [
-                  {
-                    "mode": "normal",
-                    "text": "CoEdge Fabric™ — Global Anycast Edge Network & Instant Media Optimization",
-                    "type": "text",
-                    "style": "",
-                    "detail": 0,
-                    "format": 0,
-                    "version": 1
-                  }
-                ],
-                "direction": "ltr"
-              },
-              {
-                "type": "paragraph",
-                "format": "",
-                "indent": 0,
-                "version": 1,
-                "children": [
-                  {
-                    "mode": "normal",
-                    "text": "Built on tier-1 global Anycast routing with enterprise edge integration to deliver sub-15ms worldwide loading times across 120+ Points of Presence. Automatically compresses images and protects against DDoS attacks.",
-                    "type": "text",
-                    "style": "",
-                    "detail": 0,
-                    "format": 0,
-                    "version": 1
-                  }
-                ],
-                "direction": "ltr",
-                "textStyle": "",
-                "textFormat": 0
-              },
-              {
-                "tag": "h3",
-                "type": "heading",
-                "format": "",
-                "indent": 0,
-                "version": 1,
-                "children": [
-                  {
-                    "mode": "normal",
-                    "text": "Platform Capabilities",
-                    "type": "text",
-                    "style": "",
-                    "detail": 0,
-                    "format": 0,
-                    "version": 1
-                  }
-                ],
-                "direction": "ltr"
-              },
-              {
-                "tag": "ul",
-                "type": "list",
-                "start": 1,
-                "format": "",
-                "indent": 0,
-                "version": 1,
-                "children": [
-                  {
-                    "type": "listitem",
-                    "value": 1,
-                    "format": "",
-                    "indent": 0,
-                    "version": 1,
-                    "children": [
-                      {
-                        "mode": "normal",
-                        "text": "High-speed NVMe edge tiering with 99.8% cache hit ratio",
-                        "type": "text",
-                        "style": "",
-                        "detail": 0,
-                        "format": 0,
-                        "version": 1
-                      }
-                    ],
-                    "direction": "ltr"
-                  },
-                  {
-                    "type": "listitem",
-                    "value": 2,
-                    "format": "",
-                    "indent": 0,
-                    "version": 1,
-                    "children": [
-                      {
-                        "mode": "normal",
-                        "text": "Real-time automated WebP and AVIF image compression",
-                        "type": "text",
-                        "style": "",
-                        "detail": 0,
-                        "format": 0,
-                        "version": 1
-                      }
-                    ],
-                    "direction": "ltr"
-                  },
-                  {
-                    "type": "listitem",
-                    "value": 3,
-                    "format": "",
-                    "indent": 0,
-                    "version": 1,
-                    "children": [
-                      {
-                        "mode": "normal",
-                        "text": "Enterprise DDoS mitigation protecting origin web servers",
-                        "type": "text",
-                        "style": "",
-                        "detail": 0,
-                        "format": 0,
-                        "version": 1
-                      }
-                    ],
-                    "direction": "ltr"
-                  },
-                  {
-                    "type": "listitem",
-                    "value": 4,
-                    "format": "",
-                    "indent": 0,
-                    "version": 1,
-                    "children": [
-                      {
-                        "mode": "normal",
-                        "text": "Instant global cache purge completed in under 250 milliseconds",
-                        "type": "text",
-                        "style": "",
-                        "detail": 0,
-                        "format": 0,
-                        "version": 1
-                      }
-                    ],
-                    "direction": "ltr"
-                  }
-                ],
-                "listType": "bullet",
-                "direction": "ltr"
-              }
-            ],
-            "direction": "ltr"
-          }
-        },
-        "seo": {
-          "metaTitle": "CoEdge Fabric™ — Edge Infrastructure & Acceleration | CoVision Infotech",
-          "metaDescription": "Built on tier-1 global Anycast routing with enterprise edge integration to deliver sub-15ms worldwide loading times across 120+ Points of Presence. Automatically compresses images and protects against DDoS attacks.",
-          "canonicalUrl": "/saas/coedge-fabric",
-          "ogImage": {
-            "id": 65,
-            "alt": "Global anycast edge computing facility visual",
-            "caption": "Referenced in AIAutomationSection & SaaS infrastructure",
-            "sourcePath": "/senior_image_catalog/01_Cloud_and_Datacenter/05_global_anycast_edge_facility.jpg",
-            "sha256": "824dd9384400cf000a2d38941856a6c7829f6fb11ab0de4638f8cd243e79e877",
-            "originalSizeBytes": 152247,
-            "aliasPaths": [],
-            "verificationStatus": "VERIFIED",
-            "_objectKey": null,
-            "updatedAt": "2026-12-03T05:41:58.294Z",
-            "createdAt": "2026-12-03T05:41:58.266Z",
-            "url": "/cms-media/senior_image_catalog_01_Cloud_and_Datacenter_05_global_anycast_edge_facility.jpg",
-            "thumbnailURL": "/cms-media/senior_image_catalog_01_Cloud_and_Datacenter_05_global_anycast_edge_facility-400x250.jpg",
-            "filename": "senior_image_catalog_01_Cloud_and_Datacenter_05_global_anycast_edge_facility.jpg",
-            "mimeType": "image/jpeg",
-            "filesize": 152247,
-            "width": 800,
-            "height": 1200,
-            "focalX": 50,
-            "focalY": 50,
-            "sizes": {
-              "thumbnail": {
-                "url": "/cms-media/senior_image_catalog_01_Cloud_and_Datacenter_05_global_anycast_edge_facility-400x250.jpg",
-                "width": 400,
-                "height": 250,
-                "mimeType": "image/jpeg",
-                "filesize": 30709,
-                "filename": "senior_image_catalog_01_Cloud_and_Datacenter_05_global_anycast_edge_facility-400x250.jpg"
-              },
-              "hero": {
-                "url": "/cms-media/senior_image_catalog_01_Cloud_and_Datacenter_05_global_anycast_edge_facility-1200x630.jpg",
-                "width": 1200,
-                "height": 630,
-                "mimeType": "image/jpeg",
-                "filesize": 142120,
-                "filename": "senior_image_catalog_01_Cloud_and_Datacenter_05_global_anycast_edge_facility-1200x630.jpg"
-              }
-            }
-          },
-          "noIndex": false
-        },
-        "updatedAt": "2026-12-04T07:12:30.145Z",
-        "createdAt": "2026-12-03T05:47:10.494Z",
-        "_status": "published"
-      },
-      {
-        "id": 4,
-        "externalId": "saas-coui-studio",
-        "name": "CoVision Lattice Studio™",
-        "slug": "coui-studio",
-        "badge": "Design System",
-        "sortOrder": 4,
-        "tagline": "Human-Centered Design Tokens & Fluid 60fps Components",
-        "summary": "A production-grade design system and component foundry built on cognitive psychology and accessibility standards. Guarantees visual polish and lightning-fast developer handoff.",
-        "logo": null,
-        "heroImage": {
-          "id": 49,
-          "alt": "Modern enterprise UX/UI design system wireframing workspace",
-          "caption": "UX/UI Design service grid & portfolio visual (deduplicated with catalog 08/01)",
-          "sourcePath": "/images/services/ux_ui_design_modern.jpg",
-          "sha256": "1424067b1914721c42919e49c32c7646ca79c9731ad30be3ca34bbbae0e112b3",
-          "originalSizeBytes": 201085,
-          "aliasPaths": [
-            {
-              "id": "6b110124e0f9f70001087983",
-              "path": "/senior_image_catalog/08_UX_UI_Design_Systems/01_design_studio_ui_wireframing.jpg"
-            }
-          ],
-          "verificationStatus": "VERIFIED",
-          "_objectKey": null,
-          "updatedAt": "2026-12-03T05:41:56.862Z",
-          "createdAt": "2026-12-03T05:41:56.837Z",
-          "url": "/cms-media/images_services_ux_ui_design_modern.jpg",
-          "thumbnailURL": "/cms-media/images_services_ux_ui_design_modern-400x250.jpg",
-          "filename": "images_services_ux_ui_design_modern.jpg",
-          "mimeType": "image/jpeg",
-          "filesize": 201085,
-          "width": 1200,
-          "height": 1200,
-          "focalX": 50,
-          "focalY": 50,
-          "sizes": {
-            "thumbnail": {
-              "url": "/cms-media/images_services_ux_ui_design_modern-400x250.jpg",
-              "width": 400,
-              "height": 250,
-              "mimeType": "image/jpeg",
-              "filesize": 24160,
-              "filename": "images_services_ux_ui_design_modern-400x250.jpg"
-            },
-            "hero": {
-              "url": "/cms-media/images_services_ux_ui_design_modern-1200x630.jpg",
-              "width": 1200,
-              "height": 630,
-              "mimeType": "image/jpeg",
-              "filesize": 102423,
-              "filename": "images_services_ux_ui_design_modern-1200x630.jpg"
-            }
-          }
-        },
-        "productUrl": "/saas/coui-studio",
-        "legacyUnverifiedUrl": "https://ui.covisioninfotech.com",
-        "legacyDemoUrl": "https://ui.covisioninfotech.com",
-        "legacyDocsUrl": "https://docs.covisioninfotech.com/lattice",
-        "verificationStatus": "VERIFIED",
-        "verificationNotes": "Quarantined unverified subdomain \"https://ui.covisioninfotech.com\", docs/demo URLs, and performance/GMV metrics (\"UI Frame Rate=60 FPS, Handoff Velocity=3x Faster, Accessibility=WCAG Ready\"). Internal canonical route set to /saas/coui-studio.",
-        "technologies": [
-          {
-            "id": 98,
-            "externalId": "tech-framer-motion",
-            "name": "Framer Motion",
-            "slug": "framer-motion",
+            "id": 6,
+            "externalId": "tech-typescript",
+            "name": "TypeScript",
+            "slug": "typescript",
             "category": "frontend",
             "icon": null,
-            "summary": "Framer Motion — extracted from IT_SERVICES_DATA.ux-ui-design.",
-            "updatedAt": "2026-12-03T10:59:27.254Z",
-            "createdAt": "2026-12-03T05:47:08.320Z"
+            "summary": "TypeScript — extracted from TECHNOLOGY_SPECTRUM.languages.",
+            "updatedAt": "2026-12-03T10:59:24.835Z",
+            "createdAt": "2026-12-03T05:44:39.084Z"
           },
           {
-            "id": 84,
-            "externalId": "tech-tailwind-css",
-            "name": "Tailwind CSS",
-            "slug": "tailwind-css",
-            "category": "frontend",
+            "id": 50,
+            "externalId": "tech-postgresql",
+            "name": "PostgreSQL",
+            "slug": "postgresql",
+            "category": "database",
             "icon": null,
-            "summary": "Tailwind CSS — extracted from IT_SERVICES_DATA.app-development.",
-            "updatedAt": "2026-12-03T10:59:26.896Z",
-            "createdAt": "2026-12-03T05:47:07.169Z"
+            "summary": "PostgreSQL — extracted from TECHNOLOGY_SPECTRUM.frameworks.",
+            "updatedAt": "2026-12-03T10:59:26.115Z",
+            "createdAt": "2026-12-03T05:44:40.875Z"
           },
           {
             "id": 105,
-            "externalId": "tech-figma-tokens",
-            "name": "Figma Tokens",
-            "slug": "figma-tokens",
-            "category": "frontend",
-            "icon": null,
-            "summary": "Figma Tokens — extracted from SAAS_PRODUCTS.coui-studio.",
-            "updatedAt": "2026-12-03T10:59:27.477Z",
-            "createdAt": "2026-12-03T05:47:08.942Z"
-          },
-          {
-            "id": 27,
-            "externalId": "tech-react-js",
-            "name": "React.js",
-            "slug": "react-js",
-            "category": "frontend",
-            "icon": null,
-            "summary": "React.js — extracted from TECHNOLOGY_SPECTRUM.frameworks.",
-            "updatedAt": "2026-12-03T10:59:25.453Z",
-            "createdAt": "2026-12-03T05:44:40.329Z"
-          }
-        ],
-        "metrics": [
-          {
-            "id": "6b114b914dcce90001b46ec7",
-            "label": "UI Frame Rate",
-            "value": "60 FPS"
-          },
-          {
-            "id": "6b114b914dcce90001b46ec8",
-            "label": "Handoff Velocity",
-            "value": "3x Faster"
-          },
-          {
-            "id": "6b114b914dcce90001b46ec9",
-            "label": "Accessibility",
-            "value": "WCAG Ready"
-          }
-        ],
-        "capabilities": [
-          {
-            "id": "6b114b914dcce90001b46eca",
-            "title": "The I3D Process",
-            "description": "Ideate, Investigate, Iterate, and Deliver"
-          },
-          {
-            "id": "6b114b914dcce90001b46ecb",
-            "title": "Harmonious color palettes with zero visual clutter",
-            "description": "Harmonious color palettes with zero visual clutter"
-          },
-          {
-            "id": "6b114b914dcce90001b46ecc",
-            "title": "Subtle micro-animations calibrated for high engagement",
-            "description": "Subtle micro-animations calibrated for high engagement"
-          },
-          {
-            "id": "6b114b914dcce90001b46ecd",
-            "title": "Ready-to-use SDKs for React, React Native, and mobile apps",
-            "description": "Ready-to-use SDKs for React, React Native, and mobile apps"
-          }
-        ],
-        "architectureSummary": {
-          "root": {
-            "type": "root",
-            "format": "",
-            "indent": 0,
-            "version": 1,
-            "children": [
-              {
-                "tag": "h2",
-                "type": "heading",
-                "format": "",
-                "indent": 0,
-                "version": 1,
-                "children": [
-                  {
-                    "mode": "normal",
-                    "text": "CoVision Lattice Studio™ — Human-Centered Design Tokens & Fluid 60fps Components",
-                    "type": "text",
-                    "style": "",
-                    "detail": 0,
-                    "format": 0,
-                    "version": 1
-                  }
-                ],
-                "direction": "ltr"
-              },
-              {
-                "type": "paragraph",
-                "format": "",
-                "indent": 0,
-                "version": 1,
-                "children": [
-                  {
-                    "mode": "normal",
-                    "text": "A production-grade design system and component foundry built on cognitive psychology and accessibility standards. Guarantees visual polish and lightning-fast developer handoff.",
-                    "type": "text",
-                    "style": "",
-                    "detail": 0,
-                    "format": 0,
-                    "version": 1
-                  }
-                ],
-                "direction": "ltr",
-                "textStyle": "",
-                "textFormat": 0
-              },
-              {
-                "tag": "h3",
-                "type": "heading",
-                "format": "",
-                "indent": 0,
-                "version": 1,
-                "children": [
-                  {
-                    "mode": "normal",
-                    "text": "Platform Capabilities",
-                    "type": "text",
-                    "style": "",
-                    "detail": 0,
-                    "format": 0,
-                    "version": 1
-                  }
-                ],
-                "direction": "ltr"
-              },
-              {
-                "tag": "ul",
-                "type": "list",
-                "start": 1,
-                "format": "",
-                "indent": 0,
-                "version": 1,
-                "children": [
-                  {
-                    "type": "listitem",
-                    "value": 1,
-                    "format": "",
-                    "indent": 0,
-                    "version": 1,
-                    "children": [
-                      {
-                        "mode": "normal",
-                        "text": "The I3D Process: Ideate, Investigate, Iterate, and Deliver",
-                        "type": "text",
-                        "style": "",
-                        "detail": 0,
-                        "format": 0,
-                        "version": 1
-                      }
-                    ],
-                    "direction": "ltr"
-                  },
-                  {
-                    "type": "listitem",
-                    "value": 2,
-                    "format": "",
-                    "indent": 0,
-                    "version": 1,
-                    "children": [
-                      {
-                        "mode": "normal",
-                        "text": "Harmonious color palettes with zero visual clutter",
-                        "type": "text",
-                        "style": "",
-                        "detail": 0,
-                        "format": 0,
-                        "version": 1
-                      }
-                    ],
-                    "direction": "ltr"
-                  },
-                  {
-                    "type": "listitem",
-                    "value": 3,
-                    "format": "",
-                    "indent": 0,
-                    "version": 1,
-                    "children": [
-                      {
-                        "mode": "normal",
-                        "text": "Subtle micro-animations calibrated for high engagement",
-                        "type": "text",
-                        "style": "",
-                        "detail": 0,
-                        "format": 0,
-                        "version": 1
-                      }
-                    ],
-                    "direction": "ltr"
-                  },
-                  {
-                    "type": "listitem",
-                    "value": 4,
-                    "format": "",
-                    "indent": 0,
-                    "version": 1,
-                    "children": [
-                      {
-                        "mode": "normal",
-                        "text": "Ready-to-use SDKs for React, React Native, and mobile apps",
-                        "type": "text",
-                        "style": "",
-                        "detail": 0,
-                        "format": 0,
-                        "version": 1
-                      }
-                    ],
-                    "direction": "ltr"
-                  }
-                ],
-                "listType": "bullet",
-                "direction": "ltr"
-              }
-            ],
-            "direction": "ltr"
-          }
-        },
-        "seo": {
-          "metaTitle": "CoVision Lattice Studio™ — Design Systems & Component Library | CoVision Infotech",
-          "metaDescription": "A production-grade design system and component foundry built on cognitive psychology and accessibility standards. Guarantees visual polish and lightning-fast developer handoff.",
-          "canonicalUrl": "/saas/coui-studio",
-          "ogImage": {
-            "id": 49,
-            "alt": "Modern enterprise UX/UI design system wireframing workspace",
-            "caption": "UX/UI Design service grid & portfolio visual (deduplicated with catalog 08/01)",
-            "sourcePath": "/images/services/ux_ui_design_modern.jpg",
-            "sha256": "1424067b1914721c42919e49c32c7646ca79c9731ad30be3ca34bbbae0e112b3",
-            "originalSizeBytes": 201085,
-            "aliasPaths": [
-              {
-                "id": "6b110124e0f9f70001087983",
-                "path": "/senior_image_catalog/08_UX_UI_Design_Systems/01_design_studio_ui_wireframing.jpg"
-              }
-            ],
-            "verificationStatus": "VERIFIED",
-            "_objectKey": null,
-            "updatedAt": "2026-12-03T05:41:56.862Z",
-            "createdAt": "2026-12-03T05:41:56.837Z",
-            "url": "/cms-media/images_services_ux_ui_design_modern.jpg",
-            "thumbnailURL": "/cms-media/images_services_ux_ui_design_modern-400x250.jpg",
-            "filename": "images_services_ux_ui_design_modern.jpg",
-            "mimeType": "image/jpeg",
-            "filesize": 201085,
-            "width": 1200,
-            "height": 1200,
-            "focalX": 50,
-            "focalY": 50,
-            "sizes": {
-              "thumbnail": {
-                "url": "/cms-media/images_services_ux_ui_design_modern-400x250.jpg",
-                "width": 400,
-                "height": 250,
-                "mimeType": "image/jpeg",
-                "filesize": 24160,
-                "filename": "images_services_ux_ui_design_modern-400x250.jpg"
-              },
-              "hero": {
-                "url": "/cms-media/images_services_ux_ui_design_modern-1200x630.jpg",
-                "width": 1200,
-                "height": 630,
-                "mimeType": "image/jpeg",
-                "filesize": 102423,
-                "filename": "images_services_ux_ui_design_modern-1200x630.jpg"
-              }
-            }
-          },
-          "noIndex": false
-        },
-        "updatedAt": "2026-12-04T07:12:30.015Z",
-        "createdAt": "2026-12-03T05:47:10.539Z",
-        "_status": "published"
-      },
-      {
-        "id": 5,
-        "externalId": "saas-datapulse-bi",
-        "name": "DataPulse BI™",
-        "slug": "datapulse-bi",
-        "badge": "Analytics Suite",
-        "sortOrder": 5,
-        "tagline": "Real-Time Executive Dashboards & Conversion Attribution",
-        "summary": "Enterprise data analytics platform capable of processing 50,000+ real-time customer events per second. Correlates customer behavior directly with warehouse inventory and revenue performance.",
-        "logo": null,
-        "heroImage": {
-          "id": 51,
-          "alt": "DataPulse BI executive KPI and cohort analytics suite artwork",
-          "caption": "DataPulse BI platform card image",
-          "sourcePath": "/images/saas/pulse_metrics.jpg",
-          "sha256": "2229666effc945948ff744893df204a85a63072979ec661dc426b2b675df15a2",
-          "originalSizeBytes": 91176,
-          "aliasPaths": [],
-          "verificationStatus": "VERIFIED",
-          "_objectKey": null,
-          "updatedAt": "2026-12-03T05:41:57.075Z",
-          "createdAt": "2026-12-03T05:41:57.056Z",
-          "url": "/cms-media/images_saas_pulse_metrics.jpg",
-          "thumbnailURL": "/cms-media/images_saas_pulse_metrics-400x250.jpg",
-          "filename": "images_saas_pulse_metrics.jpg",
-          "mimeType": "image/jpeg",
-          "filesize": 91176,
-          "width": 1200,
-          "height": 800,
-          "focalX": 50,
-          "focalY": 50,
-          "sizes": {
-            "thumbnail": {
-              "url": "/cms-media/images_saas_pulse_metrics-400x250.jpg",
-              "width": 400,
-              "height": 250,
-              "mimeType": "image/jpeg",
-              "filesize": 12964,
-              "filename": "images_saas_pulse_metrics-400x250.jpg"
-            },
-            "hero": {
-              "url": "/cms-media/images_saas_pulse_metrics-1200x630.jpg",
-              "width": 1200,
-              "height": 630,
-              "mimeType": "image/jpeg",
-              "filesize": 61006,
-              "filename": "images_saas_pulse_metrics-1200x630.jpg"
-            }
-          }
-        },
-        "productUrl": "/saas/datapulse-bi",
-        "legacyUnverifiedUrl": "https://bi.covisioninfotech.com",
-        "legacyDemoUrl": "https://bi.covisioninfotech.com",
-        "legacyDocsUrl": "https://docs.covisioninfotech.com/datapulse",
-        "verificationStatus": "VERIFIED",
-        "verificationNotes": "Quarantined unverified subdomain \"https://bi.covisioninfotech.com\", docs/demo URLs, and performance/GMV metrics (\"Events Ingested / Sec=50,000+, Query Latency=< 80ms, Conversion Lift=+24.6%\"). Internal canonical route set to /saas/datapulse-bi.",
-        "technologies": [
-          {
-            "id": 106,
-            "externalId": "tech-apache-kafka",
-            "name": "Apache Kafka",
-            "slug": "apache-kafka",
+            "externalId": "tech-drizzle-orm",
+            "name": "Drizzle ORM",
+            "slug": "drizzle-orm",
             "category": "backend",
             "icon": null,
-            "summary": "Apache Kafka — extracted from SAAS_PRODUCTS.datapulse-bi.",
-            "updatedAt": "2026-12-03T10:59:27.504Z",
-            "createdAt": "2026-12-03T05:47:09.038Z"
+            "summary": "Drizzle ORM — enterprise technology stack component.",
+            "updatedAt": "2026-12-21T05:20:12.745Z",
+            "createdAt": "2026-12-21T05:20:12.745Z"
           },
           {
-            "id": 89,
-            "externalId": "tech-clickhouse",
-            "name": "ClickHouse",
-            "slug": "clickhouse",
+            "id": 80,
+            "externalId": "tech-redis",
+            "name": "Redis",
+            "slug": "redis",
             "category": "database",
             "icon": null,
-            "summary": "ClickHouse — extracted from IT_SERVICES_DATA.data-analytics.",
-            "updatedAt": "2026-12-03T10:59:27.028Z",
-            "createdAt": "2026-12-03T05:47:07.609Z"
+            "summary": "Redis — extracted from SAAS_PRODUCTS.cocommerce.",
+            "updatedAt": "2026-12-03T10:59:27.302Z",
+            "createdAt": "2026-12-03T05:44:41.462Z"
           },
           {
-            "id": 21,
-            "externalId": "tech-sql",
-            "name": "SQL",
-            "slug": "sql",
-            "category": "database",
+            "id": 48,
+            "externalId": "tech-docker",
+            "name": "Docker",
+            "slug": "docker",
+            "category": "cloud",
             "icon": null,
-            "summary": "SQL — extracted from TECHNOLOGY_SPECTRUM.languages.",
-            "updatedAt": "2026-12-03T10:59:25.289Z",
-            "createdAt": "2026-12-03T05:44:39.477Z"
-          },
-          {
-            "id": 10,
-            "externalId": "tech-python",
-            "name": "Python",
-            "slug": "python",
-            "category": "ai_data",
-            "icon": null,
-            "summary": "Python — extracted from TECHNOLOGY_SPECTRUM.languages.",
-            "updatedAt": "2026-12-03T10:59:24.956Z",
-            "createdAt": "2026-12-03T05:44:39.177Z"
+            "summary": "Docker — extracted from TECHNOLOGY_SPECTRUM.frameworks.",
+            "updatedAt": "2026-12-03T10:59:26.065Z",
+            "createdAt": "2026-12-03T05:44:40.825Z"
           }
         ],
         "metrics": [
           {
-            "id": "6b114b914dcce90001b46ece",
-            "label": "Events Ingested / Sec",
-            "value": "50,000+"
+            "id": "wf-m1",
+            "label": "Client Domain",
+            "value": "Wealth & FinTech"
           },
           {
-            "id": "6b114b914dcce90001b46ecf",
-            "label": "Query Latency",
-            "value": "< 80ms"
+            "id": "wf-m2",
+            "label": "Data Integrity",
+            "value": "ACID PostgreSQL"
           },
           {
-            "id": "6b114b914dcce90001b46ed0",
-            "label": "Conversion Lift",
-            "value": "+24.6%"
+            "id": "wf-m3",
+            "label": "Caching Layer",
+            "value": "Redis NAV Cache"
           }
         ],
         "capabilities": [
           {
-            "id": "6b114b914dcce90001b46ed1",
-            "title": "Real-time executive dashboards with instant data visualization",
-            "description": "Real-time executive dashboards with instant data visualization"
+            "id": "wf-c1",
+            "title": "High-Throughput API Layer",
+            "description": "Built lightweight, type-safe RESTful APIs using Hono.js and TypeScript to handle real-time portfolio calculations and order workflows."
           },
           {
-            "id": "6b114b914dcce90001b46ed2",
-            "title": "Automated customer journey tracking and churn prediction",
-            "description": "Automated customer journey tracking and churn prediction"
+            "id": "wf-c2",
+            "title": "Financial Data Modeling",
+            "description": "Designed strict relational schemas in PostgreSQL using Drizzle ORM to guarantee transactional ACID integrity and accurate transaction histories."
           },
           {
-            "id": "6b114b914dcce90001b46ed3",
-            "title": "Full compliance with GDPR, CCPA, and SOC-2 data standards",
-            "description": "Full compliance with GDPR, CCPA, and SOC-2 data standards"
+            "id": "wf-c3",
+            "title": "Performance Caching",
+            "description": "Implemented Redis caching layers for frequently accessed mutual fund metadata, schemes, and NAV lookups to slash database load."
           },
           {
-            "id": "6b114b914dcce90001b46ed4",
-            "title": "One-click synchronization with BigQuery, Snowflake, and PowerBI",
-            "description": "One-click synchronization with BigQuery, Snowflake, and PowerBI"
+            "id": "wf-c4",
+            "title": "Containerized Scalability",
+            "description": "Packaged services in Docker containers for consistent environment parity, horizontal scaling, and secure production deployments."
           }
         ],
         "architectureSummary": {
@@ -46449,64 +45881,43 @@
             "format": "",
             "indent": 0,
             "version": 1,
+            "direction": "ltr",
             "children": [
               {
-                "tag": "h2",
-                "type": "heading",
+                "type": "paragraph",
                 "format": "",
                 "indent": 0,
                 "version": 1,
+                "direction": "ltr",
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "DataPulse BI™ — Real-Time Executive Dashboards & Conversion Attribution",
+                    "text": "Engineered for Wealth Management & FinTech operators demanding strict transaction integrity, rapid NAV/scheme lookups, and concurrent order reliability.",
                     "type": "text",
                     "style": "",
                     "detail": 0,
                     "format": 0,
                     "version": 1
                   }
-                ],
-                "direction": "ltr"
+                ]
               },
               {
                 "type": "paragraph",
                 "format": "",
                 "indent": 0,
                 "version": 1,
-                "children": [
-                  {
-                    "mode": "normal",
-                    "text": "Enterprise data analytics platform capable of processing 50,000+ real-time customer events per second. Correlates customer behavior directly with warehouse inventory and revenue performance.",
-                    "type": "text",
-                    "style": "",
-                    "detail": 0,
-                    "format": 0,
-                    "version": 1
-                  }
-                ],
                 "direction": "ltr",
-                "textStyle": "",
-                "textFormat": 0
-              },
-              {
-                "tag": "h3",
-                "type": "heading",
-                "format": "",
-                "indent": 0,
-                "version": 1,
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "Platform Capabilities",
+                    "text": "Combines type-safe Hono.js + TypeScript APIs with ACID-compliant PostgreSQL schemas via Drizzle ORM, Redis caching for scheme metadata, and Docker container orchestration.",
                     "type": "text",
                     "style": "",
                     "detail": 0,
                     "format": 0,
                     "version": 1
                   }
-                ],
-                "direction": "ltr"
+                ]
               },
               {
                 "tag": "ul",
@@ -46515,6 +45926,8 @@
                 "format": "",
                 "indent": 0,
                 "version": 1,
+                "listType": "bullet",
+                "direction": "ltr",
                 "children": [
                   {
                     "type": "listitem",
@@ -46522,18 +45935,18 @@
                     "format": "",
                     "indent": 0,
                     "version": 1,
+                    "direction": "ltr",
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "Real-time executive dashboards with instant data visualization",
+                        "text": "Fast API response times for concurrent investor portfolio and NAV queries",
                         "type": "text",
                         "style": "",
                         "detail": 0,
                         "format": 0,
                         "version": 1
                       }
-                    ],
-                    "direction": "ltr"
+                    ]
                   },
                   {
                     "type": "listitem",
@@ -46541,18 +45954,18 @@
                     "format": "",
                     "indent": 0,
                     "version": 1,
+                    "direction": "ltr",
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "Automated customer journey tracking and churn prediction",
+                        "text": "Strict ACID relational transaction safety across investment order flows",
                         "type": "text",
                         "style": "",
                         "detail": 0,
                         "format": 0,
                         "version": 1
                       }
-                    ],
-                    "direction": "ltr"
+                    ]
                   },
                   {
                     "type": "listitem",
@@ -46560,94 +45973,72 @@
                     "format": "",
                     "indent": 0,
                     "version": 1,
+                    "direction": "ltr",
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "Full compliance with GDPR, CCPA, and SOC-2 data standards",
+                        "text": "Scalable containerized foundation ready for horizontal FinTech growth",
                         "type": "text",
                         "style": "",
                         "detail": 0,
                         "format": 0,
                         "version": 1
                       }
-                    ],
-                    "direction": "ltr"
-                  },
-                  {
-                    "type": "listitem",
-                    "value": 4,
-                    "format": "",
-                    "indent": 0,
-                    "version": 1,
-                    "children": [
-                      {
-                        "mode": "normal",
-                        "text": "One-click synchronization with BigQuery, Snowflake, and PowerBI",
-                        "type": "text",
-                        "style": "",
-                        "detail": 0,
-                        "format": 0,
-                        "version": 1
-                      }
-                    ],
-                    "direction": "ltr"
+                    ]
                   }
-                ],
-                "listType": "bullet",
-                "direction": "ltr"
+                ]
               }
-            ],
-            "direction": "ltr"
+            ]
           }
         },
         "seo": {
-          "metaTitle": "DataPulse BI™ — Real-Time Telemetry & Analytics | CoVision Infotech",
-          "metaDescription": "Enterprise data analytics platform capable of processing 50,000+ real-time customer events per second. Correlates customer behavior directly with warehouse inventory and revenue performance.",
-          "canonicalUrl": "/saas/datapulse-bi",
+          "metaTitle": "Wealthfound — Mutual Fund & Investment Backend Engine | CoVision Infotech",
+          "metaDescription": "High-reliability FinTech backend architecture for mutual fund catalogs, NAV caching, and ACID-compliant investor portfolios using Hono.js, TypeScript, PostgreSQL, Drizzle ORM, Redis, and Docker.",
+          "canonicalUrl": "/saas/wealthfound",
           "ogImage": {
-            "id": 51,
-            "alt": "DataPulse BI executive KPI and cohort analytics suite artwork",
-            "caption": "DataPulse BI platform card image",
-            "sourcePath": "/images/saas/pulse_metrics.jpg",
-            "sha256": "2229666effc945948ff744893df204a85a63072979ec661dc426b2b675df15a2",
-            "originalSizeBytes": 91176,
+            "id": 74,
+            "alt": "Financial and enterprise BI telemetry command hub",
+            "caption": "Referenced in DataPulse BI & Analytics showcase",
+            "sourcePath": "/senior_image_catalog/07_Data_Analytics_and_BI/01_financial_bi_telemetry_hub.jpg",
+            "sha256": "a12610540dc61ce2e4ad296cb850cc18edfd7c7cda1c890fcf1bcd3fbcc70c25",
+            "originalSizeBytes": 580836,
             "aliasPaths": [],
             "verificationStatus": "VERIFIED",
             "_objectKey": null,
-            "updatedAt": "2026-12-03T05:41:57.075Z",
-            "createdAt": "2026-12-03T05:41:57.056Z",
-            "url": "/cms-media/images_saas_pulse_metrics.jpg",
-            "thumbnailURL": "/cms-media/images_saas_pulse_metrics-400x250.jpg",
-            "filename": "images_saas_pulse_metrics.jpg",
+            "updatedAt": "2026-12-03T05:41:59.064Z",
+            "createdAt": "2026-12-03T05:41:59.033Z",
+            "url": "/cms-media/senior_image_catalog_07_Data_Analytics_and_BI_01_financial_bi_telemetry_hub.jpg",
+            "thumbnailURL": "/cms-media/senior_image_catalog_07_Data_Analytics_and_BI_01_financial_bi_telemetry_hub-400x250.jpg",
+            "filename": "senior_image_catalog_07_Data_Analytics_and_BI_01_financial_bi_telemetry_hub.jpg",
             "mimeType": "image/jpeg",
-            "filesize": 91176,
-            "width": 1200,
-            "height": 800,
+            "filesize": 580836,
+            "width": 1920,
+            "height": 1080,
             "focalX": 50,
             "focalY": 50,
             "sizes": {
               "thumbnail": {
-                "url": "/cms-media/images_saas_pulse_metrics-400x250.jpg",
+                "url": "/cms-media/senior_image_catalog_07_Data_Analytics_and_BI_01_financial_bi_telemetry_hub-400x250.jpg",
                 "width": 400,
                 "height": 250,
                 "mimeType": "image/jpeg",
-                "filesize": 12964,
-                "filename": "images_saas_pulse_metrics-400x250.jpg"
+                "filesize": 23117,
+                "filename": "senior_image_catalog_07_Data_Analytics_and_BI_01_financial_bi_telemetry_hub-400x250.jpg"
               },
               "hero": {
-                "url": "/cms-media/images_saas_pulse_metrics-1200x630.jpg",
+                "url": "/cms-media/senior_image_catalog_07_Data_Analytics_and_BI_01_financial_bi_telemetry_hub-1200x630.jpg",
                 "width": 1200,
                 "height": 630,
                 "mimeType": "image/jpeg",
-                "filesize": 61006,
-                "filename": "images_saas_pulse_metrics-1200x630.jpg"
+                "filesize": 134411,
+                "filename": "senior_image_catalog_07_Data_Analytics_and_BI_01_financial_bi_telemetry_hub-1200x630.jpg"
               }
             }
           },
           "noIndex": false
         },
-        "updatedAt": "2026-12-04T07:12:29.925Z",
-        "createdAt": "2026-12-03T05:47:10.592Z",
+        "updatedAt": "2026-12-21T05:20:12.745Z",
+        "createdAt": "2026-12-21T05:20:12.745Z",
         "_status": "published"
       }
     ],

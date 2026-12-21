@@ -65,16 +65,14 @@ export const Route = createFileRoute('/saas/')({
   component: SaaSIndexPage,
 })
 
-type SaaSCategoryFilter = 'all' | 'ai' | 'commerce' | 'data_cloud'
+type SaaSCategoryFilter = 'all' | 'crm' | 'hrms' | 'fintech'
 
 function classifySaaSProduct(prod: { slug: string; name: string; badge?: string | null }): SaaSCategoryFilter {
   const hay = `${prod.slug} ${prod.name} ${prod.badge || ''}`.toLowerCase()
-  if (hay.includes('ai') || hay.includes('cogni')) return 'ai'
-  if (hay.includes('commerce') || hay.includes('lattice') || hay.includes('design')) return 'commerce'
-  if (hay.includes('edge') || hay.includes('data') || hay.includes('bi') || hay.includes('fabric')) {
-    return 'data_cloud'
-  }
-  return 'commerce'
+  if (hay.includes('crm') || hay.includes('ticket')) return 'crm'
+  if (hay.includes('hrms') || hay.includes('ats') || hay.includes('hr')) return 'hrms'
+  if (hay.includes('wealth') || hay.includes('fintech') || hay.includes('mutual')) return 'fintech'
+  return 'crm'
 }
 
 function SaaSIndexPage() {
@@ -195,9 +193,9 @@ function SaaSIndexPage() {
               {(
                 [
                   ['all', `All Platforms (${products.length})`],
-                  ['ai', 'AI & Workflow Automation'],
-                  ['commerce', 'Digital Commerce & UX'],
-                  ['data_cloud', 'Cloud Edge & BI Data'],
+                  ['crm', 'Enterprise CRM'],
+                  ['hrms', 'HR Tech & ATS'],
+                  ['fintech', 'FinTech Backend'],
                 ] as const
               ).map(([key, label]) => {
                 const isSelected = selectedFilter === key
