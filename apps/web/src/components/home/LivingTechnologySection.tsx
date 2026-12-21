@@ -25,8 +25,8 @@ export const LivingTechnologySection: React.FC<LivingTechnologySectionProps> = (
       id="living-tech"
       className={`relative w-full py-14 sm:py-16 font-inter-tight overflow-hidden ${
         isDark
-          ? 'bg-[#09090B] text-[#FAFAFA] border-y border-white/10'
-          : 'bg-[#F8FAFC] dark:bg-[#111114] text-[#0A1628] dark:text-[#FAFAFA] border-y border-slate-200/80 dark:border-white/10'
+          ? 'bg-[#0B132B] text-[#FAFAFA] border-y border-white/10'
+          : 'bg-[#F8FAFC] dark:bg-[#1C2541] text-[#0A1628] dark:text-[#FAFAFA] border-y border-slate-200/80 dark:border-[#3A506B]/65'
       }`}
     >
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 lg:items-center">
@@ -40,7 +40,7 @@ export const LivingTechnologySection: React.FC<LivingTechnologySectionProps> = (
             Technology that{' '}
             <span
               className={`font-editorial italic font-normal ${
-                isDark ? 'text-[#E5C07B]' : 'text-[#0052cb] dark:text-[#E5C07B]'
+                isDark ? 'text-[#5BC0BE]' : 'text-[#0052cb] dark:text-[#5BC0BE]'
               }`}
             >
               adapts
@@ -49,7 +49,7 @@ export const LivingTechnologySection: React.FC<LivingTechnologySectionProps> = (
           </h2>
           <p
             className={`max-w-2xl text-base leading-relaxed ${
-              isDark ? 'text-slate-300' : 'text-slate-600 dark:text-zinc-300'
+              isDark ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300'
             }`}
           >
             We call this approach Living Technology: dependable engineering, responsible AI and
@@ -63,7 +63,7 @@ export const LivingTechnologySection: React.FC<LivingTechnologySectionProps> = (
               className={`group inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-sm font-semibold transition-colors ${
                 isDark
                   ? 'bg-white hover:bg-zinc-200 text-[#0A1628] shadow-lg'
-                  : 'bg-[#0052cb] hover:bg-[#003da8] text-white'
+                  : 'bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#5BC0BE] dark:hover:bg-[#72d2d0] dark:text-[#0B132B]'
               }`}
             >
               <span>How Living Technology works</span>

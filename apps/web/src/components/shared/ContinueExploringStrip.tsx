@@ -63,18 +63,18 @@ export const ContinueExploringStrip: React.FC<ContinueExploringStripProps> = ({
   return (
     <section
       aria-label="Recently viewed pages"
-      className={`rounded-3xl bg-white dark:bg-[#111114] border border-slate-200/90 dark:border-white/15 p-5 sm:p-6 shadow-2xs font-inter-tight ${className}`}
+      className={`rounded-3xl bg-white dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 p-5 sm:p-6 shadow-2xs font-inter-tight ${className}`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-dashed border-slate-200 dark:border-white/15">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-dashed border-slate-200 dark:border-[#3A506B]/85">
         <div className="flex items-center gap-2.5">
-          <span className="size-8 rounded-xl bg-blue-50 border border-blue-100 text-[#0052cb] flex items-center justify-center shrink-0">
-            <History className="size-4" aria-hidden="true" />
+          <span className="size-8 2xl:size-10 rounded-xl bg-blue-50 dark:bg-[#0B132B]/70 border border-blue-100 dark:border-[#3A506B] text-[#0052cb] dark:text-[#5BC0BE] flex items-center justify-center shrink-0">
+            <History className="size-4 2xl:size-5" aria-hidden="true" />
           </span>
           <div>
-            <h2 className="font-bricolage text-sm sm:text-base font-bold text-[#0A1628] leading-tight">
+            <h2 className="font-bricolage text-sm sm:text-base font-bold text-[#0A1628] dark:text-slate-100 leading-tight">
               {hasHistory ? contextTitle : 'Recommended Starting Points'}
             </h2>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[0.6875rem] text-slate-500 dark:text-slate-300">
               {hasHistory
                 ? 'Your recent non-sensitive pages stored locally in this browser (max 5 items, 24h auto-expiry).'
                 : 'Jump quickly into CoVision services, products, or technical resources.'}
@@ -86,7 +86,7 @@ export const ContinueExploringStrip: React.FC<ContinueExploringStripProps> = ({
           <button
             type="button"
             onClick={handleClearHistory}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/15 hover:border-rose-300 dark:hover:border-rose-400/50 bg-[#F8FAFC] dark:bg-[#18181C] hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs font-semibold text-slate-600 dark:text-zinc-300 hover:text-rose-700 dark:hover:text-rose-300 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#3A506B]/85 hover:border-rose-300 dark:hover:border-rose-400/50 bg-[#F8FAFC] dark:bg-[#1C2541] hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-rose-700 dark:hover:text-rose-300 transition-colors cursor-pointer"
           >
             <Trash2 className="size-3.5" aria-hidden="true" />
             <span>Clear history</span>
@@ -109,20 +109,20 @@ export const ContinueExploringStrip: React.FC<ContinueExploringStripProps> = ({
           <SmartLink
             key={item.path}
             href={item.path}
-            className="group rounded-2xl bg-[#F8FAFC] dark:bg-[#18181C] hover:bg-blue-50/60 dark:hover:bg-[#222228] border border-slate-200/80 dark:border-white/15 hover:border-[#0052cb]/40 dark:hover:border-white/30 p-3.5 flex flex-col justify-between gap-2 transition-colors"
+            className="group rounded-2xl bg-[#F8FAFC] dark:bg-[#0B132B]/65 hover:bg-blue-50/60 dark:hover:bg-[#3A506B]/65 border border-slate-200/80 dark:border-[#3A506B]/85 hover:border-[#0052cb]/40 dark:hover:border-[#5BC0BE]/70 p-3.5 flex flex-col justify-between gap-2 transition-colors"
           >
             <div className="space-y-1">
-              <span className="inline-block font-mono text-[10px] font-bold uppercase tracking-wider text-[#0052cb] dark:text-zinc-200">
+              <span className="inline-block font-mono text-[0.625rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#5BC0BE]">
                 {CATEGORY_LABELS[item.category]}
               </span>
-              <div className="font-bricolage text-sm font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#E5C07B] truncate transition-colors">
+              <div className="font-bricolage text-sm font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] truncate transition-colors">
                 {item.title}
               </div>
-              <p className="text-[11px] text-slate-600 dark:text-zinc-300 line-clamp-2 leading-snug">
+              <p className="text-[0.6875rem] text-slate-600 dark:text-slate-300 line-clamp-2 leading-snug">
                 {item.subtitle}
               </p>
             </div>
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0052cb] dark:text-zinc-200">
+            <span className="inline-flex items-center gap-1 text-[0.6875rem] font-semibold text-[#0052cb] dark:text-[#5BC0BE]">
               <span>Open</span>
               <HoverArrow />
             </span>

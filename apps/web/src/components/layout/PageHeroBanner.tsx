@@ -44,7 +44,7 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
   return (
     <section
       aria-label={headline}
-      className="relative w-full min-h-[17.5rem] md:h-[19.375rem] overflow-hidden bg-[#09090B] border-b border-white/10 text-white font-inter-tight"
+      className="relative w-full min-h-[17.5rem] md:h-[19.375rem] overflow-hidden bg-[#0B132B] border-b border-white/10 text-white font-inter-tight"
     >
       {/* Background Architectural Artwork + Clean Neutral Matte Scrim (Zero Blue AI Glow) */}
       <div className="absolute inset-0 pointer-events-none select-none">
@@ -57,7 +57,7 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
             className="w-full h-full object-cover object-center opacity-25 grayscale-[30%]"
           />
         ) : null}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#09090B] via-[#09090B]/92 to-[#141417]/75" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B132B] via-[#0B132B]/92 to-[#141417]/75" />
       </div>
 
       {/* Uniform Top Bar + Headline Frame */}
@@ -68,8 +68,8 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
             tone="dark"
             canonicalBaseUrl={canonicalBaseUrl}
           />
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] backdrop-blur-md px-3.5 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-zinc-200">
-            <span className="size-1.5 rounded-full bg-[#E5C07B]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] backdrop-blur-md px-3.5 py-1 text-[0.6875rem] font-mono font-semibold uppercase tracking-wider text-zinc-200">
+            <span className="size-1.5 rounded-full bg-[#5BC0BE]" aria-hidden="true" />
             <span>{eyebrow}</span>
           </span>
         </div>

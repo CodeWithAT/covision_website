@@ -21,7 +21,7 @@ export const HoverArrow: React.FC<HoverArrowProps> = ({
       height="10"
       viewBox="0 0 12 10"
       fill="none"
-      className={`inline-block shrink-0 overflow-visible ${className}`}
+      className={`inline-block shrink-0 overflow-visible w-[0.75rem] h-[0.625rem] ${className}`}
     >
       <path
         d="M1 5H9.5"

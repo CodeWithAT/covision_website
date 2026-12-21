@@ -209,7 +209,7 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
   return (
     <section
       id="engineering-capabilities"
-      className="py-20 md:py-24 bg-[#F8FAFC] dark:bg-[#09090B] border-t border-slate-200/80 dark:border-white/15 stripe-guide-bg text-[#0A1628] dark:text-zinc-100 font-inter-tight"
+      className="py-20 md:py-24 bg-[#F8FAFC] dark:bg-[#0B132B] border-t border-slate-200/80 dark:border-[#3A506B]/85 stripe-guide-bg text-[#0A1628] dark:text-slate-100 font-inter-tight"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Header Row */}
@@ -218,11 +218,11 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
             <SectionEyebrow number={sectionNumber} label={contextLabel} tone="dark" />
             <h2 className="font-bricolage text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#0A1628] dark:text-white leading-[1.08]">
               Engineering disciplines behind every{' '}
-              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#E5C07B]">
+              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
                 measurable transformation.
               </span>
             </h2>
-            <p className="text-sm sm:text-base text-[#425466] dark:text-zinc-300 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#425466] dark:text-slate-300 leading-relaxed">
               Every customer project pairs transparent business communication with repeatable
               engineering standards—dedicated cross-functional pods, automated quality gates, and
               production telemetry from Sprint 01 to scale.
@@ -231,7 +231,7 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
 
           <SmartLink
             href="/case-studies"
-            className="group shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white dark:bg-[#111114] border border-slate-200 dark:border-white/15 hover:border-[#0052cb] dark:hover:border-white/30 text-xs sm:text-sm font-semibold text-[#0A1628] dark:text-white shadow-xs transition-all"
+            className="group shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 text-xs sm:text-sm font-semibold text-[#0A1628] dark:text-white shadow-xs transition-all"
           >
             <span>See Proven Client Outcomes</span>
             <HoverArrow />
@@ -252,14 +252,14 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
                   onClick={() => setActiveId(pillar.id)}
                   className={`relative w-full text-left rounded-2xl p-5 transition-all cursor-pointer border ${
                     isSelected
-                      ? 'bg-white dark:bg-[#18181C] border-[#0052cb] dark:border-white/25 shadow-[0_18px_38px_-14px_rgba(0,82,203,0.16)]'
-                      : 'bg-white/85 dark:bg-[#111114] border-slate-200/90 dark:border-white/15 hover:bg-white dark:hover:bg-[#18181C]/80 hover:border-slate-300 dark:hover:border-white/25'
+                      ? 'bg-white dark:bg-[#1C2541] border-[#0052cb] dark:border-[#5BC0BE]/55 shadow-[0_18px_38px_-14px_rgba(0,82,203,0.16)]'
+                      : 'bg-white/85 dark:bg-[#1C2541] border-slate-200/90 dark:border-[#3A506B]/85 hover:bg-white dark:hover:bg-[#1C2541]/80 hover:border-slate-300 dark:hover:border-[#5BC0BE]/60'
                   }`}
                 >
                   {isSelected ? (
                     <motion.span
                       layoutId="engx-pillar-active-rail"
-                      className="absolute left-0 top-4 bottom-4 w-1 rounded-r-full bg-[#0052cb] dark:bg-[#E5C07B]"
+                      className="absolute left-0 top-4 bottom-4 w-1 rounded-r-full bg-[#0052cb] dark:bg-[#5BC0BE]"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                     />
                   ) : null}
@@ -270,13 +270,13 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
                         className={`inline-flex items-center justify-center size-9 rounded-xl border shrink-0 transition-colors ${
                           isSelected
                             ? 'bg-[#0052cb] text-white border-[#0052cb]'
-                            : 'bg-blue-50/70 dark:bg-white/[0.06] text-[#0052cb] dark:text-zinc-200 border-blue-100 dark:border-white/15'
+                            : 'bg-blue-50/70 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-slate-200 border-blue-100 dark:border-[#3A506B]/85'
                         }`}
                       >
                         <Icon className="size-4" aria-hidden="true" />
                       </span>
                       <div>
-                        <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0052cb] dark:text-zinc-200">
+                        <div className="font-mono text-[0.625rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-200">
                           {pillar.code}
                         </div>
                         <h3 className="font-bricolage text-base sm:text-lg font-bold text-[#0A1628] dark:text-white leading-snug">
@@ -285,7 +285,7 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
                       </div>
                     </div>
                   </div>
-                  <p className="text-xs sm:text-sm text-[#425466] dark:text-zinc-300 mt-2.5 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#425466] dark:text-slate-300 mt-2.5 leading-relaxed">
                     {pillar.tagline}
                   </p>
                 </button>
@@ -302,15 +302,15 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                className="rounded-3xl bg-[#111114] border border-white/10 text-white p-7 sm:p-9 stripe-card-dark space-y-7 relative overflow-hidden"
+                className="rounded-3xl bg-[#1C2541] border border-white/10 text-white p-7 sm:p-9 stripe-card-dark space-y-7 relative overflow-hidden"
               >
                 <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex items-center justify-center size-10 rounded-xl bg-white/[0.06] border border-white/15 text-[#E5C07B]">
+                    <span className="inline-flex items-center justify-center size-10 rounded-xl bg-white/[0.06] border border-white/15 text-[#5BC0BE]">
                       <ActiveIcon className="size-5" aria-hidden="true" />
                     </span>
                     <div>
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-zinc-300">
+                      <span className="text-[0.625rem] font-mono font-bold uppercase tracking-widest text-zinc-300">
                         {activePillar.code} • Delivery Blueprint
                       </span>
                       <h3 className="font-bricolage text-xl sm:text-2xl font-bold text-white">
@@ -320,7 +320,7 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
                   </div>
 
                   {matchedService ? (
-                    <span className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-zinc-300">
+                    <span className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[0.6875rem] font-semibold text-zinc-300">
                       Practice: {matchedService.title}
                     </span>
                   ) : null}
@@ -329,7 +329,7 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
                 {/* Risk Solved vs Engineering Approach */}
                 <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6 md:divide-x md:divide-dashed md:divide-white/15">
                   <div className="space-y-2 md:pr-4">
-                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-300">
+                    <div className="text-[0.6875rem] font-mono font-bold uppercase tracking-wider text-zinc-300">
                       Business Risk Eliminated
                     </div>
                     <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
@@ -337,7 +337,7 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
                     </p>
                   </div>
                   <div className="space-y-2 md:pl-4">
-                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-300">
+                    <div className="text-[0.6875rem] font-mono font-bold uppercase tracking-wider text-emerald-300">
                       CoVision EngX Standard
                     </div>
                     <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
@@ -349,14 +349,14 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
                 {/* Squad Composition + Quality Gates */}
                 <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-white/10">
                   <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 space-y-2.5">
-                    <div className="flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-300">
+                    <div className="flex items-center gap-2 text-[0.6875rem] font-mono font-bold uppercase tracking-wider text-zinc-300">
                       <Users className="size-3.5" aria-hidden="true" />
                       <span>Multidisciplinary Squad</span>
                     </div>
                     <ul className="space-y-1.5">
                       {activePillar.podComposition.map((role) => (
                         <li key={role} className="text-xs text-slate-200 flex items-center gap-2">
-                          <span className="size-1.5 rounded-full bg-[#E5C07B] shrink-0" />
+                          <span className="size-1.5 rounded-full bg-[#5BC0BE] shrink-0" />
                           <span>{role}</span>
                         </li>
                       ))}
@@ -364,7 +364,7 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
                   </div>
 
                   <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 space-y-2.5">
-                    <div className="flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-300">
+                    <div className="flex items-center gap-2 text-[0.6875rem] font-mono font-bold uppercase tracking-wider text-emerald-300">
                       <CheckCircle2 className="size-3.5" aria-hidden="true" />
                       <span>Automated Quality Gates</span>
                     </div>
@@ -382,7 +382,7 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
                 {/* Live CMS Technologies */}
                 {relevantTechnologies.length > 0 ? (
                   <div className="relative z-10 space-y-2">
-                    <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400">
+                    <div className="text-[0.625rem] font-mono font-bold uppercase tracking-wider text-slate-400">
                       Core Production Stack ({relevantTechnologies.length} Verified Technologies)
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -412,7 +412,7 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
 
                   <SmartLink
                     href={`/contact?service=${encodeURIComponent(activePillar.title)}`}
-                    className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#E5C07B] hover:text-white transition-colors"
+                    className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#5BC0BE] hover:text-white transition-colors"
                   >
                     <span>Book Architecture Review</span>
                     <HoverArrow />

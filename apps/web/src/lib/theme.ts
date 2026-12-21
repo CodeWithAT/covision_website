@@ -2,11 +2,11 @@ import { useSyncExternalStore } from 'react'
 
 export type SiteTheme = 'light' | 'dark'
 
-export const THEME_STORAGE_KEY = 'covision-theme'
+export const THEME_STORAGE_KEY = 'covision-theme-v2'
 export const THEME_UPDATED_EVENT = 'covision-theme-updated'
 
-/** Inline zero-FOUC bootstrap script executed synchronously inside <head>. */
-export const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('${THEME_STORAGE_KEY}');var dark=t==='dark';var root=document.documentElement;root.classList.toggle('dark',dark);root.dataset.theme=dark?'dark':'light';root.style.colorScheme=dark?'dark':'light';}catch(e){}})();`
+/** Inline zero-FOUC bootstrap script executed synchronously inside <head>. Default is always light (white). */
+export const THEME_INIT_SCRIPT = `(function(){try{localStorage.removeItem('covision-theme');var t=localStorage.getItem('${THEME_STORAGE_KEY}');var dark=t==='dark';var root=document.documentElement;root.classList.toggle('dark',dark);root.dataset.theme=dark?'dark':'light';root.style.colorScheme=dark?'dark':'light';}catch(e){}})();`
 
 export function readStoredTheme(): SiteTheme {
   if (typeof window === 'undefined') return 'light'

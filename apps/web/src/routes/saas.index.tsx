@@ -137,30 +137,30 @@ function SaaSIndexPage() {
               <SectionEyebrow number="02" label="Platform Bento Directory" />
               <h2 className="mt-4 font-bricolage text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#0A1628] dark:text-white leading-[1.06]">
                 Explore Every{' '}
-                <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#E5C07B]">
+                <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
                   Enterprise Platform.
                 </span>
               </h2>
-              <p className="mt-3 text-base text-[#425466] dark:text-zinc-300 leading-relaxed">
+              <p className="mt-3 text-base text-[#425466] dark:text-slate-300 leading-relaxed">
                 Filter our suite by operational domain, compare runtime stack architecture, and open each platform&apos;s interactive specification dossier.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
               <a
                 href="#compare"
-                className="group inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white text-xs font-semibold transition-colors"
+                className="group inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#5BC0BE] dark:hover:bg-[#72d2d0] dark:text-[#0B132B] text-xs font-semibold transition-colors"
               >
                 <span>Compare Side-by-Side</span>
                 <HoverArrow />
               </a>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-[#111114] border border-slate-200 dark:border-white/15 text-xs font-mono font-semibold text-slate-700 dark:text-zinc-200 shadow-2xs">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 text-xs font-mono font-semibold text-slate-700 dark:text-slate-200 shadow-2xs">
                 <span>{products.length} Production Platforms</span>
               </div>
             </div>
           </div>
 
           {/* Vercel 1px Hairline Architecture Standards Bar */}
-          <div className="grid grid-cols-1 md:grid-cols-3 rounded-2xl vercel-grid-frame bg-white dark:bg-[#111114] divide-y md:divide-y-0 md:divide-x divide-slate-200/90 dark:divide-white/15 overflow-hidden">
+          <div className="grid grid-cols-1 md:grid-cols-3 rounded-2xl vercel-grid-frame bg-white dark:bg-[#1C2541] divide-y md:divide-y-0 md:divide-x divide-slate-200/90 dark:divide-[#3A506B]/80 overflow-hidden">
             {[
               {
                 label: 'Built-In AI Workflow Readiness',
@@ -176,17 +176,17 @@ function SaaSIndexPage() {
               },
             ].map((spec) => (
               <div key={spec.label} className="p-5 sm:p-6 space-y-1">
-                <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-zinc-200">
+                <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-200">
                   {spec.label}
                 </div>
-                <p className="text-xs sm:text-sm text-[#425466] dark:text-zinc-300 leading-relaxed">{spec.detail}</p>
+                <p className="text-xs sm:text-sm text-[#425466] dark:text-slate-300 leading-relaxed">{spec.detail}</p>
               </div>
             ))}
           </div>
 
           {/* Interactive SaaS Focus Filter */}
           {products.length > 0 ? (
-            <div className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-white dark:bg-[#111114] border border-slate-200/90 dark:border-white/15 shadow-xs">
+            <div className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-white dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 shadow-xs">
               {(
                 [
                   ['all', `All Platforms (${products.length})`],
@@ -202,7 +202,7 @@ function SaaSIndexPage() {
                     type="button"
                     onClick={() => setSelectedFilter(key)}
                     className={`relative rounded-full px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                      isSelected ? 'text-white' : 'text-[#425466] dark:text-zinc-300 hover:text-[#0A1628] dark:hover:text-white'
+                      isSelected ? 'text-white' : 'text-[#425466] dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#5BC0BE]'
                     }`}
                   >
                     {isSelected ? (
@@ -273,11 +273,11 @@ function SaaSIndexPage() {
                 return (
                   <article
                     key={prod.slug}
-                    className={`${colSpanClass} group bg-white dark:bg-[#111114] rounded-3xl stripe-card vercel-grid-frame p-6 sm:p-7 flex flex-col justify-between overflow-hidden`}
+                    className={`${colSpanClass} group bg-white dark:bg-[#1C2541] rounded-3xl stripe-card vercel-grid-frame p-6 sm:p-7 flex flex-col justify-between overflow-hidden`}
                   >
                     <div className="space-y-4">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#0052cb] dark:text-[#E5C07B]">
+                        <span className="font-mono text-[0.65625rem] font-bold uppercase tracking-[0.14em] text-[#0052cb] dark:text-[#5BC0BE]">
                           {prod.badge || maturity.offeringType}
                         </span>
                       </div>
@@ -286,7 +286,7 @@ function SaaSIndexPage() {
                         <div
                           className={`${
                             isWideBento ? 'sm:col-span-5 h-44 sm:h-48' : 'w-full h-48'
-                          } relative rounded-2xl overflow-hidden bg-[#0A1628] border border-slate-200/80 dark:border-white/15`}
+                          } relative rounded-2xl overflow-hidden bg-[#0A1628] border border-slate-200/80 dark:border-[#3A506B]/85`}
                         >
                           <SafeMediaImage
                             media={prod.heroImage || prod.logo}
@@ -297,13 +297,13 @@ function SaaSIndexPage() {
                         </div>
 
                         <div className={isWideBento ? 'sm:col-span-7 space-y-2' : 'space-y-2'}>
-                          <h3 className="font-bricolage text-xl sm:text-2xl font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#E5C07B] transition-colors">
+                          <h3 className="font-bricolage text-xl sm:text-2xl font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors">
                             {prod.name}
                           </h3>
                           {safeTagline ? (
-                            <p className="text-xs font-semibold text-[#0052cb] dark:text-zinc-200">{safeTagline}</p>
+                            <p className="text-xs font-semibold text-[#0052cb] dark:text-slate-200">{safeTagline}</p>
                           ) : null}
-                          <p className="text-xs sm:text-sm text-[#425466] dark:text-zinc-300 leading-relaxed line-clamp-3">
+                          <p className="text-xs sm:text-sm text-[#425466] dark:text-slate-300 leading-relaxed line-clamp-3">
                             {safeSummary}
                           </p>
                           {techNames.length > 0 ? (
@@ -311,7 +311,7 @@ function SaaSIndexPage() {
                               {techNames.map((t) => (
                                 <span
                                   key={t}
-                                  className="px-2 py-0.5 rounded-md bg-[#F8FAFC] dark:bg-[#18181C] border border-slate-200 dark:border-white/15 font-mono text-[10px] font-medium text-slate-700 dark:text-zinc-300"
+                                  className="px-2 py-0.5 rounded-md bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 font-mono text-[0.625rem] font-medium text-slate-700 dark:text-slate-300"
                                 >
                                   {t}
                                 </span>
@@ -322,7 +322,7 @@ function SaaSIndexPage() {
                       </div>
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-dashed border-slate-200 dark:border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#0052cb] dark:text-zinc-200">
+                    <div className="mt-6 pt-4 border-t border-dashed border-slate-200 dark:border-[#3A506B]/85 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#0052cb] dark:text-slate-200">
                       <SmartLink
                         href={`/saas/${prod.slug}`}
                         className="inline-flex items-center gap-1.5 hover:underline"
@@ -332,7 +332,7 @@ function SaaSIndexPage() {
                       </SmartLink>
                       <SmartLink
                         href={`/contact?intent=demo&product=${encodeURIComponent(prod.slug)}&service=${encodeURIComponent(prod.name)}`}
-                        className="text-[11px] font-semibold text-slate-700 dark:text-zinc-300 hover:text-[#0052cb] dark:hover:text-[#E5C07B] transition-colors"
+                        className="text-[0.6875rem] font-semibold text-slate-700 dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors"
                       >
                         {maturity.tailoredCta} &rarr;
                       </SmartLink>

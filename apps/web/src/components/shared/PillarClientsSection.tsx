@@ -74,7 +74,7 @@ export const PillarClientsSection: React.FC<PillarClientsSectionProps> = ({
   return (
     <section
       id="pillar-clients"
-      className="section-y bg-paper dark:bg-[#09090B] relative border-t border-slate-200/80 dark:border-white/15 font-inter-tight text-[#0A1628] dark:text-zinc-100"
+      className="section-y bg-paper dark:bg-[#0B132B] relative border-t border-slate-200/80 dark:border-[#3A506B]/85 font-inter-tight text-[#0A1628] dark:text-slate-100"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -87,20 +87,20 @@ export const PillarClientsSection: React.FC<PillarClientsSectionProps> = ({
 
             <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#0A1628] dark:text-white tracking-[-0.03em] leading-[1.06]">
               Enterprise sectors &amp;{' '}
-              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#E5C07B]">
+              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
                 production ecosystems.
               </span>
             </h2>
-            <p className="text-sm sm:text-base text-[#425466] dark:text-zinc-300 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#425466] dark:text-slate-300 leading-relaxed">
               Partnering with growth-focused organizations across retail, financial services, healthcare, and enterprise operations to modernize core systems.
             </p>
-            <p className="text-xs font-mono text-slate-500 dark:text-zinc-400">
+            <p className="text-xs font-mono text-slate-500 dark:text-slate-300">
               Client organization names are anonymised where NDA terms or written disclosure permissions apply.
             </p>
           </div>
 
           {/* Calm Filter Tabs (No Distracting Auto-Scroll Marquee — Roadmap Section 7) */}
-          <div className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#111114] border border-slate-200/90 dark:border-white/15 self-start lg:self-end">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 self-start lg:self-end">
             {(
               [
                 ['all', 'Featured Sectors'],
@@ -117,7 +117,7 @@ export const PillarClientsSection: React.FC<PillarClientsSectionProps> = ({
                   type="button"
                   onClick={() => setActiveSector(key)}
                   className={`relative px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
-                    isSelected ? 'text-white' : 'text-[#425466] dark:text-zinc-300 hover:text-[#0A1628] dark:hover:text-white'
+                    isSelected ? 'text-white' : 'text-[#425466] dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#5BC0BE]'
                   }`}
                 >
                   {isSelected ? (
@@ -135,19 +135,19 @@ export const PillarClientsSection: React.FC<PillarClientsSectionProps> = ({
         </div>
 
         {/* Calm Structured Enterprise Sector Grid */}
-        <div className="rounded-3xl border border-slate-200 dark:border-white/15 bg-slate-200/75 dark:bg-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden shadow-xs">
+        <div className="rounded-3xl border border-slate-200 dark:border-[#3A506B]/85 bg-slate-200/75 dark:bg-[#3A506B]/50 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden shadow-xs">
           {filteredClients.map((client, idx) => {
             const IconComponent = PARTNER_ICONS[idx % PARTNER_ICONS.length]
             return (
               <div
                 key={client.slug}
-                className="bg-white dark:bg-[#111114] p-6 flex flex-col justify-between gap-4 hover:bg-[#F8FAFC] dark:hover:bg-[#18181C] transition-colors"
+                className="bg-white dark:bg-[#1C2541] p-6 flex flex-col justify-between gap-4 hover:bg-[#F8FAFC] dark:hover:bg-[#1C2541] transition-colors"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="size-10 rounded-xl bg-blue-50 dark:bg-white/[0.06] border border-blue-100 dark:border-white/15 text-[#0052cb] dark:text-zinc-200 flex items-center justify-center shrink-0">
+                  <div className="size-10 rounded-xl bg-blue-50 dark:bg-[#3A506B]/45 border border-blue-100 dark:border-[#3A506B]/85 text-[#0052cb] dark:text-slate-200 flex items-center justify-center shrink-0">
                     <IconComponent className="size-4.5" aria-hidden="true" />
                   </div>
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+                  <span className="font-mono text-[0.625rem] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
                     0{idx + 1}
                   </span>
                 </div>
@@ -155,7 +155,7 @@ export const PillarClientsSection: React.FC<PillarClientsSectionProps> = ({
                   <h3 className="font-bricolage text-base font-bold text-[#0A1628] dark:text-white leading-snug">
                     {client.displayName}
                   </h3>
-                  <p className="text-xs font-medium text-[#0052cb] dark:text-zinc-200">{client.sectorLabel}</p>
+                  <p className="text-xs font-medium text-[#0052cb] dark:text-slate-200">{client.sectorLabel}</p>
                 </div>
               </div>
             )
@@ -167,7 +167,7 @@ export const PillarClientsSection: React.FC<PillarClientsSectionProps> = ({
           <div className="space-y-1.5 text-center md:text-left">
             <h3 className="font-bricolage text-xl sm:text-2xl font-bold">
               Need references relevant to your{' '}
-              <span className="font-editorial italic font-normal text-[#E5C07B]">
+              <span className="font-editorial italic font-normal text-[#5BC0BE]">
                 industry &amp; compliance scope?
               </span>
             </h3>
@@ -178,7 +178,7 @@ export const PillarClientsSection: React.FC<PillarClientsSectionProps> = ({
 
           <SmartLink
             href="/contact?intent=project"
-            className="group px-6 py-3.5 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white font-semibold text-xs sm:text-sm transition-colors shadow-sm whitespace-nowrap shrink-0 inline-flex items-center gap-2"
+            className="group px-6 py-3.5 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#5BC0BE] dark:hover:bg-[#72d2d0] dark:text-[#0B132B] font-semibold text-xs sm:text-sm transition-colors shadow-sm whitespace-nowrap shrink-0 inline-flex items-center gap-2"
           >
             <span>Discuss your project</span>
             <HoverArrow />

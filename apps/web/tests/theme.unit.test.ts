@@ -115,14 +115,16 @@ describe('Dark & Light Theme Shift Architecture', () => {
     expect(THEME_INIT_SCRIPT).toContain('colorScheme')
   })
 
-  it('configures Tailwind v4 class-based @custom-variant dark and Matte Carbon palette tokens', () => {
+  it('configures Tailwind v4 class-based @custom-variant dark and Navy-Teal palette tokens', () => {
     const css = fs.readFileSync(path.resolve(__dirname, '../src/styles/app.css'), 'utf8')
     expect(css).toContain('@custom-variant dark (&:where(.dark, .dark *));')
     expect(css).toContain('html.dark')
-    expect(css).toContain('--color-paper: #09090B')
-    expect(css).toContain('--color-paper-deep: #111114')
-    expect(css).toContain('--color-ink: #FAFAFA')
-    expect(css).toContain('--color-ink-secondary: #A1A1AA')
+    expect(css).toContain('--color-paper: #0B132B')
+    expect(css).toContain('--color-paper-deep: #1C2541')
+    expect(css).toContain('--color-slate-surface: #3A506B')
+    expect(css).toContain('--color-accent-cyan: #5BC0BE')
+    expect(css).toContain('--color-ink: #F8FAFC')
+    expect(css).toContain('--color-ink-secondary: #CBD5E1')
     expect(css).not.toContain('#050B14')
     expect(css).not.toContain('#38bdf8')
   })
@@ -146,7 +148,7 @@ describe('Dark & Light Theme Shift Architecture', () => {
 
   it('keeps explicit dark-safe surface contrast on CtaPill and across all TSX files without navy/cyan AI glow regressions', () => {
     const ctaSrc = fs.readFileSync(path.resolve(__dirname, '../src/components/ui/CtaPill.tsx'), 'utf8')
-    expect(ctaSrc).toContain('bg-[#0A1628] dark:bg-white text-white dark:text-[#0A1628]')
+    expect(ctaSrc).toContain('bg-[#0A1628] dark:bg-[#5BC0BE] text-white dark:text-[#0B132B]')
 
     const srcRoot = path.resolve(__dirname, '../src')
     const tsxFiles = collectTsxFiles(srcRoot)

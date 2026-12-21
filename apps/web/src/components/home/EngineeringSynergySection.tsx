@@ -55,16 +55,16 @@ export const EngineeringSynergySection: React.FC<EngineeringSynergySectionProps>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-3xl space-y-2.5">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-zinc-200">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-200">
               How we deliver
             </span>
             <h2 className="font-bricolage text-2xl sm:text-4xl font-semibold text-slate-900 dark:text-white tracking-[-0.025em]">
               From first idea to{' '}
-              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#E5C07B]">
+              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
                 ongoing improvement
               </span>
             </h2>
-            <p className="text-slate-600 dark:text-zinc-300 text-sm sm:text-base leading-relaxed">
+            <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
               Structured planning, agile execution and built-in automation, from the first workshop to long-term support.
             </p>
           </div>
@@ -72,7 +72,7 @@ export const EngineeringSynergySection: React.FC<EngineeringSynergySectionProps>
           {data.ctaHref ? (
             <SmartLink
               href={data.ctaHref}
-              className="group shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0A1628] dark:bg-white hover:bg-[#0052cb] dark:hover:bg-zinc-200 text-white dark:text-[#0A1628] text-xs sm:text-sm font-semibold transition-colors"
+              className="group shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0A1628] dark:bg-[#5BC0BE] hover:bg-[#0052cb] dark:hover:bg-[#72d2d0] text-white dark:text-[#0B132B] text-xs sm:text-sm font-semibold transition-colors"
             >
               <span>{data.ctaLabel || 'Explore Living Technology'}</span>
               <HoverArrow />
@@ -102,19 +102,19 @@ export const EngineeringSynergySection: React.FC<EngineeringSynergySectionProps>
                         className={`text-left p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-start ${
                           isActive
                             ? 'bg-[#0A1628] dark:bg-[#0052cb] text-white border-[#0A1628] dark:border-[#0052cb] shadow-sm'
-                            : 'bg-[#F8FAFC] dark:bg-[#111114] text-slate-800 dark:text-zinc-200 border-slate-200/90 dark:border-white/15 hover:border-[#0052cb]/45 dark:hover:border-white/30 hover:bg-white dark:hover:bg-[#18181C]'
+                            : 'bg-[#F8FAFC] dark:bg-[#1C2541] text-slate-800 dark:text-slate-200 border-slate-200/90 dark:border-[#3A506B]/85 hover:border-[#0052cb]/45 dark:hover:border-[#5BC0BE]/70 hover:bg-white dark:hover:bg-[#1C2541]'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span
-                            className={`font-mono text-[10px] font-bold uppercase tracking-wider ${
-                              isActive ? 'text-[#E5C07B] dark:text-white/90' : 'text-[#0052cb] dark:text-zinc-200'
+                            className={`font-mono text-[0.625rem] font-bold uppercase tracking-wider ${
+                              isActive ? 'text-[#5BC0BE] dark:text-white/90' : 'text-[#0052cb] dark:text-slate-200'
                             }`}
                           >
                             0{idx + 1}
                           </span>
                           <CheckCircle2
-                            className={`size-3.5 ${isActive ? 'text-[#E5C07B] dark:text-white' : 'text-slate-400 dark:text-zinc-400'}`}
+                            className={`size-3.5 ${isActive ? 'text-[#5BC0BE] dark:text-white' : 'text-slate-400 dark:text-slate-300'}`}
                             aria-hidden="true"
                           />
                         </div>
@@ -127,26 +127,26 @@ export const EngineeringSynergySection: React.FC<EngineeringSynergySectionProps>
                 </div>
 
                 {activeStage ? (
-                  <div className="rounded-2xl bg-[#F8FAFC] dark:bg-[#111114] border border-slate-200/90 dark:border-white/15 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="rounded-2xl bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="space-y-1">
-                      <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0052cb] dark:text-zinc-200">
+                      <span className="font-mono text-[0.6875rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-200">
                         {sanitizePublicClaimText(activeStage.layer).replace(/^\d+\s*[•·-]\s*/, '')}
                       </span>
-                      <p className="text-xs sm:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                         {sanitizePublicClaimText(activeStage.aiContribution)}
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-4 shrink-0">
                       <SmartLink
                         href="/case-studies"
-                        className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A1628] dark:text-zinc-200 hover:text-[#0052cb] dark:hover:text-[#E5C07B] transition-colors"
+                        className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A1628] dark:text-slate-200 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors"
                       >
                         <span>Case Outcomes</span>
                         <HoverArrow />
                       </SmartLink>
                       <SmartLink
                         href="/ai"
-                        className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-zinc-200 hover:underline"
+                        className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-slate-200 hover:underline"
                       >
                         <span>AI Workflows</span>
                         <HoverArrow />

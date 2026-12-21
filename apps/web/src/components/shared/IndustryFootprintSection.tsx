@@ -30,7 +30,7 @@ export const IndustryFootprintSection: React.FC<IndustryFootprintSectionProps> =
     active.metrics.length > 0
 
   return (
-    <section id="industries" className="relative w-full scroll-mt-4 bg-[#0A1628] dark:bg-[#09090B] border-t border-transparent dark:border-white/15 text-white font-inter-tight">
+    <section id="industries" className="relative w-full scroll-mt-4 bg-[#0A1628] dark:bg-[#0B132B] border-t border-transparent dark:border-[#3A506B]/85 text-white font-inter-tight">
       <div className="relative overflow-x-clip">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 section-y">
           <SectionEyebrow number={sectionNumber} label="Industry Architecture" tone="light" />
@@ -38,7 +38,7 @@ export const IndustryFootprintSection: React.FC<IndustryFootprintSectionProps> =
           <div className="relative mt-6 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <h2 className="max-w-3xl font-bricolage text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.04] tracking-[-0.03em] text-white">
               Enterprise software built for your{' '}
-              <span className="font-editorial italic font-normal text-[#E5C07B]">industry.</span>
+              <span className="font-editorial italic font-normal text-[#5BC0BE]">industry.</span>
             </h2>
             <p className="max-w-md font-inter-tight text-sm sm:text-base leading-relaxed text-white/75">
               Every sector operates under distinct compliance, performance, and customer expectations. We design dependable, purpose-built platforms aligned with how your industry moves.
@@ -66,7 +66,7 @@ export const IndustryFootprintSection: React.FC<IndustryFootprintSectionProps> =
                     ) : null}
                     <span
                       className={`relative font-inter-tight text-xs tabular-nums transition-colors duration-300 ${
-                        isSelected ? 'text-[#E5C07B] font-bold' : 'text-zinc-400 group-hover:text-white'
+                        isSelected ? 'text-[#5BC0BE] font-bold' : 'text-zinc-400 group-hover:text-white'
                       }`}
                     >
                       0{idx + 1}
@@ -128,10 +128,10 @@ export const IndustryFootprintSection: React.FC<IndustryFootprintSectionProps> =
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-4 border-t border-white/10">
                       {active.metrics!.map((m, mIdx) => (
                         <div key={`${m.label}-${mIdx}`} className="rounded-xl bg-white/[0.05] p-3 border border-white/10">
-                          <div className="font-bricolage text-xl font-bold text-[#E5C07B]">
+                          <div className="font-bricolage text-xl font-bold text-[#5BC0BE]">
                             {sanitizePublicClaimText(m.value)}
                           </div>
-                          <div className="text-[11px] text-slate-300 mt-0.5">
+                          <div className="text-[0.6875rem] text-slate-300 mt-0.5">
                             {sanitizePublicClaimText(m.label)}
                           </div>
                         </div>

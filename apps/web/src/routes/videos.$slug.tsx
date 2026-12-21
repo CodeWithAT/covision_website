@@ -111,7 +111,7 @@ function VideoDetailPage() {
 
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 space-y-10">
         {embedUrl ? (
-          <div className="overflow-hidden rounded-3xl border border-neutral-200 dark:border-white/15 aspect-video bg-black shadow-lg">
+          <div className="overflow-hidden rounded-3xl border border-neutral-200 dark:border-[#3A506B]/85 aspect-video bg-black shadow-lg">
             <iframe
               src={embedUrl}
               title={video.title}
@@ -128,7 +128,7 @@ function VideoDetailPage() {
         )}
 
         {video.transcript ? (
-          <div className="rounded-3xl bg-white dark:bg-[#111114] border border-neutral-200 dark:border-white/15 p-6 sm:p-10 space-y-4">
+          <div className="rounded-3xl bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 p-6 sm:p-10 space-y-4">
             <h2 className="font-bricolage text-xl font-bold text-ink">Session Transcript</h2>
             <LexicalRenderer content={video.transcript} />
           </div>

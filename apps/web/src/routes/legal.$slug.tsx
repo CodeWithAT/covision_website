@@ -101,7 +101,7 @@ function LegalPage() {
 
   if (page) {
     return (
-      <div className="w-full overflow-x-clip bg-white dark:bg-[#09090B] text-[#0A1628] dark:text-zinc-100">
+      <div className="w-full overflow-x-clip bg-white dark:bg-[#0B132B] text-[#0A1628] dark:text-slate-100">
         <PageHeroBanner
           eyebrow="Legal & Governance"
           headline={sanitizePublicClaimText(page.title)}
@@ -127,7 +127,7 @@ function LegalPage() {
   if (!fallbackPolicy) return null
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip bg-slate-50 dark:bg-[#09090B] text-[#0A1628] dark:text-zinc-100">
+    <div className="min-h-screen w-full overflow-x-clip bg-slate-50 dark:bg-[#0B132B] text-[#0A1628] dark:text-slate-100">
       <PageHeroBanner
         eyebrow={fallbackPolicy.eyebrow}
         headline={fallbackPolicy.headline}
@@ -159,7 +159,7 @@ function LegalPage() {
           </div>
           <SmartLink
             href="/about#company-facts"
-            className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-[#18181C] border border-amber-300 dark:border-amber-500/40 px-4 py-2 text-xs font-semibold text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-white/30 hover:text-[#0052cb] dark:hover:text-[#E5C07B] transition-colors"
+            className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-[#1C2541] border border-amber-300 dark:border-amber-500/40 px-4 py-2 text-xs font-semibold text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors"
           >
             <span>Company Identity</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -172,21 +172,21 @@ function LegalPage() {
               <section
                 key={section.id}
                 id={section.id}
-                className="rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#111114] p-6 md:p-8 shadow-xs"
+                className="rounded-2xl border border-slate-200 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] p-6 md:p-8 shadow-xs"
               >
                 <h2 className="font-bricolage text-xl md:text-2xl font-bold text-[#0A1628] dark:text-white">
                   {section.heading}
                 </h2>
-                <div className="mt-4 space-y-3 text-sm md:text-[15px] text-slate-600 dark:text-zinc-300 leading-relaxed">
+                <div className="mt-4 space-y-3 text-sm md:text-[0.9375rem] text-slate-600 dark:text-slate-300 leading-relaxed">
                   {section.paragraphs.map((para, pIdx) => (
                     <p key={`${section.id}-p-${pIdx}`}>{para}</p>
                   ))}
                 </div>
                 {section.bullets && section.bullets.length > 0 ? (
-                  <ul className="mt-4 space-y-2.5 text-sm text-slate-700 dark:text-zinc-300">
+                  <ul className="mt-4 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
                     {section.bullets.map((bullet, bIdx) => (
                       <li key={`${section.id}-b-${bIdx}`} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-[#0052cb] dark:text-zinc-200 shrink-0 mt-0.5" aria-hidden="true" />
+                        <CheckCircle2 className="w-4 h-4 text-[#0052cb] dark:text-slate-200 shrink-0 mt-0.5" aria-hidden="true" />
                         <span>{bullet}</span>
                       </li>
                     ))}
@@ -209,8 +209,8 @@ function LegalPage() {
           </article>
 
           <aside className="lg:col-span-4 space-y-6">
-            <div className="rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#111114] p-6">
-              <div className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+            <div className="rounded-2xl border border-slate-200 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] p-6">
+              <div className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">
                 Published Legal Notices
               </div>
               <nav aria-label="Legal policy navigation" className="mt-4 space-y-2">
@@ -222,8 +222,8 @@ function LegalPage() {
                       href={item.href}
                       className={`flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                         isActive
-                          ? 'bg-blue-50 dark:bg-white/[0.06] text-[#0052cb] dark:text-zinc-300 font-semibold border border-blue-200 dark:border-white/15'
-                          : 'text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-[#18181C] border border-transparent'
+                          ? 'bg-blue-50 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-slate-300 font-semibold border border-blue-200 dark:border-[#3A506B]/85'
+                          : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#1C2541] border border-transparent'
                       }`}
                     >
                       <span className="flex items-center gap-2">
@@ -237,31 +237,31 @@ function LegalPage() {
               </nav>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#111114] p-6 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-zinc-200">
+            <div className="rounded-2xl border border-slate-200 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] p-6 space-y-3">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-200">
                 <ShieldCheck className="w-4 h-4" aria-hidden="true" />
                 <span>Trust &amp; Governance Links</span>
               </div>
-              <p className="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 Questions about privacy requests, procurement paperwork, or security practices can be directed to our engineering team.
               </p>
               <div className="pt-2 space-y-2 text-xs font-semibold">
-                <div className="flex items-center gap-2 text-slate-700 dark:text-zinc-300">
-                  <Mail className="w-3.5 h-3.5 text-[#0052cb] dark:text-zinc-200" aria-hidden="true" />
-                  <a href={`mailto:${contactEmail}`} className="text-[#0052cb] dark:text-zinc-200 hover:underline">
+                <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                  <Mail className="w-3.5 h-3.5 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
+                  <a href={`mailto:${contactEmail}`} className="text-[#0052cb] dark:text-slate-200 hover:underline">
                     {contactEmail}
                   </a>
                 </div>
                 <div className="flex flex-wrap gap-2 pt-2">
                   <SmartLink
                     href="/security"
-                    className="inline-flex items-center gap-1 rounded-full bg-[#0A1628] dark:bg-white px-4 py-2 text-white dark:text-[#0A1628] hover:bg-[#0052cb] dark:hover:bg-zinc-200 transition-colors"
+                    className="inline-flex items-center gap-1 rounded-full bg-[#0A1628] dark:bg-white px-4 py-2 text-white dark:text-[#0A1628] hover:bg-[#0052cb] dark:hover:bg-[#72d2d0] transition-colors"
                   >
                     <span>Security Overview</span>
                   </SmartLink>
                   <SmartLink
                     href="/contact?intent=technical"
-                    className="inline-flex items-center gap-1 rounded-full border border-slate-300 dark:border-white/15 bg-white dark:bg-[#18181C] px-4 py-2 text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-white/30 hover:text-[#0052cb] dark:hover:text-[#E5C07B] transition-colors"
+                    className="inline-flex items-center gap-1 rounded-full border border-slate-300 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] px-4 py-2 text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors"
                   >
                     <span>Contact Team</span>
                   </SmartLink>

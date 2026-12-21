@@ -225,37 +225,37 @@ function AiAutomationPage() {
           <SectionEyebrow number="01" label="Practical AI for Business" tone="dark" className="mb-6" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-6">
-              <h2 className="font-bricolage text-3xl sm:text-5xl lg:text-[44px] font-semibold text-ink tracking-[-0.03em] leading-[1.06]">
+              <h2 className="font-bricolage text-3xl sm:text-5xl lg:text-[2.75rem] font-semibold text-ink tracking-[-0.03em] leading-[1.06]">
                 Practical Artificial Intelligence Built for{' '}
-                <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#E5C07B]">
+                <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
                   Enterprise Value.
                 </span>
               </h2>
             </div>
 
             <div className="lg:col-span-6 space-y-6">
-              <p className="text-base sm:text-lg text-[#425466] dark:text-zinc-300 leading-relaxed">
+              <p className="text-base sm:text-lg text-[#425466] dark:text-slate-300 leading-relaxed">
                 {introParagraphs[0] ||
                   'We combine creative AI and smart digital assistants to save hours of repetitive work, personalize customer experiences, and help your team make faster, better decisions.'}
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-dashed border-slate-200 dark:border-white/15">
-                <div className="p-4 rounded-xl bg-white dark:bg-[#111114] stripe-card">
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#0052cb] dark:text-zinc-200 mb-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-dashed border-slate-200 dark:border-[#3A506B]/85">
+                <div className="p-4 rounded-xl bg-white dark:bg-[#1C2541] stripe-card">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#0052cb] dark:text-slate-200 mb-1">
                     <UserCheck className="size-3.5" aria-hidden="true" />
                     <span>Human Oversight, Always</span>
                   </div>
-                  <p className="text-xs text-[#425466] dark:text-zinc-300 leading-normal">
+                  <p className="text-xs text-[#425466] dark:text-slate-300 leading-normal">
                     Your team stays in full control while AI handles routine research, drafting, and analysis behind the scenes.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-white dark:bg-[#111114] stripe-card">
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#0052cb] dark:text-zinc-200 mb-1">
+                <div className="p-4 rounded-xl bg-white dark:bg-[#1C2541] stripe-card">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#0052cb] dark:text-slate-200 mb-1">
                     <ShieldCheck className="size-3.5" aria-hidden="true" />
                     <span>Private &amp; Secure by Design</span>
                   </div>
-                  <p className="text-xs text-[#425466] dark:text-zinc-300 leading-normal">
+                  <p className="text-xs text-[#425466] dark:text-slate-300 leading-normal">
                     Your company files and customer data remain strictly private — never shared with outside public AI models.
                   </p>
                 </div>
@@ -264,7 +264,7 @@ function AiAutomationPage() {
           </div>
 
           {/* Interactive 3-Layer Enterprise AI Architecture Explorer */}
-          <div className="mt-14 pt-12 border-t border-slate-200/80 dark:border-white/15 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          <div className="mt-14 pt-12 border-t border-slate-200/80 dark:border-[#3A506B]/85 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
             <div className="lg:col-span-5 flex flex-col gap-3">
               {AI_ARCHITECTURE_LAYERS.map((layer) => {
                 const Icon = layer.icon
@@ -276,21 +276,21 @@ function AiAutomationPage() {
                     onClick={() => setActiveLayerId(layer.id)}
                     className={`text-left p-5 rounded-2xl border transition-all cursor-pointer flex items-start gap-3.5 ${
                       isSelected
-                        ? 'bg-white dark:bg-[#18181C] border-[#0052cb] dark:border-white/25 shadow-md ring-1 ring-[#0052cb]/15 dark:ring-white/15'
-                        : 'bg-white/80 dark:bg-[#111114] border-slate-200 dark:border-white/15 hover:border-slate-300 dark:hover:border-white/25'
+                        ? 'bg-white dark:bg-[#1C2541] border-[#0052cb] dark:border-[#5BC0BE]/55 shadow-md ring-1 ring-[#0052cb]/15 dark:ring-[#5BC0BE]/30'
+                        : 'bg-white/80 dark:bg-[#1C2541] border-slate-200 dark:border-[#3A506B]/85 hover:border-slate-300 dark:hover:border-[#5BC0BE]/60'
                     }`}
                   >
                     <div
                       className={`size-10 rounded-xl flex items-center justify-center shrink-0 ${
                         isSelected
                           ? 'bg-[#0052cb] text-white'
-                          : 'bg-blue-50 dark:bg-white/[0.06] text-[#0052cb] dark:text-zinc-200 border border-blue-100 dark:border-white/15'
+                          : 'bg-blue-50 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-slate-200 border border-blue-100 dark:border-[#3A506B]/85'
                       }`}
                     >
                       <Icon className="size-4.5" aria-hidden="true" />
                     </div>
                     <div>
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0052cb] dark:text-zinc-200">
+                      <span className="font-mono text-[0.625rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-200">
                         {layer.step}
                       </span>
                       <div className="font-bricolage text-base font-bold text-[#0A1628] dark:text-white mt-0.5">
@@ -302,9 +302,9 @@ function AiAutomationPage() {
               })}
             </div>
 
-            <div className="lg:col-span-7 lg:sticky lg:top-24 self-start rounded-3xl bg-[#111114] border border-white/10 text-white p-7 sm:p-9 stripe-card-dark flex flex-col justify-between space-y-6">
+            <div className="lg:col-span-7 lg:sticky lg:top-24 self-start rounded-3xl bg-[#1C2541] border border-white/10 text-white p-7 sm:p-9 stripe-card-dark flex flex-col justify-between space-y-6">
               <div className="space-y-4">
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-mono uppercase tracking-wider text-zinc-300">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[0.6875rem] font-mono uppercase tracking-wider text-zinc-300">
                   <ActiveLayerIcon className="size-3.5" aria-hidden="true" />
                   <span>{activeLayer.step} • Enterprise AI Backbone</span>
                 </span>
@@ -325,7 +325,7 @@ function AiAutomationPage() {
               </div>
 
               <div className="pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
-                <span className="font-editorial italic text-sm text-[#E5C07B]">
+                <span className="font-editorial italic text-sm text-[#5BC0BE]">
                   Built to earn enterprise trust from initial workshop through daily operations.
                 </span>
                 <SmartLink
@@ -346,14 +346,14 @@ function AiAutomationPage() {
         <section id="generative-ai" className="py-20 md:py-24 bg-paper-deep border-b border-ink-line">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mb-12">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-zinc-300 bg-blue-50 dark:bg-white/[0.06] px-3 py-1 rounded-full border border-blue-200/60 dark:border-white/15 inline-flex items-center gap-1.5 mb-3">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-300 bg-blue-50 dark:bg-[#3A506B]/45 px-3 py-1 rounded-full border border-blue-200/60 dark:border-[#3A506B]/85 inline-flex items-center gap-1.5 mb-3">
                 <Sparkles className="size-3" aria-hidden="true" />
                 <span>{genAiSol.badge || 'Generative AI'}</span>
               </span>
               <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-bold text-ink tracking-tight leading-[1.05]">
                 {genAiSol.title}
               </h2>
-              <p className="mt-4 text-base sm:text-lg text-neutral-600 dark:text-zinc-300 leading-relaxed">
+              <p className="mt-4 text-base sm:text-lg text-neutral-600 dark:text-slate-300 leading-relaxed">
                 {genAiSol.summary}
               </p>
             </div>
@@ -368,7 +368,7 @@ function AiAutomationPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.1 }}
                     transition={{ duration: 0.5, delay: idx * 0.08 }}
-                    className="group rounded-2xl overflow-hidden bg-white dark:bg-[#111114] stripe-card flex flex-col justify-between"
+                    className="group rounded-2xl overflow-hidden bg-white dark:bg-[#1C2541] stripe-card flex flex-col justify-between"
                   >
                     <div>
                       <div className="relative w-full h-60 sm:h-64 overflow-hidden bg-paper-deep">
@@ -383,7 +383,7 @@ function AiAutomationPage() {
                         <h3 className="font-bricolage text-lg font-bold text-ink mb-1.5">
                           {card.heading}
                         </h3>
-                        <p className="text-xs sm:text-sm text-neutral-600 dark:text-zinc-300 leading-relaxed">
+                        <p className="text-xs sm:text-sm text-neutral-600 dark:text-slate-300 leading-relaxed">
                           {copy}
                         </p>
                       </div>
@@ -401,7 +401,7 @@ function AiAutomationPage() {
         <section className="py-20 md:py-24 bg-paper border-b border-ink-line">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mb-12">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-zinc-300 bg-blue-50 dark:bg-white/[0.06] px-3 py-1 rounded-full border border-blue-200/60 dark:border-white/15 inline-flex items-center gap-1.5 mb-3">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-300 bg-blue-50 dark:bg-[#3A506B]/45 px-3 py-1 rounded-full border border-blue-200/60 dark:border-[#3A506B]/85 inline-flex items-center gap-1.5 mb-3">
                 <Bot className="size-3" aria-hidden="true" />
                 <span>{agenticSol.badge || 'Autonomous Agents'}</span>
               </span>
@@ -413,7 +413,7 @@ function AiAutomationPage() {
                   {agenticSol.tagline}
                 </p>
               ) : null}
-              <p className="mt-2 text-sm sm:text-base text-neutral-600 dark:text-zinc-300 leading-relaxed">
+              <p className="mt-2 text-sm sm:text-base text-neutral-600 dark:text-slate-300 leading-relaxed">
                 {agenticSol.summary}
               </p>
             </div>
@@ -428,7 +428,7 @@ function AiAutomationPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.1 }}
                     transition={{ duration: 0.55, delay: idx * 0.1 }}
-                    className="rounded-2xl overflow-hidden bg-white dark:bg-[#111114] border border-ink-line shadow-sm group flex flex-col justify-between"
+                    className="rounded-2xl overflow-hidden bg-white dark:bg-[#1C2541] border border-ink-line shadow-sm group flex flex-col justify-between"
                   >
                     <div className="relative w-full h-60 sm:h-64 overflow-hidden bg-paper-deep">
                       <SafeMediaImage
@@ -439,11 +439,11 @@ function AiAutomationPage() {
                       />
                     </div>
                     <div className="p-6">
-                      <span className="text-[11px] font-mono font-bold uppercase text-[#0052cb] dark:text-zinc-300 bg-blue-50 dark:bg-white/[0.06] px-2.5 py-1 rounded border border-blue-200 dark:border-white/15 mb-2 inline-block">
+                      <span className="text-[0.6875rem] font-mono font-bold uppercase text-[#0052cb] dark:text-slate-300 bg-blue-50 dark:bg-[#3A506B]/45 px-2.5 py-1 rounded border border-blue-200 dark:border-[#3A506B]/85 mb-2 inline-block">
                         {idx === 0 ? 'Smart Automated Workflows' : 'Private Company Knowledge'}
                       </span>
                       <h3 className="text-ink font-bricolage text-lg font-bold">{card.heading}</h3>
-                      <p className="text-xs sm:text-sm text-neutral-600 dark:text-zinc-300 mt-1.5 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-neutral-600 dark:text-slate-300 mt-1.5 leading-relaxed">
                         {copy}
                       </p>
                     </div>
@@ -457,14 +457,14 @@ function AiAutomationPage() {
                 {agenticPipelineSteps.map((step, idx) => {
                   const Icon = AGENTIC_STEP_ICONS[idx % AGENTIC_STEP_ICONS.length]
                   return (
-                    <div key={`${step.title}-${idx}`} className="p-6 rounded-2xl bg-white dark:bg-[#111114] border border-ink-line shadow-xs">
-                      <div className="size-10 rounded-xl bg-blue-50 dark:bg-white/[0.06] border border-blue-200/60 dark:border-white/15 flex items-center justify-center text-[#0052cb] dark:text-zinc-200 mb-4">
+                    <div key={`${step.title}-${idx}`} className="p-6 rounded-2xl bg-white dark:bg-[#1C2541] border border-ink-line shadow-xs">
+                      <div className="size-10 rounded-xl bg-blue-50 dark:bg-[#3A506B]/45 border border-blue-200/60 dark:border-[#3A506B]/85 flex items-center justify-center text-[#0052cb] dark:text-slate-200 mb-4">
                         <Icon className="size-5" aria-hidden="true" />
                       </div>
                       <h3 className="font-bricolage text-base font-bold text-ink mb-2">
                         {step.title}
                       </h3>
-                      <p className="text-xs text-neutral-600 dark:text-zinc-300 leading-relaxed">{step.description}</p>
+                      <p className="text-xs text-neutral-600 dark:text-slate-300 leading-relaxed">{step.description}</p>
                     </div>
                   )
                 })}
@@ -480,19 +480,19 @@ function AiAutomationPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div>
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-zinc-300 bg-blue-50 dark:bg-white/[0.06] px-3 py-1 rounded-full border border-blue-200/60 dark:border-white/15 inline-flex items-center gap-1.5 mb-3">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-300 bg-blue-50 dark:bg-[#3A506B]/45 px-3 py-1 rounded-full border border-blue-200/60 dark:border-[#3A506B]/85 inline-flex items-center gap-1.5 mb-3">
                   <Layers className="size-3" aria-hidden="true" />
                   <span>{capabilitiesSol.badge || 'Core AI Capabilities'}</span>
                 </span>
                 <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-bold text-ink tracking-tight leading-[1.05]">
                   How Can We Help
                 </h2>
-                <p className="mt-3 text-base text-neutral-600 dark:text-zinc-300 max-w-2xl leading-relaxed">
+                <p className="mt-3 text-base text-neutral-600 dark:text-slate-300 max-w-2xl leading-relaxed">
                   {capabilitiesSol.summary}
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-white dark:bg-[#111114] border border-slate-200/90 dark:border-white/15 rounded-2xl shadow-xs">
+              <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-white dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 rounded-2xl shadow-xs">
                 {(
                   [
                     ['all', 'All Areas'],
@@ -509,7 +509,7 @@ function AiAutomationPage() {
                       type="button"
                       onClick={() => setSelectedCategory(filterKey)}
                       className={`relative px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
-                        isActive ? 'text-white' : 'text-[#425466] dark:text-zinc-300 hover:text-ink'
+                        isActive ? 'text-white' : 'text-[#425466] dark:text-slate-300 hover:text-ink'
                       }`}
                     >
                       {isActive ? (
@@ -549,7 +549,7 @@ function AiAutomationPage() {
                           whileInView={{ opacity: 1, y: 0 }}
                           viewport={{ once: true, amount: 0.1 }}
                           transition={{ duration: 0.5, delay: (idx % 3) * 0.08 }}
-                          className="rounded-3xl overflow-hidden bg-white dark:bg-[#111114] stripe-card flex flex-col justify-between group"
+                          className="rounded-3xl overflow-hidden bg-white dark:bg-[#1C2541] stripe-card flex flex-col justify-between group"
                         >
                           <div>
                             <div className="relative w-full h-52 overflow-hidden bg-paper-deep">
@@ -561,17 +561,17 @@ function AiAutomationPage() {
                               />
                             </div>
                             <div className="p-6 space-y-2.5">
-                              <h3 className="font-bricolage text-xl font-bold text-ink group-hover:text-[#0052cb] dark:group-hover:text-[#E5C07B] transition-colors">
+                              <h3 className="font-bricolage text-xl font-bold text-ink group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors">
                                 {cap.heading}
                               </h3>
-                              <p className="text-sm text-neutral-600 dark:text-zinc-300 leading-relaxed">
+                              <p className="text-sm text-neutral-600 dark:text-slate-300 leading-relaxed">
                                 {lex.paragraphs[0] || ''}
                               </p>
                               {bullets.length > 0 ? (
                                 <ul className="space-y-1 pt-1">
                                   {bullets.map((b, bIdx) => (
-                                    <li key={`${b}-${bIdx}`} className="flex items-start gap-2 text-xs text-neutral-600 dark:text-zinc-300">
-                                      <CheckCircle2 className="size-3.5 text-[#0052cb] dark:text-zinc-200 shrink-0 mt-0.5" aria-hidden="true" />
+                                    <li key={`${b}-${bIdx}`} className="flex items-start gap-2 text-xs text-neutral-600 dark:text-slate-300">
+                                      <CheckCircle2 className="size-3.5 text-[#0052cb] dark:text-slate-200 shrink-0 mt-0.5" aria-hidden="true" />
                                       <span>{b}</span>
                                     </li>
                                   ))}
@@ -580,7 +580,7 @@ function AiAutomationPage() {
                             </div>
                           </div>
                           <div className="p-6 pt-0">
-                            <div className="pt-3.5 border-t border-ink-line flex items-center justify-between text-xs text-[#0052cb] dark:text-zinc-200 font-semibold">
+                            <div className="pt-3.5 border-t border-ink-line flex items-center justify-between text-xs text-[#0052cb] dark:text-slate-200 font-semibold">
                               <span>Enterprise AI Practice</span>
                               <CheckCircle2 className="size-4" aria-hidden="true" />
                             </div>
@@ -610,8 +610,8 @@ function AiAutomationPage() {
                           whileInView={{ opacity: 1, y: 0 }}
                           viewport={{ once: true, amount: 0.1 }}
                           transition={{ duration: 0.55, delay: idx * 0.1 }}
-                          className={`rounded-3xl overflow-hidden bg-white dark:bg-[#111114] stripe-card flex flex-col justify-between group ${
-                            isEng ? 'border-l-4 border-l-[#0052cb] dark:border-l-[#E5C07B]' : ''
+                          className={`rounded-3xl overflow-hidden bg-white dark:bg-[#1C2541] stripe-card flex flex-col justify-between group ${
+                            isEng ? 'border-l-4 border-l-[#0052cb] dark:border-l-[#5BC0BE]' : ''
                           }`}
                         >
                           <div>
@@ -624,21 +624,21 @@ function AiAutomationPage() {
                               />
                             </div>
                             <div className="p-7 sm:p-8">
-                              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-white/[0.06] text-[#0052cb] dark:text-zinc-300 text-xs font-mono font-bold uppercase tracking-wider mb-3">
-                                <Sparkles className="size-3 text-[#0052cb] dark:text-zinc-300" aria-hidden="true" />
+                              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-slate-300 text-xs font-mono font-bold uppercase tracking-wider mb-3">
+                                <Sparkles className="size-3 text-[#0052cb] dark:text-slate-300" aria-hidden="true" />
                                 <span>{isEng ? 'Core Engineering • Capability (g)' : 'Growth & Acquisition Engine'}</span>
                               </div>
-                              <h3 className="font-bricolage text-2xl sm:text-3xl font-bold text-ink mb-2 group-hover:text-[#0052cb] dark:group-hover:text-[#E5C07B] transition-colors">
+                              <h3 className="font-bricolage text-2xl sm:text-3xl font-bold text-ink mb-2 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors">
                                 {cap.heading}
                               </h3>
-                              <p className="text-sm sm:text-base text-neutral-600 dark:text-zinc-300 leading-relaxed mb-5">
+                              <p className="text-sm sm:text-base text-neutral-600 dark:text-slate-300 leading-relaxed mb-5">
                                 {lex.paragraphs[0] || ''}
                               </p>
                               {bullets.length > 0 ? (
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                                   {bullets.map((b, bIdx) => (
-                                    <div key={`${b}-${bIdx}`} className="flex items-start gap-2 text-xs font-medium text-neutral-700 dark:text-zinc-300">
-                                      <CheckCircle2 className="size-4 text-[#0052cb] dark:text-zinc-200 shrink-0 mt-0.5" aria-hidden="true" />
+                                    <div key={`${b}-${bIdx}`} className="flex items-start gap-2 text-xs font-medium text-neutral-700 dark:text-slate-300">
+                                      <CheckCircle2 className="size-4 text-[#0052cb] dark:text-slate-200 shrink-0 mt-0.5" aria-hidden="true" />
                                       <span>{b}</span>
                                     </div>
                                   ))}
@@ -648,12 +648,12 @@ function AiAutomationPage() {
                           </div>
                           <div className="p-7 sm:p-8 pt-0 mt-auto">
                             <div className="pt-4 border-t border-ink-line flex items-center justify-between gap-3">
-                              <span className="text-xs font-mono text-neutral-500 dark:text-zinc-400 font-semibold">
+                              <span className="text-xs font-mono text-neutral-500 dark:text-slate-300 font-semibold">
                                 {isEng ? 'Human-In-The-Loop Quality Control' : 'Lead Scoring • Campaign Automation'}
                               </span>
                               <SmartLink
                                 href={`/contact?service=${encodeURIComponent(cap.heading)}`}
-                                className="group inline-flex items-center gap-1.5 text-xs font-bold text-[#0052cb] dark:text-zinc-200 hover:underline"
+                                className="group inline-flex items-center gap-1.5 text-xs font-bold text-[#0052cb] dark:text-slate-200 hover:underline"
                               >
                                 <span>{isEng ? 'Scope Engineering Engagement' : 'Explore Marketing Intelligence'}</span>
                                 <HoverArrow />

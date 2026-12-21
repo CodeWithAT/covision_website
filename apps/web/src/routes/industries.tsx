@@ -103,7 +103,7 @@ function IndustriesPage() {
   }
 
   return (
-    <div className="w-full overflow-x-clip bg-white dark:bg-[#09090B] text-[#0A1628] dark:text-zinc-100 font-inter-tight">
+    <div className="w-full overflow-x-clip bg-white dark:bg-[#0B132B] text-[#0A1628] dark:text-slate-100 font-inter-tight">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLdSafe(jsonLd) }}
@@ -128,19 +128,19 @@ function IndustriesPage() {
       />
 
       {/* Section 01: Sector Focus Matrix */}
-      <section className="relative py-20 md:py-28 bg-[#F8FAFC] dark:bg-[#09090B] stripe-guide-bg border-b border-slate-200/80 dark:border-white/15">
+      <section className="relative py-20 md:py-28 bg-[#F8FAFC] dark:bg-[#0B132B] stripe-guide-bg border-b border-slate-200/80 dark:border-[#3A506B]/85">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-4 max-w-3xl">
               <SectionEyebrow number="01" label="Focus Sectors" />
               <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#0A1628] dark:text-white leading-[1.06]">
                 Six core sectors where our{' '}
-                <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#E5C07B]">
+                <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
                   engineering runs deep.
                 </span>
               </h2>
             </div>
-            <p className="max-w-md text-sm sm:text-base text-[#425466] dark:text-zinc-300 leading-relaxed">
+            <p className="max-w-md text-sm sm:text-base text-[#425466] dark:text-slate-300 leading-relaxed">
               Rather than claiming every market, we focus on domains where our architecture patterns, integration playbooks, and governance standards directly reduce project risk.
             </p>
           </div>
@@ -163,14 +163,14 @@ function IndustriesPage() {
                 return (
                   <article
                     key={ind.slug}
-                    className="rounded-2xl bg-white dark:bg-[#111114] stripe-card p-6 sm:p-7 flex flex-col justify-between gap-6"
+                    className="rounded-2xl bg-white dark:bg-[#1C2541] stripe-card p-6 sm:p-7 flex flex-col justify-between gap-6"
                   >
                     <div className="space-y-4">
                       <div className="flex items-center justify-between gap-3">
-                        <div className="size-11 rounded-xl bg-blue-50 dark:bg-white/[0.06] border border-blue-100 dark:border-white/15 text-[#0052cb] dark:text-zinc-200 flex items-center justify-center shrink-0">
+                        <div className="size-11 rounded-xl bg-blue-50 dark:bg-[#3A506B]/45 border border-blue-100 dark:border-[#3A506B]/85 text-[#0052cb] dark:text-slate-200 flex items-center justify-center shrink-0">
                           <Icon className="size-5" aria-hidden="true" />
                         </div>
-                        <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+                        <span className="font-mono text-[0.6875rem] font-semibold uppercase tracking-widest text-slate-400">
                           Sector 0{idx + 1}
                         </span>
                       </div>
@@ -179,26 +179,26 @@ function IndustriesPage() {
                         <h3 className="font-bricolage text-xl font-bold text-[#0A1628] dark:text-white leading-snug">
                           {ind.title}
                         </h3>
-                        <p className="text-xs font-semibold text-[#0052cb] dark:text-zinc-200 leading-snug">
+                        <p className="text-xs font-semibold text-[#0052cb] dark:text-slate-200 leading-snug">
                           {safeSubtitle}
                         </p>
                       </div>
 
                       {firstParagraph ? (
-                        <p className="text-sm text-[#425466] dark:text-zinc-300 leading-relaxed line-clamp-4">
+                        <p className="text-sm text-[#425466] dark:text-slate-300 leading-relaxed line-clamp-4">
                           {firstParagraph}
                         </p>
                       ) : null}
 
                       {safeSpecs.length > 0 ? (
-                        <ul className="pt-2 border-t border-dashed border-slate-200 dark:border-white/15 space-y-2">
+                        <ul className="pt-2 border-t border-dashed border-slate-200 dark:border-[#3A506B]/85 space-y-2">
                           {safeSpecs.map((spec, sIdx) => (
                             <li
                               key={`${spec.label}-${sIdx}`}
-                              className="flex items-start gap-2 text-xs text-slate-700 dark:text-zinc-300"
+                              className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300"
                             >
                               <CheckCircle2
-                                className="size-3.5 text-[#0052cb] dark:text-zinc-200 shrink-0 mt-0.5"
+                                className="size-3.5 text-[#0052cb] dark:text-slate-200 shrink-0 mt-0.5"
                                 aria-hidden="true"
                               />
                               <span>{sanitizePublicClaimText(spec.label)}</span>
@@ -208,16 +208,16 @@ function IndustriesPage() {
                       ) : null}
                     </div>
 
-                    <div className="pt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-3">
+                    <div className="pt-4 border-t border-slate-100 dark:border-[#3A506B]/65 flex items-center justify-between gap-3">
                       <a
                         href="#industries"
-                        className="text-xs font-semibold text-slate-600 dark:text-zinc-300 hover:text-[#0052cb] dark:hover:text-[#E5C07B] transition-colors"
+                        className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors"
                       >
                         Inspect blueprint ↓
                       </a>
                       <SmartLink
                         href={`/contact?intent=project&service=${encodeURIComponent(`${ind.title} Consultation`)}`}
-                        className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-zinc-200"
+                        className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-slate-200"
                       >
                         <span>Discuss scope</span>
                         <HoverArrow />
@@ -230,16 +230,16 @@ function IndustriesPage() {
           )}
 
           {/* Sector Governance Note */}
-          <div className="rounded-2xl bg-white dark:bg-[#111114] border border-slate-200/90 dark:border-white/15 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-start gap-3 text-xs sm:text-sm text-[#425466] dark:text-zinc-300">
-              <ShieldCheck className="size-4 text-[#0052cb] dark:text-zinc-200 shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="rounded-2xl bg-white dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-3 text-xs sm:text-sm text-[#425466] dark:text-slate-300">
+              <ShieldCheck className="size-4 text-[#0052cb] dark:text-slate-200 shrink-0 mt-0.5" aria-hidden="true" />
               <span>
                 Need compliance documentation, NDA-protected architecture samples, or sector-specific security questionnaires?
               </span>
             </div>
             <SmartLink
               href="/contact?intent=technical"
-              className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-zinc-200 shrink-0"
+              className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-slate-200 shrink-0"
             >
               <span>Request technical information</span>
               <HoverArrow />
@@ -252,21 +252,21 @@ function IndustriesPage() {
       <IndustryFootprintSection industries={industries} sectionNumber="02" />
 
       {/* Section 03: Relevant Case Studies & SaaS Accelerators */}
-      <section className="py-20 md:py-28 bg-white dark:bg-[#111114] border-b border-slate-200/80 dark:border-white/15">
+      <section className="py-20 md:py-28 bg-white dark:bg-[#1C2541] border-b border-slate-200/80 dark:border-[#3A506B]/85">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-4 max-w-2xl">
               <SectionEyebrow number="03" label="Delivery Proof & Accelerators" />
               <h2 className="font-bricolage text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#0A1628] dark:text-white leading-[1.08]">
                 Selected sector engagements &amp;{' '}
-                <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#E5C07B]">
+                <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">
                   reusable platforms.
                 </span>
               </h2>
             </div>
             <SmartLink
               href="/case-studies"
-              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-[#18181C] border border-slate-200 dark:border-white/15 hover:border-[#0052cb] dark:hover:border-white/30 text-xs font-semibold text-[#0A1628] dark:text-white hover:text-[#0052cb] dark:hover:text-[#E5C07B] transition-colors self-start md:self-auto"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 hover:border-[#0052cb] dark:hover:border-[#5BC0BE]/70 text-xs font-semibold text-[#0A1628] dark:text-white hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-colors self-start md:self-auto"
             >
               <span>Browse All Case Studies</span>
               <HoverArrow />
@@ -285,27 +285,27 @@ function IndustriesPage() {
                   <SmartLink
                     key={cs.slug}
                     href={`/case-studies/${cs.slug}`}
-                    className="group rounded-2xl bg-[#F8FAFC] dark:bg-[#18181C] stripe-card p-6 flex flex-col justify-between gap-5"
+                    className="group rounded-2xl bg-[#F8FAFC] dark:bg-[#1C2541] stripe-card p-6 flex flex-col justify-between gap-5"
                   >
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="px-2.5 py-1 rounded-full bg-blue-50 dark:bg-white/[0.06] border border-blue-100 dark:border-white/15 text-[10.5px] font-mono font-semibold text-[#0052cb] dark:text-zinc-300">
+                        <span className="px-2.5 py-1 rounded-full bg-blue-50 dark:bg-[#3A506B]/45 border border-blue-100 dark:border-[#3A506B]/85 text-[0.65625rem] font-mono font-semibold text-[#0052cb] dark:text-slate-300">
                           {safe.industryLabel}
                         </span>
                         {safe.metricValue ? (
-                          <span className="text-[11px] font-mono font-bold text-[#0A1628] dark:text-white">
+                          <span className="text-[0.6875rem] font-mono font-bold text-[#0A1628] dark:text-white">
                             {safe.metricValue}
                           </span>
                         ) : null}
                       </div>
-                      <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#E5C07B] transition-colors leading-snug">
+                      <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors leading-snug">
                         {safe.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#425466] dark:text-zinc-300 leading-relaxed line-clamp-3">
+                      <p className="text-xs sm:text-sm text-[#425466] dark:text-slate-300 leading-relaxed line-clamp-3">
                         {safe.summary}
                       </p>
                     </div>
-                    <div className="pt-3 border-t border-slate-200/80 dark:border-white/10 flex items-center justify-between text-xs font-semibold text-[#0052cb] dark:text-zinc-200">
+                    <div className="pt-3 border-t border-slate-200/80 dark:border-[#3A506B]/65 flex items-center justify-between text-xs font-semibold text-[#0052cb] dark:text-slate-200">
                       <span>Read Case Study</span>
                       <HoverArrow />
                     </div>
@@ -316,10 +316,10 @@ function IndustriesPage() {
           ) : null}
 
           {products.length > 0 ? (
-            <div className="rounded-3xl bg-[#F8FAFC] dark:bg-[#18181C] border border-slate-200/90 dark:border-white/15 p-6 sm:p-8 space-y-6">
+            <div className="rounded-3xl bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 p-6 sm:p-8 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <span className="font-mono text-[11px] uppercase tracking-widest text-[#0052cb] dark:text-zinc-200 font-semibold">
+                  <span className="font-mono text-[0.6875rem] uppercase tracking-widest text-[#0052cb] dark:text-slate-200 font-semibold">
                     Sector-Ready Product Portfolio
                   </span>
                   <h3 className="font-bricolage text-xl sm:text-2xl font-bold text-[#0A1628] dark:text-white mt-1">
@@ -328,7 +328,7 @@ function IndustriesPage() {
                 </div>
                 <SmartLink
                   href="/saas"
-                  className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-zinc-200"
+                  className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-slate-200"
                 >
                   <span>Compare all platforms</span>
                   <HoverArrow />
@@ -342,23 +342,23 @@ function IndustriesPage() {
                     <SmartLink
                       key={prod.slug}
                       href={`/saas/${prod.slug}`}
-                      className="group rounded-xl bg-white dark:bg-[#111114] border border-slate-200/90 dark:border-white/15 hover:border-[#0052cb]/50 dark:hover:border-white/30 p-4 flex flex-col justify-between gap-3 transition-colors"
+                      className="group rounded-xl bg-white dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 hover:border-[#0052cb]/50 dark:hover:border-[#5BC0BE]/70 p-4 flex flex-col justify-between gap-3 transition-colors"
                     >
                       <div className="space-y-1.5">
                         <span
-                          className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border text-[10px] font-mono font-semibold ${maturity.badgeClasses}`}
+                          className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border text-[0.625rem] font-mono font-semibold ${maturity.badgeClasses}`}
                         >
                           <span className={`size-1.5 rounded-full ${maturity.dotClass}`} />
                           {maturity.status}
                         </span>
-                        <div className="font-bricolage text-sm font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#E5C07B] transition-colors">
+                        <div className="font-bricolage text-sm font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] transition-colors">
                           {prod.name}
                         </div>
-                        <p className="text-[11.5px] text-slate-600 dark:text-zinc-300 line-clamp-2 leading-snug">
+                        <p className="text-[0.71875rem] text-slate-600 dark:text-slate-300 line-clamp-2 leading-snug">
                           {maturity.offeringType}
                         </p>
                       </div>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0052cb] dark:text-zinc-200">
+                      <span className="inline-flex items-center gap-1 text-[0.6875rem] font-semibold text-[#0052cb] dark:text-slate-200">
                         <span>View details</span>
                         <HoverArrow />
                       </span>

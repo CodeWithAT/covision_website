@@ -41,9 +41,9 @@ export const PracticePortfoliosSection: React.FC<PracticePortfoliosSectionProps>
           <SectionEyebrow number={sectionNumber} label="What we do" tone="dark" />
           <h2 className="mt-3 font-bricolage text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] text-ink leading-[1.06]">
             Capabilities engineered for{' '}
-            <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#E5C07B]">measurable growth.</span>
+            <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#5BC0BE]">measurable growth.</span>
           </h2>
-          <p className="mt-4 text-base text-[#425466] dark:text-zinc-300 leading-relaxed">
+          <p className="mt-4 text-base text-[#425466] dark:text-slate-300 leading-relaxed">
             From the first product idea to modernising critical business systems, our teams combine product thinking and engineering discipline to deliver practical, maintainable technology.
           </p>
         </div>
@@ -63,7 +63,7 @@ export const PracticePortfoliosSection: React.FC<PracticePortfoliosSectionProps>
               >
                 <SmartLink
                   href={href}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white dark:bg-[#111114] stripe-card"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white dark:bg-[#1C2541] stripe-card"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-paper-deep">
                     <SafeMediaImage
@@ -75,20 +75,20 @@ export const PracticePortfoliosSection: React.FC<PracticePortfoliosSectionProps>
                   </div>
                   <div className="flex flex-1 flex-col p-6">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center justify-center size-9 rounded-xl bg-blue-50 dark:bg-white/[0.06] border border-blue-100 dark:border-white/15 text-[#0052cb] dark:text-zinc-200 group-hover:bg-[#0052cb] group-hover:text-white transition-colors">
-                        <Icon className="size-4.5" aria-hidden="true" />
+                      <span className="inline-flex items-center justify-center size-9 2xl:size-11 rounded-xl bg-blue-50 dark:bg-[#0B132B]/70 border border-blue-100 dark:border-[#3A506B] text-[#0052cb] dark:text-[#5BC0BE] group-hover:bg-[#0052cb] dark:group-hover:bg-[#5BC0BE] group-hover:text-white dark:group-hover:text-[#0B132B] transition-colors">
+                        <Icon className="size-4.5 2xl:size-5.5" aria-hidden="true" />
                       </span>
-                      <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                      <span className="font-mono text-[0.65625rem] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-300">
                         {getServicePageStandard(srv.slug).plainTitle}
                       </span>
                     </div>
-                    <h3 className="mt-4 font-bricolage text-xl font-bold leading-snug text-ink transition-colors group-hover:text-[#0052cb] dark:group-hover:text-[#E5C07B]">
+                    <h3 className="mt-4 font-bricolage text-xl font-bold leading-snug text-ink transition-colors group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE]">
                       {srv.title}
                     </h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-neutral-600 dark:text-zinc-300 line-clamp-3">
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-neutral-600 dark:text-slate-300 line-clamp-3">
                       {getServicePageStandard(srv.slug).heroSummary}
                     </p>
-                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0052cb] dark:text-zinc-200">
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0052cb] dark:text-[#5BC0BE]">
                       <span>Explore capability</span>
                       <HoverArrow />
                     </span>

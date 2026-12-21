@@ -21,20 +21,20 @@ export const CtaPill: React.FC<CtaPillProps> = ({
   icon,
 }) => {
   const variantStyles = {
-    dark: 'bg-[#0A1628] dark:bg-white text-white dark:text-[#0A1628] hover:bg-[#0052cb] dark:hover:bg-zinc-200',
-    light: 'bg-white dark:bg-[#18181C] text-[#0A1628] dark:text-zinc-100 hover:bg-neutral-100 dark:hover:bg-[#222228] shadow-sm border border-neutral-200 dark:border-white/15',
-    brand: 'btn-shimmer-cobalt text-white',
+    dark: 'bg-[#0A1628] dark:bg-[#5BC0BE] text-white dark:text-[#0B132B] hover:bg-[#0052cb] dark:hover:bg-[#72d2d0]',
+    light: 'bg-white dark:bg-[#1C2541] text-[#0A1628] dark:text-slate-100 hover:bg-neutral-100 dark:hover:bg-[#3A506B] shadow-sm border border-neutral-200 dark:border-[#3A506B]',
+    brand: 'btn-shimmer-cobalt text-white dark:!bg-[#5BC0BE] dark:hover:!bg-[#72d2d0] dark:!text-[#0B132B]',
     glass: 'bg-white/15 text-white backdrop-blur-xl hover:bg-white/25 border border-white/25',
   }
 
   const iconContainerStyles = {
-    dark: 'bg-white dark:bg-[#0A1628] text-[#0A1628] dark:text-white',
-    light: 'bg-[#0A1628] dark:bg-white text-white dark:text-[#0A1628]',
-    brand: 'bg-white text-[#0052cb]',
+    dark: 'bg-white dark:bg-[#0B132B] text-[#0A1628] dark:text-[#5BC0BE]',
+    light: 'bg-[#0A1628] dark:bg-[#5BC0BE] text-white dark:text-[#0B132B]',
+    brand: 'bg-white text-[#0052cb] dark:bg-[#0B132B] dark:text-[#5BC0BE]',
     glass: 'bg-white text-[#0A1628]',
   }
 
-  const baseStyles = `group relative inline-flex h-12 md:h-14 items-center justify-between gap-3 md:gap-4 overflow-hidden rounded-full pl-6 pr-2 font-inter-tight text-[14px] md:text-[15px] font-semibold tracking-tight transition-all duration-500 ease-premium cursor-pointer ${variantStyles[variant]} ${className}`
+  const baseStyles = `group relative inline-flex h-12 md:h-14 items-center justify-between gap-3 md:gap-4 overflow-hidden rounded-full pl-6 pr-2 font-inter-tight text-[0.875rem] md:text-[0.9375rem] font-semibold tracking-tight transition-all duration-500 ease-premium cursor-pointer ${variantStyles[variant]} ${className}`
 
   const innerContent = (
     <>

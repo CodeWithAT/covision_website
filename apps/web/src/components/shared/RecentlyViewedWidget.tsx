@@ -40,7 +40,7 @@ function getCategoryVisual(category: RecentlyViewedItem['category']) {
     case 'cloud':
       return {
         icon: Cloud,
-        gradient: 'from-[#18181C] via-[#27272A] to-[#3F3F46]',
+        gradient: 'from-[#1C2541] via-[#27272A] to-[#3F3F46]',
       }
     case 'saas':
       return {
@@ -61,7 +61,7 @@ function getCategoryVisual(category: RecentlyViewedItem['category']) {
     default:
       return {
         icon: Code2,
-        gradient: 'from-[#09090B] via-[#0052cb] to-[#2563eb]',
+        gradient: 'from-[#0B132B] via-[#0052cb] to-[#2563eb]',
       }
   }
 }
@@ -162,17 +162,17 @@ export const RecentlyViewedWidget: React.FC = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="w-[310px] sm:w-[340px] rounded-2xl bg-white/98 dark:bg-[#111114]/98 backdrop-blur-xl border border-slate-200/95 dark:border-white/15 shadow-[0_24px_60px_-15px_rgba(10,22,40,0.22)] overflow-hidden"
+            className="w-[310px] sm:w-[340px] rounded-2xl bg-white/98 dark:bg-[#1C2541]/98 backdrop-blur-xl border border-slate-200/95 dark:border-[#3A506B]/85 shadow-[0_24px_60px_-15px_rgba(10,22,40,0.22)] overflow-hidden"
           >
             {/* Header matching uploaded executive reference */}
-            <div className="px-4 py-3.5 border-b border-slate-100 dark:border-white/10 flex items-center justify-between gap-2">
+            <div className="px-4 py-3.5 border-b border-slate-100 dark:border-[#3A506B]/65 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <History className="size-4 text-[#0052cb] dark:text-zinc-200" aria-hidden="true" />
-                <span className="font-bricolage text-sm font-bold text-[#0A1628] dark:text-zinc-100">
+                <History className="size-4 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
+                <span className="font-bricolage text-sm font-bold text-[#0A1628] dark:text-slate-100">
                   Recently Viewed
                 </span>
                 {hasHistory ? (
-                  <span className="px-1.5 py-0.5 rounded-full bg-blue-50 dark:bg-white/[0.08] text-[#0052cb] dark:text-zinc-300 text-[10px] font-mono font-bold">
+                  <span className="px-1.5 py-0.5 rounded-full bg-blue-50 dark:bg-white/[0.08] text-[#0052cb] dark:text-slate-300 text-[0.625rem] font-mono font-bold">
                     {items.length}
                   </span>
                 ) : null}
@@ -183,7 +183,7 @@ export const RecentlyViewedWidget: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleClear}
-                    className="text-[11px] font-semibold text-[#0052cb] dark:text-zinc-200 hover:underline cursor-pointer bg-transparent border-0 p-0"
+                    className="text-[0.6875rem] font-semibold text-[#0052cb] dark:text-slate-200 hover:underline cursor-pointer bg-transparent border-0 p-0"
                   >
                     Clear All
                   </button>
@@ -192,7 +192,7 @@ export const RecentlyViewedWidget: React.FC = () => {
                   type="button"
                   onClick={() => setIsOpen(false)}
                   aria-label="Minimize Recently Viewed panel"
-                  className="size-6 rounded-lg text-slate-600 dark:text-zinc-300 hover:text-[#0A1628] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center cursor-pointer transition-colors"
+                  className="size-6 rounded-lg text-slate-600 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#5BC0BE] hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center cursor-pointer transition-colors"
                 >
                   <X className="size-3.5" aria-hidden="true" />
                 </button>
@@ -201,7 +201,7 @@ export const RecentlyViewedWidget: React.FC = () => {
 
             {/* Subtle subtitle when showing starter quick-explore items */}
             {!hasHistory ? (
-              <div className="px-4 pt-2.5 text-[11px] font-mono text-slate-600 dark:text-zinc-400 uppercase tracking-wider">
+              <div className="px-4 pt-2.5 text-[0.6875rem] font-mono text-slate-600 dark:text-slate-300 uppercase tracking-wider">
                 Quick Explore Capabilities
               </div>
             ) : null}
@@ -224,8 +224,8 @@ export const RecentlyViewedWidget: React.FC = () => {
                     }}
                     className={`flex items-center gap-3 p-2.5 rounded-xl border transition-all group ${
                       isCurrent
-                        ? 'bg-blue-50/70 dark:bg-white/[0.06] border-blue-200 dark:border-white/20'
-                        : 'bg-white dark:bg-[#18181C] hover:bg-slate-50 dark:hover:bg-[#222228] border-slate-100 dark:border-white/10 hover:border-blue-200/80 dark:hover:border-white/25'
+                        ? 'bg-blue-50/70 dark:bg-[#3A506B]/45 border-blue-200 dark:border-[#3A506B]'
+                        : 'bg-white dark:bg-[#1C2541] hover:bg-slate-50 dark:hover:bg-[#3A506B] border-slate-100 dark:border-[#3A506B]/65 hover:border-blue-200/80 dark:hover:border-[#5BC0BE]/60'
                     }`}
                   >
                     <div
@@ -234,15 +234,15 @@ export const RecentlyViewedWidget: React.FC = () => {
                       <Icon className="size-5 text-zinc-200" aria-hidden="true" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="font-bricolage text-[13px] font-bold text-[#0A1628] dark:text-zinc-100 group-hover:text-[#0052cb] dark:group-hover:text-[#E5C07B] truncate transition-colors">
+                      <div className="font-bricolage text-[0.8125rem] font-bold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] truncate transition-colors">
                         {item.title}
                       </div>
-                      <div className="text-[11px] text-slate-500 dark:text-zinc-400 line-clamp-2 leading-snug mt-0.5">
+                      <div className="text-[0.6875rem] text-slate-500 dark:text-slate-300 line-clamp-2 leading-snug mt-0.5">
                         {item.subtitle}
                       </div>
                     </div>
                     <ChevronRight
-                      className="size-4 text-slate-600 dark:text-zinc-400 group-hover:text-[#0052cb] dark:group-hover:text-[#E5C07B] group-hover:translate-x-0.5 transition-all shrink-0"
+                      className="size-4 text-slate-600 dark:text-slate-300 group-hover:text-[#0052cb] dark:group-hover:text-[#5BC0BE] group-hover:translate-x-0.5 transition-all shrink-0"
                       aria-hidden="true"
                     />
                   </SmartLink>
@@ -251,12 +251,12 @@ export const RecentlyViewedWidget: React.FC = () => {
             </div>
 
             {/* Footer Action */}
-            <div className="px-4 py-3 border-t border-slate-100 dark:border-white/10 bg-slate-50/70 dark:bg-[#0E0E11] flex items-center justify-center">
+            <div className="px-4 py-3 border-t border-slate-100 dark:border-[#3A506B]/65 bg-slate-50/70 dark:bg-[#0B132B] flex items-center justify-center">
               {displayedList.length > 3 ? (
                 <button
                   type="button"
                   onClick={() => setShowAll((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-zinc-200 hover:underline cursor-pointer bg-transparent border-0 p-0"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-slate-200 hover:underline cursor-pointer bg-transparent border-0 p-0"
                 >
                   <span>{showAll ? 'Show Less' : `View All Recent Pages (${displayedList.length})`}</span>
                   <ArrowRight className="size-3.5" aria-hidden="true" />
@@ -265,7 +265,7 @@ export const RecentlyViewedWidget: React.FC = () => {
                 <SmartLink
                   href="/services"
                   onClick={() => setIsOpen(false)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-zinc-200 hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-[#5BC0BE] hover:underline"
                 >
                   <span>Explore All Capabilities</span>
                   <ArrowRight className="size-3.5" aria-hidden="true" />
@@ -286,14 +286,14 @@ export const RecentlyViewedWidget: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
             whileHover={{ y: -2 }}
-            className="group relative inline-flex items-center justify-center h-11 min-w-11 px-3 rounded-full bg-white/95 dark:bg-[#111114]/95 backdrop-blur-xl border border-slate-200/95 dark:border-white/20 hover:border-[#0052cb]/50 dark:hover:border-white/30 focus-visible:border-[#0052cb]/50 shadow-[0_8px_24px_-8px_rgba(10,22,40,0.16)] text-xs font-semibold text-[#0A1628] dark:text-zinc-100 hover:text-[#0052cb] dark:hover:text-[#E5C07B] transition-all cursor-pointer"
+            className="group relative inline-flex items-center justify-center h-11 min-w-11 px-3 rounded-full bg-white/95 dark:bg-[#1C2541]/95 backdrop-blur-xl border border-slate-200/95 dark:border-[#3A506B] hover:border-[#0052cb]/50 dark:hover:border-[#5BC0BE]/70 focus-visible:border-[#0052cb]/50 shadow-[0_8px_24px_-8px_rgba(10,22,40,0.16)] text-xs font-semibold text-[#0A1628] dark:text-slate-100 hover:text-[#0052cb] dark:hover:text-[#5BC0BE] transition-all cursor-pointer"
           >
-            <History className="size-4 text-[#0052cb] dark:text-zinc-200 shrink-0" aria-hidden="true" />
+            <History className="size-4 2xl:size-4.5 text-[#0052cb] dark:text-[#5BC0BE] shrink-0" aria-hidden="true" />
             <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-200 group-hover:max-w-[140px] group-hover:opacity-100 group-hover:ml-2 group-focus-visible:max-w-[140px] group-focus-visible:opacity-100 group-focus-visible:ml-2">
               Recently Viewed
             </span>
             {hasHistory ? (
-              <span className="size-5 rounded-full bg-[#0052cb] text-white text-[10px] font-mono font-bold flex items-center justify-center">
+              <span className="size-5 rounded-full bg-[#0052cb] dark:bg-[#5BC0BE] text-white dark:text-[#0B132B] text-[0.625rem] font-mono font-bold flex items-center justify-center">
                 {items.length}
               </span>
             ) : null}

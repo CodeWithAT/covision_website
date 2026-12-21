@@ -44,7 +44,7 @@ export const SafeMediaImage: React.FC<SafeMediaImageProps> = ({
         className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#F8FAFC] to-slate-100 text-neutral-500 ${containerClassName || className}`}
       >
         <ImageOff className="size-6 text-neutral-400 mb-1.5" aria-hidden="true" />
-        <span className="font-mono text-[10px] uppercase tracking-wider px-3 text-center">
+        <span className="font-mono text-[0.625rem] uppercase tracking-wider px-3 text-center">
           Visual Pending
         </span>
       </div>
