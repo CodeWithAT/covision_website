@@ -1,20 +1,32 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { ADMIN_ROLES } from '../../../../server/db'
-import { jsonSuccess, requireAdminApiAuth } from '../../../../server/http/api-helpers'
+import {
+  adminJsonOk,
+  requireAdminPermission,
+  resolvePayloadCmsAdminUrl,
+} from '../../../../server/admin/http-guard'
+import {
+  getAdminRoleLabel,
+  getRolePermissions,
+} from '../../../../server/admin/permissions'
 
 export const Route = createFileRoute('/api/admin/auth/me')({
   server: {
     handlers: {
       GET: async ({ request }) => {
-        const auth = await requireAdminApiAuth(request, ADMIN_ROLES)
-        if (!auth.ok) return auth.response
+        const guard = await requireAdminPermission(request, 'dashboard:view')
+        if (!guard.ok) return guard.response
 
-        return jsonSuccess(
+        const { user } = guard.auth
+        return adminJsonOk(
           {
-            ok: true,
-            user: auth.context.user,
+            user: {
+              ...user,
+              roleLabel: getAdminRoleLabel(user.role),
+              permissions: getRolePermissions(user.role),
+            },
+            cmsAdminUrl: resolvePayloadCmsAdminUrl(),
           },
-          { status: 200, correlationId: auth.correlationId },
+          { status: 200, correlationId: guard.correlationId },
         )
       },
     },

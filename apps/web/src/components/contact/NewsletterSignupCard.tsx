@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
 import { AlertCircle, CheckCircle2, Loader2, Mail } from 'lucide-react'
+import { trackAnalyticsEvent } from '../../lib/analytics'
 import { HoverArrow } from '../ui/HoverArrow'
 
 interface NewsletterSignupCardProps {
@@ -65,6 +66,14 @@ export const NewsletterSignupCard: React.FC<NewsletterSignupCardProps> = ({
       }
 
       setStatusData({ status: json.subscription.status })
+      trackAnalyticsEvent(
+        'newsletter_subscribed',
+        {
+          page_path: pathname || '/',
+          category: 'newsletter',
+        },
+        { dedupeKey: `nl:${json.subscription.id}` },
+      )
       setEmail('')
       setFullName('')
       setConsentAccepted(false)

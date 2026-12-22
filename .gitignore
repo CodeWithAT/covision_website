@@ -26,8 +26,16 @@ dist-ssr
 .vercel
 
 # POC & Workspace build artifacts & local secrets
+.env
+.env.*
+!.env.example
+!.env.poc.example
+apps/**/.env
+apps/**/.env.*
+!apps/**/.env.example
 .env.poc
 .env.poc.local
+docker-compose.staging.override.yml
 poc/**/node_modules
 poc/**/.next
 poc/**/.output

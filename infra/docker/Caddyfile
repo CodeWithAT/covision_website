@@ -8,14 +8,15 @@
 
 	@preview path /preview/* /api/preview/*
 	header @preview -X-Frame-Options
-	header @preview Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self'; frame-ancestors 'self' {$PUBLIC_CMS_ORIGIN:https://cms.covisioninfotech.com}; base-uri 'self'; form-action 'self'"
+	header @preview Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self'; frame-ancestors 'self' {$PUBLIC_CMS_ORIGIN:https://cms.covisioninfotech.com}; base-uri 'self'; form-action 'self'; object-src 'none'"
 
 	@public not path /preview/* /api/preview/*
 	header @public X-Frame-Options "SAMEORIGIN"
 	header @public Referrer-Policy "strict-origin-when-cross-origin"
-	header @public Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+	header @public Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
 
 	reverse_proxy web:3000 {
+		header_down -Content-Security-Policy
 		header_up X-Real-IP {remote_host}
 	}
 }

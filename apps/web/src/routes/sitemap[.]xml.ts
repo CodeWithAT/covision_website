@@ -1,10 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { STATIC_INDEXABLE_ROUTES } from '@covision/shared'
 import {
+  fetchPublishedAuthors,
   fetchPublishedBlogPosts,
   fetchPublishedCaseStudies,
   fetchPublishedCategories,
-  fetchPublishedPageBySlug,
+  fetchPublishedPages,
   fetchPublishedResources,
   fetchPublishedSaaSProducts,
   fetchPublishedServices,
@@ -28,12 +29,32 @@ interface SitemapEntry {
   priority: string
 }
 
+const STATIC_ROUTE_TO_PAGE_SLUG: Record<string, string> = {
+  '/': 'home',
+  '/services': 'services',
+  '/industries': 'industries',
+  '/saas': 'saas',
+  '/ai': 'ai',
+  '/living-tech': 'living-tech',
+  '/clients': 'clients',
+  '/case-studies': 'case-studies',
+  '/about': 'about',
+  '/careers': 'careers',
+  '/contact': 'contact',
+  '/insights': 'insights',
+  '/blog': 'blog',
+  '/videos': 'videos',
+  '/resources': 'resources',
+  '/security': 'security',
+}
+
 export const Route = createFileRoute('/sitemap.xml')({
   server: {
     handlers: {
       GET: async () => {
         const [
           chrome,
+          pagesRes,
           servicesRes,
           saasRes,
           caseStudiesRes,
@@ -41,9 +62,10 @@ export const Route = createFileRoute('/sitemap.xml')({
           videosRes,
           resourcesRes,
           categoriesRes,
-          homePageRes,
+          authorsRes,
         ] = await Promise.all([
           fetchSiteChromeGlobals(),
+          fetchPublishedPages(),
           fetchPublishedServices(),
           fetchPublishedSaaSProducts(),
           fetchPublishedCaseStudies(),
@@ -51,7 +73,7 @@ export const Route = createFileRoute('/sitemap.xml')({
           fetchPublishedVideos({ limit: 100 }),
           fetchPublishedResources({ limit: 100 }),
           fetchPublishedCategories(),
-          fetchPublishedPageBySlug('home'),
+          fetchPublishedAuthors(),
         ])
 
         const baseUrl = (
@@ -61,6 +83,8 @@ export const Route = createFileRoute('/sitemap.xml')({
         )
           .trim()
           .replace(/\/+$/, '')
+
+        const cmsPageBySlug = new Map(pagesRes.pages.map((p) => [p.slug, p]))
 
         const seenPaths = new Set<string>()
         const entries: SitemapEntry[] = []
@@ -82,8 +106,13 @@ export const Route = createFileRoute('/sitemap.xml')({
         }
 
         for (const staticPath of STATIC_INDEXABLE_ROUTES) {
+          const slug = STATIC_ROUTE_TO_PAGE_SLUG[staticPath]
+          const cmsPage = slug ? cmsPageBySlug.get(slug) : undefined
+          if (cmsPage && (cmsPage.seo?.noIndex || cmsPage.pageType === 'archive')) {
+            continue
+          }
           addEntry(staticPath, {
-            lastmod: staticPath === '/' ? homePageRes.page?.updatedAt : undefined,
+            lastmod: cmsPage?.updatedAt,
             changefreq: staticPath === '/' || staticPath === '/insights' ? 'weekly' : 'monthly',
             priority: staticPath === '/' ? '1.0' : '0.8',
           })
@@ -146,6 +175,15 @@ export const Route = createFileRoute('/sitemap.xml')({
         for (const cat of categoriesRes.categories) {
           addEntry(`/categories/${cat.slug}`, {
             changefreq: 'weekly',
+            priority: '0.5',
+          })
+        }
+
+        for (const author of authorsRes.authors) {
+          if (!author.slug) continue
+          addEntry(`/authors/${author.slug}`, {
+            lastmod: author.updatedAt,
+            changefreq: 'monthly',
             priority: '0.5',
           })
         }

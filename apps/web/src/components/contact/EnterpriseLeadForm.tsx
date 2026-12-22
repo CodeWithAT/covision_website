@@ -321,14 +321,37 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
         responseSla: activeConfig.responseSla,
       })
 
-      trackAnalyticsEvent('lead_form_submitted', {
-        intent,
-        product_slug:
-          (intent === 'demo' || intent === 'support') && selectedProduct
-            ? selectedProduct
-            : undefined,
-        replayed: Boolean(json.replayed),
-      })
+      trackAnalyticsEvent(
+        'lead_form_submitted',
+        {
+          intent,
+          page_path: pathname || '/contact',
+          product_slug:
+            (intent === 'demo' || intent === 'support') && selectedProduct
+              ? selectedProduct
+              : undefined,
+          replayed: Boolean(json.replayed),
+        },
+        { dedupeKey: `lead:${idempotencyKey}` },
+      )
+
+      if (
+        intent === 'project' ||
+        intent === 'demo' ||
+        intent === 'technical' ||
+        Boolean(formattedCallSlot)
+      ) {
+        trackAnalyticsEvent(
+          'consultation_requested',
+          {
+            intent,
+            page_path: pathname || '/contact',
+            product_slug: intent === 'demo' && selectedProduct ? selectedProduct : undefined,
+            replayed: Boolean(json.replayed),
+          },
+          { dedupeKey: `consult:${idempotencyKey}` },
+        )
+      }
 
       if (typeof window !== 'undefined') {
         requestAnimationFrame(() => {

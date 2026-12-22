@@ -2,11 +2,12 @@ import { createFileRoute, notFound } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { setResponseStatus } from '@tanstack/react-start/server'
 import { Download } from 'lucide-react'
+import { serializeJsonLdSafe } from '@covision/shared'
 import { LexicalRenderer } from '../components/LexicalRenderer'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { CmsEmptyState } from '../components/ui/CmsStates'
 import { resolveMediaUrl, resolvePublicMediaBaseUrl } from '../lib/media-url'
-import { buildHeadMeta } from '../lib/seo'
+import { buildHeadMeta, buildWebPageSchema, resolveCanonicalBaseUrl } from '../lib/seo'
 import { fetchPublishedResourceBySlug, fetchSiteChromeGlobals } from '../server/cms/content-api'
 
 const getResourceBySlugFn = createServerFn({ method: 'GET' })
@@ -66,8 +67,20 @@ function ResourceDetailPage() {
 
   const attachmentUrl = resolveMediaUrl(resource.attachment, chrome.publicMediaBaseUrl)
 
+  const resourceJsonLd = buildWebPageSchema({
+    name: resource.title,
+    description: resource.summary,
+    pathname: `/resources/${resource.slug}`,
+    canonicalBaseUrl: resolveCanonicalBaseUrl(chrome.globalSeo),
+    dateModified: resource.updatedAt,
+  })
+
   return (
     <div className="w-full overflow-x-clip">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLdSafe(resourceJsonLd) }}
+      />
       <PageHeroBanner
         eyebrow={resource.resourceType}
         headline={resource.title}

@@ -5,8 +5,15 @@ import { extractAllowedVideoEmbedUrl, serializeJsonLdSafe } from '@covision/shar
 import { LexicalRenderer } from '../components/LexicalRenderer'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { CmsEmptyState } from '../components/ui/CmsStates'
+import { extractPlainTextFromLexicalNode } from '../lib/cms-section-adapters'
 import { resolveMediaUrl, resolvePublicMediaBaseUrl } from '../lib/media-url'
-import { buildHeadMeta } from '../lib/seo'
+import {
+  buildCanonicalUrl,
+  buildHeadMeta,
+  buildWebPageSchema,
+  formatIso8601Duration,
+  resolveCanonicalBaseUrl,
+} from '../lib/seo'
 import { fetchPublishedVideoBySlug, fetchSiteChromeGlobals } from '../server/cms/content-api'
 
 const getVideoBySlugFn = createServerFn({ method: 'GET' })
@@ -66,29 +73,56 @@ function VideoDetailPage() {
   }
 
   const publicMediaBaseUrl = chrome.publicMediaBaseUrl
+  const canonicalBase = resolveCanonicalBaseUrl(chrome.globalSeo)
+  const pageUrl = buildCanonicalUrl(`/videos/${video.slug}`, canonicalBase) || `${canonicalBase}/videos/${video.slug}`
   const embedUrl = extractAllowedVideoEmbedUrl(video.videoUrl)
   const thumbUrl = resolveMediaUrl(video.thumbnail, publicMediaBaseUrl)
+  const isoDuration = formatIso8601Duration(video.durationSeconds)
+  const plainTranscript = video.transcript?.root
+    ? extractPlainTextFromLexicalNode(video.transcript.root).trim()
+    : ''
 
-  const videoJsonLd = embedUrl
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'VideoObject',
+  const videoGraphJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildWebPageSchema({
+        includeContext: false,
         name: video.title,
         description: video.summary,
-        embedUrl,
-        ...(thumbUrl ? { thumbnailUrl: thumbUrl } : {}),
-        ...(video.publishedAt ? { uploadDate: video.publishedAt } : {}),
-      }
-    : null
+        pathname: `/videos/${video.slug}`,
+        canonicalBaseUrl: canonicalBase,
+        dateModified: video.updatedAt || video.publishedAt,
+      }),
+      ...(embedUrl
+        ? [
+            {
+              '@type': 'VideoObject',
+              '@id': `${pageUrl}#video`,
+              name: video.title,
+              description: video.summary,
+              embedUrl,
+              url: pageUrl,
+              ...(thumbUrl ? { thumbnailUrl: thumbUrl } : {}),
+              ...(video.publishedAt ? { uploadDate: video.publishedAt } : {}),
+              ...(isoDuration ? { duration: isoDuration } : {}),
+              ...(plainTranscript ? { transcript: plainTranscript.slice(0, 4000) } : {}),
+              publisher: {
+                '@type': 'Organization',
+                name: chrome.websiteSettings?.siteName || 'CoVision Infotech',
+                url: `${canonicalBase}/`,
+              },
+            },
+          ]
+        : []),
+    ],
+  }
 
   return (
     <div className="w-full overflow-x-clip">
-      {videoJsonLd ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLdSafe(videoJsonLd) }}
-        />
-      ) : null}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLdSafe(videoGraphJsonLd) }}
+      />
 
       <PageHeroBanner
         eyebrow="Video Session"

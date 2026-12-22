@@ -5,6 +5,11 @@ import { invalidateContentCache } from '../../../server/cms/content-api'
 import { recordAuditEvent } from '../../../server/db'
 import { resolveCorrelationId } from '../../../server/observability/correlation'
 import { writeStructuredLog } from '../../../server/observability/logger'
+import {
+  buildIndexNowTargetUrls,
+  resolveIndexNowConfig,
+  submitIndexNowUrls,
+} from '../../../server/seo/indexnow'
 
 const WebhookPayloadSchema = z.object({
   event: z.enum(['publish', 'unpublish', 'delete', 'global_update']),
@@ -52,16 +57,36 @@ export const Route = createFileRoute('/api/webhooks/cms-revalidate')({
           parsed.data.slug,
         )
 
+        const indexNowConfig = resolveIndexNowConfig()
+        const indexNowUrls = buildIndexNowTargetUrls({
+          collection: parsed.data.collection,
+          slug: parsed.data.slug,
+          event: parsed.data.event,
+          publicBaseUrl: indexNowConfig.publicBaseUrl,
+        })
+        const indexNowResult = await submitIndexNowUrls(indexNowUrls, {
+          config: indexNowConfig,
+          correlationId,
+        })
+
+        const clientIp = request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip')
+
         await recordAuditEvent({
           actorType: 'cms_webhook',
           action: `cms.${parsed.data.event}`,
           resourceType: parsed.data.collection,
           resourceId: parsed.data.slug ?? null,
           correlationId,
-          rawIp: request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip'),
+          rawIp: clientIp,
           metadata: {
             revalidated: cacheResult,
             contentCacheResult,
+            indexNow: {
+              attempted: indexNowResult.attempted,
+              ok: indexNowResult.ok,
+              submittedCount: indexNowResult.submittedCount,
+              skippedReason: indexNowResult.skippedReason ?? null,
+            },
           },
         })
 
@@ -70,12 +95,19 @@ export const Route = createFileRoute('/api/webhooks/cms-revalidate')({
           event: parsed.data.event,
           collection: parsed.data.collection,
           slug: parsed.data.slug ?? null,
+          indexNowSubmitted: indexNowResult.submittedCount,
         })
 
         return Response.json({
           ok: true,
           revalidated: cacheResult,
           loggedToAppDb: true,
+          indexNow: {
+            attempted: indexNowResult.attempted,
+            ok: indexNowResult.ok,
+            submittedCount: indexNowResult.submittedCount,
+            skippedReason: indexNowResult.skippedReason,
+          },
         })
       },
     },

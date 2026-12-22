@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { motion } from 'framer-motion'
-import { PageBuilderBlockSchema } from '@covision/shared'
+import { PageBuilderBlockSchema, serializeJsonLdSafe } from '@covision/shared'
 import { ArchitecturalContactSection } from '../components/contact/ArchitecturalContactSection'
 import { PageBuilderRenderer } from '../components/blocks/PageBuilderRenderer'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
@@ -21,7 +21,7 @@ import {
   sanitizePublicClaimText,
 } from '../lib/credibility-governance'
 import { resolvePublicMediaBaseUrl } from '../lib/media-url'
-import { buildHeadMeta } from '../lib/seo'
+import { buildHeadMeta, buildWebPageSchema, resolveCanonicalBaseUrl } from '../lib/seo'
 import {
   fetchPublishedPageBySlug,
   fetchPublishedSaaSProducts,
@@ -91,8 +91,21 @@ function SaaSIndexPage() {
       ? firstHeroParsed.data
       : null
 
+  const saasIndexJsonLd = buildWebPageSchema({
+    type: 'CollectionPage',
+    name: page?.title || 'SaaS Platforms Suite — CoVision Infotech',
+    description: sanitizePublicClaimText(page?.summary) || 'Enterprise CRM, HRMS & ATS, and FinTech platforms engineered for production teams.',
+    pathname: '/saas',
+    canonicalBaseUrl: resolveCanonicalBaseUrl(chrome.globalSeo),
+    dateModified: page?.updatedAt,
+  })
+
   return (
     <div className="w-full overflow-x-clip bg-paper text-ink">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLdSafe(saasIndexJsonLd) }}
+      />
       {cmsUnavailable ? (
         <div className="mx-auto max-w-7xl px-4 pt-24">
           <CmsErrorBanner />

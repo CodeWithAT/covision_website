@@ -1,6 +1,6 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
-import { isPubliclyRenderable } from '@covision/shared'
+import { isPubliclyRenderable, serializeJsonLdSafe } from '@covision/shared'
 import { setResponseStatus } from '@tanstack/react-start/server'
 import { CheckCircle2, Layers, ShieldCheck, Users } from 'lucide-react'
 import { LexicalRenderer } from '../components/LexicalRenderer'
@@ -17,7 +17,7 @@ import {
 } from '../lib/credibility-governance'
 import { getBalancedDividerGridClass, getBalancedGridClass } from '../lib/layout-grid'
 import { resolvePublicMediaBaseUrl } from '../lib/media-url'
-import { buildHeadMeta } from '../lib/seo'
+import { buildHeadMeta, buildWebPageSchema, resolveCanonicalBaseUrl } from '../lib/seo'
 import {
   fetchPublishedCaseStudies,
   fetchPublishedCaseStudyBySlug,
@@ -98,8 +98,20 @@ function CaseStudyDetailPage() {
   const clientName = safeStudy.clientName
   const industryName = safeStudy.industryLabel
 
+  const caseStudyPageJsonLd = buildWebPageSchema({
+    name: safeStudy.title,
+    description: safeStudy.summary,
+    pathname: `/case-studies/${caseStudy.slug}`,
+    canonicalBaseUrl: resolveCanonicalBaseUrl(chrome.globalSeo),
+    dateModified: caseStudy.updatedAt,
+  })
+
   return (
     <div className="w-full overflow-x-clip bg-paper font-inter-tight text-[#0A1628] dark:text-slate-100">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLdSafe(caseStudyPageJsonLd) }}
+      />
       <PageHeroBanner
         eyebrow={`${clientName} • ${industryName}`}
         headline={safeStudy.title}

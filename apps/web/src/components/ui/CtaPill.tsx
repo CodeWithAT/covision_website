@@ -1,5 +1,6 @@
 import React from 'react'
 import { ArrowUpRight } from 'lucide-react'
+import { trackAnalyticsEvent } from '../../lib/analytics'
 import { sanitizeLinkUrl } from '../../lib/security'
 import { SmartLink } from './SmartLink'
 
@@ -10,6 +11,7 @@ interface CtaPillProps {
   variant?: 'light' | 'dark' | 'brand' | 'glass'
   className?: string
   icon?: React.ReactNode
+  ctaLocation?: string
 }
 
 export const CtaPill: React.FC<CtaPillProps> = ({
@@ -19,6 +21,7 @@ export const CtaPill: React.FC<CtaPillProps> = ({
   variant = 'dark',
   className = '',
   icon,
+  ctaLocation,
 }) => {
   const variantStyles = {
     dark: 'bg-[#0A1628] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B] hover:bg-[#0052cb] dark:hover:bg-[#91DFD3]',
@@ -35,6 +38,14 @@ export const CtaPill: React.FC<CtaPillProps> = ({
   }
 
   const baseStyles = `group relative inline-flex h-12 md:h-14 items-center justify-between gap-3 md:gap-4 overflow-hidden rounded-full pl-6 pr-2 font-inter-tight text-[0.875rem] md:text-[0.9375rem] font-semibold tracking-tight transition-all duration-500 ease-premium cursor-pointer ${variantStyles[variant]} ${className}`
+
+  const handleCtaTrack = () => {
+    const pagePath = typeof window !== 'undefined' ? window.location.pathname || '/' : '/'
+    trackAnalyticsEvent('cta_clicked', {
+      cta_location: ctaLocation || (typeof href === 'string' ? href.slice(0, 60) : 'cta_button'),
+      page_path: pagePath,
+    })
+  }
 
   const innerContent = (
     <>
@@ -58,14 +69,21 @@ export const CtaPill: React.FC<CtaPillProps> = ({
   const safeHref = sanitizeLinkUrl(href)
   if (safeHref) {
     return (
-      <SmartLink href={safeHref} className={baseStyles}>
+      <SmartLink href={safeHref} className={baseStyles} onClick={handleCtaTrack}>
         {innerContent}
       </SmartLink>
     )
   }
 
   return (
-    <button onClick={onClick} type="button" className={baseStyles}>
+    <button
+      onClick={() => {
+        handleCtaTrack()
+        onClick?.()
+      }}
+      type="button"
+      className={baseStyles}
+    >
       {innerContent}
     </button>
   )

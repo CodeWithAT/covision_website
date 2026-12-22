@@ -109,6 +109,7 @@ export const CategorySchema = z
     name: z.string(),
     slug: z.string(),
     description: z.string().nullable().optional(),
+    updatedAt: z.string().optional(),
   })
   
 export type CategoryDto = z.infer<typeof CategorySchema>
@@ -144,6 +145,7 @@ export const AuthorSchema = z
     avatar: MediaRefSchema,
     profileUrl: z.string().nullable().optional(),
     verificationStatus: VerificationStatusSchema.optional(),
+    updatedAt: z.string().optional(),
   })
   
 export type AuthorDto = z.infer<typeof AuthorSchema>
@@ -684,6 +686,7 @@ export const HomepageGlobalSchema = z
     heroStats: z.array(z.union([StatisticSchema, z.number(), z.string()])).default([]),
     sections: z.array(z.any()).default([]),
     seo: SeoFieldsSchema,
+    updatedAt: z.string().optional(),
   })
   
 export type HomepageGlobalDto = z.infer<typeof HomepageGlobalSchema>

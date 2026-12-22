@@ -88,7 +88,11 @@ function ContactPage() {
       ) : null}
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-1">
-        <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} tone="light" />
+        <Breadcrumbs
+          items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
+          canonicalBaseUrl={chrome.globalSeo?.canonicalBaseUrl}
+          tone="light"
+        />
       </div>
 
       <ArchitecturalContactSection

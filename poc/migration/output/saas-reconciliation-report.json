@@ -1,0 +1,245 @@
+{
+  "phase": "6.2",
+  "startedAt": "2026-12-21T12:15:26.930Z",
+  "cmsBaseUrl": "http://localhost:8081",
+  "media": [
+    {
+      "filename": "product_crm_editorial.jpg",
+      "action": "reused_existing",
+      "mediaId": 121,
+      "url": "/api/media/file/product_crm_editorial.jpg",
+      "sha256": "243e7e5fabe261c652fb5f37efacc389fc8ab20235438d7abe2c7a68965d73e7"
+    },
+    {
+      "filename": "product_hrms_editorial.jpg",
+      "action": "reused_existing",
+      "mediaId": 122,
+      "url": "/api/media/file/product_hrms_editorial.jpg",
+      "sha256": "c73c13b18096acd20fa16a5997f3def0ea17bf56cc9a4378b27aae5458190de7"
+    },
+    {
+      "filename": "product_wealthfound_editorial.jpg",
+      "action": "reused_existing",
+      "mediaId": 123,
+      "url": "/api/media/file/product_wealthfound_editorial.jpg",
+      "sha256": "86597e8e8b0686b41decd6586e2c538a0fdea15307819791a6b6e0daeadead1a"
+    }
+  ],
+  "technologies": [
+    {
+      "slug": "react",
+      "action": "reused_existing",
+      "id": 148
+    },
+    {
+      "slug": "typescript",
+      "action": "reused_existing",
+      "id": 6
+    },
+    {
+      "slug": "tanstack-router",
+      "action": "reused_existing",
+      "id": 149
+    },
+    {
+      "slug": "tanstack-query",
+      "action": "reused_existing",
+      "id": 29
+    },
+    {
+      "slug": "hono-js",
+      "action": "reused_existing",
+      "id": 150
+    },
+    {
+      "slug": "postgresql",
+      "action": "reused_existing",
+      "id": 50
+    },
+    {
+      "slug": "drizzle-orm",
+      "action": "reused_existing",
+      "id": 151
+    },
+    {
+      "slug": "redis",
+      "action": "reused_existing",
+      "id": 80
+    },
+    {
+      "slug": "elastic-search",
+      "action": "reused_existing",
+      "id": 152
+    },
+    {
+      "slug": "tiptap",
+      "action": "reused_existing",
+      "id": 153
+    },
+    {
+      "slug": "razorpay",
+      "action": "reused_existing",
+      "id": 154
+    },
+    {
+      "slug": "vite",
+      "action": "reused_existing",
+      "id": 155
+    },
+    {
+      "slug": "docker",
+      "action": "reused_existing",
+      "id": 48
+    },
+    {
+      "slug": "circleci",
+      "action": "reused_existing",
+      "id": 156
+    },
+    {
+      "slug": "vercel",
+      "action": "reused_existing",
+      "id": 157
+    }
+  ],
+  "legacyArchived": [
+    {
+      "id": 5,
+      "slug": "datapulse-bi",
+      "action": "already_archived",
+      "_status": "draft",
+      "verificationStatus": "OBSOLETE"
+    },
+    {
+      "id": 4,
+      "slug": "coui-studio",
+      "action": "already_archived",
+      "_status": "draft",
+      "verificationStatus": "OBSOLETE"
+    },
+    {
+      "id": 3,
+      "slug": "coedge-fabric",
+      "action": "already_archived",
+      "_status": "draft",
+      "verificationStatus": "OBSOLETE"
+    },
+    {
+      "id": 2,
+      "slug": "cogniflow-ai",
+      "action": "already_archived",
+      "_status": "draft",
+      "verificationStatus": "OBSOLETE"
+    },
+    {
+      "id": 1,
+      "slug": "cocommerce",
+      "action": "already_archived",
+      "_status": "draft",
+      "verificationStatus": "OBSOLETE"
+    }
+  ],
+  "canonicalUpserted": [
+    {
+      "id": 6,
+      "slug": "multi-tenant-crm",
+      "action": "updated_published"
+    },
+    {
+      "id": 7,
+      "slug": "enterprise-hrms-ats",
+      "action": "updated_published"
+    },
+    {
+      "id": 8,
+      "slug": "wealthfound",
+      "action": "updated_published"
+    }
+  ],
+  "verification": {
+    "publicCount": 3,
+    "publicSlugs": [
+      "multi-tenant-crm",
+      "enterprise-hrms-ats",
+      "wealthfound"
+    ],
+    "totalPreservedCount": 8,
+    "publicDocs": [
+      {
+        "id": 6,
+        "slug": "multi-tenant-crm",
+        "name": "Multi-Tenant CRM & Client Ticket Management Platform",
+        "_status": "published",
+        "verificationStatus": "VERIFIED",
+        "heroFilename": "product_crm_editorial.jpg"
+      },
+      {
+        "id": 7,
+        "slug": "enterprise-hrms-ats",
+        "name": "Enterprise HRMS & ATS Platform",
+        "_status": "published",
+        "verificationStatus": "VERIFIED",
+        "heroFilename": "product_hrms_editorial.jpg"
+      },
+      {
+        "id": 8,
+        "slug": "wealthfound",
+        "name": "Wealthfound — Mutual Fund & Investment Backend Engine",
+        "_status": "published",
+        "verificationStatus": "VERIFIED",
+        "heroFilename": "product_wealthfound_editorial.jpg"
+      }
+    ],
+    "draftDocs": [
+      {
+        "id": 6,
+        "slug": "multi-tenant-crm",
+        "_status": "published",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": 7,
+        "slug": "enterprise-hrms-ats",
+        "_status": "published",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": 8,
+        "slug": "wealthfound",
+        "_status": "published",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": 5,
+        "slug": "datapulse-bi",
+        "_status": "draft",
+        "verificationStatus": "OBSOLETE"
+      },
+      {
+        "id": 4,
+        "slug": "coui-studio",
+        "_status": "draft",
+        "verificationStatus": "OBSOLETE"
+      },
+      {
+        "id": 3,
+        "slug": "coedge-fabric",
+        "_status": "draft",
+        "verificationStatus": "OBSOLETE"
+      },
+      {
+        "id": 2,
+        "slug": "cogniflow-ai",
+        "_status": "draft",
+        "verificationStatus": "OBSOLETE"
+      },
+      {
+        "id": 1,
+        "slug": "cocommerce",
+        "_status": "draft",
+        "verificationStatus": "OBSOLETE"
+      }
+    ]
+  },
+  "completedAt": "2026-12-21T12:15:27.427Z"
+}

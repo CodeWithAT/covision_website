@@ -116,7 +116,10 @@ export const Route = createFileRoute('/api/newsletter')({
           return jsonError(429, 'RATE_LIMIT_EXCEEDED', result.error, { correlationId })
         }
 
-        if (!(getMailTransport() instanceof LoggingMailTransport)) {
+        if (
+          process.env.OUTBOX_INLINE_DISPATCH !== 'false' &&
+          !(getMailTransport() instanceof LoggingMailTransport)
+        ) {
           await processNotificationOutboxBatch({ limit: 5, correlationId }).catch((err) => {
             writeStructuredLog('warn', 'api.newsletter.outbox_flush_failed', {
               correlationId,

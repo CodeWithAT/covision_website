@@ -1,13 +1,14 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { setResponseStatus } from '@tanstack/react-start/server'
+import { serializeJsonLdSafe } from '@covision/shared'
 import { LexicalRenderer } from '../components/LexicalRenderer'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { CmsEmptyState } from '../components/ui/CmsStates'
 import { SectionEyebrow } from '../components/ui/SectionEyebrow'
 import { SmartLink } from '../components/ui/SmartLink'
-import { resolvePublicMediaBaseUrl } from '../lib/media-url'
-import { buildHeadMeta } from '../lib/seo'
+import { resolveMediaUrl, resolvePublicMediaBaseUrl } from '../lib/media-url'
+import { buildCanonicalUrl, buildHeadMeta, buildWebPageSchema, resolveCanonicalBaseUrl } from '../lib/seo'
 import {
   fetchPublishedAuthorBySlug,
   fetchPublishedBlogPosts,
@@ -73,8 +74,43 @@ function AuthorDetailPage() {
     )
   }
 
+  const canonicalBase = resolveCanonicalBaseUrl(chrome.globalSeo)
+  const authorUrl = buildCanonicalUrl(`/authors/${author.slug}`, canonicalBase) || `${canonicalBase}/authors/${author.slug}`
+  const avatarUrl = resolveMediaUrl(author.avatar, chrome.publicMediaBaseUrl)
+  const authorJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Person',
+        '@id': `${authorUrl}#person`,
+        name: author.fullName,
+        ...(author.roleTitle ? { jobTitle: author.roleTitle } : {}),
+        url: authorUrl,
+        ...(avatarUrl ? { image: avatarUrl } : {}),
+        worksFor: {
+          '@type': 'Organization',
+          name: chrome.websiteSettings?.siteName || 'CoVision Infotech',
+          url: `${canonicalBase}/`,
+        },
+      },
+      buildWebPageSchema({
+        includeContext: false,
+        type: 'ProfilePage',
+        name: `${author.fullName} — Author Profile`,
+        description: author.roleTitle || 'CoVision editorial contributor',
+        pathname: `/authors/${author.slug}`,
+        canonicalBaseUrl: canonicalBase,
+        dateModified: author.updatedAt,
+      }),
+    ],
+  }
+
   return (
     <div className="w-full overflow-x-clip">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLdSafe(authorJsonLd) }}
+      />
       <PageHeroBanner
         eyebrow="Editorial Author"
         headline={author.fullName}

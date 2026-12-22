@@ -41,6 +41,8 @@ services:
       context: ../..
       dockerfile: apps/web/Dockerfile
     restart: unless-stopped
+    environment:
+      OUTBOX_INLINE_DISPATCH: "false"
     depends_on:
       postgres:
         condition: service_healthy
@@ -48,6 +50,26 @@ services:
         condition: service_healthy
     networks:
       - covision_net
+
+  notification-worker:
+    build:
+      context: ../..
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    command: ["node", ".output/worker/index.mjs"]
+    environment:
+      WORKER_HEALTH_PORT: "3002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - covision_net
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3002/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
 
   caddy:
     image: caddy:2-alpine

@@ -2,6 +2,7 @@ import { sql } from 'drizzle-orm'
 import {
   boolean,
   check,
+  doublePrecision,
   index,
   integer,
   jsonb,
@@ -13,14 +14,24 @@ import {
   varchar,
 } from 'drizzle-orm/pg-core'
 
-export const ADMIN_ROLES = ['super_admin', 'admin', 'sales_manager', 'editor', 'viewer'] as const
+export const ADMIN_ROLES = [
+  'super_admin',
+  'admin',
+  'sales_manager',
+  'marketing_admin',
+  'editor',
+  'viewer',
+] as const
 export type AdminRole = (typeof ADMIN_ROLES)[number]
 
 export const LEAD_STATUSES = [
   'new',
-  'reviewing',
-  'qualified',
   'contacted',
+  'qualified',
+  'proposal_sent',
+  'converted',
+  'lost',
+  'reviewing',
   'won',
   'archived',
   'spam',
@@ -68,7 +79,7 @@ export const adminUsers = pgTable(
     index('admin_users_role_active_idx').on(table.role, table.isActive),
     check(
       'admin_users_role_chk',
-      sql`${table.role} IN ('super_admin', 'admin', 'sales_manager', 'editor', 'viewer')`,
+      sql`${table.role} IN ('super_admin', 'admin', 'sales_manager', 'marketing_admin', 'editor', 'viewer')`,
     ),
   ],
 )
@@ -111,6 +122,7 @@ export const leads = pgTable(
     assignedAdminId: uuid('assigned_admin_id').references(() => adminUsers.id, {
       onDelete: 'set null',
     }),
+    followUpAt: timestamp('follow_up_at', { withTimezone: true }),
     sourcePath: varchar('source_path', { length: 512 }).notNull().default('/'),
     referrerUrl: varchar('referrer_url', { length: 1024 }),
     utmSource: varchar('utm_source', { length: 120 }),
@@ -131,9 +143,11 @@ export const leads = pgTable(
     index('leads_status_created_idx').on(table.status, table.createdAt),
     index('leads_email_created_idx').on(table.workEmail, table.createdAt),
     index('leads_retention_idx').on(table.retentionExpiresAt),
+    index('leads_follow_up_idx').on(table.followUpAt),
+    index('leads_assigned_idx').on(table.assignedAdminId),
     check(
       'leads_status_chk',
-      sql`${table.status} IN ('new', 'reviewing', 'qualified', 'contacted', 'won', 'archived', 'spam')`,
+      sql`${table.status} IN ('new', 'contacted', 'qualified', 'proposal_sent', 'converted', 'lost', 'reviewing', 'won', 'archived', 'spam')`,
     ),
     check('leads_priority_chk', sql`${table.priority} IN ('low', 'normal', 'high', 'urgent')`),
   ],
@@ -158,9 +172,25 @@ export const leadStatusHistory = pgTable(
     index('lead_status_history_lead_created_idx').on(table.leadId, table.createdAt),
     check(
       'lead_status_history_new_status_chk',
-      sql`${table.newStatus} IN ('new', 'reviewing', 'qualified', 'contacted', 'won', 'archived', 'spam')`,
+      sql`${table.newStatus} IN ('new', 'contacted', 'qualified', 'proposal_sent', 'converted', 'lost', 'reviewing', 'won', 'archived', 'spam')`,
     ),
   ],
+)
+
+export const leadNotes = pgTable(
+  'lead_notes',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    leadId: uuid('lead_id')
+      .notNull()
+      .references(() => leads.id, { onDelete: 'cascade' }),
+    authorAdminId: uuid('author_admin_id').references(() => adminUsers.id, {
+      onDelete: 'set null',
+    }),
+    note: text('note').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index('lead_notes_lead_created_idx').on(table.leadId, table.createdAt)],
 )
 
 export const newsletterSubscriptions = pgTable(
@@ -215,6 +245,7 @@ export const notificationOutbox = pgTable(
   },
   (table) => [
     index('notification_outbox_poll_idx').on(table.status, table.nextAttemptAt),
+    index('notification_outbox_processing_idx').on(table.status, table.updatedAt),
     index('notification_outbox_aggregate_idx').on(table.aggregateType, table.aggregateId),
     check(
       'notification_outbox_status_chk',
@@ -310,15 +341,75 @@ export const rateLimitBuckets = pgTable(
   ],
 )
 
+export const workerHeartbeats = pgTable(
+  'worker_heartbeats',
+  {
+    workerId: varchar('worker_id', { length: 120 }).primaryKey(),
+    hostname: varchar('hostname', { length: 160 }).notNull(),
+    pid: integer('pid').notNull(),
+    status: varchar('status', { length: 24 }).notNull().default('running'),
+    providerMode: varchar('provider_mode', { length: 48 }).notNull(),
+    pollIntervalMs: integer('poll_interval_ms').notNull(),
+    batchSize: integer('batch_size').notNull(),
+    lastPollAt: timestamp('last_poll_at', { withTimezone: true }),
+    lastSuccessAt: timestamp('last_success_at', { withTimezone: true }),
+    batchesProcessed: integer('batches_processed').notNull().default(0),
+    claimedTotal: integer('claimed_total').notNull().default(0),
+    sentTotal: integer('sent_total').notNull().default(0),
+    retriedTotal: integer('retried_total').notNull().default(0),
+    deadLetteredTotal: integer('dead_lettered_total').notNull().default(0),
+    consecutiveErrors: integer('consecutive_errors').notNull().default(0),
+    lastError: text('last_error'),
+    startedAt: timestamp('started_at', { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index('worker_heartbeats_updated_idx').on(table.updatedAt),
+    check('worker_heartbeats_status_chk', sql`${table.status} IN ('running', 'degraded', 'stopped')`),
+  ],
+)
+
+export const analyticsEvents = pgTable(
+  'analytics_events',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    eventName: varchar('event_name', { length: 64 }).notNull(),
+    pagePath: varchar('page_path', { length: 160 }).notNull().default('/'),
+    intent: varchar('intent', { length: 48 }),
+    productSlug: varchar('product_slug', { length: 96 }),
+    serviceSlug: varchar('service_slug', { length: 96 }),
+    category: varchar('category', { length: 64 }),
+    metricName: varchar('metric_name', { length: 16 }),
+    metricValue: doublePrecision('metric_value'),
+    metricRating: varchar('metric_rating', { length: 24 }),
+    ctaLocation: varchar('cta_location', { length: 80 }),
+    replayed: boolean('replayed').default(false).notNull(),
+    dedupeKey: varchar('dedupe_key', { length: 120 }),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index('analytics_events_name_created_idx').on(table.eventName, table.createdAt),
+    index('analytics_events_path_created_idx').on(table.pagePath, table.createdAt),
+    uniqueIndex('analytics_events_name_dedupe_uidx')
+      .on(table.eventName, table.dedupeKey)
+      .where(sql`${table.dedupeKey} IS NOT NULL`),
+  ],
+)
+
 export type AdminUser = typeof adminUsers.$inferSelect
 export type NewAdminUser = typeof adminUsers.$inferInsert
 export type AdminSession = typeof adminSessions.$inferSelect
 export type LeadRecord = typeof leads.$inferSelect
 export type NewLeadRecord = typeof leads.$inferInsert
 export type LeadStatusHistoryRecord = typeof leadStatusHistory.$inferSelect
+export type LeadNoteRecord = typeof leadNotes.$inferSelect
+export type NewLeadNoteRecord = typeof leadNotes.$inferInsert
 export type NewsletterSubscriptionRecord = typeof newsletterSubscriptions.$inferSelect
+export type WorkerHeartbeatRecord = typeof workerHeartbeats.$inferSelect
 export type NotificationOutboxRecord = typeof notificationOutbox.$inferSelect
 export type NotificationLogRecord = typeof notificationLogs.$inferSelect
 export type AuditLogRecord = typeof auditLogs.$inferSelect
 export type IdempotencyRecord = typeof idempotencyRecords.$inferSelect
 export type RateLimitBucketRecord = typeof rateLimitBuckets.$inferSelect
+export type AnalyticsEventRecord = typeof analyticsEvents.$inferSelect
+export type NewAnalyticsEventRecord = typeof analyticsEvents.$inferInsert

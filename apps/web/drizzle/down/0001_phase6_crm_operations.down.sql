@@ -1,0 +1,13 @@
+DROP TABLE IF EXISTS "lead_notes" CASCADE;
+DROP INDEX IF EXISTS "leads_follow_up_idx";
+DROP INDEX IF EXISTS "leads_assigned_idx";
+ALTER TABLE "leads" DROP COLUMN IF EXISTS "follow_up_at";
+UPDATE "admin_users" SET "role" = 'editor' WHERE "role" = 'marketing_admin';
+UPDATE "leads" SET "status" = CASE "status" WHEN 'proposal_sent' THEN 'reviewing' WHEN 'converted' THEN 'won' WHEN 'lost' THEN 'archived' ELSE "status" END WHERE "status" IN ('proposal_sent', 'converted', 'lost');
+UPDATE "lead_status_history" SET "new_status" = CASE "new_status" WHEN 'proposal_sent' THEN 'reviewing' WHEN 'converted' THEN 'won' WHEN 'lost' THEN 'archived' ELSE "new_status" END WHERE "new_status" IN ('proposal_sent', 'converted', 'lost');
+ALTER TABLE "admin_users" DROP CONSTRAINT IF EXISTS "admin_users_role_chk";
+ALTER TABLE "admin_users" ADD CONSTRAINT "admin_users_role_chk" CHECK ("admin_users"."role" IN ('super_admin', 'admin', 'sales_manager', 'editor', 'viewer'));
+ALTER TABLE "lead_status_history" DROP CONSTRAINT IF EXISTS "lead_status_history_new_status_chk";
+ALTER TABLE "lead_status_history" ADD CONSTRAINT "lead_status_history_new_status_chk" CHECK ("lead_status_history"."new_status" IN ('new', 'reviewing', 'contacted', 'qualified', 'won', 'archived', 'spam'));
+ALTER TABLE "leads" DROP CONSTRAINT IF EXISTS "leads_status_chk";
+ALTER TABLE "leads" ADD CONSTRAINT "leads_status_chk" CHECK ("leads"."status" IN ('new', 'reviewing', 'contacted', 'qualified', 'won', 'archived', 'spam'));

@@ -3,6 +3,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { motion } from 'framer-motion'
 import { BookOpen, Cpu, FileText, Video } from 'lucide-react'
+import { serializeJsonLdSafe } from '@covision/shared'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { ContinueExploringStrip } from '../components/shared/ContinueExploringStrip'
 import { CmsEmptyState, CmsErrorBanner } from '../components/ui/CmsStates'
@@ -12,7 +13,7 @@ import { SectionEyebrow } from '../components/ui/SectionEyebrow'
 import { SmartLink } from '../components/ui/SmartLink'
 import { getBalancedGridClass } from '../lib/layout-grid'
 import { resolveMediaUrl, resolvePublicMediaBaseUrl } from '../lib/media-url'
-import { buildHeadMeta } from '../lib/seo'
+import { buildHeadMeta, buildWebPageSchema, resolveCanonicalBaseUrl } from '../lib/seo'
 import {
   fetchPublishedBlogPosts,
   fetchPublishedCategories,
@@ -101,8 +102,20 @@ function InsightsHubPage() {
 
   const hasAnyContent = posts.length > 0 || videos.length > 0 || resources.length > 0
 
+  const insightsJsonLd = buildWebPageSchema({
+    type: 'CollectionPage',
+    name: 'Engineering Insights, Videos & Resources — CoVision Infotech',
+    description: 'Enterprise insights, AI strategy notes, video briefings, and executive playbooks.',
+    pathname: '/insights',
+    canonicalBaseUrl: resolveCanonicalBaseUrl(chrome.globalSeo),
+  })
+
   return (
     <div className="w-full overflow-x-clip">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLdSafe(insightsJsonLd) }}
+      />
       {cmsUnavailable ? <CmsErrorBanner /> : null}
 
       <PageHeroBanner

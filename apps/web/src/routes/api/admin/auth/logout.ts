@@ -5,7 +5,11 @@ import {
   extractCookieValue,
   revokeAdminSession,
 } from '../../../../server/admin/auth-service'
-import { jsonSuccess } from '../../../../server/http/api-helpers'
+import {
+  adminJsonError,
+  adminJsonOk,
+  validateAdminCsrf,
+} from '../../../../server/admin/http-guard'
 import { resolveCorrelationId } from '../../../../server/observability/correlation'
 
 export const Route = createFileRoute('/api/admin/auth/logout')({
@@ -13,6 +17,11 @@ export const Route = createFileRoute('/api/admin/auth/logout')({
     handlers: {
       POST: async ({ request }) => {
         const correlationId = resolveCorrelationId(request)
+        const csrf = validateAdminCsrf(request)
+        if (!csrf.ok) {
+          return adminJsonError(403, csrf.code, csrf.message, { correlationId })
+        }
+
         const cookieToken = extractCookieValue(
           request.headers.get('cookie'),
           ADMIN_SESSION_COOKIE_NAME,
@@ -28,8 +37,8 @@ export const Route = createFileRoute('/api/admin/auth/logout')({
           await revokeAdminSession(token, { correlationId })
         }
 
-        return jsonSuccess(
-          { ok: true, loggedOut: true },
+        return adminJsonOk(
+          { loggedOut: true },
           {
             status: 200,
             correlationId,

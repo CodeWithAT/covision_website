@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { setResponseStatus } from '@tanstack/react-start/server'
@@ -26,10 +26,17 @@ import {
   sanitizePublicClaimText,
   sanitizeSaasMetrics,
 } from '../lib/credibility-governance'
+import { trackAnalyticsEvent } from '../lib/analytics'
 import { getBalancedDividerGridClass, getBalancedGridClass } from '../lib/layout-grid'
 import { getSaasProductDossier } from '../lib/saas-product-dossiers'
 import { resolvePublicMediaBaseUrl } from '../lib/media-url'
-import { buildHeadMeta } from '../lib/seo'
+import {
+  buildCanonicalUrl,
+  buildHeadMeta,
+  buildOrganizationSchema,
+  buildWebPageSchema,
+  resolveCanonicalBaseUrl,
+} from '../lib/seo'
 import {
   fetchPublishedSaaSProductBySlug,
   fetchPublishedSaaSProducts,
@@ -92,6 +99,18 @@ function SaaSDetailPage() {
     'onboarding',
   )
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0)
+  const engagedProdRef = useRef<string | null>(null)
+
+  useEffect(() => {
+    const slug = product?.slug
+    if (!slug || engagedProdRef.current === slug) return
+    engagedProdRef.current = slug
+    trackAnalyticsEvent(
+      'product_engaged',
+      { product_slug: slug, page_path: `/saas/${slug}`, category: 'saas' },
+      { dedupeKey: `prod:${slug}` },
+    )
+  }, [product?.slug])
 
   if (!product) {
     return (
@@ -121,16 +140,37 @@ function SaaSDetailPage() {
       ? dossier.integrations
       : dossier.integrations.filter((item) => item.mode === integrationFilter)
 
+  const canonicalBase = resolveCanonicalBaseUrl(chrome.globalSeo)
+  const productUrl =
+    buildCanonicalUrl(`/saas/${product.slug}`, canonicalBase) ||
+    `${canonicalBase}/saas/${product.slug}`
+
   const softwareJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: product.name,
-    applicationCategory: maturity.offeringType,
-    description: safeSummary || safeTagline,
-    provider: {
-      '@type': 'Organization',
-      name: chrome.websiteSettings?.siteName || 'CoVision Infotech',
-    },
+    '@graph': [
+      buildWebPageSchema({
+        includeContext: false,
+        name: product.name,
+        description: safeSummary || safeTagline,
+        pathname: `/saas/${product.slug}`,
+        canonicalBaseUrl: canonicalBase,
+        dateModified: product.updatedAt,
+      }),
+      {
+        '@type': 'SoftwareApplication',
+        '@id': `${productUrl}#software`,
+        name: product.name,
+        applicationCategory: maturity.offeringType,
+        operatingSystem: 'Web, Cloud',
+        description: safeSummary || safeTagline,
+        url: productUrl,
+        provider: buildOrganizationSchema({
+          siteName: chrome.websiteSettings?.siteName,
+          companyInfo: chrome.companyInfo,
+          canonicalBaseUrl: canonicalBase,
+        }),
+      },
+    ],
   }
 
   const faqJsonLd =

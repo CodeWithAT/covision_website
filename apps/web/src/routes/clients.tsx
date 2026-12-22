@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
-import { isPubliclyRenderable } from '@covision/shared'
+import { isPubliclyRenderable, serializeJsonLdSafe } from '@covision/shared'
 import { ArchitecturalContactSection } from '../components/contact/ArchitecturalContactSection'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { CaseStudiesSection } from '../components/shared/CaseStudiesSection'
@@ -11,7 +11,7 @@ import { TestimonialsAndProofSection } from '../components/shared/TestimonialsAn
 import { CmsEmptyState, CmsErrorBanner } from '../components/ui/CmsStates'
 import { CtaPill } from '../components/ui/CtaPill'
 import { resolvePublicMediaBaseUrl } from '../lib/media-url'
-import { buildHeadMeta } from '../lib/seo'
+import { buildHeadMeta, buildWebPageSchema, resolveCanonicalBaseUrl } from '../lib/seo'
 import {
   fetchMediaAssetByFilename,
   fetchPublishedCaseStudies,
@@ -91,8 +91,20 @@ function ClientsPage() {
     isPubliclyRenderable(s, { requireVerified: true }),
   )
 
+  const clientsJsonLd = buildWebPageSchema({
+    type: 'CollectionPage',
+    name: 'Client Impact & Representative Case Studies',
+    description: 'Enterprise sector coverage, architecture case studies, and engineering delivery capabilities.',
+    pathname: '/clients',
+    canonicalBaseUrl: resolveCanonicalBaseUrl(chrome.globalSeo),
+  })
+
   return (
     <div className="w-full overflow-x-clip bg-paper text-ink">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLdSafe(clientsJsonLd) }}
+      />
       {cmsUnavailable ? (
         <div className="mx-auto max-w-7xl px-4 pt-24">
           <CmsErrorBanner />

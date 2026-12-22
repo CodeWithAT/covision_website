@@ -98,6 +98,9 @@ export async function subscribeNewsletter(
       payload: {
         subscriptionId: subscription.id,
         email: subscription.email,
+        fullName: subscription.fullName,
+        sourcePath: subscription.sourcePath,
+        topics: subscription.topics,
       },
       correlationId: context.correlationId ?? null,
     })

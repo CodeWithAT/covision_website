@@ -1,13 +1,14 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { setResponseStatus } from '@tanstack/react-start/server'
+import { serializeJsonLdSafe } from '@covision/shared'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { CmsEmptyState } from '../components/ui/CmsStates'
 import { SectionEyebrow } from '../components/ui/SectionEyebrow'
 import { SmartLink } from '../components/ui/SmartLink'
 import { getBalancedGridClass } from '../lib/layout-grid'
 import { resolvePublicMediaBaseUrl } from '../lib/media-url'
-import { buildHeadMeta } from '../lib/seo'
+import { buildHeadMeta, buildWebPageSchema, resolveCanonicalBaseUrl } from '../lib/seo'
 import {
   fetchPublishedBlogPosts,
   fetchPublishedCategoryBySlug,
@@ -78,8 +79,21 @@ function CategoryDetailPage() {
 
   const isEmpty = posts.length === 0 && videos.length === 0 && resources.length === 0
 
+  const categoryJsonLd = buildWebPageSchema({
+    type: 'CollectionPage',
+    name: `${category.name} — Topic Archive`,
+    description: category.description || 'Filtered engineering publications by topic',
+    pathname: `/categories/${category.slug}`,
+    canonicalBaseUrl: resolveCanonicalBaseUrl(chrome.globalSeo),
+    dateModified: category.updatedAt,
+  })
+
   return (
     <div className="w-full overflow-x-clip">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLdSafe(categoryJsonLd) }}
+      />
       <PageHeroBanner
         eyebrow="Topic Category"
         headline={category.name}

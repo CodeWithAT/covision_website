@@ -34,6 +34,13 @@ export default defineConfig({
             'x-robots-tag': 'noindex, nofollow, noarchive',
           },
         },
+        '/admin/**': {
+          headers: {
+            'cache-control': 'no-store, private, max-age=0',
+            'referrer-policy': 'no-referrer',
+            'x-robots-tag': 'noindex, nofollow, noarchive',
+          },
+        },
       },
       vercel: {
         functions: {

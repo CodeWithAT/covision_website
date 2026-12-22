@@ -44,14 +44,17 @@ import {
 const EXPECTED_TABLES = [
   'admin_sessions',
   'admin_users',
+  'analytics_events',
   'audit_logs',
   'idempotency_records',
+  'lead_notes',
   'lead_status_history',
   'leads',
   'newsletter_subscriptions',
   'notification_logs',
   'notification_outbox',
   'rate_limit_buckets',
+  'worker_heartbeats',
 ] as const
 
 describe('Phase 3B Unit Tests: Security Helpers, Schemas & Backoff', () => {
@@ -128,19 +131,31 @@ describe.runIf(Boolean(testDbUrl))(
       return res.rows.map((r) => r.table_name)
     }
 
-    it('runs migration up, reversible rollback, and clean idempotent re-application for all 10 tables', async () => {
+    it('runs migration up, reversible rollback, and clean idempotent re-application for all 13 tables', async () => {
       const firstUp = await migrateUp({ connectionString: isolatedConnectionString })
-      expect(firstUp.appliedCount).toBe(1)
+      expect(firstUp.appliedCount).toBe(4)
       expect(await listPublicTables()).toEqual([...EXPECTED_TABLES])
 
-      const rolledBack = await rollbackLastMigration({ connectionString: isolatedConnectionString })
-      expect(rolledBack.rolledBackTag).toBe('0000_initial_covision_app_schema')
+      const rolledBackAnalytics = await rollbackLastMigration({ connectionString: isolatedConnectionString })
+      expect(rolledBackAnalytics.rolledBackTag).toBe('0003_phase7_analytics_events')
+      expect(await listPublicTables()).not.toContain('analytics_events')
+
+      const rolledBackWorker = await rollbackLastMigration({ connectionString: isolatedConnectionString })
+      expect(rolledBackWorker.rolledBackTag).toBe('0002_phase6_1_worker_and_grants')
+      expect(await listPublicTables()).not.toContain('worker_heartbeats')
+
+      const rolledBackPhase6 = await rollbackLastMigration({ connectionString: isolatedConnectionString })
+      expect(rolledBackPhase6.rolledBackTag).toBe('0001_phase6_crm_operations')
+      expect(await listPublicTables()).not.toContain('lead_notes')
+
+      const rolledBackInitial = await rollbackLastMigration({ connectionString: isolatedConnectionString })
+      expect(rolledBackInitial.rolledBackTag).toBe('0000_initial_covision_app_schema')
       expect(await listPublicTables()).toEqual([])
 
       const secondUp = await migrateUp({ connectionString: isolatedConnectionString })
-      expect(secondUp.appliedCount).toBe(1)
+      expect(secondUp.appliedCount).toBe(4)
       expect(await listPublicTables()).toEqual([...EXPECTED_TABLES])
-    })
+    }, 30_000)
 
     it('persists lead + status history + outbox + audit atomically with idempotency, IP hashing, and rate limiting', async () => {
       const rawIp = '203.0.113.88'

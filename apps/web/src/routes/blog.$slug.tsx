@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { setResponseStatus } from '@tanstack/react-start/server'
@@ -8,8 +9,15 @@ import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { CmsEmptyState } from '../components/ui/CmsStates'
 import { SafeMediaImage } from '../components/ui/SafeMediaImage'
 import { SmartLink } from '../components/ui/SmartLink'
+import { trackAnalyticsEvent } from '../lib/analytics'
 import { resolveMediaUrl, resolvePublicMediaBaseUrl } from '../lib/media-url'
-import { buildHeadMeta } from '../lib/seo'
+import {
+  buildCanonicalUrl,
+  buildHeadMeta,
+  buildOrganizationSchema,
+  buildWebPageSchema,
+  resolveCanonicalBaseUrl,
+} from '../lib/seo'
 import { fetchPublishedBlogPostBySlug, fetchSiteChromeGlobals } from '../server/cms/content-api'
 
 const getBlogPostBySlugFn = createServerFn({ method: 'GET' })
@@ -57,6 +65,22 @@ export const Route = createFileRoute('/blog/$slug')({
 
 function BlogPostDetailPage() {
   const { chrome, post } = Route.useLoaderData()
+  const readSentRef = useRef<string | null>(null)
+  useEffect(() => {
+    const postSlug = post?.slug
+    if (!postSlug || readSentRef.current === postSlug) return
+    const timer = window.setTimeout(() => {
+      if (readSentRef.current === postSlug) return
+      readSentRef.current = postSlug
+      trackAnalyticsEvent(
+        'article_read',
+        { page_path: `/blog/${postSlug}`, category: 'blog' },
+        { dedupeKey: `article_read:${postSlug}` },
+      )
+    }, 6000)
+    return () => window.clearTimeout(timer)
+  }, [post?.slug])
+
   if (!post) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-16">
@@ -69,7 +93,10 @@ function BlogPostDetailPage() {
   }
 
   const publicMediaBaseUrl = chrome.publicMediaBaseUrl
+  const canonicalBase = resolveCanonicalBaseUrl(chrome.globalSeo)
+  const postUrl = buildCanonicalUrl(`/blog/${post.slug}`, canonicalBase) || `${canonicalBase}/blog/${post.slug}`
   const coverUrl = resolveMediaUrl(post.coverImage, publicMediaBaseUrl)
+  const logoUrl = resolveMediaUrl(chrome.websiteSettings?.brandLogo, publicMediaBaseUrl)
   const authorObj = post.author && typeof post.author === 'object' ? post.author : null
   const categories = (post.categories || []).filter(
     (c): c is Exclude<typeof c, string | number> => Boolean(c) && typeof c === 'object',
@@ -77,19 +104,42 @@ function BlogPostDetailPage() {
 
   const blogPostingJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: post.title,
-    description: post.excerpt,
-    ...(coverUrl ? { image: coverUrl } : {}),
-    ...(post.publishedAt ? { datePublished: post.publishedAt } : {}),
-    ...(post.updatedAt ? { dateModified: post.updatedAt } : {}),
-    author: authorObj
-      ? { '@type': 'Person', name: authorObj.fullName }
-      : { '@type': 'Organization', name: chrome.websiteSettings?.siteName || 'CoVision Infotech' },
-    publisher: {
-      '@type': 'Organization',
-      name: chrome.websiteSettings?.siteName || 'CoVision Infotech',
-    },
+    '@graph': [
+      buildWebPageSchema({
+        includeContext: false,
+        name: post.title,
+        description: post.excerpt,
+        pathname: `/blog/${post.slug}`,
+        canonicalBaseUrl: canonicalBase,
+        dateModified: post.updatedAt || post.publishedAt,
+      }),
+      {
+        '@type': 'BlogPosting',
+        '@id': `${postUrl}#article`,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': `${postUrl}#webpage` },
+        headline: post.title,
+        description: post.excerpt,
+        inLanguage: 'en',
+        ...(coverUrl ? { image: coverUrl } : {}),
+        ...(post.publishedAt ? { datePublished: post.publishedAt } : {}),
+        ...(post.updatedAt ? { dateModified: post.updatedAt } : {}),
+        ...(categories.length > 0 ? { articleSection: categories.map((c) => c.name) } : {}),
+        author: authorObj
+          ? {
+              '@type': 'Person',
+              name: authorObj.fullName,
+              url: buildCanonicalUrl(`/authors/${authorObj.slug}`, canonicalBase),
+              ...(authorObj.roleTitle ? { jobTitle: authorObj.roleTitle } : {}),
+            }
+          : { '@type': 'Organization', name: chrome.websiteSettings?.siteName || 'CoVision Infotech' },
+        publisher: buildOrganizationSchema({
+          siteName: chrome.websiteSettings?.siteName,
+          companyInfo: chrome.companyInfo,
+          canonicalBaseUrl: canonicalBase,
+          logoUrl,
+        }),
+      },
+    ],
   }
 
   return (

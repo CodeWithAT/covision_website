@@ -119,6 +119,8 @@ function GlobalErrorView({ error }: { error?: unknown }) {
 function NotFoundView() {
   return (
     <section className="mx-auto max-w-2xl px-4 pt-32 pb-24 text-center space-y-6">
+      <title>Page Not Found | CoVision Infotech</title>
+      <meta name="robots" content="noindex, nofollow" />
       <div className="inline-flex rounded-full border border-ink-line bg-white dark:bg-[#1C2541] px-4 py-1.5 text-xs font-mono uppercase tracking-[0.2em] text-[#0052cb] dark:text-slate-200">
         404 • Route Not Found
       </div>
@@ -145,6 +147,8 @@ function RootLayout() {
   const navigate = useNavigate()
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const isPreviewRoute = pathname.startsWith('/preview')
+  const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/')
+  const hidePublicChrome = isPreviewRoute || isAdminRoute
   const { scrollYProgress } = useScroll()
 
   useEffect(() => {
@@ -165,7 +169,7 @@ function RootLayout() {
   }, [navigate, pathname])
 
   useEffect(() => {
-    if (isPreviewRoute) return
+    if (hidePublicChrome) return
     const stopVitals = initCoreWebVitalsObserver()
     const stopExternal = initExternalAnalyticsSdks()
     const onError = (e: ErrorEvent) => {
@@ -182,15 +186,15 @@ function RootLayout() {
       window.removeEventListener('error', onError)
       window.removeEventListener('unhandledrejection', onRejection)
     }
-  }, [isPreviewRoute])
+  }, [hidePublicChrome])
 
   useEffect(() => {
-    if (isPreviewRoute) return
+    if (hidePublicChrome) return
     trackAnalyticsEvent('page_view', { page_path: pathname || '/' })
-  }, [isPreviewRoute, pathname])
+  }, [hidePublicChrome, pathname])
 
   useEffect(() => {
-    if (isPreviewRoute) return
+    if (hidePublicChrome) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     let rafId = 0
@@ -227,7 +231,7 @@ function RootLayout() {
       setLenisInstance(null)
       lenisInstance?.destroy()
     }
-  }, [isPreviewRoute])
+  }, [hidePublicChrome])
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -237,7 +241,7 @@ function RootLayout() {
       </head>
       <body className="min-h-screen bg-paper text-ink flex flex-col font-inter-tight antialiased selection:bg-[#0052cb] selection:text-white dark:selection:bg-[#7CD5C7] dark:selection:text-[#0B132B] transition-colors duration-200">
         <MotionConfig reducedMotion="user">
-          {!isPreviewRoute ? (
+          {!hidePublicChrome ? (
             <>
               <motion.div
                 aria-hidden="true"
@@ -262,7 +266,7 @@ function RootLayout() {
             <Outlet />
           </main>
 
-          {!isPreviewRoute ? (
+          {!hidePublicChrome ? (
             <>
               <CoVisionFooter
                 footer={chrome?.footer ?? null}

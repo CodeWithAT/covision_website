@@ -13,7 +13,7 @@ import {
   UserCheck,
   Workflow,
 } from 'lucide-react'
-import { PageBuilderBlockSchema, type PageBuilderBlock } from '@covision/shared'
+import { PageBuilderBlockSchema, serializeJsonLdSafe, type PageBuilderBlock } from '@covision/shared'
 import { ArchitecturalContactSection } from '../components/contact/ArchitecturalContactSection'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { CaseStudiesSection } from '../components/shared/CaseStudiesSection'
@@ -25,7 +25,7 @@ import { SmartLink } from '../components/ui/SmartLink'
 import { extractLexicalStructure, parseStructuredBulletItem } from '../lib/cms-section-adapters'
 import { getBalancedGridClass } from '../lib/layout-grid'
 import { resolvePublicMediaBaseUrl } from '../lib/media-url'
-import { buildHeadMeta } from '../lib/seo'
+import { buildHeadMeta, buildWebPageSchema, resolveCanonicalBaseUrl } from '../lib/seo'
 import {
   fetchPublishedCaseStudies,
   fetchPublishedPageBySlug,
@@ -195,8 +195,20 @@ function AiAutomationPage() {
     ['marketing', 'engineering'].includes(classifyCapabilityCategory(blk.heading)),
   )
 
+  const aiPageJsonLd = buildWebPageSchema({
+    name: page?.title || 'AI & Automation Practice',
+    description: page?.summary || 'Enterprise AI automation, private knowledge RAG, and autonomous workflow orchestration.',
+    pathname: '/ai',
+    canonicalBaseUrl: resolveCanonicalBaseUrl(chrome.globalSeo),
+    dateModified: page?.updatedAt,
+  })
+
   return (
     <div className="w-full overflow-x-clip bg-paper text-ink font-inter-tight">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLdSafe(aiPageJsonLd) }}
+      />
       {cmsUnavailable ? (
         <div className="mx-auto max-w-7xl px-4 pt-24">
           <CmsErrorBanner />

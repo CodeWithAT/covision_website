@@ -8,15 +8,19 @@
   },
   "scripts": {
     "dev": "vite dev --port 3000",
-    "build": "vite build && tsc --noEmit",
+    "build": "vite build && node scripts/build-worker.mjs && tsc --noEmit",
+    "build:worker": "node scripts/build-worker.mjs",
     "start": "node .output/server/index.mjs",
+    "worker": "node .output/worker/index.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node scripts/db-cli.mjs up",
     "db:rollback": "node scripts/db-cli.mjs down",
-    "db:verify-recovery": "node scripts/db-recovery-drill.mjs"
+    "db:verify-recovery": "node scripts/db-recovery-drill.mjs",
+    "admin:cli": "node scripts/admin-cli.mjs",
+    "smtp:verify": "node scripts/verify-smtp.mjs"
   },
   "dependencies": {
     "@payloadcms/live-preview-react": "3.94.2",

@@ -1,5 +1,6 @@
 import crypto from 'node:crypto'
 import { createFileRoute } from '@tanstack/react-router'
+import { getAppDb, notificationOutbox } from '../../server/db'
 import { consumeInMemoryRateLimit } from '../../server/db/rate-limiter'
 import { hashIpAddress } from '../../server/db/security-helpers'
 import { jsonError, jsonSuccess, parseValidatedJson } from '../../server/http/api-helpers'
@@ -193,36 +194,43 @@ export const Route = createFileRoute('/api/leads')({
           )
         }
 
+        const internalRecipient = resolveNotificationRecipient()
+        if (!result.replayed && shouldSendVisitorAutoReply(parsed.data.workEmail, internalRecipient)) {
+          await getAppDb()
+            .insert(notificationOutbox)
+            .values({
+              eventType: 'lead.auto_reply',
+              aggregateType: 'lead',
+              aggregateId: result.lead.id,
+              recipientEmail: parsed.data.workEmail.trim().toLowerCase(),
+              templateKey: 'lead_visitor_confirmation',
+              payload: {
+                leadId: result.lead.id,
+                referenceCode: result.lead.referenceCode,
+                fullName: parsed.data.fullName,
+                serviceInterest: parsed.data.serviceInterest ?? null,
+                supportEmail: internalRecipient,
+              },
+              correlationId,
+            })
+            .catch((enqueueErr) => {
+              writeStructuredLog('warn', 'api.leads.autoreply_enqueue_failed', {
+                correlationId,
+                referenceCode: result.lead.referenceCode,
+                error: enqueueErr instanceof Error ? enqueueErr.message : String(enqueueErr),
+              })
+            })
+        }
+
         const activeTransport = getMailTransport()
-        if (!(activeTransport instanceof LoggingMailTransport) && !result.replayed) {
+        const inlineDispatch = process.env.OUTBOX_INLINE_DISPATCH !== 'false'
+        if (inlineDispatch && !(activeTransport instanceof LoggingMailTransport) && !result.replayed) {
           await processNotificationOutboxBatch({ limit: 5, correlationId }).catch((err) => {
             writeStructuredLog('warn', 'api.leads.outbox_flush_failed', {
               correlationId,
               error: err instanceof Error ? err.message : String(err),
             })
           })
-          const internalRecipient = resolveNotificationRecipient()
-          if (shouldSendVisitorAutoReply(parsed.data.workEmail, internalRecipient)) {
-            const autoReply = buildLeadConfirmationAutoReplyEmail({
-              referenceCode: result.lead.referenceCode,
-              fullName: parsed.data.fullName,
-              serviceInterest: parsed.data.serviceInterest,
-              supportEmail: internalRecipient,
-            })
-            await activeTransport
-              .sendMail({
-                to: parsed.data.workEmail,
-                ...autoReply,
-                correlationId,
-              })
-              .catch((replyErr) => {
-                writeStructuredLog('warn', 'api.leads.autoreply_failed', {
-                  correlationId,
-                  referenceCode: result.lead.referenceCode,
-                  error: replyErr instanceof Error ? replyErr.message : String(replyErr),
-                })
-              })
-          }
         }
 
         writeStructuredLog('info', 'api.leads.accepted', {

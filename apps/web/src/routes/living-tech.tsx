@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
-import { PageBuilderBlockSchema } from '@covision/shared'
+import { PageBuilderBlockSchema, serializeJsonLdSafe } from '@covision/shared'
 import { ArchitecturalContactSection } from '../components/contact/ArchitecturalContactSection'
 import { EngineeringSynergySection } from '../components/home/EngineeringSynergySection'
 import { LivingTechnologySection } from '../components/home/LivingTechnologySection'
@@ -17,7 +17,7 @@ import {
   parseWhyChooseUsFromSections,
 } from '../lib/cms-section-adapters'
 import { resolvePublicMediaBaseUrl } from '../lib/media-url'
-import { buildHeadMeta } from '../lib/seo'
+import { buildHeadMeta, buildWebPageSchema, resolveCanonicalBaseUrl } from '../lib/seo'
 import {
   fetchPublishedHomepageGlobal,
   fetchPublishedIndustries,
@@ -83,8 +83,20 @@ function LivingTechPage() {
   const synergyData = parseSynergyFromSections(homepage?.sections)
   const whyChooseUsData = parseWhyChooseUsFromSections(homepage?.sections)
 
+  const livingTechJsonLd = buildWebPageSchema({
+    name: page?.title || 'Living Technology Philosophy',
+    description: page?.summary || 'Adaptive software architecture and engineering lifecycle by CoVision Infotech.',
+    pathname: '/living-tech',
+    canonicalBaseUrl: resolveCanonicalBaseUrl(chrome.globalSeo),
+    dateModified: page?.updatedAt,
+  })
+
   return (
     <div className="w-full overflow-x-clip bg-paper text-ink font-inter-tight">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLdSafe(livingTechJsonLd) }}
+      />
       {cmsUnavailable ? (
         <div className="mx-auto max-w-7xl px-4 pt-24">
           <CmsErrorBanner />

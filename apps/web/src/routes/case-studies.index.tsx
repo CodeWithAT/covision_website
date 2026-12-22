@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { motion } from 'framer-motion'
+import { serializeJsonLdSafe } from '@covision/shared'
 import { ArchitecturalContactSection } from '../components/contact/ArchitecturalContactSection'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { CaseStudiesSection } from '../components/shared/CaseStudiesSection'
@@ -15,7 +16,7 @@ import { SmartLink } from '../components/ui/SmartLink'
 import { anonymizePendingCaseStudy, filterPublicTechnologies } from '../lib/credibility-governance'
 import { getBalancedGridClass } from '../lib/layout-grid'
 import { resolvePublicMediaBaseUrl } from '../lib/media-url'
-import { buildHeadMeta } from '../lib/seo'
+import { buildHeadMeta, buildWebPageSchema, resolveCanonicalBaseUrl } from '../lib/seo'
 import {
   fetchMediaAssetByFilename,
   fetchPublishedCaseStudies,
@@ -88,8 +89,20 @@ function CaseStudiesIndexPage() {
     })
   }, [caseStudies, activeIndustry])
 
+  const caseStudiesJsonLd = buildWebPageSchema({
+    type: 'CollectionPage',
+    name: 'Client Case Studies & Business Outcomes — CoVision Infotech',
+    description: 'Explore real business transformations and measurable outcomes delivered by CoVision Infotech.',
+    pathname: '/case-studies',
+    canonicalBaseUrl: resolveCanonicalBaseUrl(chrome.globalSeo),
+  })
+
   return (
     <div className="w-full overflow-x-clip bg-white dark:bg-[#0B132B] text-[#0A1628] dark:text-slate-100 font-inter-tight">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLdSafe(caseStudiesJsonLd) }}
+      />
       {cmsUnavailable ? (
         <div className="mx-auto max-w-7xl px-4 pt-24">
           <CmsErrorBanner />

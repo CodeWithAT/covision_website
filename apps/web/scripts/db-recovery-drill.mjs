@@ -18,14 +18,17 @@ const DRILL_DB = 'covision_recovery_drill_tmp'
 const EXPECTED_TABLES = [
   'admin_sessions',
   'admin_users',
+  'analytics_events',
   'audit_logs',
   'idempotency_records',
+  'lead_notes',
   'lead_status_history',
   'leads',
   'newsletter_subscriptions',
   'notification_logs',
   'notification_outbox',
   'rate_limit_buckets',
+  'worker_heartbeats',
 ]
 
 const adminUrl = new URL(baseConnection)

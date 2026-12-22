@@ -1,14 +1,21 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { BookOpen, Clock } from 'lucide-react'
+import { serializeJsonLdSafe } from '@covision/shared'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { CmsEmptyState, CmsErrorBanner } from '../components/ui/CmsStates'
 import { HoverArrow } from '../components/ui/HoverArrow'
+import { PaginationBar } from '../components/ui/PaginationBar'
 import { SafeMediaImage } from '../components/ui/SafeMediaImage'
 import { SmartLink } from '../components/ui/SmartLink'
 import { getBalancedGridClass } from '../lib/layout-grid'
 import { resolveMediaUrl, resolvePublicMediaBaseUrl } from '../lib/media-url'
-import { buildHeadMeta } from '../lib/seo'
+import {
+  buildPaginatedSeoPaths,
+  paginateItems,
+  validateOptionalPageSearch,
+} from '../lib/pagination'
+import { buildHeadMeta, buildWebPageSchema, resolveCanonicalBaseUrl } from '../lib/seo'
 import {
   fetchPublishedBlogPosts,
   fetchPublishedCategories,
@@ -30,15 +37,31 @@ const getBlogIndexFn = createServerFn({ method: 'GET' }).handler(async () => {
 })
 
 export const Route = createFileRoute('/blog/')({
+  validateSearch: validateOptionalPageSearch,
+  loaderDeps: ({ search }) => ({ page: search.page ?? 1 }),
   loader: () => getBlogIndexFn(),
-  head: ({ loaderData }) => {
+  head: ({ loaderData, match }) => {
     const chrome = loaderData?.chrome
+    const canonicalBase = resolveCanonicalBaseUrl(chrome?.globalSeo)
+    const paged = paginateItems(loaderData?.posts || [], match.search.page ?? 1)
+    const { pathname, prevUrl, nextUrl } = buildPaginatedSeoPaths({
+      basePath: '/blog',
+      currentPage: paged.currentPage,
+      totalPages: paged.totalPages,
+      canonicalBaseUrl: canonicalBase,
+    })
     const seo = buildHeadMeta({
-      title: 'Engineering Blog & Architecture Briefs',
+      title:
+        paged.currentPage > 1
+          ? `Engineering Blog & Architecture Briefs — Page ${paged.currentPage}`
+          : 'Engineering Blog & Architecture Briefs',
       description: 'Articles on resilient software engineering, cloud-native systems, and autonomous AI.',
-      pathname: '/blog',
+      pathname,
       globalSeo: chrome?.globalSeo ?? null,
       publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
+      forceNoIndex: paged.outOfRange,
+      prevUrl,
+      nextUrl,
     })
     return { meta: seo.meta, links: seo.links }
   },
@@ -47,10 +70,25 @@ export const Route = createFileRoute('/blog/')({
 
 function BlogIndexPage() {
   const { chrome, posts, categories, cmsUnavailable } = Route.useLoaderData()
+  const { page } = Route.useSearch()
+  const paged = paginateItems(posts, page ?? 1)
+  const visiblePosts = paged.items
   const publicMediaBaseUrl = chrome.publicMediaBaseUrl
+  const canonicalBase = resolveCanonicalBaseUrl(chrome.globalSeo)
+  const collectionSchema = buildWebPageSchema({
+    type: 'CollectionPage',
+    name: 'Engineering Blog & Architecture Briefs',
+    description: 'Articles on resilient software engineering, cloud-native systems, and autonomous AI.',
+    pathname: paged.currentPage > 1 ? `/blog?page=${paged.currentPage}` : '/blog',
+    canonicalBaseUrl: canonicalBase,
+  })
 
   return (
     <div className="w-full overflow-x-clip">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLdSafe(collectionSchema) }}
+      />
       {cmsUnavailable ? <CmsErrorBanner /> : null}
 
       <PageHeroBanner
@@ -92,12 +130,13 @@ function BlogIndexPage() {
             description="New editorial articles and engineering perspectives appear here once approved for publication."
           />
         ) : (
-          <div
-            className={`grid ${getBalancedGridClass(posts.length, 3)} ${
-              posts.length === 1 ? 'max-w-2xl' : ''
-            } gap-6`}
-          >
-            {posts.map((post) => {
+          <>
+            <div
+              className={`grid ${getBalancedGridClass(visiblePosts.length, 3)} ${
+                visiblePosts.length === 1 ? 'max-w-2xl' : ''
+              } gap-6`}
+            >
+              {visiblePosts.map((post) => {
               const authorObj =
                 post.author && typeof post.author === 'object' ? post.author : null
               const hasCover = Boolean(resolveMediaUrl(post.coverImage, publicMediaBaseUrl))
@@ -176,7 +215,9 @@ function BlogIndexPage() {
                 </article>
               )
             })}
-          </div>
+            </div>
+            <PaginationBar basePath="/blog" currentPage={paged.currentPage} totalPages={paged.totalPages} />
+          </>
         )}
       </div>
     </div>

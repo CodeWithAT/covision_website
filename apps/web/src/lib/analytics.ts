@@ -10,7 +10,13 @@ export type AnalyticsEventName =
   | 'lead_intent_selected'
   | 'lead_form_validation_error'
   | 'lead_form_submitted'
+  | 'consultation_requested'
+  | 'newsletter_subscribed'
+  | 'service_engaged'
+  | 'product_engaged'
   | 'product_demo_cta_clicked'
+  | 'article_read'
+  | 'cta_clicked'
   | 'recently_viewed_opened'
   | 'recently_viewed_clicked'
   | 'global_search_selected'
@@ -35,9 +41,12 @@ const ALLOWED_PROPERTY_KEYS = new Set([
   'result_count',
   'cta_location',
   'replayed',
+  'dedupe_key',
 ])
 
 const PII_KEY_PATTERN = /(email|name|phone|mobile|address|message|token|secret|password|ip|cookie|user_id)/i
+const DEDUPE_STORAGE_KEY = 'covision_analytics_dedupe_v1'
+const inMemoryDedupeKeys = new Set<string>()
 
 export const ANALYTICS_EVENT_DISPATCHED = 'covision:analytics-event'
 
@@ -80,7 +89,37 @@ export function sanitizeAnalyticsProperties(
   return clean
 }
 
-/** Classifies vitals using Roadmap Section 12 target thresholds (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1). */
+function hasRecordedDedupeKey(fullKey: string): boolean {
+  if (inMemoryDedupeKeys.has(fullKey)) return true
+  try {
+    const raw = window.sessionStorage?.getItem(DEDUPE_STORAGE_KEY)
+    if (!raw) return false
+    const list = JSON.parse(raw) as unknown
+    return Array.isArray(list) && list.includes(fullKey)
+  } catch {
+    return false
+  }
+}
+
+function markRecordedDedupeKey(fullKey: string): void {
+  inMemoryDedupeKeys.add(fullKey)
+  if (inMemoryDedupeKeys.size > 200) {
+    const first = inMemoryDedupeKeys.values().next().value
+    if (first !== undefined) inMemoryDedupeKeys.delete(first)
+  }
+  try {
+    const raw = window.sessionStorage?.getItem(DEDUPE_STORAGE_KEY)
+    const parsed = raw ? (JSON.parse(raw) as unknown) : []
+    const next = Array.isArray(parsed)
+      ? [...parsed.filter((k) => typeof k === 'string' && k !== fullKey).slice(-149), fullKey]
+      : [fullKey]
+    window.sessionStorage?.setItem(DEDUPE_STORAGE_KEY, JSON.stringify(next))
+  } catch {
+    // Non-blocking when storage disabled
+  }
+}
+
+/** Classifies vitals using target thresholds (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1). */
 export function rateWebVitalMetric(name: WebVitalMetricName, value: number): WebVitalRating {
   if (name === 'LCP') return value <= 2500 ? 'good' : value <= 4000 ? 'needs-improvement' : 'poor'
   if (name === 'INP') return value <= 200 ? 'good' : value <= 500 ? 'needs-improvement' : 'poor'
@@ -92,10 +131,24 @@ export function rateWebVitalMetric(name: WebVitalMetricName, value: number): Web
 export function trackAnalyticsEvent(
   event: AnalyticsEventName,
   properties?: Record<string, AnalyticsPrimitive | null | undefined>,
+  options?: { dedupeKey?: string | null },
 ): boolean {
   if (!isAnalyticsAllowed()) return false
+  if (properties?.replayed === true) return false
 
-  const safeProps = sanitizeAnalyticsProperties(properties)
+  const dedupeKey = options?.dedupeKey?.trim() || null
+  if (dedupeKey) {
+    const scopedKey = `${event}:${dedupeKey}`
+    if (hasRecordedDedupeKey(scopedKey)) {
+      return false
+    }
+    markRecordedDedupeKey(scopedKey)
+  }
+
+  const safeProps = sanitizeAnalyticsProperties({
+    ...properties,
+    ...(dedupeKey ? { dedupe_key: dedupeKey } : {}),
+  })
   const record = { event, props: safeProps, ts: Date.now() }
 
   try {
@@ -123,11 +176,10 @@ export function trackAnalyticsEvent(
       window.localStorage.setItem(ANALYTICS_STORAGE_KEY, JSON.stringify({ ...parsed, updatedAt: Date.now() }))
     }
 
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', event, safeProps)
-    }
     if (typeof window.plausible === 'function') {
       window.plausible(event, { props: safeProps })
+    } else if (typeof window.gtag === 'function') {
+      window.gtag('event', event, safeProps)
     }
     if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function' && typeof Blob !== 'undefined') {
       const payload = new Blob([JSON.stringify({ event, props: safeProps })], {
@@ -140,6 +192,10 @@ export function trackAnalyticsEvent(
   } catch {
     return false
   }
+}
+
+export function resetAnalyticsDedupeForTesting(): void {
+  inMemoryDedupeKeys.clear()
 }
 
 let cwvsInitialized = false
@@ -219,14 +275,24 @@ export function initCoreWebVitalsObserver(): () => void {
     try {
       const inpObs = new PerformanceObserver((list) => {
         for (const entry of list.getEntries() as Array<
-          PerformanceEntry & { duration?: number }
+          PerformanceEntry & { duration?: number; interactionId?: number }
         >) {
-          if (typeof entry.duration === 'number' && entry.duration > inpValue) {
+          if (
+            typeof entry.interactionId === 'number' &&
+            entry.interactionId > 0 &&
+            typeof entry.duration === 'number' &&
+            entry.duration > 0 &&
+            entry.duration > inpValue
+          ) {
             inpValue = Math.round(entry.duration)
           }
         }
       })
-      inpObs.observe({ type: 'event', buffered: true })
+      inpObs.observe({
+        type: 'event',
+        buffered: true,
+        durationThreshold: 16,
+      } as PerformanceObserverInit)
       observers.push(inpObs)
     } catch {
       // Unsupported browser metric
@@ -259,7 +325,6 @@ export function initCoreWebVitalsObserver(): () => void {
 
 /**
  * Operational zero-PII client exception telemetry (no cookies, no user IDs, no raw stack text).
- * Logs error type + pathname cleanly into Vercel runtime logs via /api/telemetry.
  */
 export function reportRuntimeError(
   category: 'error_boundary' | 'runtime_error' | 'unhandledrejection',
@@ -291,7 +356,10 @@ export function reportRuntimeError(
 
 let externalSdksInitialized = false
 
-/** Optionally loads GA4 or Plausible scripts strictly when configured and analytics consent + GPC pass. */
+/**
+ * Loads a single approved external analytics provider (Plausible recommended primary; GA4 fallback only
+ * if Plausible is unconfigured) strictly when analytics consent is granted and GPC/DNT are inactive.
+ */
 export function initExternalAnalyticsSdks(): () => void {
   if (typeof window === 'undefined' || typeof document === 'undefined') return () => {}
 
@@ -302,14 +370,18 @@ export function initExternalAnalyticsSdks(): () => void {
     if (!plausibleDomain && !gaId) return
 
     externalSdksInitialized = true
-    if (plausibleDomain && !document.querySelector('script[data-covision-plausible]')) {
-      const s = document.createElement('script')
-      s.defer = true
-      s.dataset.domain = plausibleDomain
-      s.dataset.covisionPlausible = 'true'
-      s.src = 'https://plausible.io/js/script.js'
-      document.head.appendChild(s)
+    if (plausibleDomain) {
+      if (!document.querySelector('script[data-covision-plausible]')) {
+        const s = document.createElement('script')
+        s.defer = true
+        s.dataset.domain = plausibleDomain
+        s.dataset.covisionPlausible = 'true'
+        s.src = 'https://plausible.io/js/script.js'
+        document.head.appendChild(s)
+      }
+      return
     }
+
     if (gaId && /^G-[A-Z0-9]+$/i.test(gaId) && !document.querySelector('script[data-covision-ga]')) {
       const s = document.createElement('script')
       s.async = true

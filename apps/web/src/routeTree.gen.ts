@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SplatRouteImport } from './routes/$'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AiRouteImport } from './routes/ai'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as ClientsRouteImport } from './routes/clients'
@@ -22,6 +24,7 @@ import { Route as LivingTechRouteImport } from './routes/living-tech'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as Char123tokenChar125DottxtRouteImport } from './routes/{$token}[.]txt'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ApiLeadsRouteImport } from './routes/api/leads'
 import { Route as ApiNewsletterRouteImport } from './routes/api/newsletter'
@@ -45,8 +48,14 @@ import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as VideosIndexRouteImport } from './routes/videos.index'
 import { Route as VideosSlugRouteImport } from './routes/videos.$slug'
+import { Route as ApiAdminAnalyticsRouteImport } from './routes/api/admin/analytics'
+import { Route as ApiAdminAuditLogsRouteImport } from './routes/api/admin/audit-logs'
 import { Route as ApiAdminLeadsRouteImport } from './routes/api/admin/leads'
+import { Route as ApiAdminNewsletterRouteImport } from './routes/api/admin/newsletter'
+import { Route as ApiAdminNotificationsRouteImport } from './routes/api/admin/notifications'
 import { Route as ApiAdminOutboxRouteImport } from './routes/api/admin/outbox'
+import { Route as ApiAdminOverviewRouteImport } from './routes/api/admin/overview'
+import { Route as ApiAdminUsersRouteImport } from './routes/api/admin/users'
 import { Route as ApiNewsletterConfirmRouteImport } from './routes/api/newsletter_.confirm'
 import { Route as ApiNewsletterUnsubscribeRouteImport } from './routes/api/newsletter_.unsubscribe'
 import { Route as ApiPreviewExchangeRouteImport } from './routes/api/preview/exchange'
@@ -58,15 +67,31 @@ import { Route as PreviewArticlesSlugRouteImport } from './routes/preview.articl
 import { Route as ApiAdminAuthLoginRouteImport } from './routes/api/admin/auth/login'
 import { Route as ApiAdminAuthLogoutRouteImport } from './routes/api/admin/auth/logout'
 import { Route as ApiAdminAuthMeRouteImport } from './routes/api/admin/auth/me'
+import { Route as ApiAdminLeadsIdRouteImport } from './routes/api/admin/leads_.$id'
+import { Route as ApiAdminNewsletterIdRouteImport } from './routes/api/admin/newsletter_.$id'
+import { Route as ApiAdminNewsletterExportRouteImport } from './routes/api/admin/newsletter_.export'
+import { Route as ApiAdminNotificationsRetryRouteImport } from './routes/api/admin/notifications_.retry'
+import { Route as ApiAdminNotificationsVerifySmtpRouteImport } from './routes/api/admin/notifications_.verify-smtp'
+import { Route as ApiAdminLeadsIdNotesRouteImport } from './routes/api/admin/leads_.$id_.notes'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SplatRoute = SplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AiRoute = AiRouteImport.update({
@@ -124,6 +149,12 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Char123tokenChar125DottxtRoute =
+  Char123tokenChar125DottxtRouteImport.update({
+    id: '/{$token}.txt',
+    path: '/{$token}.txt',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
   id: '/api/health',
   path: '/api/health',
@@ -239,14 +270,44 @@ const VideosSlugRoute = VideosSlugRouteImport.update({
   path: '/videos/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminAnalyticsRoute = ApiAdminAnalyticsRouteImport.update({
+  id: '/api/admin/analytics',
+  path: '/api/admin/analytics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminAuditLogsRoute = ApiAdminAuditLogsRouteImport.update({
+  id: '/api/admin/audit-logs',
+  path: '/api/admin/audit-logs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAdminLeadsRoute = ApiAdminLeadsRouteImport.update({
   id: '/api/admin/leads',
   path: '/api/admin/leads',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminNewsletterRoute = ApiAdminNewsletterRouteImport.update({
+  id: '/api/admin/newsletter',
+  path: '/api/admin/newsletter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminNotificationsRoute = ApiAdminNotificationsRouteImport.update({
+  id: '/api/admin/notifications',
+  path: '/api/admin/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAdminOutboxRoute = ApiAdminOutboxRouteImport.update({
   id: '/api/admin/outbox',
   path: '/api/admin/outbox',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminOverviewRoute = ApiAdminOverviewRouteImport.update({
+  id: '/api/admin/overview',
+  path: '/api/admin/overview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminUsersRoute = ApiAdminUsersRouteImport.update({
+  id: '/api/admin/users',
+  path: '/api/admin/users',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiNewsletterConfirmRoute = ApiNewsletterConfirmRouteImport.update({
@@ -306,10 +367,45 @@ const ApiAdminAuthMeRoute = ApiAdminAuthMeRouteImport.update({
   path: '/api/admin/auth/me',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminLeadsIdRoute = ApiAdminLeadsIdRouteImport.update({
+  id: '/api/admin/leads_/$id',
+  path: '/api/admin/leads/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminNewsletterIdRoute = ApiAdminNewsletterIdRouteImport.update({
+  id: '/api/admin/newsletter_/$id',
+  path: '/api/admin/newsletter/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminNewsletterExportRoute =
+  ApiAdminNewsletterExportRouteImport.update({
+    id: '/api/admin/newsletter_/export',
+    path: '/api/admin/newsletter/export',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiAdminNotificationsRetryRoute =
+  ApiAdminNotificationsRetryRouteImport.update({
+    id: '/api/admin/notifications_/retry',
+    path: '/api/admin/notifications/retry',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiAdminNotificationsVerifySmtpRoute =
+  ApiAdminNotificationsVerifySmtpRouteImport.update({
+    id: '/api/admin/notifications_/verify-smtp',
+    path: '/api/admin/notifications/verify-smtp',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiAdminLeadsIdNotesRoute = ApiAdminLeadsIdNotesRouteImport.update({
+  id: '/api/admin/leads_/$id_/notes',
+  path: '/api/admin/leads/$id/notes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
   '/ai': typeof AiRoute
   '/careers': typeof CareersRoute
   '/clients': typeof ClientsRoute
@@ -321,6 +417,7 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/security': typeof SecurityRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/{$token}.txt': typeof Char123tokenChar125DottxtRoute
   '/api/health': typeof ApiHealthRoute
   '/api/leads': typeof ApiLeadsRoute
   '/api/newsletter': typeof ApiNewsletterRoute
@@ -344,8 +441,14 @@ export interface FileRoutesByFullPath {
   '/saas/': typeof SaasIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/videos/': typeof VideosIndexRoute
+  '/api/admin/analytics': typeof ApiAdminAnalyticsRoute
+  '/api/admin/audit-logs': typeof ApiAdminAuditLogsRoute
   '/api/admin/leads': typeof ApiAdminLeadsRoute
+  '/api/admin/newsletter': typeof ApiAdminNewsletterRoute
+  '/api/admin/notifications': typeof ApiAdminNotificationsRoute
   '/api/admin/outbox': typeof ApiAdminOutboxRoute
+  '/api/admin/overview': typeof ApiAdminOverviewRoute
+  '/api/admin/users': typeof ApiAdminUsersRoute
   '/api/newsletter/confirm': typeof ApiNewsletterConfirmRoute
   '/api/newsletter/unsubscribe': typeof ApiNewsletterUnsubscribeRoute
   '/api/preview/exchange': typeof ApiPreviewExchangeRoute
@@ -357,10 +460,18 @@ export interface FileRoutesByFullPath {
   '/api/admin/auth/login': typeof ApiAdminAuthLoginRoute
   '/api/admin/auth/logout': typeof ApiAdminAuthLogoutRoute
   '/api/admin/auth/me': typeof ApiAdminAuthMeRoute
+  '/api/admin/leads/$id': typeof ApiAdminLeadsIdRoute
+  '/api/admin/newsletter/$id': typeof ApiAdminNewsletterIdRoute
+  '/api/admin/newsletter/export': typeof ApiAdminNewsletterExportRoute
+  '/api/admin/notifications/retry': typeof ApiAdminNotificationsRetryRoute
+  '/api/admin/notifications/verify-smtp': typeof ApiAdminNotificationsVerifySmtpRoute
+  '/api/admin/leads/$id/notes': typeof ApiAdminLeadsIdNotesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
   '/ai': typeof AiRoute
   '/careers': typeof CareersRoute
   '/clients': typeof ClientsRoute
@@ -372,6 +483,7 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/security': typeof SecurityRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/{$token}.txt': typeof Char123tokenChar125DottxtRoute
   '/api/health': typeof ApiHealthRoute
   '/api/leads': typeof ApiLeadsRoute
   '/api/newsletter': typeof ApiNewsletterRoute
@@ -395,8 +507,14 @@ export interface FileRoutesByTo {
   '/saas': typeof SaasIndexRoute
   '/services': typeof ServicesIndexRoute
   '/videos': typeof VideosIndexRoute
+  '/api/admin/analytics': typeof ApiAdminAnalyticsRoute
+  '/api/admin/audit-logs': typeof ApiAdminAuditLogsRoute
   '/api/admin/leads': typeof ApiAdminLeadsRoute
+  '/api/admin/newsletter': typeof ApiAdminNewsletterRoute
+  '/api/admin/notifications': typeof ApiAdminNotificationsRoute
   '/api/admin/outbox': typeof ApiAdminOutboxRoute
+  '/api/admin/overview': typeof ApiAdminOverviewRoute
+  '/api/admin/users': typeof ApiAdminUsersRoute
   '/api/newsletter/confirm': typeof ApiNewsletterConfirmRoute
   '/api/newsletter/unsubscribe': typeof ApiNewsletterUnsubscribeRoute
   '/api/preview/exchange': typeof ApiPreviewExchangeRoute
@@ -408,11 +526,19 @@ export interface FileRoutesByTo {
   '/api/admin/auth/login': typeof ApiAdminAuthLoginRoute
   '/api/admin/auth/logout': typeof ApiAdminAuthLogoutRoute
   '/api/admin/auth/me': typeof ApiAdminAuthMeRoute
+  '/api/admin/leads/$id': typeof ApiAdminLeadsIdRoute
+  '/api/admin/newsletter/$id': typeof ApiAdminNewsletterIdRoute
+  '/api/admin/newsletter/export': typeof ApiAdminNewsletterExportRoute
+  '/api/admin/notifications/retry': typeof ApiAdminNotificationsRetryRoute
+  '/api/admin/notifications/verify-smtp': typeof ApiAdminNotificationsVerifySmtpRoute
+  '/api/admin/leads/$id/notes': typeof ApiAdminLeadsIdNotesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
   '/ai': typeof AiRoute
   '/careers': typeof CareersRoute
   '/clients': typeof ClientsRoute
@@ -424,6 +550,7 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/security': typeof SecurityRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/{$token}.txt': typeof Char123tokenChar125DottxtRoute
   '/api/health': typeof ApiHealthRoute
   '/api/leads': typeof ApiLeadsRoute
   '/api/newsletter': typeof ApiNewsletterRoute
@@ -447,8 +574,14 @@ export interface FileRoutesById {
   '/saas/': typeof SaasIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/videos/': typeof VideosIndexRoute
+  '/api/admin/analytics': typeof ApiAdminAnalyticsRoute
+  '/api/admin/audit-logs': typeof ApiAdminAuditLogsRoute
   '/api/admin/leads': typeof ApiAdminLeadsRoute
+  '/api/admin/newsletter': typeof ApiAdminNewsletterRoute
+  '/api/admin/notifications': typeof ApiAdminNotificationsRoute
   '/api/admin/outbox': typeof ApiAdminOutboxRoute
+  '/api/admin/overview': typeof ApiAdminOverviewRoute
+  '/api/admin/users': typeof ApiAdminUsersRoute
   '/api/newsletter_/confirm': typeof ApiNewsletterConfirmRoute
   '/api/newsletter_/unsubscribe': typeof ApiNewsletterUnsubscribeRoute
   '/api/preview/exchange': typeof ApiPreviewExchangeRoute
@@ -460,12 +593,20 @@ export interface FileRoutesById {
   '/api/admin/auth/login': typeof ApiAdminAuthLoginRoute
   '/api/admin/auth/logout': typeof ApiAdminAuthLogoutRoute
   '/api/admin/auth/me': typeof ApiAdminAuthMeRoute
+  '/api/admin/leads_/$id': typeof ApiAdminLeadsIdRoute
+  '/api/admin/newsletter_/$id': typeof ApiAdminNewsletterIdRoute
+  '/api/admin/newsletter_/export': typeof ApiAdminNewsletterExportRoute
+  '/api/admin/notifications_/retry': typeof ApiAdminNotificationsRetryRoute
+  '/api/admin/notifications_/verify-smtp': typeof ApiAdminNotificationsVerifySmtpRoute
+  '/api/admin/leads_/$id_/notes': typeof ApiAdminLeadsIdNotesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$'
     | '/about'
+    | '/admin'
     | '/ai'
     | '/careers'
     | '/clients'
@@ -477,6 +618,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/security'
     | '/sitemap.xml'
+    | '/{$token}.txt'
     | '/api/health'
     | '/api/leads'
     | '/api/newsletter'
@@ -500,8 +642,14 @@ export interface FileRouteTypes {
     | '/saas/'
     | '/services/'
     | '/videos/'
+    | '/api/admin/analytics'
+    | '/api/admin/audit-logs'
     | '/api/admin/leads'
+    | '/api/admin/newsletter'
+    | '/api/admin/notifications'
     | '/api/admin/outbox'
+    | '/api/admin/overview'
+    | '/api/admin/users'
     | '/api/newsletter/confirm'
     | '/api/newsletter/unsubscribe'
     | '/api/preview/exchange'
@@ -513,10 +661,18 @@ export interface FileRouteTypes {
     | '/api/admin/auth/login'
     | '/api/admin/auth/logout'
     | '/api/admin/auth/me'
+    | '/api/admin/leads/$id'
+    | '/api/admin/newsletter/$id'
+    | '/api/admin/newsletter/export'
+    | '/api/admin/notifications/retry'
+    | '/api/admin/notifications/verify-smtp'
+    | '/api/admin/leads/$id/notes'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/$'
     | '/about'
+    | '/admin'
     | '/ai'
     | '/careers'
     | '/clients'
@@ -528,6 +684,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/security'
     | '/sitemap.xml'
+    | '/{$token}.txt'
     | '/api/health'
     | '/api/leads'
     | '/api/newsletter'
@@ -551,8 +708,14 @@ export interface FileRouteTypes {
     | '/saas'
     | '/services'
     | '/videos'
+    | '/api/admin/analytics'
+    | '/api/admin/audit-logs'
     | '/api/admin/leads'
+    | '/api/admin/newsletter'
+    | '/api/admin/notifications'
     | '/api/admin/outbox'
+    | '/api/admin/overview'
+    | '/api/admin/users'
     | '/api/newsletter/confirm'
     | '/api/newsletter/unsubscribe'
     | '/api/preview/exchange'
@@ -564,10 +727,18 @@ export interface FileRouteTypes {
     | '/api/admin/auth/login'
     | '/api/admin/auth/logout'
     | '/api/admin/auth/me'
+    | '/api/admin/leads/$id'
+    | '/api/admin/newsletter/$id'
+    | '/api/admin/newsletter/export'
+    | '/api/admin/notifications/retry'
+    | '/api/admin/notifications/verify-smtp'
+    | '/api/admin/leads/$id/notes'
   id:
     | '__root__'
     | '/'
+    | '/$'
     | '/about'
+    | '/admin'
     | '/ai'
     | '/careers'
     | '/clients'
@@ -579,6 +750,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/security'
     | '/sitemap.xml'
+    | '/{$token}.txt'
     | '/api/health'
     | '/api/leads'
     | '/api/newsletter'
@@ -602,8 +774,14 @@ export interface FileRouteTypes {
     | '/saas/'
     | '/services/'
     | '/videos/'
+    | '/api/admin/analytics'
+    | '/api/admin/audit-logs'
     | '/api/admin/leads'
+    | '/api/admin/newsletter'
+    | '/api/admin/notifications'
     | '/api/admin/outbox'
+    | '/api/admin/overview'
+    | '/api/admin/users'
     | '/api/newsletter_/confirm'
     | '/api/newsletter_/unsubscribe'
     | '/api/preview/exchange'
@@ -615,11 +793,19 @@ export interface FileRouteTypes {
     | '/api/admin/auth/login'
     | '/api/admin/auth/logout'
     | '/api/admin/auth/me'
+    | '/api/admin/leads_/$id'
+    | '/api/admin/newsletter_/$id'
+    | '/api/admin/newsletter_/export'
+    | '/api/admin/notifications_/retry'
+    | '/api/admin/notifications_/verify-smtp'
+    | '/api/admin/leads_/$id_/notes'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SplatRoute: typeof SplatRoute
   AboutRoute: typeof AboutRoute
+  AdminRoute: typeof AdminRoute
   AiRoute: typeof AiRoute
   CareersRoute: typeof CareersRoute
   ClientsRoute: typeof ClientsRoute
@@ -631,6 +817,7 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SecurityRoute: typeof SecurityRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  Char123tokenChar125DottxtRoute: typeof Char123tokenChar125DottxtRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ApiLeadsRoute: typeof ApiLeadsRoute
   ApiNewsletterRoute: typeof ApiNewsletterRoute
@@ -654,8 +841,14 @@ export interface RootRouteChildren {
   SaasIndexRoute: typeof SaasIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
   VideosIndexRoute: typeof VideosIndexRoute
+  ApiAdminAnalyticsRoute: typeof ApiAdminAnalyticsRoute
+  ApiAdminAuditLogsRoute: typeof ApiAdminAuditLogsRoute
   ApiAdminLeadsRoute: typeof ApiAdminLeadsRoute
+  ApiAdminNewsletterRoute: typeof ApiAdminNewsletterRoute
+  ApiAdminNotificationsRoute: typeof ApiAdminNotificationsRoute
   ApiAdminOutboxRoute: typeof ApiAdminOutboxRoute
+  ApiAdminOverviewRoute: typeof ApiAdminOverviewRoute
+  ApiAdminUsersRoute: typeof ApiAdminUsersRoute
   ApiNewsletterConfirmRoute: typeof ApiNewsletterConfirmRoute
   ApiNewsletterUnsubscribeRoute: typeof ApiNewsletterUnsubscribeRoute
   ApiPreviewExchangeRoute: typeof ApiPreviewExchangeRoute
@@ -667,6 +860,12 @@ export interface RootRouteChildren {
   ApiAdminAuthLoginRoute: typeof ApiAdminAuthLoginRoute
   ApiAdminAuthLogoutRoute: typeof ApiAdminAuthLogoutRoute
   ApiAdminAuthMeRoute: typeof ApiAdminAuthMeRoute
+  ApiAdminLeadsIdRoute: typeof ApiAdminLeadsIdRoute
+  ApiAdminNewsletterIdRoute: typeof ApiAdminNewsletterIdRoute
+  ApiAdminNewsletterExportRoute: typeof ApiAdminNewsletterExportRoute
+  ApiAdminNotificationsRetryRoute: typeof ApiAdminNotificationsRetryRoute
+  ApiAdminNotificationsVerifySmtpRoute: typeof ApiAdminNotificationsVerifySmtpRoute
+  ApiAdminLeadsIdNotesRoute: typeof ApiAdminLeadsIdNotesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -678,11 +877,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$': {
+      id: '/$'
+      path: '/$'
+      fullPath: '/$'
+      preLoaderRoute: typeof SplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ai': {
@@ -760,6 +973,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/{$token}.txt': {
+      id: '/{$token}.txt'
+      path: '/{$token}.txt'
+      fullPath: '/{$token}.txt'
+      preLoaderRoute: typeof Char123tokenChar125DottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/health': {
@@ -923,6 +1143,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VideosSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/analytics': {
+      id: '/api/admin/analytics'
+      path: '/api/admin/analytics'
+      fullPath: '/api/admin/analytics'
+      preLoaderRoute: typeof ApiAdminAnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/audit-logs': {
+      id: '/api/admin/audit-logs'
+      path: '/api/admin/audit-logs'
+      fullPath: '/api/admin/audit-logs'
+      preLoaderRoute: typeof ApiAdminAuditLogsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/admin/leads': {
       id: '/api/admin/leads'
       path: '/api/admin/leads'
@@ -930,11 +1164,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminLeadsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/newsletter': {
+      id: '/api/admin/newsletter'
+      path: '/api/admin/newsletter'
+      fullPath: '/api/admin/newsletter'
+      preLoaderRoute: typeof ApiAdminNewsletterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/notifications': {
+      id: '/api/admin/notifications'
+      path: '/api/admin/notifications'
+      fullPath: '/api/admin/notifications'
+      preLoaderRoute: typeof ApiAdminNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/admin/outbox': {
       id: '/api/admin/outbox'
       path: '/api/admin/outbox'
       fullPath: '/api/admin/outbox'
       preLoaderRoute: typeof ApiAdminOutboxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/overview': {
+      id: '/api/admin/overview'
+      path: '/api/admin/overview'
+      fullPath: '/api/admin/overview'
+      preLoaderRoute: typeof ApiAdminOverviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/users': {
+      id: '/api/admin/users'
+      path: '/api/admin/users'
+      fullPath: '/api/admin/users'
+      preLoaderRoute: typeof ApiAdminUsersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/newsletter_/confirm': {
@@ -1014,12 +1276,56 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminAuthMeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/leads_/$id': {
+      id: '/api/admin/leads_/$id'
+      path: '/api/admin/leads/$id'
+      fullPath: '/api/admin/leads/$id'
+      preLoaderRoute: typeof ApiAdminLeadsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/newsletter_/$id': {
+      id: '/api/admin/newsletter_/$id'
+      path: '/api/admin/newsletter/$id'
+      fullPath: '/api/admin/newsletter/$id'
+      preLoaderRoute: typeof ApiAdminNewsletterIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/newsletter_/export': {
+      id: '/api/admin/newsletter_/export'
+      path: '/api/admin/newsletter/export'
+      fullPath: '/api/admin/newsletter/export'
+      preLoaderRoute: typeof ApiAdminNewsletterExportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/notifications_/retry': {
+      id: '/api/admin/notifications_/retry'
+      path: '/api/admin/notifications/retry'
+      fullPath: '/api/admin/notifications/retry'
+      preLoaderRoute: typeof ApiAdminNotificationsRetryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/notifications_/verify-smtp': {
+      id: '/api/admin/notifications_/verify-smtp'
+      path: '/api/admin/notifications/verify-smtp'
+      fullPath: '/api/admin/notifications/verify-smtp'
+      preLoaderRoute: typeof ApiAdminNotificationsVerifySmtpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/leads_/$id_/notes': {
+      id: '/api/admin/leads_/$id_/notes'
+      path: '/api/admin/leads/$id/notes'
+      fullPath: '/api/admin/leads/$id/notes'
+      preLoaderRoute: typeof ApiAdminLeadsIdNotesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SplatRoute: SplatRoute,
   AboutRoute: AboutRoute,
+  AdminRoute: AdminRoute,
   AiRoute: AiRoute,
   CareersRoute: CareersRoute,
   ClientsRoute: ClientsRoute,
@@ -1031,6 +1337,7 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   SecurityRoute: SecurityRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  Char123tokenChar125DottxtRoute: Char123tokenChar125DottxtRoute,
   ApiHealthRoute: ApiHealthRoute,
   ApiLeadsRoute: ApiLeadsRoute,
   ApiNewsletterRoute: ApiNewsletterRoute,
@@ -1054,8 +1361,14 @@ const rootRouteChildren: RootRouteChildren = {
   SaasIndexRoute: SaasIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
   VideosIndexRoute: VideosIndexRoute,
+  ApiAdminAnalyticsRoute: ApiAdminAnalyticsRoute,
+  ApiAdminAuditLogsRoute: ApiAdminAuditLogsRoute,
   ApiAdminLeadsRoute: ApiAdminLeadsRoute,
+  ApiAdminNewsletterRoute: ApiAdminNewsletterRoute,
+  ApiAdminNotificationsRoute: ApiAdminNotificationsRoute,
   ApiAdminOutboxRoute: ApiAdminOutboxRoute,
+  ApiAdminOverviewRoute: ApiAdminOverviewRoute,
+  ApiAdminUsersRoute: ApiAdminUsersRoute,
   ApiNewsletterConfirmRoute: ApiNewsletterConfirmRoute,
   ApiNewsletterUnsubscribeRoute: ApiNewsletterUnsubscribeRoute,
   ApiPreviewExchangeRoute: ApiPreviewExchangeRoute,
@@ -1067,6 +1380,12 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAdminAuthLoginRoute: ApiAdminAuthLoginRoute,
   ApiAdminAuthLogoutRoute: ApiAdminAuthLogoutRoute,
   ApiAdminAuthMeRoute: ApiAdminAuthMeRoute,
+  ApiAdminLeadsIdRoute: ApiAdminLeadsIdRoute,
+  ApiAdminNewsletterIdRoute: ApiAdminNewsletterIdRoute,
+  ApiAdminNewsletterExportRoute: ApiAdminNewsletterExportRoute,
+  ApiAdminNotificationsRetryRoute: ApiAdminNotificationsRetryRoute,
+  ApiAdminNotificationsVerifySmtpRoute: ApiAdminNotificationsVerifySmtpRoute,
+  ApiAdminLeadsIdNotesRoute: ApiAdminLeadsIdNotesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

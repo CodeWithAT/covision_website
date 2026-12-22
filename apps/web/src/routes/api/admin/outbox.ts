@@ -1,13 +1,18 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { sql } from 'drizzle-orm'
 import { z } from 'zod'
-import { ensureAppSchemaReady, getAppDb } from '../../../server/db'
 import {
-  jsonSuccess,
-  parseValidatedJson,
-  requireAdminApiAuth,
-} from '../../../server/http/api-helpers'
+  adminJsonError,
+  adminJsonOk,
+  parseAdminJsonBody,
+  validateAdminCsrf,
+} from '../../../server/admin/http-guard'
+import { getTransportRuntimeStatus } from '../../../server/admin/notifications-admin-service'
+import { ensureAppSchemaReady, getAppDb } from '../../../server/db'
+import { recordAuditEvent } from '../../../server/db/audit'
+import { requireAdminApiAuth } from '../../../server/http/api-helpers'
 import { processNotificationOutboxBatch } from '../../../server/notifications/outbox-worker'
+import { extractClientIp } from '../../../server/observability/correlation'
 
 const OutboxProcessSchema = z.object({
   limit: z.number().int().min(1).max(50).optional(),
@@ -17,7 +22,14 @@ export const Route = createFileRoute('/api/admin/outbox')({
   server: {
     handlers: {
       GET: async ({ request }) => {
-        const auth = await requireAdminApiAuth(request, ['super_admin', 'admin'])
+        const auth = await requireAdminApiAuth(request, [
+          'super_admin',
+          'admin',
+          'sales_manager',
+          'marketing_admin',
+          'editor',
+          'viewer',
+        ])
         if (!auth.ok) return auth.response
 
         await ensureAppSchemaReady()
@@ -30,10 +42,10 @@ export const Route = createFileRoute('/api/admin/outbox')({
           byStatus[row.status] = Number(row.count)
         }
 
-        return jsonSuccess(
+        return adminJsonOk(
           {
-            ok: true,
             byStatus,
+            transport: getTransportRuntimeStatus(),
           },
           { status: 200, correlationId: auth.correlationId },
         )
@@ -42,18 +54,47 @@ export const Route = createFileRoute('/api/admin/outbox')({
         const auth = await requireAdminApiAuth(request, ['super_admin', 'admin'])
         if (!auth.ok) return auth.response
 
-        const parsed = await parseValidatedJson(request, OutboxProcessSchema, auth.correlationId)
+        const csrf = validateAdminCsrf(request)
+        if (!csrf.ok) {
+          return adminJsonError(403, csrf.code, csrf.message, {
+            correlationId: auth.correlationId,
+          })
+        }
+
+        const parsed = await parseAdminJsonBody(
+          request,
+          OutboxProcessSchema,
+          auth.correlationId,
+        )
         if (!parsed.ok) return parsed.response
 
+        const transport = getTransportRuntimeStatus()
         const summary = await processNotificationOutboxBatch({
           limit: parsed.data.limit,
           correlationId: auth.correlationId,
         })
 
-        return jsonSuccess(
+        await recordAuditEvent({
+          actorType: 'admin_user',
+          actorId: auth.context.user.id,
+          action: 'notification.outbox_flushed',
+          resourceType: 'notification_outbox',
+          correlationId: auth.correlationId,
+          rawIp: extractClientIp(request),
+          metadata: {
+            claimed: summary.claimed,
+            sent: summary.sent,
+            retried: summary.retried,
+            deadLettered: summary.deadLettered,
+            isLiveTransportConfigured: transport.isLiveTransportConfigured,
+          },
+        })
+
+        return adminJsonOk(
           {
-            ok: true,
             summary,
+            verifiedLiveTransport: transport.isLiveTransportConfigured,
+            transport,
           },
           { status: 200, correlationId: auth.correlationId },
         )

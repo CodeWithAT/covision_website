@@ -53,7 +53,7 @@ export const Route = createFileRoute('/api/ready')({
           cmsReady = false
         }
 
-        const schemaMigrated = tableCount >= 10
+        const schemaMigrated = tableCount >= 12
         const ready = appDbReady && schemaMigrated && cmsReady
 
         return Response.json(

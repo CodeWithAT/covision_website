@@ -322,19 +322,37 @@ export async function fetchCmsRedirects(correlationId?: string): Promise<CmsRedi
   return rules
 }
 
+const BUILTIN_CANONICAL_REDIRECTS: Record<string, string> = {
+  '/living-technology': '/living-tech',
+  '/ecommerce': '/ai',
+  '/ecommerce-suite': '/ai',
+  '/saas-platforms': '/saas',
+  '/ai-automation': '/ai',
+}
+
 export async function lookupCmsRedirect(
   requestPath: string,
   correlationId?: string,
 ): Promise<{ destinationUrl: string; statusCode: 301 | 302 | 307 | 308 } | null> {
-  const normalized = requestPath.trim()
-  if (!normalized.startsWith('/')) return null
+  const normalizedRaw = requestPath.trim()
+  if (!normalizedRaw.startsWith('/') || normalizedRaw.startsWith('//')) return null
+  const normalized = normalizedRaw.length > 1 ? normalizedRaw.replace(/\/+$/, '') : normalizedRaw
   const rules = await fetchCmsRedirects(correlationId)
-  const hit = rules.find((r) => r.sourcePath === normalized)
-  if (!hit) return null
-  return {
-    destinationUrl: hit.destinationUrl,
-    statusCode: hit.statusCode,
+  const hit = rules.find((r) => r.sourcePath === normalized || r.sourcePath === normalizedRaw)
+  if (hit) {
+    return {
+      destinationUrl: hit.destinationUrl,
+      statusCode: hit.statusCode,
+    }
   }
+  const builtInTarget = BUILTIN_CANONICAL_REDIRECTS[normalized.toLowerCase()]
+  if (builtInTarget) {
+    return {
+      destinationUrl: builtInTarget,
+      statusCode: 301,
+    }
+  }
+  return null
 }
 
 export async function fetchCmsGlobal<T>(
@@ -802,6 +820,28 @@ export async function fetchPublishedResourceBySlug(
     correlationId,
   })
   return { resource: docs[0] ?? null, cmsUnavailable }
+}
+
+export async function fetchPublishedPages(
+  correlationId?: string,
+): Promise<{ pages: PageDto[]; cmsUnavailable: boolean }> {
+  const { docs, cmsUnavailable } = await fetchCollectionList('pages', PageSchema, {
+    query: 'depth=1&limit=100',
+    cacheKey: 'list:all',
+    correlationId,
+  })
+  return { pages: docs.map(sanitizePageDtoForPublic), cmsUnavailable }
+}
+
+export async function fetchPublishedAuthors(
+  correlationId?: string,
+): Promise<{ authors: AuthorDto[]; cmsUnavailable: boolean }> {
+  const { docs, cmsUnavailable } = await fetchCollectionList('authors', AuthorSchema, {
+    query: 'sort=fullName&depth=1&limit=100',
+    cacheKey: 'list:all',
+    correlationId,
+  })
+  return { authors: docs, cmsUnavailable }
 }
 
 export async function fetchPublishedAuthorBySlug(

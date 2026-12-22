@@ -16,7 +16,13 @@ import {
   parseWhyChooseUsFromSections,
 } from '../lib/cms-section-adapters'
 import { resolveMediaUrl, resolvePublicMediaBaseUrl } from '../lib/media-url'
-import { buildHeadMeta } from '../lib/seo'
+import {
+  buildHeadMeta,
+  buildOrganizationSchema,
+  buildWebPageSchema,
+  buildWebSiteSchema,
+  resolveCanonicalBaseUrl,
+} from '../lib/seo'
 import { getHomepageBundleFn } from '../server/cms/chrome-fn'
 
 export const Route = createFileRoute('/')({
@@ -77,38 +83,38 @@ function HomePage() {
   const synergyData = parseSynergyFromSections(homeSections)
   const whyChooseUsData = parseWhyChooseUsFromSections(homeSections)
 
-  const canonicalBase = (
-    chrome.globalSeo?.canonicalBaseUrl || 'https://covisioninfotech.com'
-  )
-    .trim()
-    .replace(/\/+$/, '')
+  const canonicalBase = resolveCanonicalBaseUrl(chrome.globalSeo)
   const logoUrl = resolveMediaUrl(chrome.websiteSettings?.brandLogo, publicMediaBaseUrl)
-  const verifiedSocialUrls = (chrome.companyInfo?.socialProfiles || [])
-    .filter((s) => s.verificationStatus === 'VERIFIED' && s.url)
-    .map((s) => s.url)
 
   const homeJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Organization',
-        name: chrome.websiteSettings?.siteName || 'CoVision Infotech',
-        legalName:
-          chrome.companyInfo?.legalEntityName || 'CoVision Infotech Private Limited',
-        url: canonicalBase,
-        ...(logoUrl ? { logo: logoUrl } : {}),
-        ...(chrome.companyInfo?.primaryContactEmail
-          ? { email: chrome.companyInfo.primaryContactEmail }
-          : {}),
-        ...(verifiedSocialUrls.length > 0 ? { sameAs: verifiedSocialUrls } : {}),
-      },
-      {
-        '@type': 'WebSite',
-        name: chrome.websiteSettings?.siteName || 'CoVision Infotech',
-        url: canonicalBase,
+      buildOrganizationSchema({
+        siteName: chrome.websiteSettings?.siteName,
+        companyInfo: chrome.companyInfo,
+        canonicalBaseUrl: canonicalBase,
+        logoUrl,
+      }),
+      buildWebSiteSchema({
+        siteName: chrome.websiteSettings?.siteName,
+        canonicalBaseUrl: canonicalBase,
         description:
           homepage?.heroSubheadline || chrome.globalSeo?.defaultMetaDescription || undefined,
-      },
+      }),
+      buildWebPageSchema({
+        includeContext: false,
+        name:
+          homepage?.seo?.metaTitle ||
+          homepage?.heroHeadline ||
+          'CoVision Infotech — Living Technology for Modern Enterprises',
+        description:
+          homepage?.seo?.metaDescription ||
+          homepage?.heroSubheadline ||
+          chrome.globalSeo?.defaultMetaDescription,
+        pathname: '/',
+        canonicalBaseUrl: canonicalBase,
+        dateModified: homepage?.updatedAt || homePageDoc?.updatedAt,
+      }),
     ],
   }
 

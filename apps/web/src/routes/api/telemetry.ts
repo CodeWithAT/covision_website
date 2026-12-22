@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
+import { analyticsEvents, getAppDb } from '../../server/db'
 import { consumeInMemoryRateLimit } from '../../server/db/rate-limiter'
 import { hashIpAddress } from '../../server/db/security-helpers'
 import { jsonError, parseValidatedJson } from '../../server/http/api-helpers'
@@ -13,7 +14,13 @@ export const TelemetryEventSchema = z
       'lead_intent_selected',
       'lead_form_validation_error',
       'lead_form_submitted',
+      'consultation_requested',
+      'newsletter_subscribed',
+      'service_engaged',
+      'product_engaged',
       'product_demo_cta_clicked',
+      'article_read',
+      'cta_clicked',
       'recently_viewed_opened',
       'recently_viewed_clicked',
       'global_search_selected',
@@ -34,6 +41,7 @@ export const TelemetryEventSchema = z
         result_count: z.number().int().min(0).max(500).optional(),
         cta_location: z.string().trim().max(60).optional(),
         replayed: z.boolean().optional(),
+        dedupe_key: z.string().trim().max(120).optional(),
       })
       .strict()
       .default({}),
@@ -67,10 +75,40 @@ export const Route = createFileRoute('/api/telemetry')({
         const parsed = await parseValidatedJson(request, TelemetryEventSchema, correlationId)
         if (!parsed.ok) return parsed.response
 
+        const { event, props } = parsed.data
+
+        if (!props.replayed && (process.env.DATABASE_URL || process.env.APP_DATABASE_URL)) {
+          try {
+            await getAppDb()
+              .insert(analyticsEvents)
+              .values({
+                eventName: event,
+                pagePath: props.page_path || '/',
+                intent: props.intent ?? null,
+                productSlug: props.product_slug ?? null,
+                serviceSlug: props.service_slug ?? null,
+                category: props.category ?? null,
+                metricName: props.metric_name ?? null,
+                metricValue: props.metric_value ?? null,
+                metricRating: props.metric_rating ?? null,
+                ctaLocation: props.cta_location ?? null,
+                replayed: Boolean(props.replayed),
+                dedupeKey: props.dedupe_key ?? null,
+              })
+              .onConflictDoNothing()
+          } catch (err) {
+            writeStructuredLog('warn', 'telemetry.db_persist_skipped', {
+              correlationId,
+              event,
+              error: err instanceof Error ? err.message : String(err),
+            })
+          }
+        }
+
         writeStructuredLog('info', 'telemetry.event', {
           correlationId,
-          event: parsed.data.event,
-          ...parsed.data.props,
+          event,
+          ...props,
         })
 
         return new Response(null, {

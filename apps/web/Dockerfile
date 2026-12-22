@@ -22,6 +22,7 @@ RUN groupadd --system --gid 1001 nodejs \
 
 COPY --from=builder --chown=webuser:nodejs /app/apps/web/.output ./.output
 COPY --from=builder --chown=webuser:nodejs /app/apps/web/drizzle ./drizzle
+COPY --from=builder --chown=webuser:nodejs /app/apps/web/scripts ./scripts
 COPY --from=builder --chown=webuser:nodejs /app/apps/web/package.json ./package.json
 
 USER webuser

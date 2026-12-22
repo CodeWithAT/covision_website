@@ -4,8 +4,18 @@ import {
   authenticateAdminUser,
   buildAdminSetCookieHeader,
 } from '../../../../server/admin/auth-service'
+import {
+  adminJsonError,
+  adminJsonOk,
+  parseAdminJsonBody,
+  resolvePayloadCmsAdminUrl,
+  validateAdminCsrf,
+} from '../../../../server/admin/http-guard'
+import {
+  getAdminRoleLabel,
+  getRolePermissions,
+} from '../../../../server/admin/permissions'
 import { consumeRateLimit, hashIpAddress } from '../../../../server/db'
-import { jsonError, jsonSuccess, parseValidatedJson } from '../../../../server/http/api-helpers'
 import { extractClientIp, resolveCorrelationId } from '../../../../server/observability/correlation'
 import { writeStructuredLog } from '../../../../server/observability/logger'
 
@@ -19,6 +29,11 @@ export const Route = createFileRoute('/api/admin/auth/login')({
     handlers: {
       POST: async ({ request }) => {
         const correlationId = resolveCorrelationId(request)
+        const csrf = validateAdminCsrf(request)
+        if (!csrf.ok) {
+          return adminJsonError(403, csrf.code, csrf.message, { correlationId })
+        }
+
         const rawIp = extractClientIp(request)
         const ipHash = hashIpAddress(rawIp)
 
@@ -28,12 +43,12 @@ export const Route = createFileRoute('/api/admin/auth/login')({
           windowMs: 15 * 60 * 1000,
         })
         if (!rateLimit.allowed) {
-          return jsonError(429, 'RATE_LIMIT_EXCEEDED', 'Too many login attempts.', {
+          return adminJsonError(429, 'RATE_LIMIT_EXCEEDED', 'Too many login attempts.', {
             correlationId,
           })
         }
 
-        const parsed = await parseValidatedJson(request, AdminLoginSchema, correlationId)
+        const parsed = await parseAdminJsonBody(request, AdminLoginSchema, correlationId)
         if (!parsed.ok) return parsed.response
 
         const result = await authenticateAdminUser({
@@ -46,7 +61,7 @@ export const Route = createFileRoute('/api/admin/auth/login')({
 
         if (!result.ok) {
           writeStructuredLog('warn', 'api.admin.login.failed', { correlationId })
-          return jsonError(401, 'INVALID_CREDENTIALS', result.reason, { correlationId })
+          return adminJsonError(401, 'INVALID_CREDENTIALS', result.reason, { correlationId })
         }
 
         const setCookie = buildAdminSetCookieHeader(result.token)
@@ -56,11 +71,15 @@ export const Route = createFileRoute('/api/admin/auth/login')({
           role: result.user.role,
         })
 
-        return jsonSuccess(
+        return adminJsonOk(
           {
-            ok: true,
-            user: result.user,
+            user: {
+              ...result.user,
+              roleLabel: getAdminRoleLabel(result.user.role),
+              permissions: getRolePermissions(result.user.role),
+            },
             expiresAt: result.expiresAt.toISOString(),
+            cmsAdminUrl: resolvePayloadCmsAdminUrl(),
           },
           {
             status: 200,

@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { BarChart3, Brain, Cloud, Code2, Palette, Smartphone } from 'lucide-react'
-import { PageBuilderBlockSchema } from '@covision/shared'
+import { PageBuilderBlockSchema, serializeJsonLdSafe } from '@covision/shared'
 import { ArchitecturalContactSection } from '../components/contact/ArchitecturalContactSection'
 import { PageBuilderRenderer } from '../components/blocks/PageBuilderRenderer'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
@@ -13,7 +13,7 @@ import { SectionEyebrow } from '../components/ui/SectionEyebrow'
 import { SmartLink } from '../components/ui/SmartLink'
 import { getServicePageStandard } from '../lib/service-page-standard'
 import { resolvePublicMediaBaseUrl } from '../lib/media-url'
-import { buildHeadMeta } from '../lib/seo'
+import { buildHeadMeta, buildWebPageSchema, resolveCanonicalBaseUrl } from '../lib/seo'
 import {
   fetchPublishedPageBySlug,
   fetchPublishedServices,
@@ -78,8 +78,21 @@ function ServicesPage() {
       ? firstHeroParsed.data
       : null
 
+  const servicesJsonLd = buildWebPageSchema({
+    type: 'CollectionPage',
+    name: page?.title || 'Enterprise Services & Cloud Engineering',
+    description: page?.summary || 'Intelligent software, cloud platforms and AI workflows, delivered through six focused practices.',
+    pathname: '/services',
+    canonicalBaseUrl: resolveCanonicalBaseUrl(chrome.globalSeo),
+    dateModified: page?.updatedAt,
+  })
+
   return (
     <div className="w-full overflow-x-clip bg-paper text-ink">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLdSafe(servicesJsonLd) }}
+      />
       {cmsUnavailable ? (
         <div className="mx-auto max-w-7xl px-4 pt-24">
           <CmsErrorBanner />

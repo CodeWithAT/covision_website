@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { setResponseStatus } from '@tanstack/react-start/server'
@@ -31,13 +32,20 @@ import {
 } from '../lib/credibility-governance'
 import { getBalancedGridClass } from '../lib/layout-grid'
 import { resolvePublicMediaBaseUrl } from '../lib/media-url'
+import { trackAnalyticsEvent } from '../lib/analytics'
 import {
   DELIVERY_STAGE_ORDER,
   getServicePageStandard,
   SERVICE_PAGE_PARTS,
   type DeliveryStageName,
 } from '../lib/service-page-standard'
-import { buildHeadMeta } from '../lib/seo'
+import {
+  buildCanonicalUrl,
+  buildHeadMeta,
+  buildOrganizationSchema,
+  buildWebPageSchema,
+  resolveCanonicalBaseUrl,
+} from '../lib/seo'
 import {
   fetchPublishedCaseStudies,
   fetchPublishedSaaSProducts,
@@ -126,6 +134,18 @@ export const Route = createFileRoute('/services/$slug')({
 function ServiceDetailPage() {
   const { chrome, service, siblingServices, featuredCaseStudies, proofIsDirect, products } =
     Route.useLoaderData()
+  const engagedSlugRef = useRef<string | null>(null)
+  useEffect(() => {
+    const s = service?.slug
+    if (!s || engagedSlugRef.current === s) return
+    engagedSlugRef.current = s
+    trackAnalyticsEvent(
+      'service_engaged',
+      { service_slug: s, page_path: `/services/${s}`, category: 'services' },
+      { dedupeKey: `svc:${s}` },
+    )
+  }, [service?.slug])
+
   if (!service) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-16">
@@ -153,16 +173,35 @@ function ServiceDetailPage() {
   const safeSummary = sanitizePublicClaimText(service.summary)
   const safeSla = sanitizePublicClaimText(service.sla)
 
+  const canonicalBase = resolveCanonicalBaseUrl(chrome.globalSeo)
+  const pageUrl =
+    buildCanonicalUrl(`/services/${service.slug}`, canonicalBase) ||
+    `${canonicalBase}/services/${service.slug}`
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: service.title,
-    serviceType: standard.plainTitle,
-    description: standard.heroSummary,
-    provider: {
-      '@type': 'Organization',
-      name: chrome.websiteSettings?.siteName || 'CoVision Infotech',
-    },
+    '@graph': [
+      buildWebPageSchema({
+        includeContext: false,
+        name: service.title,
+        description: standard.heroSummary,
+        pathname: `/services/${service.slug}`,
+        canonicalBaseUrl: canonicalBase,
+        dateModified: service.updatedAt,
+      }),
+      {
+        '@type': 'Service',
+        '@id': `${pageUrl}#service`,
+        name: service.title,
+        serviceType: standard.plainTitle,
+        description: standard.heroSummary,
+        url: pageUrl,
+        provider: buildOrganizationSchema({
+          siteName: chrome.websiteSettings?.siteName,
+          companyInfo: chrome.companyInfo,
+          canonicalBaseUrl: canonicalBase,
+        }),
+      },
+    ],
   }
 
   return (

@@ -19,6 +19,8 @@ export interface MailSendResult {
 export interface MailTransport {
   readonly name: string
   sendMail(message: OutboundMailMessage): Promise<MailSendResult>
+  verifyConnection?: () => Promise<SmtpVerificationResult>
+  close?: () => void
 }
 
 export interface SmtpEnvConfig {
@@ -30,9 +32,46 @@ export interface SmtpEnvConfig {
   from: string
 }
 
+export interface SmtpTransportRuntimeOptions {
+  requireTLS: boolean
+  connectionTimeoutMs: number
+  greetingTimeoutMs: number
+  socketTimeoutMs: number
+}
+
+export interface SmtpVerificationResult {
+  ok: boolean
+  configured: boolean
+  provider: string
+  host?: string
+  port?: number
+  secure?: boolean
+  verifiedAt?: string
+  error?: string
+}
+
 /** Strips CR/LF characters to prevent SMTP header injection in subjects/addresses. */
 export function sanitizeMailHeader(value: string): string {
   return value.replace(/[\r\n]+/g, ' ').trim()
+}
+
+export function sanitizeMailError(error: unknown, secrets: string[] = []): string {
+  const raw = error instanceof Error ? error.message : String(error ?? 'Unknown mail error')
+  let sanitized = raw
+    .replace(/(AUTH\s+(?:PLAIN|LOGIN)\s+)[^\r\n]+/gi, '$1[REDACTED]')
+    .replace(/(Bearer\s+)[A-Za-z0-9._~+/=-]+/gi, '$1[REDACTED]')
+    .replace(/([a-zA-Z0-9._%+-]+:)[^\s@]+(@)/g, '$1[REDACTED]$2')
+
+  for (const secret of secrets) {
+    const trimmed = secret?.trim()
+    if (!trimmed || trimmed.length < 3) continue
+    sanitized = sanitized.split(trimmed).join('[REDACTED]')
+    const b64 = Buffer.from(trimmed, 'utf8').toString('base64')
+    if (b64.length >= 4) {
+      sanitized = sanitized.split(b64).join('[REDACTED]')
+    }
+  }
+  return sanitized.slice(0, 500)
 }
 
 export function escapeMailHtml(value: string): string {
@@ -44,21 +83,43 @@ export function escapeMailHtml(value: string): string {
     .replace(/'/g, '&#39;')
 }
 
+function clampInt(raw: string | undefined, fallback: number, min: number, max: number): number {
+  const parsed = Number(raw)
+  if (!Number.isFinite(parsed)) return fallback
+  const rounded = Math.floor(parsed)
+  if (rounded < min || rounded > max) return fallback
+  return rounded
+}
+
+const ZOHO_REGION_HOSTS: Record<string, string> = {
+  in: 'smtp.zoho.in',
+  com: 'smtp.zoho.com',
+  us: 'smtp.zoho.com',
+  eu: 'smtp.zoho.eu',
+  au: 'smtp.zoho.com.au',
+  jp: 'smtp.zoho.jp',
+}
+
 /** Reads SMTP configuration from server environment variables (never hardcoded). */
 export function readSmtpEnvConfig(
   env: Record<string, string | undefined> = process.env,
 ): SmtpEnvConfig | null {
-  const user = env.SMTP_USER?.trim()
-  const pass = env.SMTP_PASS?.trim()
+  const explicitProvider = env.MAIL_PROVIDER?.trim().toLowerCase()
+  if (explicitProvider === 'logging-stub' || explicitProvider === 'http-relay') {
+    return null
+  }
+
+  const user = env.SMTP_USER?.trim() || env.ZOHO_MAIL_USER?.trim()
+  const pass = env.SMTP_PASS?.trim() || env.ZOHO_MAIL_APP_PASSWORD?.trim()
   if (!user || !pass) return null
 
-  const defaultHost = user.toLowerCase().endsWith('@zohomail.in')
+  const region = env.SMTP_REGION?.trim().toLowerCase()
+  const regionHost = region ? ZOHO_REGION_HOSTS[region] : undefined
+  const domainFallbackHost = user.toLowerCase().endsWith('@zohomail.in')
     ? 'smtp.zoho.in'
     : 'smtp.zoho.com'
-  const host = env.SMTP_HOST?.trim() || defaultHost
-  const parsedPort = Number(env.SMTP_PORT || '465')
-  const port =
-    Number.isFinite(parsedPort) && parsedPort >= 1 && parsedPort <= 65535 ? parsedPort : 465
+  const host = env.SMTP_HOST?.trim() || env.ZOHO_SMTP_HOST?.trim() || regionHost || domainFallbackHost
+  const port = clampInt(env.SMTP_PORT, 465, 1, 65535)
   const secureEnv = env.SMTP_SECURE?.trim().toLowerCase()
   const secure =
     secureEnv === 'true' ? true : secureEnv === 'false' ? false : port === 465
@@ -67,13 +128,41 @@ export function readSmtpEnvConfig(
   return { host, port, secure, user, pass, from }
 }
 
+export function readSmtpTransportRuntimeOptions(
+  env: Record<string, string | undefined> = process.env,
+  port = clampInt(env.SMTP_PORT, 465, 1, 65535),
+  secure = env.SMTP_SECURE?.trim().toLowerCase() === 'true'
+    ? true
+    : env.SMTP_SECURE?.trim().toLowerCase() === 'false'
+      ? false
+      : port === 465,
+): SmtpTransportRuntimeOptions {
+  const requireTlsEnv = env.SMTP_REQUIRE_TLS?.trim().toLowerCase()
+  return {
+    requireTLS:
+      requireTlsEnv === 'true' ? true : requireTlsEnv === 'false' ? false : !secure && port === 587,
+    connectionTimeoutMs: clampInt(env.SMTP_CONNECTION_TIMEOUT_MS, 10_000, 1_000, 60_000),
+    greetingTimeoutMs: clampInt(env.SMTP_GREETING_TIMEOUT_MS, 10_000, 1_000, 60_000),
+    socketTimeoutMs: clampInt(env.SMTP_SOCKET_TIMEOUT_MS, 15_000, 1_000, 120_000),
+  }
+}
+
 export class SmtpMailTransport implements MailTransport {
   readonly name = 'zoho-smtp'
   private readonly config: SmtpEnvConfig
+  private readonly runtimeOptions: SmtpTransportRuntimeOptions
   private transporter: Transporter | null = null
 
-  constructor(config: SmtpEnvConfig) {
+  constructor(
+    config: SmtpEnvConfig,
+    runtimeOptions: SmtpTransportRuntimeOptions = readSmtpTransportRuntimeOptions(
+      process.env,
+      config.port,
+      config.secure,
+    ),
+  ) {
     this.config = config
+    this.runtimeOptions = runtimeOptions
   }
 
   private getTransporter(): Transporter {
@@ -82,35 +171,72 @@ export class SmtpMailTransport implements MailTransport {
         host: this.config.host,
         port: this.config.port,
         secure: this.config.secure,
+        requireTLS: this.runtimeOptions.requireTLS,
         auth: {
           user: this.config.user,
           pass: this.config.pass,
         },
-        connectionTimeout: 10_000,
-        greetingTimeout: 10_000,
-        socketTimeout: 15_000,
+        connectionTimeout: this.runtimeOptions.connectionTimeoutMs,
+        greetingTimeout: this.runtimeOptions.greetingTimeoutMs,
+        socketTimeout: this.runtimeOptions.socketTimeoutMs,
       })
     }
     return this.transporter
   }
 
-  async sendMail(message: OutboundMailMessage): Promise<MailSendResult> {
-    const info = await this.getTransporter().sendMail({
-      from: this.config.from,
-      to: sanitizeMailHeader(message.to),
-      replyTo: message.replyTo ? sanitizeMailHeader(message.replyTo) : undefined,
-      subject: sanitizeMailHeader(message.subject),
-      text: message.text,
-      html: message.html,
-      headers: message.correlationId
-        ? { 'X-Correlation-Id': sanitizeMailHeader(message.correlationId), ...message.headers }
-        : message.headers,
-    })
+  async verifyConnection(): Promise<SmtpVerificationResult> {
+    try {
+      await this.getTransporter().verify()
+      return {
+        ok: true,
+        configured: true,
+        provider: this.name,
+        host: this.config.host,
+        port: this.config.port,
+        secure: this.config.secure,
+        verifiedAt: new Date().toISOString(),
+      }
+    } catch (error) {
+      return {
+        ok: false,
+        configured: true,
+        provider: this.name,
+        host: this.config.host,
+        port: this.config.port,
+        secure: this.config.secure,
+        error: sanitizeMailError(error, [this.config.pass, this.config.user]),
+      }
+    }
+  }
 
-    return {
-      provider: this.name,
-      providerMessageId: info.messageId || `smtp_${Date.now()}`,
-      deliveryStatus: 'sent',
+  async sendMail(message: OutboundMailMessage): Promise<MailSendResult> {
+    try {
+      const info = await this.getTransporter().sendMail({
+        from: this.config.from,
+        to: sanitizeMailHeader(message.to),
+        replyTo: message.replyTo ? sanitizeMailHeader(message.replyTo) : undefined,
+        subject: sanitizeMailHeader(message.subject),
+        text: message.text,
+        html: message.html,
+        headers: message.correlationId
+          ? { 'X-Correlation-Id': sanitizeMailHeader(message.correlationId), ...message.headers }
+          : message.headers,
+      })
+
+      return {
+        provider: this.name,
+        providerMessageId: info.messageId || `smtp_${Date.now()}`,
+        deliveryStatus: 'sent',
+      }
+    } catch (error) {
+      throw new Error(sanitizeMailError(error, [this.config.pass, this.config.user]))
+    }
+  }
+
+  close(): void {
+    if (this.transporter) {
+      this.transporter.close()
+      this.transporter = null
     }
   }
 }
@@ -156,19 +282,28 @@ export class WebhookHttpMailTransport implements MailTransport {
     if (this.bearerToken) {
       headers.Authorization = `Bearer ${this.bearerToken}`
     }
-    const response = await fetch(this.endpointUrl, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify(message),
-    })
-    if (!response.ok) {
-      throw new Error(`HTTP mail relay failed with status ${response.status}`)
-    }
-    const data = (await response.json().catch(() => ({}))) as { id?: string }
-    return {
-      provider: this.name,
-      providerMessageId: data.id || `http_${Date.now()}`,
-      deliveryStatus: 'sent',
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), 15_000)
+    try {
+      const response = await fetch(this.endpointUrl, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(message),
+        signal: controller.signal,
+      })
+      if (!response.ok) {
+        throw new Error(`HTTP mail relay failed with status ${response.status}`)
+      }
+      const data = (await response.json().catch(() => ({}))) as { id?: string }
+      return {
+        provider: this.name,
+        providerMessageId: data.id || `http_${Date.now()}`,
+        deliveryStatus: 'sent',
+      }
+    } catch (error) {
+      throw new Error(sanitizeMailError(error, this.bearerToken ? [this.bearerToken] : []))
+    } finally {
+      clearTimeout(timer)
     }
   }
 }
@@ -179,17 +314,44 @@ export function setMailTransport(transport: MailTransport | null): void {
   customTransport = transport
 }
 
-export function getMailTransport(): MailTransport {
+export function getMailTransport(env: Record<string, string | undefined> = process.env): MailTransport {
   if (customTransport) return customTransport
-  const smtp = readSmtpEnvConfig()
-  if (smtp) {
-    return new SmtpMailTransport(smtp)
+  const explicitProvider = env.MAIL_PROVIDER?.trim().toLowerCase()
+  if (explicitProvider === 'logging-stub') {
+    return new LoggingMailTransport()
   }
-  const relayUrl = process.env.MAIL_HTTP_RELAY_URL
-  if (relayUrl) {
-    return new WebhookHttpMailTransport(relayUrl, process.env.MAIL_HTTP_RELAY_TOKEN)
+  const smtp = readSmtpEnvConfig(env)
+  if (smtp && (explicitProvider === undefined || explicitProvider === 'zoho-smtp')) {
+    return new SmtpMailTransport(smtp, readSmtpTransportRuntimeOptions(env, smtp.port, smtp.secure))
+  }
+  const relayUrl = env.MAIL_HTTP_RELAY_URL?.trim() || env.MAIL_WEBHOOK_URL?.trim()
+  if (relayUrl && (explicitProvider === undefined || explicitProvider === 'http-relay')) {
+    return new WebhookHttpMailTransport(relayUrl, env.MAIL_HTTP_RELAY_TOKEN)
   }
   return new LoggingMailTransport()
+}
+
+export async function verifySmtpTransportConnection(
+  env: Record<string, string | undefined> = process.env,
+): Promise<SmtpVerificationResult> {
+  const smtp = readSmtpEnvConfig(env)
+  if (!smtp) {
+    return {
+      ok: false,
+      configured: false,
+      provider: getMailTransport(env).name,
+      error: 'Zoho SMTP credentials are not configured (active mode uses fallback transport).',
+    }
+  }
+  const transport = new SmtpMailTransport(
+    smtp,
+    readSmtpTransportRuntimeOptions(env, smtp.port, smtp.secure),
+  )
+  try {
+    return await transport.verifyConnection()
+  } finally {
+    transport.close()
+  }
 }
 
 export function resolveNotificationRecipient(
@@ -197,7 +359,10 @@ export function resolveNotificationRecipient(
 ): string {
   return (
     env.LEADS_NOTIFICATION_EMAIL?.trim() ||
+    env.LEAD_NOTIFICATION_EMAIL?.trim() ||
+    env.ADMIN_INBOX_EMAIL?.trim() ||
     env.SMTP_USER?.trim() ||
+    env.ZOHO_MAIL_USER?.trim() ||
     'covisioninfotech@zohomail.in'
   )
 }
