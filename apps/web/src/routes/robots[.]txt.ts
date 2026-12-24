@@ -1,20 +1,25 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { fetchSiteChromeGlobals } from '../server/cms/content-api'
 
-const AI_AND_SEARCH_USER_AGENTS = [
+const SEARCH_AND_RETRIEVAL_USER_AGENTS = [
   '*',
   'Googlebot',
   'Bingbot',
-  'GPTBot',
-  'ChatGPT-User',
   'OAI-SearchBot',
+  'ChatGPT-User',
   'PerplexityBot',
+  'Claude-SearchBot',
+  'Claude-User',
+  'Applebot',
+] as const
+
+const BLOCKED_TRAINING_USER_AGENTS = [
+  'GPTBot',
   'ClaudeBot',
-  'anthropic-ai',
-  'Google-Extended',
   'Applebot-Extended',
+  'Google-Extended',
   'CCBot',
-]
+] as const
 
 export const Route = createFileRoute('/robots.txt')({
   server: {
@@ -42,12 +47,16 @@ export const Route = createFileRoute('/robots.txt')({
           })
         }
 
-        const blocks = AI_AND_SEARCH_USER_AGENTS.map(
+        const allowBlocks = SEARCH_AND_RETRIEVAL_USER_AGENTS.map(
           (ua) =>
-            `User-agent: ${ua}\nAllow: /\nDisallow: /api/\nDisallow: /preview/\n`,
+            `User-agent: ${ua}\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nDisallow: /preview/\n`,
         ).join('\n')
 
-        const body = `${blocks}\nSitemap: ${baseUrl}/sitemap.xml\n`
+        const blockTraining = BLOCKED_TRAINING_USER_AGENTS.map(
+          (ua) => `User-agent: ${ua}\nDisallow: /\n`,
+        ).join('\n')
+
+        const body = `${allowBlocks}\n${blockTraining}\nSitemap: ${baseUrl}/sitemap.xml\n`
 
         return new Response(body, {
           status: 200,

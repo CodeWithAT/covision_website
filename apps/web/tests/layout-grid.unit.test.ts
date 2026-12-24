@@ -27,7 +27,8 @@ describe('Adaptive Layout Grids & Service Proof Symmetry', () => {
     expect(serviceSrc).toContain('getBalancedGridClass(featuredCaseStudies.length, 2)')
     expect(serviceSrc).toContain('getBalancedGridClass(service.deliverables.length, 3)')
     expect(serviceSrc).toContain('items-stretch')
-    expect(serviceSrc).toContain('Production Work')
+    expect(serviceSrc).toContain('Representative Profile')
+    expect(serviceSrc).toContain('Adjacent Profile')
   })
 
   it('applies adaptive grids across SaaS, Case Studies, Blog, Videos, Resources, and Categories', () => {

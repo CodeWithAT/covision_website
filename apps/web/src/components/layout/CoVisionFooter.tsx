@@ -252,7 +252,7 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
         >
           {[
             { label: 'Discuss a project', detail: 'Custom software, AI & cloud scope', href: '/contact?intent=project' },
-            { label: 'Request a demo', detail: 'Walkthrough of our 5 SaaS platforms', href: '/contact?intent=demo' },
+            { label: 'Request a demo', detail: 'Walkthrough of our SaaS platforms', href: '/contact?intent=demo' },
             { label: 'Partner with us', detail: 'Co-delivery & channel alliances', href: '/contact?intent=partner' },
             { label: 'Get support', detail: 'Existing client support desk', href: '/contact?intent=support' },
           ].map((route) => (

@@ -39,7 +39,7 @@ const EVERGREEN_RESOURCE_CARDS = [
     eyebrow: 'Product Strategy',
     title: 'Evaluating CoVision SaaS platforms: maturity, deployment & ownership',
     excerpt:
-      'Compare our focused platforms across commerce, AI workflows, cloud edge architecture, design systems, and real-time analytics.',
+      'Compare our focused platforms across multi-tenant CRM & client ticketing, enterprise HRMS & ATS, and FinTech mutual fund backend infrastructure.',
     href: '/saas',
     cta: 'Explore SaaS Suite',
     icon: BookOpen,
@@ -51,7 +51,7 @@ function formatPublishDate(iso?: string | null): string | null {
   const parsed = new Date(iso)
   if (Number.isNaN(parsed.getTime())) return null
   return parsed.toLocaleDateString('en-GB', {
-    day: 'numeric',
+    day: '2-digit',
     month: 'short',
     year: 'numeric',
   })

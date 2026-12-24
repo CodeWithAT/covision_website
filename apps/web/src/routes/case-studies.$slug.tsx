@@ -268,7 +268,7 @@ function CaseStudyDetailPage() {
         {/* Explore Related Customer Transformations */}
         {relatedStudies.length > 0 ? (
           <section className="space-y-5 pt-2">
-            <SectionEyebrow number="04" label="Explore More Customer Transformations" />
+            <SectionEyebrow as="h2" number="04" label="Explore More Customer Transformations" />
             <div
               className={`grid ${getBalancedGridClass(relatedStudies.length, 2)} ${
                 relatedStudies.length === 1 ? 'max-w-2xl' : ''

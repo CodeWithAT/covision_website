@@ -447,7 +447,7 @@ function ServiceDetailPage() {
                     {proofIsDirect ? 'Related delivery profiles' : 'Representative delivery profiles'}
                   </div>
                   <span className="px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-[#3A506B]/45 border border-blue-100 dark:border-[#3A506B]/85 font-mono text-[0.625rem] font-bold text-[#0052cb] dark:text-slate-300">
-                    Production Work
+                    {proofIsDirect ? 'Representative Profile' : 'Adjacent Profile'}
                   </span>
                 </div>
 

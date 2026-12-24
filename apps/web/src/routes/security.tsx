@@ -52,9 +52,9 @@ const SECURITY_CONTROLS = [
 const SUBPROCESSOR_CATEGORIES = [
   {
     category: 'Managed Relational Database Hosting',
-    purpose: 'Stores CMS content models, website settings, and submitted enterprise contact leads.',
+    purpose: 'Stores CMS content models, website settings, and submitted enterprise contact leads when persistent database mode is enabled.',
     dataScope: 'Published site metadata and inquiry submissions entered via /contact.',
-    activation: 'Active in website runtime',
+    activation: 'Active when database is connected',
   },
   {
     category: 'Object & Media Storage',
@@ -252,7 +252,7 @@ function SecurityTrustPage() {
                 Contact &amp; Inquiry Submissions
               </div>
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Work contact fields entered on /contact are stored in our transactional Postgres database exclusively to respond to your business or technical request.
+                Work contact fields entered on /contact are routed to our monitored inbox via transactional email (and stored in Postgres only in database-backed deployments) exclusively to respond to your business or technical request.
               </p>
             </div>
             <div className="rounded-2xl border border-slate-200 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] p-5">
@@ -351,22 +351,28 @@ function SecurityTrustPage() {
           <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] p-7 md:p-9 flex flex-col justify-between">
             <div>
               <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-200">
-                Dedicated Security Contact
+                Security &amp; Incident Contact
               </div>
               <h3 className="mt-2 font-bricolage text-xl font-bold text-[#0A1628] dark:text-white">
-                Direct reporting &amp; acknowledgement hours
+                Vulnerability &amp; security incident reporting
               </h3>
               <div className="mt-5 space-y-4 text-sm text-slate-600 dark:text-slate-300">
                 <div className="flex items-start gap-3">
                   <Mail className="w-4 h-4 text-[#0052cb] dark:text-slate-200 shrink-0 mt-1" aria-hidden="true" />
                   <div>
-                    <div className="font-semibold text-[#0A1628] dark:text-white">Primary Email</div>
+                    <div className="font-semibold text-[#0A1628] dark:text-white">
+                      Primary Disclosure &amp; Incident Email
+                    </div>
                     <a
-                      href={`mailto:${contactEmail}?subject=Security%20Disclosure%20or%20Inquiry`}
+                      href={`mailto:${contactEmail}?subject=Security%20Disclosure%20or%20Incident%20Report`}
                       className="text-[#0052cb] dark:text-slate-200 hover:underline font-medium"
                     >
                       {contactEmail}
                     </a>
+                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                      For urgent suspected security incidents or vulnerability disclosures, prefix the subject with{' '}
+                      <code className="font-mono">[SECURITY INCIDENT]</code>.
+                    </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">

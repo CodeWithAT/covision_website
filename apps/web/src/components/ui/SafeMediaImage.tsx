@@ -1,12 +1,18 @@
 import React, { startTransition, useEffect, useRef, useState } from 'react'
 import { ImageOff } from 'lucide-react'
-import { resolveMediaAlt, resolveMediaUrl } from '../../lib/media-url'
+import {
+  resolveMediaAlt,
+  resolveMediaDimensions,
+  resolveMediaSrcSet,
+  resolveMediaUrl,
+} from '../../lib/media-url'
 
 interface SafeMediaImageProps {
   media: unknown
   publicMediaBaseUrl: string
   fallbackAlt?: string
   sizeName?: string
+  sizes?: string
   className?: string
   containerClassName?: string
   priority?: boolean
@@ -17,6 +23,7 @@ export const SafeMediaImage: React.FC<SafeMediaImageProps> = ({
   publicMediaBaseUrl,
   fallbackAlt = 'CoVision engineering visual',
   sizeName,
+  sizes,
   className = 'w-full h-full object-cover',
   containerClassName = '',
   priority = false,
@@ -24,7 +31,11 @@ export const SafeMediaImage: React.FC<SafeMediaImageProps> = ({
   const [failed, setFailed] = useState(false)
   const imgRef = useRef<HTMLImageElement>(null)
   const src = resolveMediaUrl(media, publicMediaBaseUrl, sizeName)
+  const srcSet = resolveMediaSrcSet(media, publicMediaBaseUrl)
+  const { width, height } = resolveMediaDimensions(media, sizeName)
   const alt = resolveMediaAlt(media, fallbackAlt)
+  const resolvedSizes =
+    sizes || (srcSet ? (priority ? '100vw' : '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 800px') : undefined)
 
   useEffect(() => {
     const el = imgRef.current
@@ -55,8 +66,12 @@ export const SafeMediaImage: React.FC<SafeMediaImageProps> = ({
     <img
       ref={imgRef}
       src={src}
+      srcSet={srcSet}
+      sizes={resolvedSizes}
+      width={width}
+      height={height}
       alt={alt}
-      loading="eager"
+      loading={priority ? 'eager' : 'lazy'}
       decoding={priority ? 'sync' : 'async'}
       fetchPriority={priority ? 'high' : 'auto'}
       onError={() => startTransition(() => setFailed(true))}

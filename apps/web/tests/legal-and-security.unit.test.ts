@@ -48,6 +48,7 @@ describe('Phase 7 Security & Legal Policy Governance (Roadmap Section 11)', () =
       expect(serialized).toContain('contact@covisioninfotech.com')
       expect(doc.lastReviewedLabel).toMatch(/^\d{2}\s[A-Z][a-z]{2}\s\d{4}$/)
       expect(RISKY_LEGAL_CLAIMS.test(serialized)).toBe(false)
+      expect(serialized).not.toMatch(/\bCLM-\d+/i)
     }
 
     const cookieDoc = getLegalPolicyTemplate('cookie-notice', companyContext)

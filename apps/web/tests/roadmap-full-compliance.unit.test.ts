@@ -244,5 +244,36 @@ describe('Roadmap Sections 4–20 & External Standards Full Sentence-Level Verif
     expect(leadsApi).toContain('websiteUrl')
     expect(leadsApi).toContain('SPAM_DETECTED')
     expect(leadsApi).toContain('shouldSendVisitorAutoReply')
+
+    const leadForm = readWebFile('src/components/contact/EnterpriseLeadForm.tsx')
+    expect(leadForm).toContain("computedBudgetSlot = formattedCallSlot || 'Flexible calendar slot'")
+    expect(leadForm).toContain('placeholder={activeConfig.messagePlaceholder}')
+  })
+
+  it('Section 12/18 WCAG heading order: empty states and related-work sections never jump from h1 to h3', () => {
+    const states = readWebFile('src/components/ui/CmsStates.tsx')
+    expect(states).toMatch(/<h2 className="font-bricolage text-xl md:text-2xl font-bold text-ink">\{title\}<\/h2>/)
+    expect(states).not.toContain('<h3')
+
+    const eyebrow = readWebFile('src/components/ui/SectionEyebrow.tsx')
+    expect(eyebrow).toContain("as?: 'div' | 'h2'")
+
+    const caseStudy = readWebFile('src/routes/case-studies.$slug.tsx')
+    expect(caseStudy).toContain('<SectionEyebrow as="h2" number="04"')
+  })
+
+  it('Section 12/18: .env.example documents the exact SMTP variable names the mailer reads', () => {
+    const envExample = readWebFile('.env.example')
+    const mailer = readWebFile('src/server/notifications/mailer.ts')
+    for (const name of ['SMTP_USER', 'SMTP_PASS', 'LEADS_NOTIFICATION_EMAIL', 'APP_HASH_PEPPER']) {
+      expect(envExample, `${name} must be documented`).toMatch(new RegExp(`^${name}=`, 'm'))
+    }
+    // Stale names that the code never reads must not come back.
+    for (const stale of ['ZOHO_MAIL_APP_PASSWORD', 'ZOHO_MAIL_USER', 'ADMIN_INBOX_EMAIL', 'IP_HASH_SALT']) {
+      expect(envExample).not.toMatch(new RegExp(`^${stale}=`, 'm'))
+    }
+    expect(mailer).toContain('env.SMTP_USER')
+    expect(mailer).toContain('env.SMTP_PASS')
+    expect(mailer).toContain('env.LEADS_NOTIFICATION_EMAIL')
   })
 })

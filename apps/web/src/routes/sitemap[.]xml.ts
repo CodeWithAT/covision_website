@@ -143,7 +143,26 @@ export const Route = createFileRoute('/sitemap.xml')({
           })
         }
 
+        const populatedCategorySlugs = new Set<string>()
+        const collectCategories = (cats?: Array<string | number | { slug?: string | null }> | null) => {
+          for (const c of cats || []) {
+            if (c && typeof c === 'object' && typeof c.slug === 'string' && c.slug.trim()) {
+              populatedCategorySlugs.add(c.slug.trim())
+            }
+          }
+        }
+        for (const post of postsRes.posts) {
+          if (!post.seo?.noIndex) collectCategories(post.categories)
+        }
+        for (const vid of videosRes.videos) {
+          if (!vid.seo?.noIndex) collectCategories(vid.categories)
+        }
+        for (const res of resourcesRes.resources) {
+          if (!res.seo?.noIndex) collectCategories(res.categories)
+        }
+
         for (const cat of categoriesRes.categories) {
+          if (!populatedCategorySlugs.has(cat.slug)) continue
           addEntry(`/categories/${cat.slug}`, {
             changefreq: 'weekly',
             priority: '0.5',

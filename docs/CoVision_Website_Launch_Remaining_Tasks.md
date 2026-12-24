@@ -120,7 +120,7 @@ All codebase integrations, API routes, and scripts for these items are already i
 
 Full template: [apps/web/.env.example](file:///d:/office/days/covision_website/apps/web/.env.example)
 
-- **Active Mail Transport:** `ZOHO_MAIL_USER`, `ZOHO_MAIL_APP_PASSWORD`, `LEAD_NOTIFICATION_EMAIL`, `ADMIN_INBOX_EMAIL`
+- **Active Mail Transport:** `SMTP_USER`, `SMTP_PASS` (optional `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_FROM`), `LEADS_NOTIFICATION_EMAIL`
 - **Optional Self-Service Upgrades (No Code Rewrite Needed):**
   - `VITE_GSC_VERIFICATION` — Google Search Console verification meta tag
   - `VITE_CALENDAR_BOOKING_URL` — Cal.com / Calendly scheduling link inside `/contact`

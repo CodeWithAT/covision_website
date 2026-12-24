@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react'
 import { CheckCircle2, Layers, ShieldCheck, SlidersHorizontal } from 'lucide-react'
 import type { SaaSProductDto } from '@covision/shared'
+import { trackAnalyticsEvent } from '../../lib/analytics'
 import { getProductMaturity } from '../../lib/credibility-governance'
 import { getSaasProductDossier } from '../../lib/saas-product-dossiers'
 import { HoverArrow } from '../ui/HoverArrow'
@@ -312,6 +313,12 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                         <div className="flex flex-col gap-2">
                           <SmartLink
                             href={`/contact?intent=demo&product=${encodeURIComponent(prod.slug)}&service=${encodeURIComponent(prod.name)}`}
+                            onClick={() =>
+                              trackAnalyticsEvent('product_demo_cta_clicked', {
+                                product_slug: prod.slug,
+                                cta_location: 'saas_comparison_desktop',
+                              })
+                            }
                             className="group inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#7CD5C7] dark:hover:bg-[#91DFD3] dark:text-[#0B132B] font-semibold text-xs px-3.5 py-2.5 text-center transition-colors"
                           >
                             <span>{maturity.tailoredCta}</span>
@@ -407,6 +414,12 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                 <div className="pt-3 border-t border-slate-100 dark:border-[#3A506B]/65 flex flex-wrap items-center justify-between gap-2">
                   <SmartLink
                     href={`/contact?intent=demo&product=${encodeURIComponent(prod.slug)}&service=${encodeURIComponent(prod.name)}`}
+                    onClick={() =>
+                      trackAnalyticsEvent('product_demo_cta_clicked', {
+                        product_slug: prod.slug,
+                        cta_location: 'saas_comparison_mobile',
+                      })
+                    }
                     className="group inline-flex items-center gap-1.5 rounded-xl bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B] font-semibold text-xs px-4 py-2.5"
                   >
                     <span>{maturity.tailoredCta}</span>
@@ -432,7 +445,8 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
               <strong className="text-[#0A1628] dark:text-white">Maturity transparency:</strong> Status badges
               reflect current commercial availability (<code className="font-mono">Available</code>,{' '}
               <code className="font-mono">Early Access</code>,{' '}
-              <code className="font-mono">Pilot</code>). Native integrations are verified out of the
+              <code className="font-mono">Pilot</code>,{' '}
+              <code className="font-mono">Planned</code>). Native integrations are verified out of the
               box; custom integrations are scoped cleanly during discovery.
             </span>
           </div>

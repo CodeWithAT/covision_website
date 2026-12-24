@@ -14,6 +14,7 @@ export const TelemetryEventSchema = z
       'lead_form_validation_error',
       'lead_form_submitted',
       'product_demo_cta_clicked',
+      'product_page_scroll_depth',
       'recently_viewed_opened',
       'recently_viewed_clicked',
       'global_search_selected',
@@ -33,6 +34,8 @@ export const TelemetryEventSchema = z
         metric_rating: z.enum(['good', 'needs-improvement', 'poor']).optional(),
         result_count: z.number().int().min(0).max(500).optional(),
         cta_location: z.string().trim().max(60).optional(),
+        scroll_depth_pct: z.number().int().min(0).max(100).optional(),
+        source_channel: z.string().trim().max(40).optional(),
         replayed: z.boolean().optional(),
       })
       .strict()

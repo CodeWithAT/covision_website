@@ -15,6 +15,7 @@ import { HoverArrow } from '../components/ui/HoverArrow'
 import { SafeMediaImage } from '../components/ui/SafeMediaImage'
 import { SectionEyebrow } from '../components/ui/SectionEyebrow'
 import { SmartLink } from '../components/ui/SmartLink'
+import { trackAnalyticsEvent } from '../lib/analytics'
 import {
   filterPublicTechnologies,
   getProductMaturity,
@@ -241,7 +242,7 @@ function SaaSIndexPage() {
                 title="Enterprise SaaS Platforms Await Domain & Metric Confirmation"
                 description="CoVision SaaS platforms undergo domain confirmation and readiness checks prior to public release. Request a private walkthrough with our team."
                 action={
-                  <CtaPill href="/contact?service=SaaS+Platforms" variant="brand">
+                  <CtaPill href="/contact?intent=demo&service=SaaS+Platforms" variant="brand">
                     Request Private SaaS Demo
                   </CtaPill>
                 }
@@ -332,6 +333,12 @@ function SaaSIndexPage() {
                       </SmartLink>
                       <SmartLink
                         href={`/contact?intent=demo&product=${encodeURIComponent(prod.slug)}&service=${encodeURIComponent(prod.name)}`}
+                        onClick={() =>
+                          trackAnalyticsEvent('product_demo_cta_clicked', {
+                            product_slug: prod.slug,
+                            cta_location: 'saas_hub_card',
+                          })
+                        }
                         className="text-[0.6875rem] font-semibold text-slate-700 dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors"
                       >
                         {maturity.tailoredCta} &rarr;

@@ -11,6 +11,7 @@ export type AnalyticsEventName =
   | 'lead_form_validation_error'
   | 'lead_form_submitted'
   | 'product_demo_cta_clicked'
+  | 'product_page_scroll_depth'
   | 'recently_viewed_opened'
   | 'recently_viewed_clicked'
   | 'global_search_selected'
@@ -34,6 +35,8 @@ const ALLOWED_PROPERTY_KEYS = new Set([
   'metric_rating',
   'result_count',
   'cta_location',
+  'scroll_depth_pct',
+  'source_channel',
   'replayed',
 ])
 
