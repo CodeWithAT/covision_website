@@ -51,13 +51,17 @@ export const Route = createFileRoute('/categories/$slug')({
   head: ({ loaderData, params }) => {
     const cat = loaderData?.category
     const chrome = loaderData?.chrome
+    const entryCount =
+      (loaderData?.posts?.length ?? 0) +
+      (loaderData?.videos?.length ?? 0) +
+      (loaderData?.resources?.length ?? 0)
     const seo = buildHeadMeta({
       title: cat ? `${cat.name} — Topic Archive` : 'Topic Category',
       description: cat?.description || 'Filtered engineering publications by topic',
       pathname: `/categories/${cat?.slug || params.slug}`,
       globalSeo: chrome?.globalSeo ?? null,
       publicMediaBaseUrl: resolvePublicMediaBaseUrl(chrome?.publicMediaBaseUrl),
-      forceNoIndex: !cat,
+      forceNoIndex: !cat || entryCount === 0,
     })
     return { meta: seo.meta, links: seo.links }
   },

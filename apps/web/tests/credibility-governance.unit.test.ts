@@ -233,4 +233,29 @@ describe('Phase 1 Credibility Governance & Claim Register Controls', () => {
       'Re-architected monolithic banking rails',
     )
   })
+
+  it('softens unstaffed 24/7 claims and strips internal migration notes from vertical client highlights', () => {
+    const telemetry = sanitizePublicClaimText('Proactive Telemetry: 24/7 real-time anomaly detection')
+    expect(telemetry).toBe('Proactive Telemetry: continuous real-time anomaly detection')
+    expect(sanitizePublicClaimText(telemetry)).toBe(telemetry)
+
+    const agents = sanitizePublicClaimText('Intelligent 24/7 customer support assistants')
+    expect(agents).toBe('Intelligent always-on customer support assistants')
+    expect(sanitizePublicClaimText(agents)).toBe(agents)
+
+    const verticalClient = anonymizePendingClient({
+      slug: 'vertical-banking-financial-services',
+      name: 'Banking and Financial Services (Vertical Showcase)',
+      sector: 'FinTech & Banking Vertical',
+      impact: 'Category card in legacy PILLAR_CLIENTS & BRAND_PARTNERS_ROW2; separated from named company clients.',
+      entityKind: 'industry_vertical_placeholder',
+    })
+    expect(verticalClient.highlight).toBe('FinTech & Banking Vertical')
+    expect(verticalClient.highlight).not.toMatch(/PILLAR_CLIENTS|BRAND_PARTNERS_ROW2/)
+
+    // Brand name typo guard (Section 13 SEO hygiene)
+    expect(sanitizePublicClaimText('At Covison, design is a dialogue.')).toBe(
+      'At CoVision, design is a dialogue.',
+    )
+  })
 })

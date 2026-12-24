@@ -110,7 +110,13 @@ export function sanitizePublicClaimText(raw: string | null | undefined): string 
       /\bguaranteeing\s+99\.99\d*%\s*(?:uptime|availability|SLA)?/gi,
       'designed for high availability',
     )
+    .replace(
+      /\b99\.99\d*%\s+guaranteed\s+(?:uptime|availability|SLA)\b/gi,
+      'designed for high availability',
+    )
     .replace(/\b99\.99\d*%(?:\s*(?:uptime|availability|SLA))?/gi, 'high-availability architecture')
+    .replace(/\bApp\s+Store\s+Approval\s+Guarantee\b/gi, 'App Store submission readiness')
+    .replace(/\bZero\s+Proprietary\s+Data\s+Leaks\b/gi, 'Designed to prevent proprietary data exposure')
     .replace(
       /(?:\bacross\s+)?\b120\+\s*(?:global\s+)?(?:edge\s+)?(?:Points\s+of\s+Presence|PoPs)\b/gi,
       'across supported cloud and CDN edge regions',
@@ -184,6 +190,8 @@ export function sanitizePublicClaimText(raw: string | null | undefined): string 
     .replace(/\b100%\s+Confidential\b/gi, 'Confidential by Default')
     .replace(/\bsub-2-hour\s+SLA\s+response\b/gi, 'prompt response')
     .replace(/\b24\/7\s+SLA\s+monitoring\b/gi, 'ongoing monitoring')
+    .replace(/\b24\/7\s+real-time\s+anomaly\s+detection\b/gi, 'continuous real-time anomaly detection')
+    .replace(/\b24\/7\s+customer\s+support\s+assistants\b/gi, 'always-on customer support assistants')
     .replace(/\bzero-regression\b/gi, 'regression-tested')
     .replace(/\bVendor\s+Lock-In\s+Guarantee\b/gi, 'Vendor Lock-In Avoidance')
     .replace(/\bEnterprise\s+Guarantee\b/g, 'Engagement Principle')
@@ -196,6 +204,7 @@ export function sanitizePublicClaimText(raw: string | null | undefined): string 
     .replace(/\bair-gapped\b/gi, 'private')
     .replace(/\bGlobal\s+Edge\s+Network\b/gi, 'Cloud & Edge Architecture')
     // Plain-language pass (Roadmap Section 3: avoid jargon and combative metaphors)
+    .replace(/\bCovison\b/g, 'CoVision')
     .replace(/\bCoVision\s+Lattice\s*\/\s*Monolith(™)?\b/gi, (_m, tm) =>
       tm ? 'CoVision Lattice™' : 'CoVision Lattice',
     )
@@ -341,10 +350,18 @@ export function anonymizePendingClient(
 
   // Industry vertical placeholders and CoVision ecosystem products stay descriptive
   const cleanName = client.name.replace(/\s*\(Vertical Showcase\)/gi, '').trim()
+  const rawHighlight = client.impact || client.scale || client.sector || 'Enterprise Platform'
+  const isInternalMigrationNote =
+    /\b(?:PillarClientsSection|PILLAR_CLIENTS|BRAND_PARTNERS_ROW2|IT_SERVICES_DATA|industry_vertical_placeholder)\b/i.test(
+      rawHighlight,
+    )
+  const safeHighlight = isInternalMigrationNote
+    ? client.sector || 'Enterprise Platform'
+    : rawHighlight
   return {
     displayName: sanitizePublicClaimText(cleanName),
     sectorLabel: sanitizePublicClaimText(client.sector || 'Enterprise Solution'),
-    highlight: sanitizePublicClaimText(client.impact || client.scale || client.sector || 'Enterprise Platform'),
+    highlight: sanitizePublicClaimText(safeHighlight),
     isAnonymised: client.entityKind === 'enterprise_brand',
   }
 }

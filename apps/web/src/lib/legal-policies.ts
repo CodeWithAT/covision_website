@@ -96,7 +96,7 @@ export function getLegalPolicyTemplate(
   )
 
   const commonNotice =
-    'Working Policy Baseline (CLM-076): This page provides transparent baseline governance for public visitors while final counsel review and entity registration details are confirmed for formal publication.'
+    'Working Policy Baseline: This page provides transparent baseline governance for public visitors while final counsel review and entity registration details are confirmed for formal publication.'
 
   if (canonical === 'privacy-policy') {
     return {

@@ -184,10 +184,10 @@ function BlogPostDetailPage() {
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="size-3.5 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
               <span>
-                {new Date(post.publishedAt).toLocaleDateString('en-US', {
+                {new Date(post.publishedAt).toLocaleDateString('en-GB', {
+                  day: '2-digit',
+                  month: 'short',
                   year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
                 })}
               </span>
             </span>

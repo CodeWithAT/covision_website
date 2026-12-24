@@ -33,7 +33,8 @@ export const CmsEmptyState: React.FC<{
       <Info className="size-3.5 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
       <span>{badge}</span>
     </div>
-    <h3 className="font-bricolage text-xl md:text-2xl font-bold text-ink">{title}</h3>
+    {/* h2 (not h3): empty states replace a whole section directly under the page h1 (WCAG heading order). */}
+    <h2 className="font-bricolage text-xl md:text-2xl font-bold text-ink">{title}</h2>
     <p className="mx-auto max-w-2xl font-inter-tight text-sm md:text-base text-neutral-600 dark:text-slate-300 leading-relaxed">
       {description}
     </p>

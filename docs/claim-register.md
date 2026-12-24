@@ -65,6 +65,16 @@ Every SaaS platform displays one of four canonical maturity badges: **`Available
 | `coui-studio` | CoVision Lattice Studio™ | `Available` | Design System & Component Foundry | Product Design Lead | Ready for adoption as a shared component foundry and design-token system. |
 | `datapulse-bi` | DataPulse BI™ | `Pilot` | Analytics & Attribution Platform | Data Engineering Lead | Available for pilot deployments connecting existing data warehouses and executive dashboards. |
 
+### 4B. Active Real Product Registry (Supersedes Earlier 5-Product List Above)
+
+> Per owner decision (24 December 2026), the 5 earlier product slugs above (`cocommerce`, `cogniflow-ai`, `coedge-fabric`, `coui-studio`, `datapulse-bi`) are **superseded** on the live website by the 3 active products below. Historical entries `CLM-001`–`CLM-008` are retained for audit traceability.
+
+| Claim ID | Product Slug | Public Name | Current Label in Code | Status | Owner | Action Required | Review Date |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `CLM-086` | `multi-tenant-crm` | Multi-Tenant CRM & Client Ticket Management Platform | `Available` | `OWNER_TO_CONFIRM_MATURITY_AND_CLAIMS` | Product Owner | Confirm GA vs Early Access/Pilot status, verify Elastic Search / MCP / OAuth / Redis / Razorpay integration claims, and attach real screenshots & evidence. | `2027-03-08` |
+| `CLM-087` | `enterprise-hrms-ats` | Enterprise HRMS & ATS Platform | `Available` | `OWNER_TO_CONFIRM_MATURITY_AND_CLAIMS` | Product Owner | Confirm GA vs Early Access/Pilot status, verify ATS/RBAC/Docker/CircleCI/Vercel claims, and attach real screenshots & evidence. | `2027-03-08` |
+| `CLM-088` | `wealthfound` | Wealthfound — Mutual Fund & Investment Backend Engine | `Available` | `OWNER_TO_CONFIRM_MATURITY_AND_CLAIMS` | Product Owner | Confirm GA vs Early Access/Pilot status, verify Hono.js / ACID PostgreSQL / Redis NAV caching claims, and attach benchmark/evidence links. | `2027-03-08` |
+
 
 ---
 

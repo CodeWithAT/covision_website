@@ -112,6 +112,32 @@ function SaaSDetailPage() {
     )
   }, [product?.slug])
 
+  useEffect(() => {
+    const slug = product?.slug
+    if (!slug || typeof window === 'undefined') return
+    const reported = new Set<number>()
+    const milestones = [50, 75] as const
+
+    const onScroll = () => {
+      const docEl = document.documentElement
+      const scrollable = Math.max(docEl.scrollHeight - window.innerHeight, 1)
+      const pct = Math.min(100, Math.round((window.scrollY / scrollable) * 100))
+      for (const milestone of milestones) {
+        if (pct >= milestone && !reported.has(milestone)) {
+          reported.add(milestone)
+          trackAnalyticsEvent('product_page_scroll_depth', {
+            product_slug: slug,
+            page_path: `/saas/${slug}`,
+            scroll_depth_pct: milestone,
+          })
+        }
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [product?.slug])
+
   if (!product) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-16">
@@ -337,6 +363,12 @@ function SaaSDetailPage() {
               <div className="pt-4 border-t border-dashed border-slate-200 dark:border-[#3A506B]/85 flex flex-wrap items-center gap-3">
                 <SmartLink
                   href={demoHref}
+                  onClick={() =>
+                    trackAnalyticsEvent('product_demo_cta_clicked', {
+                      product_slug: product.slug,
+                      cta_location: 'saas_detail_overview',
+                    })
+                  }
                   className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#7CD5C7] dark:hover:bg-[#91DFD3] dark:text-[#0B132B] text-xs sm:text-sm font-semibold transition-colors"
                 >
                   <span>{maturity.tailoredCta}</span>
@@ -667,6 +699,12 @@ function SaaSDetailPage() {
                 <div className="pt-2">
                   <SmartLink
                     href={demoHref}
+                    onClick={() =>
+                      trackAnalyticsEvent('product_demo_cta_clicked', {
+                        product_slug: product.slug,
+                        cta_location: 'saas_detail_readiness',
+                      })
+                    }
                     className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#7CD5C7] dark:hover:bg-[#91DFD3] dark:text-[#0B132B] text-xs font-semibold transition-colors"
                   >
                     <span>{maturity.tailoredCta}</span>

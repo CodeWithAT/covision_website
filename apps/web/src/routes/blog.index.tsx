@@ -166,10 +166,10 @@ function BlogIndexPage() {
                       <div className="flex flex-wrap items-center gap-3 font-mono text-[0.6875rem] text-neutral-500 dark:text-slate-300">
                         {post.publishedAt ? (
                           <span>
-                            {new Date(post.publishedAt).toLocaleDateString('en-US', {
-                              year: 'numeric',
+                            {new Date(post.publishedAt).toLocaleDateString('en-GB', {
+                              day: '2-digit',
                               month: 'short',
-                              day: 'numeric',
+                              year: 'numeric',
                             })}
                           </span>
                         ) : null}

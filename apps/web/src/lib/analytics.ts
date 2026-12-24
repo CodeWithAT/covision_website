@@ -15,6 +15,7 @@ export type AnalyticsEventName =
   | 'service_engaged'
   | 'product_engaged'
   | 'product_demo_cta_clicked'
+  | 'product_page_scroll_depth'
   | 'article_read'
   | 'cta_clicked'
   | 'recently_viewed_opened'
@@ -40,6 +41,8 @@ const ALLOWED_PROPERTY_KEYS = new Set([
   'metric_rating',
   'result_count',
   'cta_location',
+  'scroll_depth_pct',
+  'source_channel',
   'replayed',
   'dedupe_key',
 ])

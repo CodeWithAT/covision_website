@@ -136,4 +136,57 @@ describe('Consent-Gated Analytics & Real-Device CWV Helpers (Roadmap Sec 12, 16,
     expect(reportRuntimeError('error_boundary', new TypeError('Secret email@test.com crashed'))).toBe(true)
     expect(sendBeacon).toHaveBeenCalledTimes(2)
   })
+
+  it('supports zero-PII product scroll depth and lead attribution fields while rejecting invalid or PII values (Roadmap Sec 16)', () => {
+    const clean = sanitizeAnalyticsProperties({
+      intent: 'demo',
+      page_path: '/contact',
+      service_slug: 'ai-automation',
+      product_slug: 'multi-tenant-crm',
+      source_channel: 'linkedin',
+      scroll_depth_pct: 75,
+      cta_location: 'saas_detail_overview',
+      email: 'must-not-pass@example.com',
+    })
+    expect(clean).toEqual({
+      intent: 'demo',
+      page_path: '/contact',
+      service_slug: 'ai-automation',
+      product_slug: 'multi-tenant-crm',
+      source_channel: 'linkedin',
+      scroll_depth_pct: 75,
+      cta_location: 'saas_detail_overview',
+    })
+
+    expect(
+      TelemetryEventSchema.safeParse({
+        event: 'product_page_scroll_depth',
+        props: {
+          product_slug: 'multi-tenant-crm',
+          page_path: '/saas/multi-tenant-crm',
+          scroll_depth_pct: 75,
+        },
+      }).success,
+    ).toBe(true)
+
+    expect(
+      TelemetryEventSchema.safeParse({
+        event: 'product_page_scroll_depth',
+        props: { scroll_depth_pct: 150 },
+      }).success,
+    ).toBe(false)
+
+    expect(
+      TelemetryEventSchema.safeParse({
+        event: 'lead_form_submitted',
+        props: {
+          intent: 'project',
+          page_path: '/contact',
+          service_slug: 'software-engineering',
+          source_channel: 'direct',
+          replayed: false,
+        },
+      }).success,
+    ).toBe(true)
+  })
 })

@@ -34,6 +34,15 @@ export const Route = createFileRoute('/api/admin/auth/login')({
           return adminJsonError(403, csrf.code, csrf.message, { correlationId })
         }
 
+        if (!process.env.DATABASE_URL && !process.env.APP_DATABASE_URL) {
+          return adminJsonError(
+            503,
+            'DATABASE_UNCONFIGURED',
+            'Operations CRM database is not connected in this deployment.',
+            { correlationId },
+          )
+        }
+
         const rawIp = extractClientIp(request)
         const ipHash = hashIpAddress(rawIp)
 

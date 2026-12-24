@@ -135,6 +135,9 @@ export async function validateAdminSessionFromRequest(
   if (!rawToken) return null
 
   if (!options?.db) {
+    if (!process.env.DATABASE_URL && !process.env.APP_DATABASE_URL) {
+      return null
+    }
     await ensureAppSchemaReady()
   }
   const db = options?.db || getAppDb()

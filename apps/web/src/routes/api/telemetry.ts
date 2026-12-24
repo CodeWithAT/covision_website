@@ -19,6 +19,7 @@ export const TelemetryEventSchema = z
       'service_engaged',
       'product_engaged',
       'product_demo_cta_clicked',
+      'product_page_scroll_depth',
       'article_read',
       'cta_clicked',
       'recently_viewed_opened',
@@ -40,6 +41,8 @@ export const TelemetryEventSchema = z
         metric_rating: z.enum(['good', 'needs-improvement', 'poor']).optional(),
         result_count: z.number().int().min(0).max(500).optional(),
         cta_location: z.string().trim().max(60).optional(),
+        scroll_depth_pct: z.number().int().min(0).max(100).optional(),
+        source_channel: z.string().trim().max(40).optional(),
         replayed: z.boolean().optional(),
         dedupe_key: z.string().trim().max(120).optional(),
       })

@@ -35,6 +35,7 @@ interface IntentConfig {
   optionLabel: string
   deskName: string
   responseSla: string
+  messagePlaceholder: string
 }
 
 const INTENT_CONFIGS: IntentConfig[] = [
@@ -43,30 +44,35 @@ const INTENT_CONFIGS: IntentConfig[] = [
     optionLabel: 'Discuss a software or AI project',
     deskName: 'Solutions Engineering Desk',
     responseSla: 'Within 1 business day (Mon–Fri, IST)',
+    messagePlaceholder: 'Share your project summary, expected timeline, and optional budget range...',
   },
   {
     id: 'demo',
     optionLabel: 'Request a product demo',
     deskName: 'Product Specialists Desk',
     responseSla: 'Within 1 business day with calendar slots',
+    messagePlaceholder: 'Share your use case and what you would like to see in the demo...',
   },
   {
     id: 'technical',
     optionLabel: 'Request technical or security information',
     deskName: 'Architecture & Security Desk',
     responseSla: 'Within 1 business day',
+    messagePlaceholder: 'Tell us the required document or your architecture/security question...',
   },
   {
     id: 'partner',
     optionLabel: 'Partner with CoVision',
     deskName: 'Partnerships & Ecosystem Desk',
     responseSla: 'Within 2 business days',
+    messagePlaceholder: 'Share your geography/region and collaboration idea...',
   },
   {
     id: 'support',
     optionLabel: 'Existing client or product support',
     deskName: 'Client Support Queue',
     responseSla: 'Within 1 business day',
+    messagePlaceholder: 'Share the product/service, issue category, and details...',
   },
 ]
 
@@ -115,7 +121,6 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
 
   const [serviceInterest, setServiceInterest] = useState(defaultService)
   const [selectedProduct, setSelectedProduct] = useState(resolvedDefaultProduct)
-  const [meetingWindow, setMeetingWindow] = useState('')
   const [technicalTopic, setTechnicalTopic] = useState('')
   const [partnerType, setPartnerType] = useState('')
   const [supportImpact, setSupportImpact] = useState('')
@@ -238,9 +243,8 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
     } else if (intent === 'demo') {
       const prod = selectedProduct.trim() || serviceInterest.trim() || 'Full CoVision SaaS Suite'
       computedServiceInterest = `[Demo] ${prod}`
-      computedBudgetSlot = meetingWindow.trim() || 'Flexible calendar slot'
+      computedBudgetSlot = formattedCallSlot || 'Flexible calendar slot'
       metaPairs.push(`Product: ${prod}`)
-      if (meetingWindow) metaPairs.push(`Window: ${meetingWindow}`)
     } else if (intent === 'technical') {
       const topic = technicalTopic.trim() || 'Architecture & Security Overview'
       computedServiceInterest = `[Technical Review] ${topic}`
@@ -321,11 +325,26 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
         responseSla: activeConfig.responseSla,
       })
 
+      const rawUtmSource = searchParams?.get('utm_source')?.trim() || ''
+      const sourceChannel = rawUtmSource
+        ? rawUtmSource.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40) || 'utm'
+        : typeof document !== 'undefined' && document.referrer
+          ? 'referral'
+          : 'direct'
+      const normalizedServiceSlug = serviceInterest
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '')
+        .slice(0, 80)
+
       trackAnalyticsEvent(
         'lead_form_submitted',
         {
           intent,
           page_path: pathname || '/contact',
+          service_slug: normalizedServiceSlug || undefined,
+          source_channel: sourceChannel,
           product_slug:
             (intent === 'demo' || intent === 'support') && selectedProduct
               ? selectedProduct
@@ -363,7 +382,6 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
       setWorkEmail('')
       setPhone('')
       setCompany('')
-      setMeetingWindow('')
       setTechnicalTopic('')
       setPartnerType('')
       setSupportImpact('')
@@ -719,7 +737,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
               setMessage(e.target.value)
               handleFieldChange()
             }}
-            placeholder="Tell us more about your inquiry..."
+            placeholder={activeConfig.messagePlaceholder}
             className={`${INPUT_BASE} resize-y ${
               invalidField === 'message' ? 'border-rose-500 ring-2 ring-rose-200' : 'border-slate-200'
             }`}
