@@ -39,10 +39,14 @@ export const TechStackMatrixSection: React.FC<TechStackMatrixSectionProps> = ({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl bg-white dark:bg-[#1C2541] stripe-card p-6 sm:p-10 space-y-6">
           <div className="space-y-2">
-            <SectionEyebrow number={sectionNumber} label="Technology Stack Matrix" />
+            <SectionEyebrow number={sectionNumber} label="Supporting Technologies" />
             <h2 className="font-bricolage text-2xl sm:text-3xl font-extrabold text-ink">
-              Production Ecosystem ({visibleTechnologies.length} Technologies)
+              Tools Used Within Governed Delivery
             </h2>
+            <p className="text-xs sm:text-sm text-[#425466] dark:text-slate-300 max-w-2xl leading-relaxed">
+              Rather than forcing a fixed technology stack on every engagement, we align architecture
+              and tooling to your team&apos;s cloud boundaries, maintainability needs, and existing systems.
+            </p>
           </div>
 
           <div className="flex flex-wrap gap-2">

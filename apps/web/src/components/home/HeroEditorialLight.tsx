@@ -16,6 +16,7 @@ import {
   Users,
 } from 'lucide-react'
 import type { HomepageGlobalDto, ServiceDto, StatisticDto } from '@covision/shared'
+import { trackAnalyticsEvent } from '../../lib/analytics'
 import { COOKIE_CONSENT_UPDATED_EVENT, readCookieConsent } from '../../lib/cookie-consent'
 import {
   clearRecentlyViewed,
@@ -263,6 +264,13 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
                       <SmartLink
                         key={item.path}
                         href={item.path}
+                        onClick={() =>
+                          trackAnalyticsEvent('recently_viewed_clicked', {
+                            category: item.category,
+                            page_path: item.path,
+                            cta_location: 'hero_recently_viewed',
+                          })
+                        }
                         className="flex items-center gap-3.5 p-2.5 rounded-xl border border-slate-100 dark:border-[#3A506B]/65 dark:bg-[#0B132B]/45 hover:border-blue-200 dark:hover:border-[#7CD5C7]/70 hover:bg-blue-50/40 dark:hover:bg-[#3A506B]/65 transition-all group"
                       >
                         <div className="size-10 2xl:size-11 rounded-xl bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B] text-[#0052cb] dark:text-[#7CD5C7] group-hover:bg-[#0052cb] dark:group-hover:bg-[#7CD5C7] group-hover:text-white dark:group-hover:text-[#0B132B] group-hover:border-[#0052cb] dark:group-hover:border-[#7CD5C7] flex items-center justify-center shrink-0 transition-colors">

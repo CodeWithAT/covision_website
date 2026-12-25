@@ -527,6 +527,19 @@ function SaaSDetailPage() {
               </tbody>
             </table>
           </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#F8FAFC] dark:bg-[#0B132B]/70 border border-slate-200/80 dark:border-[#3A506B]/85 px-5 py-3.5 text-xs">
+            <span className="text-slate-600 dark:text-slate-300">
+              Need full integration scope boundaries, tenant isolation specs, and deployment walkthroughs?
+            </span>
+            <SmartLink
+              href="/resources/multi-tenant-saas-integration-and-deployment-whitepaper"
+              className="group inline-flex items-center gap-1.5 font-semibold text-[#0052cb] dark:text-[#7CD5C7] hover:underline"
+            >
+              <span>Read Integration &amp; Deployment Guide</span>
+              <HoverArrow />
+            </SmartLink>
+          </div>
         </section>
 
         {/* Section 04: Interactive Product Readiness Center (Onboarding, FAQs, Release Notes, Guided Demo) */}
@@ -732,6 +745,12 @@ function SaaSDetailPage() {
                   >
                     <span>Contact product support</span>
                     <HoverArrow />
+                  </SmartLink>
+                  <SmartLink
+                    href="/resources/multi-tenant-saas-integration-and-deployment-whitepaper"
+                    className="text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-[#0052cb] dark:hover:text-[#7CD5C7]"
+                  >
+                    Integration &amp; deployment guide &rarr;
                   </SmartLink>
                   <SmartLink
                     href="/contact?intent=technical"

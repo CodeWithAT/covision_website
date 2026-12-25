@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
 import { History, Trash2 } from 'lucide-react'
+import { trackAnalyticsEvent } from '../../lib/analytics'
 import { COOKIE_CONSENT_UPDATED_EVENT } from '../../lib/cookie-consent'
 import {
   clearRecentlyViewed,
@@ -32,6 +33,8 @@ export const ContinueExploringStrip: React.FC<ContinueExploringStripProps> = ({
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const [mounted, setMounted] = useState(false)
   const [historyItems, setHistoryItems] = useState<RecentlyViewedItem[]>([])
+  const stripRef = useRef<HTMLElement>(null)
+  const impressionSentForPathRef = useRef<string | null>(null)
 
   useEffect(() => {
     const sync = () => {
@@ -55,6 +58,43 @@ export const ContinueExploringStrip: React.FC<ContinueExploringStripProps> = ({
     ? filteredHistory
     : DEFAULT_QUICK_EXPLORE_ITEMS.filter((item) => item.path !== normalizedCurrent).slice(0, 3)
 
+  useEffect(() => {
+    const el = stripRef.current
+    if (!mounted || !el || displayItems.length === 0) return
+    if (impressionSentForPathRef.current === normalizedCurrent) return
+
+    const emitImpression = () => {
+      if (impressionSentForPathRef.current === normalizedCurrent) return
+      impressionSentForPathRef.current = normalizedCurrent
+      trackAnalyticsEvent(
+        'recently_viewed_opened',
+        {
+          result_count: displayItems.length,
+          page_path: normalizedCurrent,
+          cta_location: 'continue_exploring_strip',
+        },
+        { dedupeKey: `recent_strip_view:${normalizedCurrent}` },
+      )
+    }
+
+    if (typeof IntersectionObserver === 'undefined') {
+      emitImpression()
+      return undefined
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          emitImpression()
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.25 },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [mounted, normalizedCurrent, displayItems.length])
+
   const handleClearHistory = () => {
     clearRecentlyViewed()
     setHistoryItems([])
@@ -62,6 +102,7 @@ export const ContinueExploringStrip: React.FC<ContinueExploringStripProps> = ({
 
   return (
     <section
+      ref={stripRef}
       aria-label="Recently viewed pages"
       className={`rounded-3xl bg-white dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 p-5 sm:p-6 shadow-2xs font-inter-tight ${className}`}
     >
@@ -109,6 +150,13 @@ export const ContinueExploringStrip: React.FC<ContinueExploringStripProps> = ({
           <SmartLink
             key={item.path}
             href={item.path}
+            onClick={() =>
+              trackAnalyticsEvent('recently_viewed_clicked', {
+                category: item.category,
+                page_path: item.path,
+                cta_location: 'continue_exploring_strip',
+              })
+            }
             className="group rounded-2xl bg-[#F8FAFC] dark:bg-[#0B132B]/65 hover:bg-blue-50/60 dark:hover:bg-[#3A506B]/65 border border-slate-200/80 dark:border-[#3A506B]/85 hover:border-[#0052cb]/40 dark:hover:border-[#7CD5C7]/70 p-3.5 flex flex-col justify-between gap-2 transition-colors"
           >
             <div className="space-y-1">

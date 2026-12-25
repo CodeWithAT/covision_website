@@ -70,7 +70,7 @@ const COMPANY_LINKS = [
   { label: 'About CoVision', href: '/about', desc: 'Vision, governance & company facts' },
   { label: 'Security & Trust', href: '/security', desc: 'Data handling, responsible disclosure & privacy' },
   { label: 'Careers', href: '/careers', desc: 'Open roles across our engineering teams' },
-  { label: 'Partner With Us', href: '/contact?intent=partner', desc: 'Co-delivery & ecosystem partnerships' },
+  { label: 'Partner With Us', href: '/partners', desc: 'Co-delivery, integration model & co-selling' },
   { label: 'Contact', href: '/contact', desc: 'Project enquiry, demo & support routes' },
 ]
 
@@ -201,6 +201,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
     pathname.startsWith('/categories/')
   const isCompanyActive =
     pathname === '/about' ||
+    pathname === '/partners' ||
     pathname === '/security' ||
     pathname === '/careers' ||
     pathname === '/contact' ||
@@ -727,7 +728,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                 <div className="space-y-0.5">
                   <SmartLink
                     href="/services"
-                    className="flex items-center justify-between min-h-[40px] rounded-lg px-2.5 py-1.5 text-sm font-bold text-[#0A1628] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
+                    className="flex items-center justify-between min-h-[44px] rounded-lg px-2.5 py-2 text-sm font-bold text-[#0A1628] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
                   >
                     <span>Services</span>
                     <ChevronRight className="size-4 text-slate-400" aria-hidden="true" />
@@ -737,7 +738,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                       <SmartLink
                         key={`m-srv-${idx}`}
                         href={child.href}
-                        className="flex flex-col justify-center min-h-[40px] rounded-lg px-2.5 py-1.5 hover:bg-blue-50/70 dark:hover:bg-[#3A506B]/45 group"
+                        className="flex flex-col justify-center min-h-[44px] rounded-lg px-2.5 py-2 hover:bg-blue-50/70 dark:hover:bg-[#3A506B]/45 group"
                       >
                         <span className="text-xs font-semibold text-[#0A1628] dark:text-slate-100 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7]">
                           {child.label}
@@ -747,7 +748,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                     ))}
                     <SmartLink
                       href="/ai"
-                      className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#0052cb] dark:text-slate-200 hover:bg-blue-50/70 dark:hover:bg-[#3A506B]/45"
+                      className="flex items-center min-h-[44px] rounded-lg px-2.5 py-2 text-xs font-semibold text-[#0052cb] dark:text-slate-200 hover:bg-blue-50/70 dark:hover:bg-[#3A506B]/45"
                     >
                       AI &amp; Automation Practice &rarr;
                     </SmartLink>
@@ -758,7 +759,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                 <div className="space-y-0.5">
                   <SmartLink
                     href="/saas"
-                    className="flex items-center justify-between min-h-[40px] rounded-lg px-2.5 py-1.5 text-sm font-bold text-[#0A1628] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
+                    className="flex items-center justify-between min-h-[44px] rounded-lg px-2.5 py-2 text-sm font-bold text-[#0A1628] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
                   >
                     <span>Products</span>
                     <ChevronRight className="size-4 text-slate-400" aria-hidden="true" />
@@ -768,7 +769,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                       <SmartLink
                         key={`m-prod-${prod.slug}`}
                         href={`/saas/${prod.slug}`}
-                        className="flex items-center justify-between min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-blue-50/70 dark:hover:bg-[#3A506B]/45 hover:text-[#0052cb] dark:hover:text-[#7CD5C7]"
+                        className="flex items-center justify-between min-h-[44px] rounded-lg px-2.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-blue-50/70 dark:hover:bg-[#3A506B]/45 hover:text-[#0052cb] dark:hover:text-[#7CD5C7]"
                       >
                         <span>{prod.name}</span>
                         <span className="font-mono text-[0.625rem] text-slate-500 dark:text-slate-300">
@@ -783,25 +784,25 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                 <div className="grid grid-cols-2 gap-1 pt-1.5 border-t border-slate-100 dark:border-[#3A506B]/65">
                   <SmartLink
                     href="/industries"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-bold text-[#0A1628] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
+                    className="flex items-center min-h-[44px] rounded-lg px-2.5 py-2 text-xs font-bold text-[#0A1628] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
                   >
                     Industries
                   </SmartLink>
                   <SmartLink
                     href="/case-studies"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-bold text-[#0A1628] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
+                    className="flex items-center min-h-[44px] rounded-lg px-2.5 py-2 text-xs font-bold text-[#0A1628] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
                   >
                     Case Studies
                   </SmartLink>
                   <SmartLink
                     href="/clients"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
+                    className="flex items-center min-h-[44px] rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
                   >
                     Client Impact
                   </SmartLink>
                   <SmartLink
                     href="/living-tech"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
+                    className="flex items-center min-h-[44px] rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
                   >
                     Living Technology
                   </SmartLink>
@@ -811,55 +812,55 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                 <div className="grid grid-cols-2 gap-1 pt-1.5 border-t border-slate-100 dark:border-[#3A506B]/65">
                   <SmartLink
                     href="/insights"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
+                    className="flex items-center min-h-[44px] rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
                   >
                     Insights Hub
                   </SmartLink>
                   <SmartLink
                     href="/blog"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
+                    className="flex items-center min-h-[44px] rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
                   >
                     Technical Articles
                   </SmartLink>
                   <SmartLink
                     href="/resources"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
+                    className="flex items-center min-h-[44px] rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
                   >
                     Guides &amp; Playbooks
                   </SmartLink>
                   <SmartLink
                     href="/videos"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
+                    className="flex items-center min-h-[44px] rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
                   >
                     Video Briefings
                   </SmartLink>
                   <SmartLink
                     href="/about#faq"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
+                    className="flex items-center min-h-[44px] rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
                   >
                     FAQs
                   </SmartLink>
                   <SmartLink
                     href="/about"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
+                    className="flex items-center min-h-[44px] rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
                   >
                     About Company
                   </SmartLink>
                   <SmartLink
                     href="/security"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
+                    className="flex items-center min-h-[44px] rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
                   >
                     Security &amp; Trust
                   </SmartLink>
                   <SmartLink
                     href="/careers"
-                    className="flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
+                    className="flex items-center min-h-[44px] rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
                   >
                     Careers
                   </SmartLink>
                   <SmartLink
-                    href="/contact?intent=partner"
-                    className="col-span-2 flex items-center min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
+                    href="/partners"
+                    className="col-span-2 flex items-center min-h-[44px] rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
                   >
                     Partner With Us
                   </SmartLink>

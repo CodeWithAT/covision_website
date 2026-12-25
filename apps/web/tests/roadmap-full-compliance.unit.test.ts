@@ -276,4 +276,73 @@ describe('Roadmap Sections 4–20 & External Standards Full Sentence-Level Verif
     expect(mailer).toContain('env.SMTP_PASS')
     expect(mailer).toContain('env.LEADS_NOTIFICATION_EMAIL')
   })
+
+  it('Sections 5, 7, 9, 12, 13 & 16: validates Partners page, 59/59 WebP CMS assets, evergreen blog/resources, 44px mobile targets, and recurring CI', () => {
+    const routing = readRepoFile('packages/shared/src/routing.ts')
+    expect(routing).toContain("'/partners'")
+
+    const partners = readWebFile('src/routes/partners.tsx')
+    expect(partners).toContain('id="partner-proposition"')
+    expect(partners).toContain('id="integration-model"')
+    expect(partners).toContain('id="co-selling"')
+    expect(partners).toContain('/contact?intent=partner')
+
+    const navbar = readWebFile('src/components/layout/CoVisionNavbar.tsx')
+    expect(navbar).toContain("href: '/partners'")
+    expect(navbar).not.toMatch(/id="mobile-navigation-drawer"[\s\S]*min-h-\[40px\]/)
+
+    const servicesIdx = readWebFile('src/routes/services.index.tsx')
+    expect(servicesIdx).toContain('Indicative Time-to-Value')
+
+    const saasSlug = readWebFile('src/routes/saas.$slug.tsx')
+    expect(saasSlug).toContain('/resources/multi-tenant-saas-integration-and-deployment-whitepaper')
+
+    for (const relRoute of ['src/routes/blog.index.tsx', 'src/routes/resources.index.tsx', 'src/routes/videos.index.tsx']) {
+      expect(readWebFile(relRoute)).toContain('ContinueExploringStrip')
+    }
+
+    const exploringStrip = readWebFile('src/components/shared/ContinueExploringStrip.tsx')
+    expect(exploringStrip).toContain("'recently_viewed_opened'")
+    expect(exploringStrip).toContain("'recently_viewed_clicked'")
+
+    const snapshot = JSON.parse(readWebFile('src/server/cms/cms-snapshot.json')) as {
+      collections: {
+        media: Array<{ url?: string; mimeType?: string }>
+        'blog-posts': unknown[]
+        resources: Array<{ resourceType?: string }>
+      }
+      globals: { homepage: { sections: Array<{ heading?: string; sectionId?: string; body?: unknown }> } }
+    }
+
+    expect(snapshot.collections['blog-posts'].length).toBeGreaterThanOrEqual(5)
+    expect(snapshot.collections.resources.length).toBeGreaterThanOrEqual(4)
+    expect(new Set(snapshot.collections.resources.map((r) => r.resourceType))).toEqual(
+      new Set(['guide', 'checklist', 'whitepaper', 'datasheet']),
+    )
+
+    for (const m of snapshot.collections.media) {
+      expect(m.url).toMatch(/\.webp$/)
+      expect(m.mimeType).toBe('image/webp')
+      if (m.url?.startsWith('/cms-media/')) {
+        expect(fs.existsSync(path.join(WEB_ROOT, 'public', m.url.slice(1)))).toBe(true)
+      }
+    }
+
+    const synergyBlock = snapshot.globals.homepage.sections.find((s) =>
+      String(s.heading || '').includes('Synergy'),
+    )
+    expect(JSON.stringify(synergyBlock)).toContain('Discovery')
+    expect(JSON.stringify(synergyBlock)).toContain('Solution Design')
+
+    const whyBlock = snapshot.globals.homepage.sections.find(
+      (s) => s.sectionId === 'why-choose-us',
+    )
+    const whyStr = JSON.stringify(whyBlock)
+    expect(whyStr).toContain('Ongoing Support')
+    expect(whyStr).not.toMatch(/SOC-2 Type II|120\+ global|multi-terabit DDoS/i)
+
+    const ciYml = readRepoFile('.github/workflows/ci.yml')
+    expect(ciYml).toContain('schedule:')
+    expect(fs.existsSync(path.join(REPO_ROOT, '.github/dependabot.yml'))).toBe(true)
+  })
 })

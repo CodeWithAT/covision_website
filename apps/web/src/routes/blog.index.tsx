@@ -3,6 +3,7 @@ import { createServerFn } from '@tanstack/react-start'
 import { BookOpen, Clock } from 'lucide-react'
 import { serializeJsonLdSafe } from '@covision/shared'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
+import { ContinueExploringStrip } from '../components/shared/ContinueExploringStrip'
 import { CmsEmptyState, CmsErrorBanner } from '../components/ui/CmsStates'
 import { HoverArrow } from '../components/ui/HoverArrow'
 import { PaginationBar } from '../components/ui/PaginationBar'
@@ -219,6 +220,8 @@ function BlogIndexPage() {
             <PaginationBar basePath="/blog" currentPage={paged.currentPage} totalPages={paged.totalPages} />
           </>
         )}
+
+        <ContinueExploringStrip contextTitle="Continue Exploring Articles & Solutions" />
       </div>
     </div>
   )

@@ -21,6 +21,7 @@ import { Route as FaviconDoticoRouteImport } from './routes/favicon[.]ico'
 import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as LivingTechRouteImport } from './routes/living-tech'
+import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -132,6 +133,11 @@ const InsightsRoute = InsightsRouteImport.update({
 const LivingTechRoute = LivingTechRouteImport.update({
   id: '/living-tech',
   path: '/living-tech',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnersRoute = PartnersRouteImport.update({
+  id: '/partners',
+  path: '/partners',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
@@ -414,6 +420,7 @@ export interface FileRoutesByFullPath {
   '/industries': typeof IndustriesRoute
   '/insights': typeof InsightsRoute
   '/living-tech': typeof LivingTechRoute
+  '/partners': typeof PartnersRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/security': typeof SecurityRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -480,6 +487,7 @@ export interface FileRoutesByTo {
   '/industries': typeof IndustriesRoute
   '/insights': typeof InsightsRoute
   '/living-tech': typeof LivingTechRoute
+  '/partners': typeof PartnersRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/security': typeof SecurityRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -547,6 +555,7 @@ export interface FileRoutesById {
   '/industries': typeof IndustriesRoute
   '/insights': typeof InsightsRoute
   '/living-tech': typeof LivingTechRoute
+  '/partners': typeof PartnersRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/security': typeof SecurityRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -615,6 +624,7 @@ export interface FileRouteTypes {
     | '/industries'
     | '/insights'
     | '/living-tech'
+    | '/partners'
     | '/robots.txt'
     | '/security'
     | '/sitemap.xml'
@@ -681,6 +691,7 @@ export interface FileRouteTypes {
     | '/industries'
     | '/insights'
     | '/living-tech'
+    | '/partners'
     | '/robots.txt'
     | '/security'
     | '/sitemap.xml'
@@ -747,6 +758,7 @@ export interface FileRouteTypes {
     | '/industries'
     | '/insights'
     | '/living-tech'
+    | '/partners'
     | '/robots.txt'
     | '/security'
     | '/sitemap.xml'
@@ -814,6 +826,7 @@ export interface RootRouteChildren {
   IndustriesRoute: typeof IndustriesRoute
   InsightsRoute: typeof InsightsRoute
   LivingTechRoute: typeof LivingTechRoute
+  PartnersRoute: typeof PartnersRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SecurityRoute: typeof SecurityRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -952,6 +965,13 @@ declare module '@tanstack/react-router' {
       path: '/living-tech'
       fullPath: '/living-tech'
       preLoaderRoute: typeof LivingTechRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partners': {
+      id: '/partners'
+      path: '/partners'
+      fullPath: '/partners'
+      preLoaderRoute: typeof PartnersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/robots.txt': {
@@ -1334,6 +1354,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndustriesRoute: IndustriesRoute,
   InsightsRoute: InsightsRoute,
   LivingTechRoute: LivingTechRoute,
+  PartnersRoute: PartnersRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SecurityRoute: SecurityRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

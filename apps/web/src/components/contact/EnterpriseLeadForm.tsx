@@ -449,6 +449,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
 
       {errorMsg ? (
         <div
+          id="lead-form-error"
           ref={alertBannerRef}
           role="alert"
           aria-live="assertive"
@@ -488,6 +489,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
               minLength={2}
               maxLength={160}
               aria-invalid={invalidField === 'fullName'}
+              aria-describedby={errorMsg && invalidField === 'fullName' ? 'lead-form-error' : undefined}
               value={fullName}
               onChange={(e) => {
                 setFullName(e.target.value)
@@ -512,6 +514,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
               type="text"
               required={intent === 'partner'}
               aria-invalid={invalidField === 'company'}
+              aria-describedby={errorMsg && invalidField === 'company' ? 'lead-form-error' : undefined}
               maxLength={200}
               value={company}
               onChange={(e) => {
@@ -541,6 +544,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
               required
               maxLength={320}
               aria-invalid={invalidField === 'workEmail'}
+              aria-describedby={errorMsg && invalidField === 'workEmail' ? 'lead-form-error' : undefined}
               value={workEmail}
               onChange={(e) => {
                 setWorkEmail(e.target.value)
@@ -731,6 +735,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
             minLength={10}
             maxLength={5000}
             aria-invalid={invalidField === 'message'}
+            aria-describedby={errorMsg && invalidField === 'message' ? 'lead-form-error' : undefined}
             rows={3}
             value={message}
             onChange={(e) => {
@@ -789,6 +794,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                     <button
                       key={day.isoDate}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => {
                         setSelectedDayIso(day.isoDate)
                         if (!selectedTimeSlotId) setSelectedTimeSlotId(CALL_TIME_SLOTS[1].id)
@@ -812,6 +818,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
                     <button
                       key={slot.id}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => {
                         setSelectedTimeSlotId(slot.id)
                         if (!selectedDayIso && upcomingDays[0]) setSelectedDayIso(upcomingDays[0].isoDate)
@@ -851,6 +858,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
             type="checkbox"
             name="consentAccepted"
             aria-invalid={invalidField === 'consentAccepted'}
+            aria-describedby={errorMsg && invalidField === 'consentAccepted' ? 'lead-form-error' : undefined}
             checked={consentAccepted}
             onChange={(e) => {
               setConsentAccepted(e.target.checked)

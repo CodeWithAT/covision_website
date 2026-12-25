@@ -3,6 +3,7 @@ import { createServerFn } from '@tanstack/react-start'
 import { Play } from 'lucide-react'
 import { serializeJsonLdSafe } from '@covision/shared'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
+import { ContinueExploringStrip } from '../components/shared/ContinueExploringStrip'
 import { CmsEmptyState, CmsErrorBanner } from '../components/ui/CmsStates'
 import { PaginationBar } from '../components/ui/PaginationBar'
 import { SafeMediaImage } from '../components/ui/SafeMediaImage'
@@ -102,7 +103,7 @@ function VideosIndexPage() {
         layoutVariant="hero-overlay-left"
       />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-10">
         {videos.length === 0 ? (
           <CmsEmptyState
             title="No Video Briefings Published Yet"
@@ -144,6 +145,8 @@ function VideosIndexPage() {
             <PaginationBar basePath="/videos" currentPage={paged.currentPage} totalPages={paged.totalPages} />
           </>
         )}
+
+        <ContinueExploringStrip contextTitle="Continue Exploring Videos & Capabilities" />
       </div>
     </div>
   )

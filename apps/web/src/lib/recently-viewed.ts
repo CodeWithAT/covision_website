@@ -111,6 +111,11 @@ const ROUTE_CATALOG: Record<string, Omit<RecentlyViewedItem, 'path' | 'visitedAt
     subtitle: 'Our vision, values, and leadership culture.',
     category: 'company',
   },
+  '/partners': {
+    title: 'Partnerships & Co-Delivery',
+    subtitle: 'Partner proposition, integration model, and co-selling structure.',
+    category: 'company',
+  },
   '/careers': {
     title: 'Careers at CoVision',
     subtitle: 'Join our software, AI, cloud, and design teams.',

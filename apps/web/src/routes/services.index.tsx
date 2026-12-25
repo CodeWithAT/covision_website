@@ -166,6 +166,51 @@ function ServicesPage() {
               })}
             </div>
 
+            {/* Typical Delivery Pacing & Time-to-Value Overview (Roadmap Sec 5 R145) */}
+            <div className="mt-10 rounded-3xl bg-white dark:bg-[#1C2541] stripe-card p-6 sm:p-8 space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                  <span className="font-mono text-[0.6875rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
+                    Indicative Time-to-Value
+                  </span>
+                  <h3 className="mt-1 font-bricolage text-xl sm:text-2xl font-bold text-[#0A1628] dark:text-white">
+                    Structured delivery pacing from scoping to handover
+                  </h3>
+                </div>
+                <span className="text-xs text-slate-500 dark:text-slate-300">
+                  Exact milestones agreed per SOW based on system scope
+                </span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {[
+                  {
+                    phase: 'Weeks 1–2 · Discovery & Design',
+                    summary: 'Architecture validation, risk mapping, backlog definition, and technical specification sign-off.',
+                  },
+                  {
+                    phase: 'Sprint 1–2 · First Working Release',
+                    summary: 'Interactive staging demos every two weeks so stakeholders verify tangible progress early.',
+                  },
+                  {
+                    phase: 'Cutover · Production & Stewardship',
+                    summary: 'Verified release gates, full source & schema handover, and optional ongoing maintenance.',
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.phase}
+                    className="rounded-2xl bg-[#F8FAFC] dark:bg-[#0B132B]/70 border border-slate-200/80 dark:border-[#3A506B]/85 p-4 space-y-1.5"
+                  >
+                    <div className="font-mono text-[0.6875rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
+                      {item.phase}
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#425466] dark:text-slate-300 leading-relaxed">
+                      {item.summary}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
             {Array.isArray(page?.sections) && page.sections.length > 2 ? (
               <div className="mt-12">
                 <PageBuilderRenderer

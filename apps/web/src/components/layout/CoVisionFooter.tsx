@@ -129,6 +129,7 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
         { label: 'All Services', href: '/services' },
         { label: 'SaaS Platforms', href: '/saas' },
         { label: 'Insights & Guides', href: '/insights' },
+        { label: 'Partnerships', href: '/partners' },
         { label: 'About Us', href: '/about' },
         { label: 'FAQs', href: '/about#faq' },
         { label: 'Contact & Consultation', href: '/contact' },
