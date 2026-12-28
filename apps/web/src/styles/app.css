@@ -282,6 +282,15 @@ html.dark .vercel-kbd {
   }
 }
 
+@keyframes marquee-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
 @keyframes marquee-y {
   0% {
     transform: translateY(0%);
@@ -307,7 +316,19 @@ html.dark .vercel-kbd {
   animation: marquee var(--marquee-duration, 35s) linear infinite;
 }
 
-.animate-marquee:hover {
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-reverse var(--marquee-duration, 38s) linear infinite;
+}
+
+.animate-marquee:hover,
+.animate-marquee-reverse:hover,
+.marquee-track:hover .animate-marquee,
+.marquee-track:hover .animate-marquee-reverse,
+.marquee-track:focus-within .animate-marquee,
+.marquee-track:focus-within .animate-marquee-reverse {
   animation-play-state: paused;
 }
 
@@ -513,6 +534,7 @@ html.lenis, html.lenis body {
   }
 
   .animate-marquee,
+  .animate-marquee-reverse,
   .animate-marquee-y {
     animation: none !important;
   }
