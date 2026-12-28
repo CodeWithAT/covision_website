@@ -553,8 +553,8 @@ describe('Roadmap Sections 4–20 & External Standards Full Sentence-Level Verif
 
     // TechStackMatrixSection opposing dual-row logo-only marquee guard (no category filter clutter)
     const techMatrix = readWebFile('src/components/shared/TechStackMatrixSection.tsx')
-    expect(techMatrix).toContain('animate-marquee')
-    expect(techMatrix).toContain('animate-marquee-reverse')
+    expect(techMatrix).toContain("data-marquee-direction={reverse ? 'ltr' : 'rtl'}")
+    expect(techMatrix).toContain('requestAnimationFrame')
     expect(techMatrix).toContain('TECH_BRAND_LOGOS')
     expect(techMatrix).not.toContain('All Technologies')
     const logoCatalog = readWebFile('src/lib/tech-brand-logos.ts')

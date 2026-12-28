@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React, { useEffect, useMemo, useRef } from 'react'
 import type { TechnologyDto } from '@covision/shared'
 import { filterPublicTechnologies } from '../../lib/credibility-governance'
 import { TECH_BRAND_LOGOS } from '../../lib/tech-brand-logos'
@@ -65,10 +65,58 @@ function buildHalfTrack(items: TechnologyDto[], minTiles = 16): TechnologyDto[] 
 const MarqueeRow: React.FC<{
   items: TechnologyDto[]
   reverse?: boolean
-  durationSeconds: number
+  speedPxPerSec: number
   label: string
-}> = ({ items, reverse = false, durationSeconds, label }) => {
+}> = ({ items, reverse = false, speedPxPerSec, label }) => {
   const halfTrack = useMemo(() => buildHalfTrack(items), [items])
+  const trackRef = useRef<HTMLDivElement>(null)
+  const pausedRef = useRef(false)
+
+  useEffect(() => {
+    const el = trackRef.current
+    if (!el || halfTrack.length === 0) return
+
+    let halfWidth = el.scrollWidth / 2
+    // Start reverse track offset mid-way so tiles begin staggered relative to row 1
+    let offsetX = reverse && halfWidth > 0 ? -halfWidth * 0.65 : 0
+    let lastTime = performance.now()
+    let rafId = 0
+
+    const updateWidth = () => {
+      if (!el) return
+      const nextHalf = el.scrollWidth / 2
+      if (nextHalf > 0) halfWidth = nextHalf
+    }
+
+    const ro =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateWidth) : null
+    ro?.observe(el)
+
+    const step = (now: number) => {
+      const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000))
+      lastTime = now
+
+      if (!pausedRef.current && halfWidth > 0) {
+        if (reverse) {
+          offsetX += speedPxPerSec * dt
+          while (offsetX >= 0) offsetX -= halfWidth
+        } else {
+          offsetX -= speedPxPerSec * dt
+          while (offsetX <= -halfWidth) offsetX += halfWidth
+        }
+        el.style.transform = `translate3d(${offsetX.toFixed(2)}px, 0, 0)`
+      }
+
+      rafId = window.requestAnimationFrame(step)
+    }
+
+    rafId = window.requestAnimationFrame(step)
+    return () => {
+      window.cancelAnimationFrame(rafId)
+      ro?.disconnect()
+    }
+  }, [halfTrack, reverse, speedPxPerSec])
+
   if (halfTrack.length === 0) return null
 
   return (
@@ -76,10 +124,25 @@ const MarqueeRow: React.FC<{
       className="marquee-track mask-fade-x overflow-hidden py-2"
       role="region"
       aria-label={label}
+      data-marquee-direction={reverse ? 'ltr' : 'rtl'}
+      onMouseEnter={() => {
+        pausedRef.current = true
+      }}
+      onMouseLeave={() => {
+        pausedRef.current = false
+      }}
+      onFocus={() => {
+        pausedRef.current = true
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          pausedRef.current = false
+        }
+      }}
     >
       <div
-        className={`${reverse ? 'animate-marquee-reverse' : 'animate-marquee'} gap-5 sm:gap-6 pr-5 sm:pr-6`}
-        style={{ '--marquee-duration': `${durationSeconds}s` } as React.CSSProperties}
+        ref={trackRef}
+        className="flex w-max will-change-transform gap-5 sm:gap-6 pr-5 sm:pr-6"
       >
         {[0, 1].map((loopCopy) =>
           halfTrack.map((tech, idx) => {
@@ -132,7 +195,6 @@ export const TechStackMatrixSection: React.FC<TechStackMatrixSectionProps> = ({
       return { rowOne: curatedOne, rowTwo: curatedTwo }
     }
 
-    // Fallback if CMS contains a custom subset
     return {
       rowOne: allowed.filter((_, i) => i % 2 === 0),
       rowTwo: allowed.filter((_, i) => i % 2 === 1),
@@ -175,14 +237,14 @@ export const TechStackMatrixSection: React.FC<TechStackMatrixSectionProps> = ({
             {/* Row 1: Right -> Left */}
             <MarqueeRow
               items={rowOne}
-              durationSeconds={28}
+              speedPxPerSec={58}
               label="Frontend, mobile, and cloud platform logos moving right to left"
             />
             {/* Row 2: Left -> Right */}
             <MarqueeRow
               items={rowTwo}
               reverse
-              durationSeconds={31}
+              speedPxPerSec={62}
               label="Backend, AI, and database platform logos moving left to right"
             />
           </div>
