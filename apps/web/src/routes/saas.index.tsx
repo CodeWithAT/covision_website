@@ -6,7 +6,6 @@ import { PageBuilderBlockSchema, serializeJsonLdSafe } from '@covision/shared'
 import { ArchitecturalContactSection } from '../components/contact/ArchitecturalContactSection'
 import { PageBuilderRenderer } from '../components/blocks/PageBuilderRenderer'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
-import { ContinueExploringStrip } from '../components/shared/ContinueExploringStrip'
 import { SaaSProductComparisonMatrix } from '../components/shared/SaaSProductComparisonMatrix'
 import { SaaSProductShowcaseSection } from '../components/shared/SaaSProductShowcaseSection'
 import { CmsEmptyState, CmsErrorBanner } from '../components/ui/CmsStates'
@@ -135,9 +134,6 @@ function SaaSIndexPage() {
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-2 pb-16 md:pb-20 space-y-10">
-        {/* Inline Recently Viewed / Continue Exploring Strip (Roadmap Section 9.1) */}
-        <ContinueExploringStrip contextTitle="Continue Exploring Products & Pages" />
-
         {Array.isArray(page?.sections) && page.sections.length > 1 && products.length === 0 ? (
           <PageBuilderRenderer
             blocks={page.sections.slice(1)}

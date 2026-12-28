@@ -285,9 +285,17 @@ describe('Roadmap Sections 4–20 & External Standards Full Sentence-Level Verif
 
     const saasSlug = readWebFile('src/routes/saas.$slug.tsx')
     expect(saasSlug).toContain('/resources/multi-tenant-saas-integration-and-deployment-whitepaper')
+    expect(saasSlug).toContain('ContinueExploringStrip')
 
-    for (const relRoute of ['src/routes/blog.index.tsx', 'src/routes/resources.index.tsx', 'src/routes/videos.index.tsx']) {
-      expect(readWebFile(relRoute)).toContain('ContinueExploringStrip')
+    for (const cleanRoute of [
+      'src/routes/insights.tsx',
+      'src/routes/blog.index.tsx',
+      'src/routes/resources.index.tsx',
+      'src/routes/videos.index.tsx',
+      'src/routes/partners.tsx',
+      'src/routes/saas.index.tsx',
+    ]) {
+      expect(readWebFile(cleanRoute)).not.toContain('ContinueExploringStrip')
     }
 
     const exploringStrip = readWebFile('src/components/shared/ContinueExploringStrip.tsx')
@@ -343,6 +351,7 @@ describe('Roadmap Sections 4–20 & External Standards Full Sentence-Level Verif
 
     const recentWidget = readWebFile('src/components/shared/RecentlyViewedWidget.tsx')
     expect(recentWidget).toContain('Recently Viewed')
+    expect(recentWidget).not.toContain('fixed right-4 bottom-4')
     expect(recentWidget).not.toContain('Sparkles')
 
     const searchModal = readWebFile('src/components/layout/GlobalSearchModal.tsx')

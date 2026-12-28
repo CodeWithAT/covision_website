@@ -3,7 +3,6 @@ import { createServerFn } from '@tanstack/react-start'
 import { Play } from 'lucide-react'
 import { serializeJsonLdSafe } from '@covision/shared'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
-import { ContinueExploringStrip } from '../components/shared/ContinueExploringStrip'
 import { CmsEmptyState, CmsErrorBanner } from '../components/ui/CmsStates'
 import { PaginationBar } from '../components/ui/PaginationBar'
 import { SafeMediaImage } from '../components/ui/SafeMediaImage'
@@ -145,8 +144,6 @@ function VideosIndexPage() {
             <PaginationBar basePath="/videos" currentPage={paged.currentPage} totalPages={paged.totalPages} />
           </>
         )}
-
-        <ContinueExploringStrip contextTitle="Continue Exploring Videos & Capabilities" />
       </div>
     </div>
   )

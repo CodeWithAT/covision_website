@@ -3,7 +3,6 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { serializeJsonLdSafe } from '@covision/shared'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
-import { ContinueExploringStrip } from '../components/shared/ContinueExploringStrip'
 import { CmsEmptyState, CmsErrorBanner } from '../components/ui/CmsStates'
 import { PaginationBar } from '../components/ui/PaginationBar'
 import { SmartLink } from '../components/ui/SmartLink'
@@ -179,8 +178,6 @@ function ResourcesIndexPage() {
             <PaginationBar basePath="/resources" currentPage={paged.currentPage} totalPages={paged.totalPages} />
           </>
         )}
-
-        <ContinueExploringStrip contextTitle="Continue Exploring Guides & Solutions" />
       </div>
     </div>
   )

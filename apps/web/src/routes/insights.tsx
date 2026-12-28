@@ -4,7 +4,6 @@ import { createServerFn } from '@tanstack/react-start'
 import { motion } from 'framer-motion'
 import { serializeJsonLdSafe } from '@covision/shared'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
-import { ContinueExploringStrip } from '../components/shared/ContinueExploringStrip'
 import { CmsEmptyState, CmsErrorBanner } from '../components/ui/CmsStates'
 import { HoverArrow } from '../components/ui/HoverArrow'
 import { SafeMediaImage } from '../components/ui/SafeMediaImage'
@@ -130,9 +129,6 @@ function InsightsHubPage() {
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-12">
-        {/* Inline Recently Viewed / Continue Exploring Strip (Roadmap Section 9.1) */}
-        <ContinueExploringStrip contextTitle="Continue Exploring Insights & Solutions" />
-
         {/* Featured Digital Innovation & AI Hub Briefing Callout */}
         <div className="rounded-3xl bg-[#1C2541] border border-white/10 text-white p-6 sm:p-8 stripe-card-dark flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">

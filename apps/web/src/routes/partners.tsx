@@ -3,7 +3,6 @@ import { createServerFn } from '@tanstack/react-start'
 import { serializeJsonLdSafe } from '@covision/shared'
 import { ArchitecturalContactSection } from '../components/contact/ArchitecturalContactSection'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
-import { ContinueExploringStrip } from '../components/shared/ContinueExploringStrip'
 import { CmsErrorBanner } from '../components/ui/CmsStates'
 import { HoverArrow } from '../components/ui/HoverArrow'
 import { SectionEyebrow } from '../components/ui/SectionEyebrow'
@@ -327,8 +326,6 @@ function PartnersPage() {
               </table>
             </div>
           </div>
-
-          <ContinueExploringStrip contextTitle="Continue Exploring Services & Platforms" />
         </section>
       </div>
 
