@@ -59,8 +59,10 @@ describe('Adaptive Layout Grids & Service Proof Symmetry', () => {
     expect(services).not.toContain('How we measure:')
     expect(services).not.toContain('We do not promise specific results')
 
-    const hero = readWebFile('src/components/home/HeroEditorialLight.tsx')
-    expect(hero).toContain('Recently Viewed')
-    expect(hero).toContain('readRecentlyViewed')
+    const recentWidget = readWebFile('src/components/shared/RecentlyViewedWidget.tsx')
+    expect(recentWidget).toContain('Recently Viewed')
+    expect(recentWidget).toContain('readRecentlyViewed')
+    const continueStrip = readWebFile('src/components/shared/ContinueExploringStrip.tsx')
+    expect(continueStrip).toContain('readRecentlyViewed')
   })
 })

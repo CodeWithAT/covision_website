@@ -1,20 +1,15 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { isPubliclyRenderable, serializeJsonLdSafe } from '@covision/shared'
-import { ArchitecturalContactSection } from '../components/contact/ArchitecturalContactSection'
-import { EngineeringSynergySection } from '../components/home/EngineeringSynergySection'
 import { HeroEditorialLight } from '../components/home/HeroEditorialLight'
 import { HomeInsightsSection } from '../components/home/HomeInsightsSection'
 import { LivingTechnologySection } from '../components/home/LivingTechnologySection'
 import { OurWorkSpotlightSection } from '../components/home/OurWorkSpotlightSection'
 import { PracticePortfoliosSection } from '../components/home/PracticePortfoliosSection'
-import { WhyChooseUsSection } from '../components/home/WhyChooseUsSection'
 import { SaaSProductShowcaseSection } from '../components/shared/SaaSProductShowcaseSection'
 import { CmsErrorBanner } from '../components/ui/CmsStates'
-import {
-  parseLivingTechFromSections,
-  parseSynergyFromSections,
-  parseWhyChooseUsFromSections,
-} from '../lib/cms-section-adapters'
+import { HoverArrow } from '../components/ui/HoverArrow'
+import { SmartLink } from '../components/ui/SmartLink'
+import { parseLivingTechFromSections } from '../lib/cms-section-adapters'
 import { resolveMediaUrl, resolvePublicMediaBaseUrl } from '../lib/media-url'
 import {
   buildHeadMeta,
@@ -80,8 +75,6 @@ function HomePage() {
       : homePageDoc?.sections || []
 
   const livingTechData = parseLivingTechFromSections(homeSections)
-  const synergyData = parseSynergyFromSections(homeSections)
-  const whyChooseUsData = parseWhyChooseUsFromSections(homeSections)
 
   const canonicalBase = resolveCanonicalBaseUrl(chrome.globalSeo)
   const logoUrl = resolveMediaUrl(chrome.websiteSettings?.brandLogo, publicMediaBaseUrl)
@@ -130,7 +123,7 @@ function HomePage() {
         </div>
       ) : null}
 
-      {/* 2 & 3. Hero (Plain-Language Positioning + 5 Buyer Paths) & Trust Strip */}
+      {/* 1. Full-Bleed Minimal Editorial Hero */}
       <HeroEditorialLight
         homepage={homepage}
         heroMedia={heroMedia}
@@ -139,51 +132,54 @@ function HomePage() {
         verifiedStats={verifiedStats}
       />
 
-      {/* 4. What We Do — Core Outcome-Focused Service Lines */}
+      {/* 2. Core Capabilities */}
       <PracticePortfoliosSection
         services={featuredServices}
         publicMediaBaseUrl={publicMediaBaseUrl}
-        sectionNumber="01"
       />
 
-      {/* 5. Featured Products — Interactive SaaS Workbench with Maturity Statuses */}
+      {/* 3. Enterprise Software Platforms */}
       <SaaSProductShowcaseSection
         products={products}
         publicMediaBaseUrl={publicMediaBaseUrl}
-        sectionNumber="02"
         compactOnHome
       />
 
-      {/* 6. How We Deliver — Living Technology Philosophy, 6-Stage Lifecycle & AI Studios */}
+      {/* 4. How We Work — Delivery & Governance Pillars */}
       <LivingTechnologySection data={livingTechData} />
 
-      <EngineeringSynergySection
-        data={synergyData}
-        publicMediaBaseUrl={publicMediaBaseUrl}
-      />
-
-      {/* 7. Selected Work — Representative Case Studies (Anonymised Under NDA) */}
+      {/* 5. Selected Work */}
       <OurWorkSpotlightSection
         caseStudies={caseStudies}
         publicMediaBaseUrl={publicMediaBaseUrl}
       />
 
-      {/* 8. Why CoVision — Calm Differentiators */}
-      <WhyChooseUsSection data={whyChooseUsData} sectionNumber="03" />
-
-      {/* 9. Insights — Published Articles & Practical Engineering Resources */}
+      {/* 6. Engineering Insights */}
       <HomeInsightsSection
         posts={recentPosts}
         publicMediaBaseUrl={publicMediaBaseUrl}
-        sectionNumber="04"
       />
 
-      {/* 10. Final CTA & Global Consultation Section */}
-      <ArchitecturalContactSection
-        companyInfo={chrome.companyInfo}
-        services={services}
-        sectionNumber="05"
-      />
+      {/* 7. Calm Executive Call-to-Action Band */}
+      <section className="section-y bg-[#0B132B] text-white font-inter-tight">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="max-w-2xl space-y-3">
+            <h2 className="font-bricolage text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-white leading-tight">
+              Ready to move your next initiative forward?
+            </h2>
+            <p className="text-base text-slate-300 leading-relaxed">
+              Speak directly with our architects and engineering leads about your software, AI, or platform goals.
+            </p>
+          </div>
+          <SmartLink
+            href="/contact"
+            className="group shrink-0 inline-flex items-center justify-center gap-2.5 rounded-md bg-[#0052cb] hover:bg-[#003da8] dark:bg-[#7CD5C7] dark:hover:bg-[#91DFD3] px-7 py-3.5 text-sm font-semibold text-white dark:text-[#0B132B] transition-colors self-start lg:self-auto"
+          >
+            <span>Talk to Us</span>
+            <HoverArrow />
+          </SmartLink>
+        </div>
+      </section>
     </div>
   )
 }

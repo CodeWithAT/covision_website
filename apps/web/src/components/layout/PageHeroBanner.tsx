@@ -20,11 +20,10 @@ interface PageHeroBannerProps {
 }
 
 /**
- * Uniform fixed-height executive header banner across every inner page:
- * consistent pixel height, zero hero buttons, clean breadcrumbs and concise summary.
+ * Clean minimal dark editorial header shared across inner pages so the transparent
+ * top navigation flows cleanly over every section without pill or badge clutter.
  */
 export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
-  eyebrow,
   headline,
   subheadline,
   heroMedia,
@@ -44,9 +43,8 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
   return (
     <section
       aria-label={headline}
-      className="relative w-full min-h-[17.5rem] md:h-[19.375rem] overflow-hidden bg-[#0B132B] border-b border-white/10 text-white font-inter-tight"
+      className="relative w-full min-h-[18.5rem] md:min-h-[20.5rem] overflow-hidden bg-[#0B132B] text-white font-inter-tight flex items-end"
     >
-      {/* Background Architectural Artwork + Clean Neutral Matte Scrim (Zero Blue AI Glow) */}
       <div className="absolute inset-0 pointer-events-none select-none">
         {heroMedia ? (
           <SafeMediaImage
@@ -54,33 +52,26 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
             publicMediaBaseUrl={publicMediaBaseUrl}
             fallbackAlt={headline}
             priority
-            className="w-full h-full object-cover object-center opacity-25 grayscale-[30%]"
+            className="w-full h-full object-cover object-center opacity-25"
           />
         ) : null}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B132B] via-[#0B132B]/92 to-[#141417]/75" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B132B]/95 via-[#0B132B]/85 to-[#0B132B]/65" />
       </div>
 
-      {/* Uniform Top Bar + Headline Frame */}
-      <div className="relative z-20 mx-auto max-w-7xl h-full px-4 sm:px-6 lg:px-8 pt-24 pb-8 md:pt-24 md:pb-8 flex flex-col justify-between">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Breadcrumbs
-            items={resolvedBreadcrumbs}
-            tone="dark"
-            canonicalBaseUrl={canonicalBaseUrl}
-          />
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] backdrop-blur-md px-3.5 py-1 text-[0.6875rem] font-mono font-semibold uppercase tracking-wider text-zinc-200">
-            <span className="size-1.5 rounded-full bg-[#7CD5C7]" aria-hidden="true" />
-            <span>{eyebrow}</span>
-          </span>
-        </div>
+      <div className="relative z-20 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-28 pb-10 md:pt-32 md:pb-12 space-y-5">
+        <Breadcrumbs
+          items={resolvedBreadcrumbs}
+          tone="dark"
+          canonicalBaseUrl={canonicalBaseUrl}
+        />
 
-        <div className="max-w-3xl space-y-2.5 pt-4 md:pt-0">
-          <h1 className="font-bricolage text-3xl sm:text-4xl lg:text-[2.85rem] font-bold tracking-[-0.03em] leading-[1.08] text-white line-clamp-2">
+        <div className="max-w-3xl space-y-3">
+          <h1 className="font-bricolage text-3xl sm:text-4xl lg:text-[3rem] font-semibold tracking-[-0.03em] leading-[1.08] text-white">
             {headline}
           </h1>
 
           {subheadline ? (
-            <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed max-w-2xl line-clamp-2">
+            <p className="text-sm sm:text-base text-slate-300 font-normal leading-relaxed max-w-2xl line-clamp-2">
               {subheadline}
             </p>
           ) : null}

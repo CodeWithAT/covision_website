@@ -7,7 +7,7 @@ import {
   useNavigate,
   useRouterState,
 } from '@tanstack/react-router'
-import { MotionConfig, motion, useScroll } from 'framer-motion'
+import { MotionConfig } from 'framer-motion'
 import { resolveLegacyHashRedirect } from '@covision/shared'
 import appCss from '../styles/app.css?url'
 import { CoVisionFooter } from '../components/layout/CoVisionFooter'
@@ -149,7 +149,6 @@ function RootLayout() {
   const isPreviewRoute = pathname.startsWith('/preview')
   const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/')
   const hidePublicChrome = isPreviewRoute || isAdminRoute
-  const { scrollYProgress } = useScroll()
 
   useEffect(() => {
     const checkLegacyHash = () => {
@@ -243,11 +242,6 @@ function RootLayout() {
         <MotionConfig reducedMotion="user">
           {!hidePublicChrome ? (
             <>
-              <motion.div
-                aria-hidden="true"
-                className="fixed top-0 left-0 right-0 h-[2.5px] bg-[#0052cb] dark:bg-[#7CD5C7] origin-left z-[100] shadow-sm shadow-blue-500/50 dark:shadow-none pointer-events-none"
-                style={{ scaleX: scrollYProgress }}
-              />
               <a
                 href="#main-content"
                 className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-full focus:bg-[#0052cb] dark:focus:bg-[#7CD5C7] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white dark:focus:text-[#0B132B] focus:shadow-lg"

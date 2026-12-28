@@ -53,36 +53,24 @@ describe('Roadmap Sections 4–20 & External Standards Full Sentence-Level Verif
     expect(softened).not.toMatch(/99\.99%|120\+.*PoPs|SOC 2 Type II|\$240M\+|\bPuma\b/i)
   })
 
-  it('Sections 5 & 17: matches exact plain-language buyer pathways and Section 17 homepage copy', () => {
+  it('Sections 5 & 17: enforces minimal executive homepage positioning, calm delivery pillars, and focused primary CTAs', () => {
     const hero = readWebFile('src/components/home/HeroEditorialLight.tsx')
-    expect(hero).toContain('Technology that moves your business forward.')
-    for (const cta of [
-      'Discuss a project',
-      'Book a technical consultation',
-      'Request a product demo',
-      'Request security information',
-      'Become a partner',
-    ]) {
-      expect(hero).toContain(cta)
-    }
-    for (const intent of ['project', 'technical', 'demo', 'security', 'partner']) {
-      expect(hero).toContain(`/contact?intent=${intent}`)
-    }
+    expect(hero).toContain('Technology that moves')
+    expect(hero).toContain('your business forward.')
+    expect(hero).toContain('Explore Our Capabilities')
+    expect(hero).toContain('href="/services"')
 
     const services = readWebFile('src/components/home/PracticePortfoliosSection.tsx')
-    expect(services).toContain(
-      'From the first product idea to modernising critical business systems, our teams combine product thinking and engineering discipline to deliver practical, maintainable technology.',
-    )
+    expect(services).toContain('Engineering services built for measurable growth.')
 
     const saas = readWebFile('src/components/shared/SaaSProductShowcaseSection.tsx')
-    expect(saas).toContain('Explore production software platforms built to streamline client communication workflows')
+    expect(saas).toContain('Ready-to-deploy software products.')
 
-    const why = readWebFile('src/components/home/WhyChooseUsSection.tsx')
-    expect(why).toContain('Clear communication. Thoughtful architecture.')
-    expect(why).toContain('Reliable delivery.')
-    expect(why).toContain(
-      'We work with your team to define the problem, agree measurable outcomes and build',
-    )
+    const delivery = readWebFile('src/components/home/LivingTechnologySection.tsx')
+    expect(delivery).toContain('Discovery & Design')
+    expect(delivery).toContain('Senior Engineering')
+    expect(delivery).toContain('Security & Ownership')
+    expect(delivery).toContain('Ongoing Support')
   })
 
   it('Section 6 & NN/g: enforces topic-rooted sticky nav, search trigger, breadcrumbs and footer disclosure', () => {

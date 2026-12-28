@@ -1,10 +1,6 @@
 import React from 'react'
-import { BarChart3, Cloud, ShoppingBag } from 'lucide-react'
 import type { CaseStudyDto } from '@covision/shared'
-import {
-  anonymizePendingCaseStudy,
-  filterPublicTechnologies,
-} from '../../lib/credibility-governance'
+import { anonymizePendingCaseStudy } from '../../lib/credibility-governance'
 import { getBalancedGridClass } from '../../lib/layout-grid'
 import { HoverArrow } from '../ui/HoverArrow'
 import { SafeMediaImage } from '../ui/SafeMediaImage'
@@ -15,8 +11,6 @@ interface OurWorkSpotlightSectionProps {
   publicMediaBaseUrl: string
 }
 
-const CARD_ICONS = [ShoppingBag, BarChart3, Cloud]
-
 export const OurWorkSpotlightSection: React.FC<OurWorkSpotlightSectionProps> = ({
   caseStudies,
   publicMediaBaseUrl,
@@ -26,114 +20,65 @@ export const OurWorkSpotlightSection: React.FC<OurWorkSpotlightSectionProps> = (
   return (
     <section
       id="our-work"
-      className="section-y bg-[#F8FAFC] dark:bg-[#0B132B] border-b border-slate-200/80 dark:border-[#3A506B]/65 font-inter-tight text-[#0A1628] dark:text-slate-100"
+      className="section-y bg-paper text-[#0A1628] dark:text-slate-100 font-inter-tight"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
-        {/* Top Row: EPAM / Stripe Editorial Intro + CTA */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 lg:mb-14">
           <div className="max-w-2xl space-y-3">
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 dark:bg-[#3A506B]/45 border border-blue-100 dark:border-[#3A506B]/85 text-xs font-semibold text-[#0052cb] dark:text-slate-200">
-              Our Work • Selected Outcomes
-            </span>
-
-            <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.025em] text-[#0A1628] dark:text-white leading-[1.06]">
-              Real solutions.{' '}
-              <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">
-                Lasting impact.
-              </span>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0052cb] dark:text-[#7CD5C7]">
+              Selected Work
+            </p>
+            <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.025em] text-[#0A1628] dark:text-white leading-[1.1]">
+              Real solutions. Lasting impact.
             </h2>
-
-            <p className="text-sm sm:text-base text-[#425466] dark:text-slate-300 leading-relaxed">
-              Architecture transformations, AI workflows, and cloud ecosystems engineered for measurable business outcomes.{' '}
-              <span className="text-slate-500 dark:text-slate-300">
-                (Client names anonymised under NDA.)
-              </span>
+            <p className="text-base text-[#425466] dark:text-slate-300 leading-relaxed">
+              Representative architecture transformations, AI workflows, and cloud engagements.
             </p>
           </div>
 
           <SmartLink
             href="/case-studies"
-            className="group shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#7CD5C7] dark:hover:bg-[#91DFD3] dark:text-[#0B132B] text-xs sm:text-sm font-semibold shadow-2xs transition-colors"
+            className="group shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-[#0052cb] dark:text-[#7CD5C7] hover:underline"
           >
-            <span>Explore All Case Studies</span>
+            <span>All Case Studies</span>
             <HoverArrow />
           </SmartLink>
         </div>
 
-        {/* Clean Crisp Architectural Case Study Cards */}
         <div
           className={`grid ${getBalancedGridClass(Math.min(caseStudies.length, 3), 3)} ${
             caseStudies.length === 1 ? 'max-w-2xl' : ''
-          } gap-6 items-stretch`}
+          } gap-x-8 gap-y-12`}
         >
-          {caseStudies.slice(0, 3).map((cs, idx) => {
-            const Icon = CARD_ICONS[idx % CARD_ICONS.length]
+          {caseStudies.slice(0, 3).map((cs) => {
             const safeStudy = anonymizePendingCaseStudy(cs)
-            const techNames = filterPublicTechnologies(cs.technologies)
-              .filter(
-                (t): t is Exclude<typeof t, string | number> =>
-                  Boolean(t) && typeof t === 'object' && 'name' in t,
-              )
-              .slice(0, 2)
-              .map((t) => t.name)
-
             return (
               <SmartLink
                 key={cs.slug}
                 href={`/case-studies/${cs.slug}`}
-                className="group rounded-2xl bg-white dark:bg-[#1C2541] stripe-card overflow-hidden flex flex-col justify-between"
+                className="group flex flex-col"
               >
-                <div>
-                  <div className="relative aspect-[16/9] bg-[#0A1628] overflow-hidden border-b border-slate-200/80 dark:border-[#3A506B]/65">
-                    {cs.coverImage ? (
-                      <SafeMediaImage
-                        media={cs.coverImage}
-                        publicMediaBaseUrl={publicMediaBaseUrl}
-                        fallbackAlt={safeStudy.title}
-                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                      />
-                    ) : null}
-                  </div>
-
-                  <div className="p-5 sm:p-6 space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-[0.6875rem] font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
-                        <Icon className="size-3.5 shrink-0" aria-hidden="true" />
-                        <span>{safeStudy.industryLabel}</span>
-                      </span>
-                      {safeStudy.metricValue ? (
-                        <span className="rounded-md bg-blue-50 dark:bg-[#3A506B]/45 border border-blue-100 dark:border-[#3A506B]/85 px-2 py-0.5 text-[0.6875rem] font-semibold text-[#0052cb] dark:text-slate-300">
-                          {safeStudy.metricValue}
-                        </span>
-                      ) : null}
-                    </div>
-                    <div className="text-[0.6875rem] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-300">
-                      {safeStudy.clientName}
-                    </div>
-
-                    <h3 className="font-bricolage text-[1.0625rem] sm:text-lg font-bold leading-snug text-[#0A1628] dark:text-slate-100 line-clamp-3 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors">
-                      {safeStudy.title}
-                    </h3>
-
-                    {techNames.length > 0 ? (
-                      <div className="flex flex-wrap gap-1.5 pt-0.5">
-                        {techNames.map((techName) => (
-                          <span
-                            key={techName}
-                            className="px-2 py-0.5 rounded-md bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200/80 dark:border-[#3A506B]/85 text-[0.6875rem] font-medium text-slate-600 dark:text-slate-300"
-                          >
-                            {techName}
-                          </span>
-                        ))}
-                      </div>
-                    ) : null}
-                  </div>
+                <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-[#0B132B]">
+                  {cs.coverImage ? (
+                    <SafeMediaImage
+                      media={cs.coverImage}
+                      publicMediaBaseUrl={publicMediaBaseUrl}
+                      fallbackAlt={safeStudy.title}
+                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                  ) : null}
                 </div>
 
-                <div className="px-5 sm:px-6 py-3.5 border-t border-dashed border-slate-200 dark:border-[#3A506B]/85 flex items-center justify-between text-xs font-semibold text-[#0052cb] dark:text-slate-200">
-                  <span>Read Case Story</span>
+                <p className="mt-4 text-xs font-medium uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+                  {safeStudy.industryLabel}
+                </p>
+                <h3 className="mt-2 font-bricolage text-lg sm:text-xl font-semibold leading-snug text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors line-clamp-2">
+                  {safeStudy.title}
+                </h3>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#0052cb] dark:text-[#7CD5C7]">
+                  <span>Read case study</span>
                   <HoverArrow />
-                </div>
+                </span>
               </SmartLink>
             )
           })}

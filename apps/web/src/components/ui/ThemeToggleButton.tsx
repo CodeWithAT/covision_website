@@ -5,11 +5,13 @@ import { useSiteTheme } from '../../lib/theme'
 interface ThemeToggleButtonProps {
   variant?: 'icon' | 'pill' | 'row'
   className?: string
+  onDark?: boolean
 }
 
 export const ThemeToggleButton: React.FC<ThemeToggleButtonProps> = ({
   variant = 'icon',
   className = '',
+  onDark = false,
 }) => {
   const { theme, toggleTheme } = useSiteTheme()
   const isDark = theme === 'dark'
@@ -61,10 +63,14 @@ export const ThemeToggleButton: React.FC<ThemeToggleButtonProps> = ({
       aria-label={nextLabel}
       aria-pressed={isDark}
       title={nextLabel}
-      className={`inline-flex items-center justify-center rounded-lg border border-slate-200/90 dark:border-[#3A506B]/85 bg-[#F8FAFC] dark:bg-[#1C2541] hover:bg-white dark:hover:bg-[#3A506B] hover:border-[#0052cb]/50 dark:hover:border-[#7CD5C7]/70 text-[#0A1628] dark:text-slate-100 transition-colors cursor-pointer ${className}`}
+      className={`inline-flex items-center justify-center rounded-md transition-colors cursor-pointer ${
+        onDark
+          ? 'text-white/85 hover:text-white hover:bg-white/10'
+          : 'text-slate-600 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#7CD5C7] hover:bg-slate-100 dark:hover:bg-[#3A506B]/60'
+      } ${className}`}
     >
-      <Moon className="size-4 2xl:size-4.5 text-[#0052cb] dark:hidden" aria-hidden="true" />
-      <Sun className="size-4 2xl:size-4.5 text-[#7CD5C7] hidden dark:block" aria-hidden="true" />
+      <Moon className="size-4 dark:hidden" aria-hidden="true" />
+      <Sun className="size-4 hidden dark:block" aria-hidden="true" />
     </button>
   )
 }

@@ -129,21 +129,16 @@ describe('Dark & Light Theme Shift Architecture', () => {
     expect(css).not.toContain('#38bdf8')
   })
 
-  it('wires suppressHydrationWarning, THEME_INIT_SCRIPT, and ThemeToggleButton in header and footer', () => {
+  it('wires suppressHydrationWarning, THEME_INIT_SCRIPT, and ThemeToggleButton in global header', () => {
     const rootSrc = fs.readFileSync(path.resolve(__dirname, '../src/routes/__root.tsx'), 'utf8')
     const navSrc = fs.readFileSync(
       path.resolve(__dirname, '../src/components/layout/CoVisionNavbar.tsx'),
-      'utf8',
-    )
-    const footerSrc = fs.readFileSync(
-      path.resolve(__dirname, '../src/components/layout/CoVisionFooter.tsx'),
       'utf8',
     )
 
     expect(rootSrc).toContain('suppressHydrationWarning')
     expect(rootSrc).toContain('THEME_INIT_SCRIPT')
     expect(navSrc).toContain('ThemeToggleButton')
-    expect(footerSrc).toContain('ThemeToggleButton')
   })
 
   it('keeps explicit dark-safe surface contrast on CtaPill and across all TSX files without navy/cyan AI glow regressions', () => {

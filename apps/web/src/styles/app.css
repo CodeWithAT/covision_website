@@ -146,7 +146,7 @@ html.dark {
 
 /* One consistent vertical rhythm for every full-width section */
 .section-y {
-  padding-block: clamp(2.5rem, 5vw, 4.25rem);
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
 }
 
 /* Anchored sections land below the sticky header instead of underneath it */
@@ -161,36 +161,26 @@ p {
 
 .stripe-card {
   border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow:
-    0 6px 18px -6px rgba(10, 22, 40, 0.07),
-    0 2px 6px -2px rgba(10, 22, 40, 0.04);
+  box-shadow: 0 2px 8px -2px rgba(10, 22, 40, 0.04);
   transition:
-    transform 0.28s var(--ease-premium),
-    box-shadow 0.28s var(--ease-premium),
-    border-color 0.28s var(--ease-premium);
+    border-color 0.22s var(--ease-premium),
+    box-shadow 0.22s var(--ease-premium);
 }
 
 html.dark .stripe-card {
   background-color: #1C2541;
-  border-color: rgba(58, 80, 107, 0.7);
-  box-shadow:
-    0 12px 28px -10px rgba(4, 9, 24, 0.65),
-    inset 0 1px 0 0 rgba(124, 213, 199, 0.06);
+  border-color: rgba(58, 80, 107, 0.65);
+  box-shadow: none;
 }
 
 .stripe-card:hover {
-  transform: translateY(-1.5px);
-  border-color: rgba(0, 82, 203, 0.35);
-  box-shadow:
-    0 12px 24px -10px rgba(10, 22, 40, 0.11),
-    0 4px 10px -4px rgba(0, 82, 203, 0.09);
+  border-color: rgba(0, 82, 203, 0.3);
+  box-shadow: 0 8px 20px -10px rgba(10, 22, 40, 0.09);
 }
 
 html.dark .stripe-card:hover {
   border-color: rgba(124, 213, 199, 0.45);
-  box-shadow:
-    0 16px 32px -12px rgba(4, 9, 24, 0.8),
-    inset 0 1px 0 0 rgba(124, 213, 199, 0.14);
+  box-shadow: none;
 }
 
 .stripe-card-dark {

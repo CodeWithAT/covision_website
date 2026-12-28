@@ -72,15 +72,7 @@ export const RecentlyViewedWidget: React.FC = () => {
   const [items, setItems] = useState<RecentlyViewedItem[]>([])
   const [isOpen, setIsOpen] = useState(false)
   const [showAll, setShowAll] = useState(false)
-  const [pastHero, setPastHero] = useState(false)
   const [cookieBarHeight, setCookieBarHeight] = useState(0)
-
-  useEffect(() => {
-    const onScroll = () => setPastHero(window.scrollY > 420)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   useEffect(() => {
     const syncBarOffset = () => {
@@ -110,7 +102,7 @@ export const RecentlyViewedWidget: React.FC = () => {
       window.removeEventListener(MOBILE_CONTACT_BAR_EVENT, syncBarOffset)
       window.removeEventListener('resize', syncBarOffset)
     }
-  }, [pastHero, isOpen, pathname])
+  }, [isOpen, pathname])
 
   useEffect(() => {
     const raf = window.requestAnimationFrame(() => {
@@ -136,7 +128,8 @@ export const RecentlyViewedWidget: React.FC = () => {
   }, [])
 
   if (!mounted) return null
-  if (pathname === '/' && !pastHero && !isOpen) return null
+  if (pathname === '/' && !isOpen) return null
+  if (items.length < 2 && !isOpen) return null
 
   const hasHistory = items.length > 0
   const displayedList = hasHistory ? items : DEFAULT_QUICK_EXPLORE_ITEMS
