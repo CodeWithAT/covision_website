@@ -170,7 +170,14 @@ export const FaqSchema = z
     id: z.union([z.number(), z.string()]),
     question: z.string(),
     answer: RichTextDocSchema,
-    category: z.enum(['general', 'services', 'products', 'security', 'pricing']).default('general'),
+    category: z.preprocess(
+      (val) => {
+        if (val === 'saas') return 'products'
+        if (val === 'engagement') return 'pricing'
+        return val
+      },
+      z.enum(['general', 'services', 'products', 'security', 'pricing']).default('general'),
+    ),
     sortOrder: z.number().nullable().optional(),
     verificationStatus: VerificationStatusSchema.optional(),
     _status: z.enum(['draft', 'published']).optional(),

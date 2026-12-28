@@ -257,21 +257,27 @@ function AboutPage() {
       {/* Searchable & Filterable FAQ Accordion matching Original FaqSection */}
       {faqs.length > 0 ? (
         <section id="faq" className="scroll-mt-24 py-20 md:py-24 bg-white dark:bg-[#1C2541] border-b border-ink-line">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div className="text-center">
-                <div className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#0052cb] dark:text-[#7CD5C7] mb-3">
-                  Clear Answers for Decision Makers
-                </div>
-                <h2 className="font-bricolage text-3xl sm:text-5xl font-bold text-slate-900 dark:text-white tracking-[-0.03em]">
-                  Frequently Asked{' '}
-                  <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">Questions</span>
-                </h2>
-                <p className="mt-4 text-base text-slate-600 dark:text-slate-300">
-                  Straightforward answers covering how we partner, protect your intellectual property, and deliver lasting value.
-                </p>
+              <div className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#0052cb] dark:text-[#7CD5C7] mb-3">
+                Clear Answers for Decision Makers
+              </div>
+              <h2 className="font-bricolage text-3xl sm:text-5xl font-bold text-slate-900 dark:text-white tracking-[-0.03em]">
+                Frequently Asked{' '}
+                <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">
+                  Questions
+                </span>
+              </h2>
+              <p className="mt-4 text-base text-slate-600 dark:text-slate-300">
+                Straightforward answers covering how we partner, protect your intellectual property,
+                and deliver lasting value.
+              </p>
 
               <div className="mt-8 relative max-w-xl mx-auto">
-                <Search className="w-5 h-5 text-slate-500 dark:text-slate-300 absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                <Search
+                  className="w-5 h-5 text-slate-500 dark:text-slate-300 absolute left-4 top-1/2 -translate-y-1/2"
+                  aria-hidden="true"
+                />
                 <input
                   type="text"
                   value={faqQuery}
@@ -283,26 +289,59 @@ function AboutPage() {
               </div>
 
               <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-                {(['all', 'general', 'services', 'products', 'security', 'pricing'] as const).map(
-                  (cat) => (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => setFaqCategory(cat)}
-                      className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold capitalize transition-all cursor-pointer ${
-                        faqCategory === cat
-                          ? 'bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B] shadow-sm dark:shadow-none'
-                          : 'bg-slate-100 dark:bg-[#1C2541] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#3A506B]'
-                      }`}
-                    >
-                      {cat}
-                    </button>
-                  ),
+                {(['all', ...Array.from(new Set(faqs.map((f) => f.category || 'general')))] as const).map(
+                  (cat) => {
+                    const catLabel =
+                      cat === 'all'
+                        ? 'All'
+                        : cat === 'general'
+                          ? 'General'
+                          : cat === 'services'
+                            ? 'Services'
+                            : cat === 'products'
+                              ? 'SaaS Products'
+                              : cat === 'security'
+                                ? 'Security & Privacy'
+                                : cat === 'pricing'
+                                  ? 'Commercial & Process'
+                                  : cat
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => setFaqCategory(cat)}
+                        className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                          faqCategory === cat
+                            ? 'bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B] shadow-sm dark:shadow-none'
+                            : 'bg-slate-100 dark:bg-[#1C2541] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#3A506B]'
+                        }`}
+                      >
+                        {catLabel}
+                      </button>
+                    )
+                  },
                 )}
               </div>
             </div>
 
             <div className="mt-10 space-y-4">
+              {filteredFaqs.length === 0 ? (
+                <div className="rounded-2xl border border-slate-200 dark:border-[#3A506B]/85 bg-slate-50 dark:bg-[#0B132B]/70 p-8 text-center space-y-3">
+                  <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
+                    No frequently asked questions match your current search or category filter.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFaqCategory('all')
+                      setFaqQuery('')
+                    }}
+                    className="inline-flex items-center justify-center rounded-lg bg-[#0052cb] dark:bg-[#7CD5C7] px-4 py-2 text-xs font-semibold text-white dark:text-[#0B132B] hover:bg-[#003da8] dark:hover:bg-[#91DFD3] transition-colors cursor-pointer"
+                  >
+                    Show All Questions
+                  </button>
+                </div>
+              ) : null}
               {filteredFaqs.map((faq) => {
                 const isOpen = openFaqId === faq.id
                 return (

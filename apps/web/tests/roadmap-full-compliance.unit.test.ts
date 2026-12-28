@@ -19,6 +19,7 @@ import { normalizeLeadIntent } from '../src/components/contact/EnterpriseLeadFor
 import { sanitizeLinkUrl, serializeJsonLdSafe } from '../src/lib/security'
 import { resolveCanonicalLegalSlug } from '../src/lib/legal-policies'
 import { TelemetryEventSchema } from '../src/routes/api/telemetry'
+import { FaqSchema } from '@covision/shared'
 
 const CANONICAL_SERVICE_SLUGS = [
   'software-engineering',
@@ -454,7 +455,7 @@ describe('Roadmap Sections 4–20 & External Standards Full Sentence-Level Verif
     expect(leadsApi).not.toContain('covisioninfotech@zohomail.in')
     expect(newsletterApi).not.toContain('covisioninfotech@zohomail.in')
     expect(leadsService).not.toContain('sales@covisioninfotech.local')
-    expect(leadsService).toContain('resolveNotificationRecipient()')
+    expect(leadsService).toContain('resolveLeadNotificationRouting')
     expect(newsletterApi).toContain('METHOD_NOT_ALLOWED')
     expect(newsletterApi).toContain('SPAM_DETECTED')
 
@@ -523,6 +524,7 @@ describe('Roadmap Sections 4–20 & External Standards Full Sentence-Level Verif
       }
     }
     expect(snapshot.collections.faqs.length).toBeGreaterThanOrEqual(10)
+    expect(snapshot.collections.faqs.every((f) => FaqSchema.safeParse(f).success)).toBe(true)
     const faqQuestions = snapshot.collections.faqs.map((f) => f.question.toLowerCase())
     expect(new Set(faqQuestions).size).toBe(faqQuestions.length)
     expect(snapshot.collections.technologies.some((t) => t.slug === 'monolith')).toBe(false)
@@ -530,5 +532,14 @@ describe('Roadmap Sections 4–20 & External Standards Full Sentence-Level Verif
     // .gitignore explicitly ignores .env.staging
     const gitignore = readRepoFile('.gitignore')
     expect(gitignore).toContain('.env.staging')
+
+    // Dynamic FAQ category filter pills + per-product-owner demo routing rules
+    const aboutPage = readWebFile('src/routes/about.tsx')
+    expect(aboutPage).toContain('SaaS Products')
+    expect(aboutPage).toContain('Commercial &amp; Process'.replace('&amp;', '&'))
+    expect(aboutPage).toContain('Show All Questions')
+
+    const leadsApi = readWebFile('src/routes/api/leads.ts')
+    expect(leadsApi).toContain('resolveLeadNotificationRouting')
   })
 })

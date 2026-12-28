@@ -6,6 +6,7 @@ import {
   LoggingMailTransport,
   readSmtpEnvConfig,
   readSmtpTransportRuntimeOptions,
+  resolveLeadNotificationRouting,
   resolveNotificationRecipient,
   sanitizeMailError,
   SmtpMailTransport,
@@ -106,5 +107,58 @@ describe('Phase 6.1 Operations Hardening Unit Tests', () => {
 
     const usersRoute = fs.readFileSync(path.join(apiRoot, 'admin/users.ts'), 'utf8')
     expect(usersRoute).toContain("requireAdminPermission(request, 'users:manage')")
+  })
+
+  it('routes qualified product demos and specialist enquiries to configured product/desk owners cleanly', () => {
+    const baseEnv = {
+      LEADS_NOTIFICATION_EMAIL: 'leads@covisioninfotech.com',
+      DEMO_CRM_NOTIFICATION_EMAIL: 'crm-owner@covisioninfotech.com',
+      DEMO_HRMS_NOTIFICATION_EMAIL: 'hrms-owner@covisioninfotech.com',
+      DEMO_WEALTHFOUND_NOTIFICATION_EMAIL: 'wealth-owner@covisioninfotech.com',
+      PARTNER_NOTIFICATION_EMAIL: 'partners@covisioninfotech.com',
+      SUPPORT_NOTIFICATION_EMAIL: 'support@covisioninfotech.com',
+    }
+
+    expect(
+      resolveLeadNotificationRouting('[Demo] Multi-Tenant CRM & Client Ticket Management Platform', baseEnv),
+    ).toMatchObject({
+      recipientEmail: 'crm-owner@covisioninfotech.com',
+      routeKey: 'demo:multi-tenant-crm',
+      configuredOwnerOverride: true,
+    })
+
+    expect(
+      resolveLeadNotificationRouting('[Demo] Enterprise HRMS & ATS Platform', baseEnv),
+    ).toMatchObject({
+      recipientEmail: 'hrms-owner@covisioninfotech.com',
+      routeKey: 'demo:enterprise-hrms-ats',
+      configuredOwnerOverride: true,
+    })
+
+    expect(
+      resolveLeadNotificationRouting('[Demo] Wealthfound — Mutual Fund Engine', baseEnv),
+    ).toMatchObject({
+      recipientEmail: 'wealth-owner@covisioninfotech.com',
+      routeKey: 'demo:wealthfound',
+      configuredOwnerOverride: true,
+    })
+
+    expect(
+      resolveLeadNotificationRouting('[Partnership] Co-Delivery Partner', baseEnv).recipientEmail,
+    ).toBe('partners@covisioninfotech.com')
+
+    expect(
+      resolveLeadNotificationRouting('[Support] Enterprise HRMS & ATS Platform', baseEnv).recipientEmail,
+    ).toBe('support@covisioninfotech.com')
+
+    // Falls back cleanly to primary leads inbox when per-product overrides are unset
+    expect(
+      resolveLeadNotificationRouting('[Demo] Multi-Tenant CRM', {
+        LEADS_NOTIFICATION_EMAIL: 'leads@covisioninfotech.com',
+      }),
+    ).toMatchObject({
+      recipientEmail: 'leads@covisioninfotech.com',
+      configuredOwnerOverride: false,
+    })
   })
 })

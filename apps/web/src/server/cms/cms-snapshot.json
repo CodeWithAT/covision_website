@@ -53997,7 +53997,7 @@
             ]
           }
         },
-        "category": "engagement",
+        "category": "pricing",
         "sourceGroup": "cms.verified_faq_v2",
         "sortOrder": 4,
         "verificationStatus": "VERIFIED",
@@ -54041,7 +54041,7 @@
             ]
           }
         },
-        "category": "engagement",
+        "category": "pricing",
         "sourceGroup": "cms.verified_faq_v2",
         "sortOrder": 5,
         "verificationStatus": "VERIFIED",
@@ -54085,7 +54085,7 @@
             ]
           }
         },
-        "category": "saas",
+        "category": "products",
         "sourceGroup": "cms.verified_faq_v2",
         "sortOrder": 6,
         "verificationStatus": "VERIFIED",
@@ -54129,7 +54129,7 @@
             ]
           }
         },
-        "category": "saas",
+        "category": "products",
         "sourceGroup": "cms.verified_faq_v2",
         "sortOrder": 7,
         "verificationStatus": "VERIFIED",
@@ -54261,7 +54261,7 @@
             ]
           }
         },
-        "category": "engagement",
+        "category": "pricing",
         "sourceGroup": "cms.verified_faq_v2",
         "sortOrder": 10,
         "verificationStatus": "VERIFIED",

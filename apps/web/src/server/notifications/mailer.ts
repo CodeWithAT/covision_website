@@ -367,6 +367,101 @@ export function resolveNotificationRecipient(
   )
 }
 
+export interface LeadRecipientRoutingResult {
+  recipientEmail: string
+  deskName: string
+  routeKey: string
+  configuredOwnerOverride: boolean
+}
+
+/**
+ * Routes qualified product demo and specialised enquiries to the configured product or desk owner,
+ * falling back cleanly to the primary leads inbox when per-product env vars are unset.
+ */
+export function resolveLeadNotificationRouting(
+  serviceInterest?: string | null,
+  env: Record<string, string | undefined> = process.env,
+): LeadRecipientRoutingResult {
+  const defaultRecipient = resolveNotificationRecipient(env)
+  const raw = (serviceInterest || '').trim()
+  const lower = raw.toLowerCase()
+
+  if (lower.startsWith('[demo]') || lower.startsWith('[product demo]')) {
+    if (lower.includes('crm') || lower.includes('ticket')) {
+      const owner = env.DEMO_CRM_NOTIFICATION_EMAIL?.trim() || env.DEMO_NOTIFICATION_EMAIL?.trim()
+      return {
+        recipientEmail: owner || defaultRecipient,
+        deskName: 'Product Specialists Desk (Multi-Tenant CRM)',
+        routeKey: 'demo:multi-tenant-crm',
+        configuredOwnerOverride: Boolean(owner),
+      }
+    }
+    if (lower.includes('hrms') || lower.includes('ats') || lower.includes('human resource')) {
+      const owner = env.DEMO_HRMS_NOTIFICATION_EMAIL?.trim() || env.DEMO_NOTIFICATION_EMAIL?.trim()
+      return {
+        recipientEmail: owner || defaultRecipient,
+        deskName: 'Product Specialists Desk (Enterprise HRMS & ATS)',
+        routeKey: 'demo:enterprise-hrms-ats',
+        configuredOwnerOverride: Boolean(owner),
+      }
+    }
+    if (lower.includes('wealthfound') || lower.includes('mutual fund') || lower.includes('fintech')) {
+      const owner =
+        env.DEMO_WEALTHFOUND_NOTIFICATION_EMAIL?.trim() || env.DEMO_NOTIFICATION_EMAIL?.trim()
+      return {
+        recipientEmail: owner || defaultRecipient,
+        deskName: 'Product Specialists Desk (Wealthfound FinTech)',
+        routeKey: 'demo:wealthfound',
+        configuredOwnerOverride: Boolean(owner),
+      }
+    }
+    const demoOwner = env.DEMO_NOTIFICATION_EMAIL?.trim()
+    return {
+      recipientEmail: demoOwner || defaultRecipient,
+      deskName: 'Product Specialists Desk',
+      routeKey: 'demo:suite',
+      configuredOwnerOverride: Boolean(demoOwner),
+    }
+  }
+
+  if (raw.startsWith('[Technical Review]')) {
+    const owner = env.TECHNICAL_NOTIFICATION_EMAIL?.trim() || env.SECURITY_NOTIFICATION_EMAIL?.trim()
+    return {
+      recipientEmail: owner || defaultRecipient,
+      deskName: 'Architecture & Security Desk',
+      routeKey: 'desk:technical',
+      configuredOwnerOverride: Boolean(owner),
+    }
+  }
+
+  if (raw.startsWith('[Partnership]')) {
+    const owner = env.PARTNER_NOTIFICATION_EMAIL?.trim()
+    return {
+      recipientEmail: owner || defaultRecipient,
+      deskName: 'Partnerships & Ecosystem Desk',
+      routeKey: 'desk:partner',
+      configuredOwnerOverride: Boolean(owner),
+    }
+  }
+
+  if (raw.startsWith('[Support]')) {
+    const owner = env.SUPPORT_NOTIFICATION_EMAIL?.trim()
+    return {
+      recipientEmail: owner || defaultRecipient,
+      deskName: 'Client Support Queue',
+      routeKey: 'desk:support',
+      configuredOwnerOverride: Boolean(owner),
+    }
+  }
+
+  return {
+    recipientEmail: defaultRecipient,
+    deskName: 'Solutions Engineering Desk',
+    routeKey: 'desk:project',
+    configuredOwnerOverride: false,
+  }
+}
+
 const EMAIL_FONT_STACK =
   "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 
@@ -379,10 +474,11 @@ interface ParsedLeadRouteMeta {
 
 function parseLeadRouteMeta(serviceInterest?: string | null): ParsedLeadRouteMeta {
   const raw = (serviceInterest || '').trim()
-  if (raw.startsWith('[Demo]')) {
+  const lower = raw.toLowerCase()
+  if (lower.startsWith('[demo]') || lower.startsWith('[product demo]')) {
     return {
       intentLabel: 'Guided Product Demo',
-      topic: raw.slice('[Demo]'.length).trim() || 'CoVision SaaS Platform Suite',
+      topic: raw.replace(/^\[(product\s+)?demo\]\s*/i, '').trim() || 'CoVision SaaS Platform Suite',
       deskName: 'Product Specialists Desk',
       responseSla: 'Within 1 business day (with tailored agenda & calendar slots)',
     }

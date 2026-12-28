@@ -14,7 +14,7 @@ import {
   buildLeadNotificationEmail,
   getMailTransport,
   LoggingMailTransport,
-  resolveNotificationRecipient,
+  resolveLeadNotificationRouting,
   shouldSendVisitorAutoReply,
 } from '../../server/notifications/mailer'
 import { processNotificationOutboxBatch } from '../../server/notifications/outbox-worker'
@@ -94,7 +94,8 @@ export const Route = createFileRoute('/api/leads')({
           })
 
           try {
-            const internalRecipient = resolveNotificationRecipient()
+            const routing = resolveLeadNotificationRouting(parsed.data.serviceInterest)
+            const internalRecipient = routing.recipientEmail
             const delivery = await transport.sendMail({
               to: internalRecipient,
               ...emailPayload,
@@ -104,6 +105,7 @@ export const Route = createFileRoute('/api/leads')({
             writeStructuredLog('info', 'api.leads.emailed', {
               correlationId,
               referenceCode,
+              routeKey: routing.routeKey,
               provider: delivery.provider,
               providerMessageId: delivery.providerMessageId,
             })
@@ -194,7 +196,8 @@ export const Route = createFileRoute('/api/leads')({
           )
         }
 
-        const internalRecipient = resolveNotificationRecipient()
+        const routing = resolveLeadNotificationRouting(parsed.data.serviceInterest)
+        const internalRecipient = routing.recipientEmail
         if (!result.replayed && shouldSendVisitorAutoReply(parsed.data.workEmail, internalRecipient)) {
           await getAppDb()
             .insert(notificationOutbox)
