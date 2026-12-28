@@ -466,10 +466,11 @@ describe('Roadmap Sections 4–20 & External Standards Full Sentence-Level Verif
     const searchApi = readWebFile('src/routes/api/search.ts')
     expect(searchApi).toContain("href: '/partners'")
 
-    // BUG-08: Mobile navigation drawer includes Home and closes on link tap
+    // BUG-08: Mobile navigation drawer includes Home, closes on link tap, and rises above cookie banner (z-[80])
     const navbar = readWebFile('src/components/layout/CoVisionNavbar.tsx')
     expect(navbar).toMatch(/id="mobile-navigation-drawer"[\s\S]*href="\/"[\s\S]*Home/)
     expect(navbar).toContain('onClick={() => setMobileOpenPath(null)}')
+    expect(navbar).toContain("mobileOpen ? 'z-[80]' : 'z-50'")
 
     // BUG-10 & BUG-11: Resources filter resets page & shows filter-empty reset; Case Studies sequential numbering + consistent labels
     const resourcesIdx = readWebFile('src/routes/resources.index.tsx')

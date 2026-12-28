@@ -212,7 +212,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
   return (
     <header
       ref={navRef}
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 font-inter-tight ${
+      className={`fixed inset-x-0 top-0 ${mobileOpen ? 'z-[80]' : 'z-50'} transition-all duration-300 font-inter-tight ${
         isTransparent
           ? 'bg-transparent border-b border-transparent'
           : 'bg-white/95 dark:bg-[#0B132B]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-[#3A506B]/65 shadow-[0_4px_20px_-12px_rgba(10,22,40,0.12)]'
