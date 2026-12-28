@@ -55,7 +55,7 @@ const INNOVATION_STUDIOS: StudioProfile[] = [
     challenge:
       'Generic off-the-shelf tools force awkward workarounds and slow down customer experiences across web and mobile.',
     aiApproach:
-      'Combining CoVision Lattice design systems with AI-assisted discovery, smart recommendations, and clean full-stack product engineering.',
+      'Combining modular CoVision design systems with AI-assisted discovery, smart recommendations, and clean full-stack product engineering.',
     capabilities: [
       'Custom web portals, mobile apps & scalable SaaS platforms',
       'Behavior-backed UX/UI design with fast navigation journeys',

@@ -141,10 +141,10 @@ export function AboutGovernanceSection({ companyInfo }: AboutGovernanceSectionPr
                 Cross-Border Contracting
               </div>
               <div className="mt-1.5 font-bricolage text-lg font-bold text-[#0A1628] dark:text-white">
-                International Readiness
+                USD, EUR, GBP &amp; INR Ready
               </div>
               <p className="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                Unambiguous DD MMM YYYY dates, neutral business English, and transparent SOW confirmation of currency, applicable taxes, and governing law.
+                Unambiguous DD MMM YYYY dates, neutral business English, and written SOW confirmation of billing currency (USD, EUR, GBP, or INR), taxes, and governing law.
               </p>
             </div>
           </div>
@@ -259,7 +259,7 @@ export function AboutGovernanceSection({ companyInfo }: AboutGovernanceSectionPr
             ))}
           </div>
 
-          <div className="mt-8 rounded-2xl border border-slate-200 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] p-6 md:p-8">
+          <div className="mt-8 rounded-2xl border border-slate-200 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] p-6 md:p-8 space-y-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-7">
                 <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white">
@@ -273,7 +273,7 @@ export function AboutGovernanceSection({ companyInfo }: AboutGovernanceSectionPr
                     Optional mutual non-disclosure agreement executed prior to accessing private codebases or datasets.
                   </li>
                   <li>
-                    Written technical scoping summary outlining deliverables, risks, currency, and commercial terms.
+                    Written technical scoping summary outlining deliverables, risks, billing currency (USD, EUR, GBP, or INR), and commercial terms.
                   </li>
                 </ul>
               </div>
@@ -295,6 +295,41 @@ export function AboutGovernanceSection({ companyInfo }: AboutGovernanceSectionPr
                   <SmartLink href="/security" className="text-sm font-semibold text-[#0A1628] dark:text-white hover:text-[#0052cb] dark:hover:text-[#7CD5C7]">
                     Security &amp; Responsible Disclosure →
                   </SmartLink>
+                </div>
+              </div>
+            </div>
+
+            <div className="border-t border-slate-200/80 dark:border-[#3A506B]/75 pt-6">
+              <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
+                Support Model &amp; Escalation Path
+              </div>
+              <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
+                Active client engagements follow a documented three-tier escalation ladder (exact response SLAs and support hours are confirmed in your executed Statement of Work):
+              </p>
+              <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="rounded-xl border border-slate-200/90 dark:border-[#3A506B]/80 bg-[#F8FAFC] dark:bg-[#0B132B]/70 p-4">
+                  <div className="font-mono text-[0.6875rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
+                    Tier 1 · Delivery Desk
+                  </div>
+                  <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Assigned delivery engineer or client support queue handles day-to-day questions, environment checks, and tracked issue triage.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-slate-200/90 dark:border-[#3A506B]/80 bg-[#F8FAFC] dark:bg-[#0B132B]/70 p-4">
+                  <div className="font-mono text-[0.6875rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
+                    Tier 2 · Technical Lead
+                  </div>
+                  <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Practice lead or solution architect steps in for complex architectural, integration, security, or high-impact workflow issues.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-slate-200/90 dark:border-[#3A506B]/80 bg-[#F8FAFC] dark:bg-[#0B132B]/70 p-4">
+                  <div className="font-mono text-[0.6875rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
+                    Tier 3 · Practice Leadership
+                  </div>
+                  <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Direct executive and commercial escalation for scope changes, contract governance, or urgent production recovery coordination.
+                  </p>
                 </div>
               </div>
             </div>

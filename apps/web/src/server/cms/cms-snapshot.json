@@ -97,7 +97,7 @@
               "id": "6b12665d198af000019f024b",
               "label": "06. UX/UI Design",
               "href": "/services/ux-ui-design",
-              "summary": "Cognitive Science & CoVision Lattice / Monolith"
+              "summary": "Cognitive Science & CoVision Design System"
             }
           ]
         },
@@ -161,7 +161,7 @@
             },
             {
               "id": "6b12665d198af000019f0255",
-              "label": "UX/UI & CoVision Lattice™",
+              "label": "UX/UI & CoVision Design System",
               "href": "/services/ux-ui-design"
             },
             {
@@ -338,7 +338,7 @@
           "sortOrder": 1,
           "tagline": "Elevate your business with custom software solutions",
           "summary": "Every business operates within its own operating system, shaped by its unique audience, processes, and objectives. We engineer tailored software solutions that align seamlessly with your business needs and goals.",
-          "sla": "99.99% Guaranteed Uptime • Enterprise Data Isolation • Sub-100ms API SLAs",
+          "sla": "High-Availability Engineering • Enterprise Data Isolation • Sub-100ms API SLAs",
           "heroImage": {
             "id": 39,
             "alt": "Software engineering architectural topology for enterprise systems",
@@ -579,7 +579,7 @@
             {
               "id": "6b114b914dcce90001b46e90",
               "label": "System Uptime SLA",
-              "value": "99.99%"
+              "value": "High Availability"
             }
           ],
           "deliverables": [
@@ -1142,7 +1142,7 @@
           "sortOrder": 2,
           "tagline": "Turbo-charge your mobile app development with CoVision Infotech",
           "summary": "Wide array of mobile app development solutions engineered for startups to enterprise-level IT architectures, delivering fluid 60fps performance and mission-critical reliability.",
-          "sla": "Fluid 60fps Performance • Offline-First Reliability • App Store Approval Guarantee",
+          "sla": "Fluid 60fps Performance • Offline-First Reliability • App Store Submission Readiness",
           "heroImage": {
             "id": 42,
             "alt": "Native mobile iOS and Android 3D application showcase",
@@ -3205,7 +3205,7 @@
             {
               "id": "6b114b914dcce90001b46ea1",
               "label": "Global PoPs",
-              "value": "120+"
+              "value": "Multi-Region"
             },
             {
               "id": "6b114b914dcce90001b46ea2",
@@ -3849,7 +3849,7 @@
           "sortOrder": 5,
           "tagline": "Autonomous Cognitive Agents, Machine Learning & Vision Systems",
           "summary": "Enterprise-grade artificial intelligence and machine learning pipelines engineered for autonomous decision-making, predictive modeling, and secure proprietary automation.",
-          "sla": "Sub-200ms Inference Speed • Zero Proprietary Data Leaks • Enterprise SOC 2 Standards",
+          "sla": "Sub-200ms Inference Speed • Private Data Isolation Controls • Enterprise SOC 2-aligned Standards",
           "heroImage": {
             "id": 47,
             "alt": "Applied Enterprise AI and ML integration system illustration",
@@ -4376,7 +4376,7 @@
           "serviceNumber": "06",
           "sortOrder": 6,
           "tagline": "ux/ui Design Is a Dialogue, Not Decoration—Creating Seamless Connections Between Brands and Users",
-          "summary": "At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+          "summary": "At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
           "sla": "Pixel-Perfect Dev Fidelity • WCAG Accessibility Standards • 60fps Fluid Interactions",
           "heroImage": {
             "id": 49,
@@ -4427,24 +4427,13 @@
             {
               "id": 95,
               "externalId": "tech-covision-lattice",
-              "name": "Covision Lattice",
+              "name": "CoVision Design System",
               "slug": "covision-lattice",
               "category": "frontend",
               "icon": null,
-              "summary": "Covision Lattice — extracted from IT_SERVICES_DATA.ux-ui-design.",
+              "summary": "CoVision Design System — extracted from IT_SERVICES_DATA.ux-ui-design.",
               "updatedAt": "2026-12-03T10:59:27.189Z",
               "createdAt": "2026-12-03T05:47:08.085Z"
-            },
-            {
-              "id": 96,
-              "externalId": "tech-monolith",
-              "name": "monolith",
-              "slug": "monolith",
-              "category": "frontend",
-              "icon": null,
-              "summary": "monolith — extracted from IT_SERVICES_DATA.ux-ui-design.",
-              "updatedAt": "2026-12-03T10:59:27.212Z",
-              "createdAt": "2026-12-03T05:47:08.175Z"
             },
             {
               "id": 56,
@@ -4623,7 +4612,7 @@
             },
             {
               "id": "6b114b914dcce90001b46eb0",
-              "label": "CoVision Lattice / Monolith™ Design System",
+              "label": "CoVision Design System Design System",
               "detail": "Not just a library — an operational design strategy delivering scalable, tokenized, and user-centric interfaces with unmatched consistency."
             },
             {
@@ -4705,7 +4694,7 @@
                   "children": [
                     {
                       "mode": "normal",
-                      "text": "At CoVision Infotech, design is grounded in cognitive psychology and behavioural science. We design interfaces that think, react, and resonate with users — powered by the CoVision Lattice™ design system: an operational strategy delivering scalable, user-centric products.",
+                      "text": "At CoVision Infotech, design is grounded in cognitive psychology and behavioural science. We design interfaces that think, react, and resonate with users — powered by the CoVision Design System design system: an operational strategy delivering scalable, user-centric products.",
                       "type": "text",
                       "style": "",
                       "detail": 0,
@@ -4772,7 +4761,7 @@
                       "children": [
                         {
                           "mode": "normal",
-                          "text": "Our Own Design System — Covision Lattice/ monolith: An operational strategy that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality",
+                          "text": "Our Own Design System — CoVision Design System: An operational strategy that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality",
                           "type": "text",
                           "style": "",
                           "detail": 0,
@@ -4852,7 +4841,7 @@
                   "children": [
                     {
                       "mode": "normal",
-                      "text": "Our Own Design System- Covision Lattice/ monolith",
+                      "text": "Our Own Design System- CoVision Design System",
                       "type": "text",
                       "style": "",
                       "detail": 0,
@@ -4888,7 +4877,7 @@
                   "children": [
                     {
                       "mode": "normal",
-                      "text": "Cognitive Science–Backed Design Thinking: At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+                      "text": "Cognitive Science–Backed Design Thinking: At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
                       "type": "text",
                       "style": "",
                       "detail": 0,
@@ -4908,7 +4897,7 @@
                   "children": [
                     {
                       "mode": "normal",
-                      "text": "Covision Lattice/ monolith isn’t just a library; it’s an operational strategy—one that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality.",
+                      "text": "CoVision Design System isn’t just a library; it’s an operational strategy—one that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality.",
                       "type": "text",
                       "style": "",
                       "detail": 0,
@@ -4930,7 +4919,7 @@
           "verificationNotes": "Descriptive practice scope is authentic; numeric SLA/ROI metrics (e.g. 99.99%, 120+ PoPs, +300% ROI, 99% CSAT) require owner confirmation before marketing publication.",
           "seo": {
             "metaTitle": "UX/UI | CoVision Infotech",
-            "metaDescription": "At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+            "metaDescription": "At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
             "canonicalUrl": "/services/ux-ui-design",
             "ogImage": {
               "id": 49,
@@ -5364,7 +5353,7 @@
               "sortOrder": 1,
               "tagline": "Elevate your business with custom software solutions",
               "summary": "Every business operates within its own operating system, shaped by its unique audience, processes, and objectives. We engineer tailored software solutions that align seamlessly with your business needs and goals.",
-              "sla": "99.99% Guaranteed Uptime • Enterprise Data Isolation • Sub-100ms API SLAs",
+              "sla": "High-Availability Engineering • Enterprise Data Isolation • Sub-100ms API SLAs",
               "heroImage": {
                 "id": 39,
                 "alt": "Software engineering architectural topology for enterprise systems",
@@ -5605,7 +5594,7 @@
                 {
                   "id": "6b114b914dcce90001b46e90",
                   "label": "System Uptime SLA",
-                  "value": "99.99%"
+                  "value": "High Availability"
                 }
               ],
               "deliverables": [
@@ -6168,7 +6157,7 @@
               "sortOrder": 2,
               "tagline": "Turbo-charge your mobile app development with CoVision Infotech",
               "summary": "Wide array of mobile app development solutions engineered for startups to enterprise-level IT architectures, delivering fluid 60fps performance and mission-critical reliability.",
-              "sla": "Fluid 60fps Performance • Offline-First Reliability • App Store Approval Guarantee",
+              "sla": "Fluid 60fps Performance • Offline-First Reliability • App Store Submission Readiness",
               "heroImage": {
                 "id": 42,
                 "alt": "Native mobile iOS and Android 3D application showcase",
@@ -8231,7 +8220,7 @@
                 {
                   "id": "6b114b914dcce90001b46ea1",
                   "label": "Global PoPs",
-                  "value": "120+"
+                  "value": "Multi-Region"
                 },
                 {
                   "id": "6b114b914dcce90001b46ea2",
@@ -8875,7 +8864,7 @@
               "sortOrder": 5,
               "tagline": "Autonomous Cognitive Agents, Machine Learning & Vision Systems",
               "summary": "Enterprise-grade artificial intelligence and machine learning pipelines engineered for autonomous decision-making, predictive modeling, and secure proprietary automation.",
-              "sla": "Sub-200ms Inference Speed • Zero Proprietary Data Leaks • Enterprise SOC 2 Standards",
+              "sla": "Sub-200ms Inference Speed • Private Data Isolation Controls • Enterprise SOC 2-aligned Standards",
               "heroImage": {
                 "id": 47,
                 "alt": "Applied Enterprise AI and ML integration system illustration",
@@ -9402,7 +9391,7 @@
               "serviceNumber": "06",
               "sortOrder": 6,
               "tagline": "ux/ui Design Is a Dialogue, Not Decoration—Creating Seamless Connections Between Brands and Users",
-              "summary": "At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+              "summary": "At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
               "sla": "Pixel-Perfect Dev Fidelity • WCAG Accessibility Standards • 60fps Fluid Interactions",
               "heroImage": {
                 "id": 49,
@@ -9453,24 +9442,13 @@
                 {
                   "id": 95,
                   "externalId": "tech-covision-lattice",
-                  "name": "Covision Lattice",
+                  "name": "CoVision Design System",
                   "slug": "covision-lattice",
                   "category": "frontend",
                   "icon": null,
-                  "summary": "Covision Lattice — extracted from IT_SERVICES_DATA.ux-ui-design.",
+                  "summary": "CoVision Design System — extracted from IT_SERVICES_DATA.ux-ui-design.",
                   "updatedAt": "2026-12-03T10:59:27.189Z",
                   "createdAt": "2026-12-03T05:47:08.085Z"
-                },
-                {
-                  "id": 96,
-                  "externalId": "tech-monolith",
-                  "name": "monolith",
-                  "slug": "monolith",
-                  "category": "frontend",
-                  "icon": null,
-                  "summary": "monolith — extracted from IT_SERVICES_DATA.ux-ui-design.",
-                  "updatedAt": "2026-12-03T10:59:27.212Z",
-                  "createdAt": "2026-12-03T05:47:08.175Z"
                 },
                 {
                   "id": 56,
@@ -9649,7 +9627,7 @@
                 },
                 {
                   "id": "6b114b914dcce90001b46eb0",
-                  "label": "CoVision Lattice / Monolith™ Design System",
+                  "label": "CoVision Design System Design System",
                   "detail": "Not just a library — an operational design strategy delivering scalable, tokenized, and user-centric interfaces with unmatched consistency."
                 },
                 {
@@ -9731,7 +9709,7 @@
                       "children": [
                         {
                           "mode": "normal",
-                          "text": "At CoVision Infotech, design is grounded in cognitive psychology and behavioural science. We design interfaces that think, react, and resonate with users — powered by the CoVision Lattice™ design system: an operational strategy delivering scalable, user-centric products.",
+                          "text": "At CoVision Infotech, design is grounded in cognitive psychology and behavioural science. We design interfaces that think, react, and resonate with users — powered by the CoVision Design System design system: an operational strategy delivering scalable, user-centric products.",
                           "type": "text",
                           "style": "",
                           "detail": 0,
@@ -9798,7 +9776,7 @@
                           "children": [
                             {
                               "mode": "normal",
-                              "text": "Our Own Design System — Covision Lattice/ monolith: An operational strategy that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality",
+                              "text": "Our Own Design System — CoVision Design System: An operational strategy that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality",
                               "type": "text",
                               "style": "",
                               "detail": 0,
@@ -9878,7 +9856,7 @@
                       "children": [
                         {
                           "mode": "normal",
-                          "text": "Our Own Design System- Covision Lattice/ monolith",
+                          "text": "Our Own Design System- CoVision Design System",
                           "type": "text",
                           "style": "",
                           "detail": 0,
@@ -9914,7 +9892,7 @@
                       "children": [
                         {
                           "mode": "normal",
-                          "text": "Cognitive Science–Backed Design Thinking: At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+                          "text": "Cognitive Science–Backed Design Thinking: At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
                           "type": "text",
                           "style": "",
                           "detail": 0,
@@ -9934,7 +9912,7 @@
                       "children": [
                         {
                           "mode": "normal",
-                          "text": "Covision Lattice/ monolith isn’t just a library; it’s an operational strategy—one that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality.",
+                          "text": "CoVision Design System isn’t just a library; it’s an operational strategy—one that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality.",
                           "type": "text",
                           "style": "",
                           "detail": 0,
@@ -9956,7 +9934,7 @@
               "verificationNotes": "Descriptive practice scope is authentic; numeric SLA/ROI metrics (e.g. 99.99%, 120+ PoPs, +300% ROI, 99% CSAT) require owner confirmation before marketing publication.",
               "seo": {
                 "metaTitle": "UX/UI | CoVision Infotech",
-                "metaDescription": "At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+                "metaDescription": "At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
                 "canonicalUrl": "/services/ux-ui-design",
                 "ogImage": {
                   "id": 49,
@@ -10320,7 +10298,7 @@
                 "sortOrder": 1,
                 "tagline": "Elevate your business with custom software solutions",
                 "summary": "Every business operates within its own operating system, shaped by its unique audience, processes, and objectives. We engineer tailored software solutions that align seamlessly with your business needs and goals.",
-                "sla": "99.99% Guaranteed Uptime • Enterprise Data Isolation • Sub-100ms API SLAs",
+                "sla": "High-Availability Engineering • Enterprise Data Isolation • Sub-100ms API SLAs",
                 "heroImage": {
                   "id": 39,
                   "alt": "Software engineering architectural topology for enterprise systems",
@@ -10561,7 +10539,7 @@
                   {
                     "id": "6b114b914dcce90001b46e90",
                     "label": "System Uptime SLA",
-                    "value": "99.99%"
+                    "value": "High Availability"
                   }
                 ],
                 "deliverables": [
@@ -11124,7 +11102,7 @@
                 "sortOrder": 2,
                 "tagline": "Turbo-charge your mobile app development with CoVision Infotech",
                 "summary": "Wide array of mobile app development solutions engineered for startups to enterprise-level IT architectures, delivering fluid 60fps performance and mission-critical reliability.",
-                "sla": "Fluid 60fps Performance • Offline-First Reliability • App Store Approval Guarantee",
+                "sla": "Fluid 60fps Performance • Offline-First Reliability • App Store Submission Readiness",
                 "heroImage": {
                   "id": 42,
                   "alt": "Native mobile iOS and Android 3D application showcase",
@@ -13187,7 +13165,7 @@
                   {
                     "id": "6b114b914dcce90001b46ea1",
                     "label": "Global PoPs",
-                    "value": "120+"
+                    "value": "Multi-Region"
                   },
                   {
                     "id": "6b114b914dcce90001b46ea2",
@@ -13831,7 +13809,7 @@
                 "sortOrder": 5,
                 "tagline": "Autonomous Cognitive Agents, Machine Learning & Vision Systems",
                 "summary": "Enterprise-grade artificial intelligence and machine learning pipelines engineered for autonomous decision-making, predictive modeling, and secure proprietary automation.",
-                "sla": "Sub-200ms Inference Speed • Zero Proprietary Data Leaks • Enterprise SOC 2 Standards",
+                "sla": "Sub-200ms Inference Speed • Private Data Isolation Controls • Enterprise SOC 2-aligned Standards",
                 "heroImage": {
                   "id": 47,
                   "alt": "Applied Enterprise AI and ML integration system illustration",
@@ -14358,7 +14336,7 @@
                 "serviceNumber": "06",
                 "sortOrder": 6,
                 "tagline": "ux/ui Design Is a Dialogue, Not Decoration—Creating Seamless Connections Between Brands and Users",
-                "summary": "At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+                "summary": "At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
                 "sla": "Pixel-Perfect Dev Fidelity • WCAG Accessibility Standards • 60fps Fluid Interactions",
                 "heroImage": {
                   "id": 49,
@@ -14409,24 +14387,13 @@
                   {
                     "id": 95,
                     "externalId": "tech-covision-lattice",
-                    "name": "Covision Lattice",
+                    "name": "CoVision Design System",
                     "slug": "covision-lattice",
                     "category": "frontend",
                     "icon": null,
-                    "summary": "Covision Lattice — extracted from IT_SERVICES_DATA.ux-ui-design.",
+                    "summary": "CoVision Design System — extracted from IT_SERVICES_DATA.ux-ui-design.",
                     "updatedAt": "2026-12-03T10:59:27.189Z",
                     "createdAt": "2026-12-03T05:47:08.085Z"
-                  },
-                  {
-                    "id": 96,
-                    "externalId": "tech-monolith",
-                    "name": "monolith",
-                    "slug": "monolith",
-                    "category": "frontend",
-                    "icon": null,
-                    "summary": "monolith — extracted from IT_SERVICES_DATA.ux-ui-design.",
-                    "updatedAt": "2026-12-03T10:59:27.212Z",
-                    "createdAt": "2026-12-03T05:47:08.175Z"
                   },
                   {
                     "id": 56,
@@ -14605,7 +14572,7 @@
                   },
                   {
                     "id": "6b114b914dcce90001b46eb0",
-                    "label": "CoVision Lattice / Monolith™ Design System",
+                    "label": "CoVision Design System Design System",
                     "detail": "Not just a library — an operational design strategy delivering scalable, tokenized, and user-centric interfaces with unmatched consistency."
                   },
                   {
@@ -14687,7 +14654,7 @@
                         "children": [
                           {
                             "mode": "normal",
-                            "text": "At CoVision Infotech, design is grounded in cognitive psychology and behavioural science. We design interfaces that think, react, and resonate with users — powered by the CoVision Lattice™ design system: an operational strategy delivering scalable, user-centric products.",
+                            "text": "At CoVision Infotech, design is grounded in cognitive psychology and behavioural science. We design interfaces that think, react, and resonate with users — powered by the CoVision Design System design system: an operational strategy delivering scalable, user-centric products.",
                             "type": "text",
                             "style": "",
                             "detail": 0,
@@ -14754,7 +14721,7 @@
                             "children": [
                               {
                                 "mode": "normal",
-                                "text": "Our Own Design System — Covision Lattice/ monolith: An operational strategy that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality",
+                                "text": "Our Own Design System — CoVision Design System: An operational strategy that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality",
                                 "type": "text",
                                 "style": "",
                                 "detail": 0,
@@ -14834,7 +14801,7 @@
                         "children": [
                           {
                             "mode": "normal",
-                            "text": "Our Own Design System- Covision Lattice/ monolith",
+                            "text": "Our Own Design System- CoVision Design System",
                             "type": "text",
                             "style": "",
                             "detail": 0,
@@ -14870,7 +14837,7 @@
                         "children": [
                           {
                             "mode": "normal",
-                            "text": "Cognitive Science–Backed Design Thinking: At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+                            "text": "Cognitive Science–Backed Design Thinking: At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
                             "type": "text",
                             "style": "",
                             "detail": 0,
@@ -14890,7 +14857,7 @@
                         "children": [
                           {
                             "mode": "normal",
-                            "text": "Covision Lattice/ monolith isn’t just a library; it’s an operational strategy—one that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality.",
+                            "text": "CoVision Design System isn’t just a library; it’s an operational strategy—one that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality.",
                             "type": "text",
                             "style": "",
                             "detail": 0,
@@ -14912,7 +14879,7 @@
                 "verificationNotes": "Descriptive practice scope is authentic; numeric SLA/ROI metrics (e.g. 99.99%, 120+ PoPs, +300% ROI, 99% CSAT) require owner confirmation before marketing publication.",
                 "seo": {
                   "metaTitle": "UX/UI | CoVision Infotech",
-                  "metaDescription": "At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+                  "metaDescription": "At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
                   "canonicalUrl": "/services/ux-ui-design",
                   "ogImage": {
                     "id": 49,
@@ -14975,7 +14942,7 @@
         "verificationNotes": "Maps Services banner + ServicesSection (TechStackMatrix partner badges isolated in draft Solution).",
         "seo": {
           "metaTitle": "Enterprise Engineering Services & Cloud Fabric | CoVision Infotech",
-          "metaDescription": "Explore 6 enterprise IT engineering practices across custom software, mobile apps, data BI, multi-cloud, AI/ML, and CoVision Lattice UX.",
+          "metaDescription": "Explore 6 enterprise IT engineering practices across custom software, mobile apps, data BI, multi-cloud, AI/ML, and CoVision Design System UX.",
           "canonicalUrl": "/services",
           "ogImage": {
             "id": 30,
@@ -15392,7 +15359,7 @@
                 "sortOrder": 1,
                 "tagline": "Elevate your business with custom software solutions",
                 "summary": "Every business operates within its own operating system, shaped by its unique audience, processes, and objectives. We engineer tailored software solutions that align seamlessly with your business needs and goals.",
-                "sla": "99.99% Guaranteed Uptime • Enterprise Data Isolation • Sub-100ms API SLAs",
+                "sla": "High-Availability Engineering • Enterprise Data Isolation • Sub-100ms API SLAs",
                 "heroImage": {
                   "id": 39,
                   "alt": "Software engineering architectural topology for enterprise systems",
@@ -15633,7 +15600,7 @@
                   {
                     "id": "6b114b914dcce90001b46e90",
                     "label": "System Uptime SLA",
-                    "value": "99.99%"
+                    "value": "High Availability"
                   }
                 ],
                 "deliverables": [
@@ -16196,7 +16163,7 @@
                 "sortOrder": 2,
                 "tagline": "Turbo-charge your mobile app development with CoVision Infotech",
                 "summary": "Wide array of mobile app development solutions engineered for startups to enterprise-level IT architectures, delivering fluid 60fps performance and mission-critical reliability.",
-                "sla": "Fluid 60fps Performance • Offline-First Reliability • App Store Approval Guarantee",
+                "sla": "Fluid 60fps Performance • Offline-First Reliability • App Store Submission Readiness",
                 "heroImage": {
                   "id": 42,
                   "alt": "Native mobile iOS and Android 3D application showcase",
@@ -18259,7 +18226,7 @@
                   {
                     "id": "6b114b914dcce90001b46ea1",
                     "label": "Global PoPs",
-                    "value": "120+"
+                    "value": "Multi-Region"
                   },
                   {
                     "id": "6b114b914dcce90001b46ea2",
@@ -18903,7 +18870,7 @@
                 "sortOrder": 5,
                 "tagline": "Autonomous Cognitive Agents, Machine Learning & Vision Systems",
                 "summary": "Enterprise-grade artificial intelligence and machine learning pipelines engineered for autonomous decision-making, predictive modeling, and secure proprietary automation.",
-                "sla": "Sub-200ms Inference Speed • Zero Proprietary Data Leaks • Enterprise SOC 2 Standards",
+                "sla": "Sub-200ms Inference Speed • Private Data Isolation Controls • Enterprise SOC 2-aligned Standards",
                 "heroImage": {
                   "id": 47,
                   "alt": "Applied Enterprise AI and ML integration system illustration",
@@ -19430,7 +19397,7 @@
                 "serviceNumber": "06",
                 "sortOrder": 6,
                 "tagline": "ux/ui Design Is a Dialogue, Not Decoration—Creating Seamless Connections Between Brands and Users",
-                "summary": "At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+                "summary": "At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
                 "sla": "Pixel-Perfect Dev Fidelity • WCAG Accessibility Standards • 60fps Fluid Interactions",
                 "heroImage": {
                   "id": 49,
@@ -19481,24 +19448,13 @@
                   {
                     "id": 95,
                     "externalId": "tech-covision-lattice",
-                    "name": "Covision Lattice",
+                    "name": "CoVision Design System",
                     "slug": "covision-lattice",
                     "category": "frontend",
                     "icon": null,
-                    "summary": "Covision Lattice — extracted from IT_SERVICES_DATA.ux-ui-design.",
+                    "summary": "CoVision Design System — extracted from IT_SERVICES_DATA.ux-ui-design.",
                     "updatedAt": "2026-12-03T10:59:27.189Z",
                     "createdAt": "2026-12-03T05:47:08.085Z"
-                  },
-                  {
-                    "id": 96,
-                    "externalId": "tech-monolith",
-                    "name": "monolith",
-                    "slug": "monolith",
-                    "category": "frontend",
-                    "icon": null,
-                    "summary": "monolith — extracted from IT_SERVICES_DATA.ux-ui-design.",
-                    "updatedAt": "2026-12-03T10:59:27.212Z",
-                    "createdAt": "2026-12-03T05:47:08.175Z"
                   },
                   {
                     "id": 56,
@@ -19677,7 +19633,7 @@
                   },
                   {
                     "id": "6b114b914dcce90001b46eb0",
-                    "label": "CoVision Lattice / Monolith™ Design System",
+                    "label": "CoVision Design System Design System",
                     "detail": "Not just a library — an operational design strategy delivering scalable, tokenized, and user-centric interfaces with unmatched consistency."
                   },
                   {
@@ -19759,7 +19715,7 @@
                         "children": [
                           {
                             "mode": "normal",
-                            "text": "At CoVision Infotech, design is grounded in cognitive psychology and behavioural science. We design interfaces that think, react, and resonate with users — powered by the CoVision Lattice™ design system: an operational strategy delivering scalable, user-centric products.",
+                            "text": "At CoVision Infotech, design is grounded in cognitive psychology and behavioural science. We design interfaces that think, react, and resonate with users — powered by the CoVision Design System design system: an operational strategy delivering scalable, user-centric products.",
                             "type": "text",
                             "style": "",
                             "detail": 0,
@@ -19826,7 +19782,7 @@
                             "children": [
                               {
                                 "mode": "normal",
-                                "text": "Our Own Design System — Covision Lattice/ monolith: An operational strategy that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality",
+                                "text": "Our Own Design System — CoVision Design System: An operational strategy that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality",
                                 "type": "text",
                                 "style": "",
                                 "detail": 0,
@@ -19906,7 +19862,7 @@
                         "children": [
                           {
                             "mode": "normal",
-                            "text": "Our Own Design System- Covision Lattice/ monolith",
+                            "text": "Our Own Design System- CoVision Design System",
                             "type": "text",
                             "style": "",
                             "detail": 0,
@@ -19942,7 +19898,7 @@
                         "children": [
                           {
                             "mode": "normal",
-                            "text": "Cognitive Science–Backed Design Thinking: At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+                            "text": "Cognitive Science–Backed Design Thinking: At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
                             "type": "text",
                             "style": "",
                             "detail": 0,
@@ -19962,7 +19918,7 @@
                         "children": [
                           {
                             "mode": "normal",
-                            "text": "Covision Lattice/ monolith isn’t just a library; it’s an operational strategy—one that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality.",
+                            "text": "CoVision Design System isn’t just a library; it’s an operational strategy—one that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality.",
                             "type": "text",
                             "style": "",
                             "detail": 0,
@@ -19984,7 +19940,7 @@
                 "verificationNotes": "Descriptive practice scope is authentic; numeric SLA/ROI metrics (e.g. 99.99%, 120+ PoPs, +300% ROI, 99% CSAT) require owner confirmation before marketing publication.",
                 "seo": {
                   "metaTitle": "UX/UI | CoVision Infotech",
-                  "metaDescription": "At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+                  "metaDescription": "At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
                   "canonicalUrl": "/services/ux-ui-design",
                   "ogImage": {
                     "id": 49,
@@ -21545,7 +21501,7 @@
         "sortOrder": 1,
         "tagline": "Elevate your business with custom software solutions",
         "summary": "Every business operates within its own operating system, shaped by its unique audience, processes, and objectives. We engineer tailored software solutions that align seamlessly with your business needs and goals.",
-        "sla": "99.99% Guaranteed Uptime • Enterprise Data Isolation • Sub-100ms API SLAs",
+        "sla": "High-Availability Engineering • Enterprise Data Isolation • Sub-100ms API SLAs",
         "heroImage": {
           "id": 39,
           "alt": "Software engineering architectural topology for enterprise systems",
@@ -21703,13 +21659,13 @@
               "slug": "fintech",
               "subtitle": "Military-grade encryption and deterministic ledger accuracy",
               "sortOrder": 2,
-              "overview": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001, and SOC-2 Type II standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
+              "overview": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001-aligned security practices, and SOC 2-aligned security controls standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
               "heroImage": null,
               "solutions": [],
               "specs": [
                 {
                   "id": "6b114b904dcce90001b46e6b",
-                  "label": "PCI-DSS Level 1 & SOC-2 Compliance"
+                  "label": "PCI-DSS Level 1 & SOC 2-aligned security controls"
                 },
                 {
                   "id": "6b114b904dcce90001b46e6c",
@@ -21775,7 +21731,7 @@
                       "children": [
                         {
                           "mode": "normal",
-                          "text": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001, and SOC-2 Type II standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
+                          "text": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001-aligned security practices, and SOC 2-aligned security controls standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
                           "type": "text",
                           "style": "",
                           "detail": 0,
@@ -21823,7 +21779,7 @@
                           "children": [
                             {
                               "mode": "normal",
-                              "text": "PCI-DSS Level 1 & SOC-2 Compliance",
+                              "text": "PCI-DSS Level 1 & SOC 2-aligned security controls",
                               "type": "text",
                               "style": "",
                               "detail": 0,
@@ -21904,7 +21860,7 @@
               "verificationNotes": "Sector capabilities verified; illustrative vertical metrics (Transactions/Sec: 15,000+; Dispute Automation: 94%; Audit Compliance: 100%) await owner sign-off. Note original UI uses CSS/Lucide icons without bespoke image files.",
               "seo": {
                 "metaTitle": "FinTech, Banking & Payments Engineering | CoVision Infotech",
-                "metaDescription": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001, and SOC-2 Type II standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous mess",
+                "metaDescription": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001-aligned security practices, and SOC 2-aligned security controls standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous mess",
                 "canonicalUrl": "/industries/fintech",
                 "ogImage": null,
                 "noIndex": false
@@ -21923,7 +21879,7 @@
                 "sortOrder": 1,
                 "tagline": "Elevate your business with custom software solutions",
                 "summary": "Every business operates within its own operating system, shaped by its unique audience, processes, and objectives. We engineer tailored software solutions that align seamlessly with your business needs and goals.",
-                "sla": "99.99% Guaranteed Uptime • Enterprise Data Isolation • Sub-100ms API SLAs",
+                "sla": "High-Availability Engineering • Enterprise Data Isolation • Sub-100ms API SLAs",
                 "heroImage": 39,
                 "technologies": [
                   6,
@@ -21951,7 +21907,7 @@
                   {
                     "id": "6b114b914dcce90001b46e90",
                     "label": "System Uptime SLA",
-                    "value": "99.99%"
+                    "value": "High Availability"
                   }
                 ],
                 "deliverables": [
@@ -22497,7 +22453,7 @@
                   {
                     "id": "6b114b914dcce90001b46ea1",
                     "label": "Global PoPs",
-                    "value": "120+"
+                    "value": "Multi-Region"
                   },
                   {
                     "id": "6b114b914dcce90001b46ea2",
@@ -23336,7 +23292,7 @@
           {
             "id": "6b114b914dcce90001b46e90",
             "label": "System Uptime SLA",
-            "value": "99.99%"
+            "value": "High Availability"
           }
         ],
         "deliverables": [
@@ -23899,7 +23855,7 @@
         "sortOrder": 2,
         "tagline": "Turbo-charge your mobile app development with CoVision Infotech",
         "summary": "Wide array of mobile app development solutions engineered for startups to enterprise-level IT architectures, delivering fluid 60fps performance and mission-critical reliability.",
-        "sla": "Fluid 60fps Performance • Offline-First Reliability • App Store Approval Guarantee",
+        "sla": "Fluid 60fps Performance • Offline-First Reliability • App Store Submission Readiness",
         "heroImage": {
           "id": 42,
           "alt": "Native mobile iOS and Android 3D application showcase",
@@ -24057,7 +24013,7 @@
               "slug": "ecommerce",
               "subtitle": "Sub-second transactions during peak traffic surges",
               "sortOrder": 1,
-              "overview": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, guaranteeing 99.99% availability during Black Friday events.",
+              "overview": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, designed for high availability during Black Friday events.",
               "heroImage": null,
               "solutions": [],
               "specs": [
@@ -24092,7 +24048,7 @@
                 {
                   "id": "6b114b904dcce90001b46e6a",
                   "label": "Annual GMV Processed",
-                  "value": "$240M+"
+                  "value": "High-Volume"
                 }
               ],
               "body": {
@@ -24129,7 +24085,7 @@
                       "children": [
                         {
                           "mode": "normal",
-                          "text": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, guaranteeing 99.99% availability during Black Friday events.",
+                          "text": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, designed for high availability during Black Friday events.",
                           "type": "text",
                           "style": "",
                           "detail": 0,
@@ -24277,7 +24233,7 @@
                 "sortOrder": 2,
                 "tagline": "Turbo-charge your mobile app development with CoVision Infotech",
                 "summary": "Wide array of mobile app development solutions engineered for startups to enterprise-level IT architectures, delivering fluid 60fps performance and mission-critical reliability.",
-                "sla": "Fluid 60fps Performance • Offline-First Reliability • App Store Approval Guarantee",
+                "sla": "Fluid 60fps Performance • Offline-First Reliability • App Store Submission Readiness",
                 "heroImage": 42,
                 "technologies": [
                   13,
@@ -24690,7 +24646,7 @@
                 "serviceNumber": "06",
                 "sortOrder": 6,
                 "tagline": "ux/ui Design Is a Dialogue, Not Decoration—Creating Seamless Connections Between Brands and Users",
-                "summary": "At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+                "summary": "At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
                 "sla": "Pixel-Perfect Dev Fidelity • WCAG Accessibility Standards • 60fps Fluid Interactions",
                 "heroImage": 49,
                 "technologies": [
@@ -24729,7 +24685,7 @@
                   },
                   {
                     "id": "6b114b914dcce90001b46eb0",
-                    "label": "CoVision Lattice / Monolith™ Design System",
+                    "label": "CoVision Design System Design System",
                     "detail": "Not just a library — an operational design strategy delivering scalable, tokenized, and user-centric interfaces with unmatched consistency."
                   },
                   {
@@ -24811,7 +24767,7 @@
                         "children": [
                           {
                             "mode": "normal",
-                            "text": "At CoVision Infotech, design is grounded in cognitive psychology and behavioural science. We design interfaces that think, react, and resonate with users — powered by the CoVision Lattice™ design system: an operational strategy delivering scalable, user-centric products.",
+                            "text": "At CoVision Infotech, design is grounded in cognitive psychology and behavioural science. We design interfaces that think, react, and resonate with users — powered by the CoVision Design System design system: an operational strategy delivering scalable, user-centric products.",
                             "type": "text",
                             "style": "",
                             "detail": 0,
@@ -24878,7 +24834,7 @@
                             "children": [
                               {
                                 "mode": "normal",
-                                "text": "Our Own Design System — Covision Lattice/ monolith: An operational strategy that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality",
+                                "text": "Our Own Design System — CoVision Design System: An operational strategy that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality",
                                 "type": "text",
                                 "style": "",
                                 "detail": 0,
@@ -24958,7 +24914,7 @@
                         "children": [
                           {
                             "mode": "normal",
-                            "text": "Our Own Design System- Covision Lattice/ monolith",
+                            "text": "Our Own Design System- CoVision Design System",
                             "type": "text",
                             "style": "",
                             "detail": 0,
@@ -24994,7 +24950,7 @@
                         "children": [
                           {
                             "mode": "normal",
-                            "text": "Cognitive Science–Backed Design Thinking: At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+                            "text": "Cognitive Science–Backed Design Thinking: At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
                             "type": "text",
                             "style": "",
                             "detail": 0,
@@ -25014,7 +24970,7 @@
                         "children": [
                           {
                             "mode": "normal",
-                            "text": "Covision Lattice/ monolith isn’t just a library; it’s an operational strategy—one that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality.",
+                            "text": "CoVision Design System isn’t just a library; it’s an operational strategy—one that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality.",
                             "type": "text",
                             "style": "",
                             "detail": 0,
@@ -25036,7 +24992,7 @@
                 "verificationNotes": "Descriptive practice scope is authentic; numeric SLA/ROI metrics (e.g. 99.99%, 120+ PoPs, +300% ROI, 99% CSAT) require owner confirmation before marketing publication.",
                 "seo": {
                   "metaTitle": "UX/UI | CoVision Infotech",
-                  "metaDescription": "At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+                  "metaDescription": "At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
                   "canonicalUrl": "/services/ux-ui-design",
                   "ogImage": 49,
                   "noIndex": false
@@ -26092,7 +26048,7 @@
                 "sortOrder": 5,
                 "tagline": "Autonomous Cognitive Agents, Machine Learning & Vision Systems",
                 "summary": "Enterprise-grade artificial intelligence and machine learning pipelines engineered for autonomous decision-making, predictive modeling, and secure proprietary automation.",
-                "sla": "Sub-200ms Inference Speed • Zero Proprietary Data Leaks • Enterprise SOC 2 Standards",
+                "sla": "Sub-200ms Inference Speed • Private Data Isolation Controls • Enterprise SOC 2-aligned Standards",
                 "heroImage": 47,
                 "technologies": [
                   41,
@@ -27692,13 +27648,13 @@
               "slug": "fintech",
               "subtitle": "Military-grade encryption and deterministic ledger accuracy",
               "sortOrder": 2,
-              "overview": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001, and SOC-2 Type II standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
+              "overview": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001-aligned security practices, and SOC 2-aligned security controls standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
               "heroImage": null,
               "solutions": [],
               "specs": [
                 {
                   "id": "6b114b904dcce90001b46e6b",
-                  "label": "PCI-DSS Level 1 & SOC-2 Compliance"
+                  "label": "PCI-DSS Level 1 & SOC 2-aligned security controls"
                 },
                 {
                   "id": "6b114b904dcce90001b46e6c",
@@ -27764,7 +27720,7 @@
                       "children": [
                         {
                           "mode": "normal",
-                          "text": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001, and SOC-2 Type II standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
+                          "text": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001-aligned security practices, and SOC 2-aligned security controls standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
                           "type": "text",
                           "style": "",
                           "detail": 0,
@@ -27812,7 +27768,7 @@
                           "children": [
                             {
                               "mode": "normal",
-                              "text": "PCI-DSS Level 1 & SOC-2 Compliance",
+                              "text": "PCI-DSS Level 1 & SOC 2-aligned security controls",
                               "type": "text",
                               "style": "",
                               "detail": 0,
@@ -27893,7 +27849,7 @@
               "verificationNotes": "Sector capabilities verified; illustrative vertical metrics (Transactions/Sec: 15,000+; Dispute Automation: 94%; Audit Compliance: 100%) await owner sign-off. Note original UI uses CSS/Lucide icons without bespoke image files.",
               "seo": {
                 "metaTitle": "FinTech, Banking & Payments Engineering | CoVision Infotech",
-                "metaDescription": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001, and SOC-2 Type II standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous mess",
+                "metaDescription": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001-aligned security practices, and SOC 2-aligned security controls standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous mess",
                 "canonicalUrl": "/industries/fintech",
                 "ogImage": null,
                 "noIndex": false
@@ -27912,7 +27868,7 @@
                 "sortOrder": 1,
                 "tagline": "Elevate your business with custom software solutions",
                 "summary": "Every business operates within its own operating system, shaped by its unique audience, processes, and objectives. We engineer tailored software solutions that align seamlessly with your business needs and goals.",
-                "sla": "99.99% Guaranteed Uptime • Enterprise Data Isolation • Sub-100ms API SLAs",
+                "sla": "High-Availability Engineering • Enterprise Data Isolation • Sub-100ms API SLAs",
                 "heroImage": 39,
                 "technologies": [
                   6,
@@ -27940,7 +27896,7 @@
                   {
                     "id": "6b114b914dcce90001b46e90",
                     "label": "System Uptime SLA",
-                    "value": "99.99%"
+                    "value": "High Availability"
                   }
                 ],
                 "deliverables": [
@@ -28486,7 +28442,7 @@
                   {
                     "id": "6b114b914dcce90001b46ea1",
                     "label": "Global PoPs",
-                    "value": "120+"
+                    "value": "Multi-Region"
                   },
                   {
                     "id": "6b114b914dcce90001b46ea2",
@@ -29320,7 +29276,7 @@
           {
             "id": "6b114b914dcce90001b46ea1",
             "label": "Global PoPs",
-            "value": "120+"
+            "value": "Multi-Region"
           },
           {
             "id": "6b114b914dcce90001b46ea2",
@@ -29964,7 +29920,7 @@
         "sortOrder": 5,
         "tagline": "Autonomous Cognitive Agents, Machine Learning & Vision Systems",
         "summary": "Enterprise-grade artificial intelligence and machine learning pipelines engineered for autonomous decision-making, predictive modeling, and secure proprietary automation.",
-        "sla": "Sub-200ms Inference Speed • Zero Proprietary Data Leaks • Enterprise SOC 2 Standards",
+        "sla": "Sub-200ms Inference Speed • Private Data Isolation Controls • Enterprise SOC 2-aligned Standards",
         "heroImage": {
           "id": 47,
           "alt": "Applied Enterprise AI and ML integration system illustration",
@@ -30331,7 +30287,7 @@
                 "sortOrder": 5,
                 "tagline": "Autonomous Cognitive Agents, Machine Learning & Vision Systems",
                 "summary": "Enterprise-grade artificial intelligence and machine learning pipelines engineered for autonomous decision-making, predictive modeling, and secure proprietary automation.",
-                "sla": "Sub-200ms Inference Speed • Zero Proprietary Data Leaks • Enterprise SOC 2 Standards",
+                "sla": "Sub-200ms Inference Speed • Private Data Isolation Controls • Enterprise SOC 2-aligned Standards",
                 "heroImage": 47,
                 "technologies": [
                   41,
@@ -31150,7 +31106,7 @@
         "serviceNumber": "06",
         "sortOrder": 6,
         "tagline": "ux/ui Design Is a Dialogue, Not Decoration—Creating Seamless Connections Between Brands and Users",
-        "summary": "At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+        "summary": "At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
         "sla": "Pixel-Perfect Dev Fidelity • WCAG Accessibility Standards • 60fps Fluid Interactions",
         "heroImage": {
           "id": 49,
@@ -31201,24 +31157,13 @@
           {
             "id": 95,
             "externalId": "tech-covision-lattice",
-            "name": "Covision Lattice",
+            "name": "CoVision Design System",
             "slug": "covision-lattice",
             "category": "frontend",
             "icon": null,
-            "summary": "Covision Lattice — extracted from IT_SERVICES_DATA.ux-ui-design.",
+            "summary": "CoVision Design System — extracted from IT_SERVICES_DATA.ux-ui-design.",
             "updatedAt": "2026-12-03T10:59:27.189Z",
             "createdAt": "2026-12-03T05:47:08.085Z"
-          },
-          {
-            "id": 96,
-            "externalId": "tech-monolith",
-            "name": "monolith",
-            "slug": "monolith",
-            "category": "frontend",
-            "icon": null,
-            "summary": "monolith — extracted from IT_SERVICES_DATA.ux-ui-design.",
-            "updatedAt": "2026-12-03T10:59:27.212Z",
-            "createdAt": "2026-12-03T05:47:08.175Z"
           },
           {
             "id": 56,
@@ -31303,7 +31248,7 @@
               "slug": "ecommerce",
               "subtitle": "Sub-second transactions during peak traffic surges",
               "sortOrder": 1,
-              "overview": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, guaranteeing 99.99% availability during Black Friday events.",
+              "overview": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, designed for high availability during Black Friday events.",
               "heroImage": null,
               "solutions": [],
               "specs": [
@@ -31338,7 +31283,7 @@
                 {
                   "id": "6b114b904dcce90001b46e6a",
                   "label": "Annual GMV Processed",
-                  "value": "$240M+"
+                  "value": "High-Volume"
                 }
               ],
               "body": {
@@ -31375,7 +31320,7 @@
                       "children": [
                         {
                           "mode": "normal",
-                          "text": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, guaranteeing 99.99% availability during Black Friday events.",
+                          "text": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, designed for high availability during Black Friday events.",
                           "type": "text",
                           "style": "",
                           "detail": 0,
@@ -31523,7 +31468,7 @@
                 "sortOrder": 2,
                 "tagline": "Turbo-charge your mobile app development with CoVision Infotech",
                 "summary": "Wide array of mobile app development solutions engineered for startups to enterprise-level IT architectures, delivering fluid 60fps performance and mission-critical reliability.",
-                "sla": "Fluid 60fps Performance • Offline-First Reliability • App Store Approval Guarantee",
+                "sla": "Fluid 60fps Performance • Offline-First Reliability • App Store Submission Readiness",
                 "heroImage": 42,
                 "technologies": [
                   13,
@@ -31936,7 +31881,7 @@
                 "serviceNumber": "06",
                 "sortOrder": 6,
                 "tagline": "ux/ui Design Is a Dialogue, Not Decoration—Creating Seamless Connections Between Brands and Users",
-                "summary": "At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+                "summary": "At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
                 "sla": "Pixel-Perfect Dev Fidelity • WCAG Accessibility Standards • 60fps Fluid Interactions",
                 "heroImage": 49,
                 "technologies": [
@@ -31975,7 +31920,7 @@
                   },
                   {
                     "id": "6b114b914dcce90001b46eb0",
-                    "label": "CoVision Lattice / Monolith™ Design System",
+                    "label": "CoVision Design System Design System",
                     "detail": "Not just a library — an operational design strategy delivering scalable, tokenized, and user-centric interfaces with unmatched consistency."
                   },
                   {
@@ -32057,7 +32002,7 @@
                         "children": [
                           {
                             "mode": "normal",
-                            "text": "At CoVision Infotech, design is grounded in cognitive psychology and behavioural science. We design interfaces that think, react, and resonate with users — powered by the CoVision Lattice™ design system: an operational strategy delivering scalable, user-centric products.",
+                            "text": "At CoVision Infotech, design is grounded in cognitive psychology and behavioural science. We design interfaces that think, react, and resonate with users — powered by the CoVision Design System design system: an operational strategy delivering scalable, user-centric products.",
                             "type": "text",
                             "style": "",
                             "detail": 0,
@@ -32124,7 +32069,7 @@
                             "children": [
                               {
                                 "mode": "normal",
-                                "text": "Our Own Design System — Covision Lattice/ monolith: An operational strategy that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality",
+                                "text": "Our Own Design System — CoVision Design System: An operational strategy that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality",
                                 "type": "text",
                                 "style": "",
                                 "detail": 0,
@@ -32204,7 +32149,7 @@
                         "children": [
                           {
                             "mode": "normal",
-                            "text": "Our Own Design System- Covision Lattice/ monolith",
+                            "text": "Our Own Design System- CoVision Design System",
                             "type": "text",
                             "style": "",
                             "detail": 0,
@@ -32240,7 +32185,7 @@
                         "children": [
                           {
                             "mode": "normal",
-                            "text": "Cognitive Science–Backed Design Thinking: At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+                            "text": "Cognitive Science–Backed Design Thinking: At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
                             "type": "text",
                             "style": "",
                             "detail": 0,
@@ -32260,7 +32205,7 @@
                         "children": [
                           {
                             "mode": "normal",
-                            "text": "Covision Lattice/ monolith isn’t just a library; it’s an operational strategy—one that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality.",
+                            "text": "CoVision Design System isn’t just a library; it’s an operational strategy—one that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality.",
                             "type": "text",
                             "style": "",
                             "detail": 0,
@@ -32282,7 +32227,7 @@
                 "verificationNotes": "Descriptive practice scope is authentic; numeric SLA/ROI metrics (e.g. 99.99%, 120+ PoPs, +300% ROI, 99% CSAT) require owner confirmation before marketing publication.",
                 "seo": {
                   "metaTitle": "UX/UI | CoVision Infotech",
-                  "metaDescription": "At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+                  "metaDescription": "At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
                   "canonicalUrl": "/services/ux-ui-design",
                   "ogImage": 49,
                   "noIndex": false
@@ -32546,7 +32491,7 @@
           },
           {
             "id": "6b114b914dcce90001b46eb0",
-            "label": "CoVision Lattice / Monolith™ Design System",
+            "label": "CoVision Design System Design System",
             "detail": "Not just a library — an operational design strategy delivering scalable, tokenized, and user-centric interfaces with unmatched consistency."
           },
           {
@@ -32628,7 +32573,7 @@
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "At CoVision Infotech, design is grounded in cognitive psychology and behavioural science. We design interfaces that think, react, and resonate with users — powered by the CoVision Lattice™ design system: an operational strategy delivering scalable, user-centric products.",
+                    "text": "At CoVision Infotech, design is grounded in cognitive psychology and behavioural science. We design interfaces that think, react, and resonate with users — powered by the CoVision Design System design system: an operational strategy delivering scalable, user-centric products.",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -32695,7 +32640,7 @@
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "Our Own Design System — Covision Lattice/ monolith: An operational strategy that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality",
+                        "text": "Our Own Design System — CoVision Design System: An operational strategy that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality",
                         "type": "text",
                         "style": "",
                         "detail": 0,
@@ -32775,7 +32720,7 @@
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "Our Own Design System- Covision Lattice/ monolith",
+                    "text": "Our Own Design System- CoVision Design System",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -32811,7 +32756,7 @@
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "Cognitive Science–Backed Design Thinking: At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+                    "text": "Cognitive Science–Backed Design Thinking: At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -32831,7 +32776,7 @@
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "Covision Lattice/ monolith isn’t just a library; it’s an operational strategy—one that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality.",
+                    "text": "CoVision Design System isn’t just a library; it’s an operational strategy—one that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality.",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -32853,7 +32798,7 @@
         "verificationNotes": "Descriptive practice scope is authentic; numeric SLA/ROI metrics (e.g. 99.99%, 120+ PoPs, +300% ROI, 99% CSAT) require owner confirmation before marketing publication.",
         "seo": {
           "metaTitle": "UX/UI | CoVision Infotech",
-          "metaDescription": "At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+          "metaDescription": "At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
           "canonicalUrl": "/services/ux-ui-design",
           "ogImage": {
             "id": 49,
@@ -32966,7 +32911,7 @@
             "slug": "ecommerce",
             "subtitle": "Sub-second transactions during peak traffic surges",
             "sortOrder": 1,
-            "overview": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, guaranteeing 99.99% availability during Black Friday events.",
+            "overview": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, designed for high availability during Black Friday events.",
             "heroImage": null,
             "solutions": [],
             "specs": [
@@ -33001,7 +32946,7 @@
               {
                 "id": "6b114b904dcce90001b46e6a",
                 "label": "Annual GMV Processed",
-                "value": "$240M+"
+                "value": "High-Volume"
               }
             ],
             "body": {
@@ -33038,7 +32983,7 @@
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, guaranteeing 99.99% availability during Black Friday events.",
+                        "text": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, designed for high availability during Black Friday events.",
                         "type": "text",
                         "style": "",
                         "detail": 0,
@@ -33183,13 +33128,13 @@
             "slug": "fintech",
             "subtitle": "Military-grade encryption and deterministic ledger accuracy",
             "sortOrder": 2,
-            "overview": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001, and SOC-2 Type II standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
+            "overview": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001-aligned security practices, and SOC 2-aligned security controls standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
             "heroImage": null,
             "solutions": [],
             "specs": [
               {
                 "id": "6b114b904dcce90001b46e6b",
-                "label": "PCI-DSS Level 1 & SOC-2 Compliance"
+                "label": "PCI-DSS Level 1 & SOC 2-aligned security controls"
               },
               {
                 "id": "6b114b904dcce90001b46e6c",
@@ -33255,7 +33200,7 @@
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001, and SOC-2 Type II standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
+                        "text": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001-aligned security practices, and SOC 2-aligned security controls standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
                         "type": "text",
                         "style": "",
                         "detail": 0,
@@ -33303,7 +33248,7 @@
                         "children": [
                           {
                             "mode": "normal",
-                            "text": "PCI-DSS Level 1 & SOC-2 Compliance",
+                            "text": "PCI-DSS Level 1 & SOC 2-aligned security controls",
                             "type": "text",
                             "style": "",
                             "detail": 0,
@@ -33384,7 +33329,7 @@
             "verificationNotes": "Sector capabilities verified; illustrative vertical metrics (Transactions/Sec: 15,000+; Dispute Automation: 94%; Audit Compliance: 100%) await owner sign-off. Note original UI uses CSS/Lucide icons without bespoke image files.",
             "seo": {
               "metaTitle": "FinTech, Banking & Payments Engineering | CoVision Infotech",
-              "metaDescription": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001, and SOC-2 Type II standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous mess",
+              "metaDescription": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001-aligned security practices, and SOC 2-aligned security controls standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous mess",
               "canonicalUrl": "/industries/fintech",
               "ogImage": null,
               "noIndex": false
@@ -33404,7 +33349,7 @@
             "sortOrder": 1,
             "tagline": "Elevate your business with custom software solutions",
             "summary": "Every business operates within its own operating system, shaped by its unique audience, processes, and objectives. We engineer tailored software solutions that align seamlessly with your business needs and goals.",
-            "sla": "99.99% Guaranteed Uptime • Enterprise Data Isolation • Sub-100ms API SLAs",
+            "sla": "High-Availability Engineering • Enterprise Data Isolation • Sub-100ms API SLAs",
             "heroImage": {
               "id": 39,
               "alt": "Software engineering architectural topology for enterprise systems",
@@ -33645,7 +33590,7 @@
               {
                 "id": "6b114b914dcce90001b46e90",
                 "label": "System Uptime SLA",
-                "value": "99.99%"
+                "value": "High Availability"
               }
             ],
             "deliverables": [
@@ -34433,7 +34378,7 @@
               {
                 "id": "6b114b914dcce90001b46ea1",
                 "label": "Global PoPs",
-                "value": "120+"
+                "value": "Multi-Region"
               },
               {
                 "id": "6b114b914dcce90001b46ea2",
@@ -35506,13 +35451,13 @@
             "slug": "fintech",
             "subtitle": "Military-grade encryption and deterministic ledger accuracy",
             "sortOrder": 2,
-            "overview": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001, and SOC-2 Type II standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
+            "overview": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001-aligned security practices, and SOC 2-aligned security controls standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
             "heroImage": null,
             "solutions": [],
             "specs": [
               {
                 "id": "6b114b904dcce90001b46e6b",
-                "label": "PCI-DSS Level 1 & SOC-2 Compliance"
+                "label": "PCI-DSS Level 1 & SOC 2-aligned security controls"
               },
               {
                 "id": "6b114b904dcce90001b46e6c",
@@ -35578,7 +35523,7 @@
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001, and SOC-2 Type II standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
+                        "text": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001-aligned security practices, and SOC 2-aligned security controls standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
                         "type": "text",
                         "style": "",
                         "detail": 0,
@@ -35626,7 +35571,7 @@
                         "children": [
                           {
                             "mode": "normal",
-                            "text": "PCI-DSS Level 1 & SOC-2 Compliance",
+                            "text": "PCI-DSS Level 1 & SOC 2-aligned security controls",
                             "type": "text",
                             "style": "",
                             "detail": 0,
@@ -35707,7 +35652,7 @@
             "verificationNotes": "Sector capabilities verified; illustrative vertical metrics (Transactions/Sec: 15,000+; Dispute Automation: 94%; Audit Compliance: 100%) await owner sign-off. Note original UI uses CSS/Lucide icons without bespoke image files.",
             "seo": {
               "metaTitle": "FinTech, Banking & Payments Engineering | CoVision Infotech",
-              "metaDescription": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001, and SOC-2 Type II standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous mess",
+              "metaDescription": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001-aligned security practices, and SOC 2-aligned security controls standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous mess",
               "canonicalUrl": "/industries/fintech",
               "ogImage": null,
               "noIndex": false
@@ -35723,7 +35668,7 @@
             "slug": "ecommerce",
             "subtitle": "Sub-second transactions during peak traffic surges",
             "sortOrder": 1,
-            "overview": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, guaranteeing 99.99% availability during Black Friday events.",
+            "overview": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, designed for high availability during Black Friday events.",
             "heroImage": null,
             "solutions": [],
             "specs": [
@@ -35758,7 +35703,7 @@
               {
                 "id": "6b114b904dcce90001b46e6a",
                 "label": "Annual GMV Processed",
-                "value": "$240M+"
+                "value": "High-Volume"
               }
             ],
             "body": {
@@ -35795,7 +35740,7 @@
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, guaranteeing 99.99% availability during Black Friday events.",
+                        "text": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, designed for high availability during Black Friday events.",
                         "type": "text",
                         "style": "",
                         "detail": 0,
@@ -35944,7 +35889,7 @@
             "sortOrder": 5,
             "tagline": "Autonomous Cognitive Agents, Machine Learning & Vision Systems",
             "summary": "Enterprise-grade artificial intelligence and machine learning pipelines engineered for autonomous decision-making, predictive modeling, and secure proprietary automation.",
-            "sla": "Sub-200ms Inference Speed • Zero Proprietary Data Leaks • Enterprise SOC 2 Standards",
+            "sla": "Sub-200ms Inference Speed • Private Data Isolation Controls • Enterprise SOC 2-aligned Standards",
             "heroImage": {
               "id": 47,
               "alt": "Applied Enterprise AI and ML integration system illustration",
@@ -36706,7 +36651,7 @@
             "sortOrder": 5,
             "tagline": "Autonomous Cognitive Agents, Machine Learning & Vision Systems",
             "summary": "Enterprise-grade artificial intelligence and machine learning pipelines engineered for autonomous decision-making, predictive modeling, and secure proprietary automation.",
-            "sla": "Sub-200ms Inference Speed • Zero Proprietary Data Leaks • Enterprise SOC 2 Standards",
+            "sla": "Sub-200ms Inference Speed • Private Data Isolation Controls • Enterprise SOC 2-aligned Standards",
             "heroImage": {
               "id": 47,
               "alt": "Applied Enterprise AI and ML integration system illustration",
@@ -37233,7 +37178,7 @@
             "serviceNumber": "06",
             "sortOrder": 6,
             "tagline": "ux/ui Design Is a Dialogue, Not Decoration—Creating Seamless Connections Between Brands and Users",
-            "summary": "At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+            "summary": "At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
             "sla": "Pixel-Perfect Dev Fidelity • WCAG Accessibility Standards • 60fps Fluid Interactions",
             "heroImage": {
               "id": 49,
@@ -37284,24 +37229,13 @@
               {
                 "id": 95,
                 "externalId": "tech-covision-lattice",
-                "name": "Covision Lattice",
+                "name": "CoVision Design System",
                 "slug": "covision-lattice",
                 "category": "frontend",
                 "icon": null,
-                "summary": "Covision Lattice — extracted from IT_SERVICES_DATA.ux-ui-design.",
+                "summary": "CoVision Design System — extracted from IT_SERVICES_DATA.ux-ui-design.",
                 "updatedAt": "2026-12-03T10:59:27.189Z",
                 "createdAt": "2026-12-03T05:47:08.085Z"
-              },
-              {
-                "id": 96,
-                "externalId": "tech-monolith",
-                "name": "monolith",
-                "slug": "monolith",
-                "category": "frontend",
-                "icon": null,
-                "summary": "monolith — extracted from IT_SERVICES_DATA.ux-ui-design.",
-                "updatedAt": "2026-12-03T10:59:27.212Z",
-                "createdAt": "2026-12-03T05:47:08.175Z"
               },
               {
                 "id": 56,
@@ -37480,7 +37414,7 @@
               },
               {
                 "id": "6b114b914dcce90001b46eb0",
-                "label": "CoVision Lattice / Monolith™ Design System",
+                "label": "CoVision Design System Design System",
                 "detail": "Not just a library — an operational design strategy delivering scalable, tokenized, and user-centric interfaces with unmatched consistency."
               },
               {
@@ -37562,7 +37496,7 @@
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "At CoVision Infotech, design is grounded in cognitive psychology and behavioural science. We design interfaces that think, react, and resonate with users — powered by the CoVision Lattice™ design system: an operational strategy delivering scalable, user-centric products.",
+                        "text": "At CoVision Infotech, design is grounded in cognitive psychology and behavioural science. We design interfaces that think, react, and resonate with users — powered by the CoVision Design System design system: an operational strategy delivering scalable, user-centric products.",
                         "type": "text",
                         "style": "",
                         "detail": 0,
@@ -37629,7 +37563,7 @@
                         "children": [
                           {
                             "mode": "normal",
-                            "text": "Our Own Design System — Covision Lattice/ monolith: An operational strategy that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality",
+                            "text": "Our Own Design System — CoVision Design System: An operational strategy that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality",
                             "type": "text",
                             "style": "",
                             "detail": 0,
@@ -37709,7 +37643,7 @@
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "Our Own Design System- Covision Lattice/ monolith",
+                        "text": "Our Own Design System- CoVision Design System",
                         "type": "text",
                         "style": "",
                         "detail": 0,
@@ -37745,7 +37679,7 @@
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "Cognitive Science–Backed Design Thinking: At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+                        "text": "Cognitive Science–Backed Design Thinking: At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
                         "type": "text",
                         "style": "",
                         "detail": 0,
@@ -37765,7 +37699,7 @@
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "Covision Lattice/ monolith isn’t just a library; it’s an operational strategy—one that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality.",
+                        "text": "CoVision Design System isn’t just a library; it’s an operational strategy—one that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality.",
                         "type": "text",
                         "style": "",
                         "detail": 0,
@@ -37787,7 +37721,7 @@
             "verificationNotes": "Descriptive practice scope is authentic; numeric SLA/ROI metrics (e.g. 99.99%, 120+ PoPs, +300% ROI, 99% CSAT) require owner confirmation before marketing publication.",
             "seo": {
               "metaTitle": "UX/UI | CoVision Infotech",
-              "metaDescription": "At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+              "metaDescription": "At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
               "canonicalUrl": "/services/ux-ui-design",
               "ogImage": {
                 "id": 49,
@@ -38217,7 +38151,7 @@
             "sortOrder": 5,
             "tagline": "Autonomous Cognitive Agents, Machine Learning & Vision Systems",
             "summary": "Enterprise-grade artificial intelligence and machine learning pipelines engineered for autonomous decision-making, predictive modeling, and secure proprietary automation.",
-            "sla": "Sub-200ms Inference Speed • Zero Proprietary Data Leaks • Enterprise SOC 2 Standards",
+            "sla": "Sub-200ms Inference Speed • Private Data Isolation Controls • Enterprise SOC 2-aligned Standards",
             "heroImage": {
               "id": 47,
               "alt": "Applied Enterprise AI and ML integration system illustration",
@@ -39101,7 +39035,7 @@
             "sortOrder": 5,
             "tagline": "Autonomous Cognitive Agents, Machine Learning & Vision Systems",
             "summary": "Enterprise-grade artificial intelligence and machine learning pipelines engineered for autonomous decision-making, predictive modeling, and secure proprietary automation.",
-            "sla": "Sub-200ms Inference Speed • Zero Proprietary Data Leaks • Enterprise SOC 2 Standards",
+            "sla": "Sub-200ms Inference Speed • Private Data Isolation Controls • Enterprise SOC 2-aligned Standards",
             "heroImage": {
               "id": 47,
               "alt": "Applied Enterprise AI and ML integration system illustration",
@@ -39629,7 +39563,7 @@
             "sortOrder": 1,
             "tagline": "Elevate your business with custom software solutions",
             "summary": "Every business operates within its own operating system, shaped by its unique audience, processes, and objectives. We engineer tailored software solutions that align seamlessly with your business needs and goals.",
-            "sla": "99.99% Guaranteed Uptime • Enterprise Data Isolation • Sub-100ms API SLAs",
+            "sla": "High-Availability Engineering • Enterprise Data Isolation • Sub-100ms API SLAs",
             "heroImage": {
               "id": 39,
               "alt": "Software engineering architectural topology for enterprise systems",
@@ -39870,7 +39804,7 @@
               {
                 "id": "6b114b914dcce90001b46e90",
                 "label": "System Uptime SLA",
-                "value": "99.99%"
+                "value": "High Availability"
               }
             ],
             "deliverables": [
@@ -42497,7 +42431,7 @@
         "slug": "ecommerce",
         "subtitle": "Sub-second transactions during peak traffic surges",
         "sortOrder": 1,
-        "overview": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, guaranteeing 99.99% availability during Black Friday events.",
+        "overview": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, designed for high availability during Black Friday events.",
         "heroImage": null,
         "solutions": [],
         "specs": [
@@ -42532,7 +42466,7 @@
           {
             "id": "6b114b904dcce90001b46e6a",
             "label": "Annual GMV Processed",
-            "value": "$240M+"
+            "value": "High-Volume"
           }
         ],
         "body": {
@@ -42569,7 +42503,7 @@
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, guaranteeing 99.99% availability during Black Friday events.",
+                    "text": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, designed for high availability during Black Friday events.",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -42714,13 +42648,13 @@
         "slug": "fintech",
         "subtitle": "Military-grade encryption and deterministic ledger accuracy",
         "sortOrder": 2,
-        "overview": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001, and SOC-2 Type II standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
+        "overview": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001-aligned security practices, and SOC 2-aligned security controls standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
         "heroImage": null,
         "solutions": [],
         "specs": [
           {
             "id": "6b114b904dcce90001b46e6b",
-            "label": "PCI-DSS Level 1 & SOC-2 Compliance"
+            "label": "PCI-DSS Level 1 & SOC 2-aligned security controls"
           },
           {
             "id": "6b114b904dcce90001b46e6c",
@@ -42786,7 +42720,7 @@
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001, and SOC-2 Type II standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
+                    "text": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001-aligned security practices, and SOC 2-aligned security controls standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -42834,7 +42768,7 @@
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "PCI-DSS Level 1 & SOC-2 Compliance",
+                        "text": "PCI-DSS Level 1 & SOC 2-aligned security controls",
                         "type": "text",
                         "style": "",
                         "detail": 0,
@@ -42915,7 +42849,7 @@
         "verificationNotes": "Sector capabilities verified; illustrative vertical metrics (Transactions/Sec: 15,000+; Dispute Automation: 94%; Audit Compliance: 100%) await owner sign-off. Note original UI uses CSS/Lucide icons without bespoke image files.",
         "seo": {
           "metaTitle": "FinTech, Banking & Payments Engineering | CoVision Infotech",
-          "metaDescription": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001, and SOC-2 Type II standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous mess",
+          "metaDescription": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001-aligned security practices, and SOC 2-aligned security controls standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous mess",
           "canonicalUrl": "/industries/fintech",
           "ogImage": null,
           "noIndex": false
@@ -44039,11 +43973,11 @@
       {
         "id": 95,
         "externalId": "tech-covision-lattice",
-        "name": "Covision Lattice",
+        "name": "CoVision Design System",
         "slug": "covision-lattice",
         "category": "frontend",
         "icon": null,
-        "summary": "Covision Lattice — extracted from IT_SERVICES_DATA.ux-ui-design.",
+        "summary": "CoVision Design System — extracted from IT_SERVICES_DATA.ux-ui-design.",
         "updatedAt": "2026-12-03T10:59:27.189Z",
         "createdAt": "2026-12-03T05:47:08.085Z"
       },
@@ -44871,17 +44805,6 @@
         "summary": "Xcode — extracted from TECHNOLOGY_SPECTRUM.tools.",
         "updatedAt": "2026-12-03T10:59:26.378Z",
         "createdAt": "2026-12-03T05:44:41.055Z"
-      },
-      {
-        "id": 96,
-        "externalId": "tech-monolith",
-        "name": "monolith",
-        "slug": "monolith",
-        "category": "frontend",
-        "icon": null,
-        "summary": "monolith — extracted from IT_SERVICES_DATA.ux-ui-design.",
-        "updatedAt": "2026-12-03T10:59:27.212Z",
-        "createdAt": "2026-12-03T05:47:08.175Z"
       },
       {
         "id": 81,
@@ -46118,13 +46041,13 @@
           "slug": "fintech",
           "subtitle": "Military-grade encryption and deterministic ledger accuracy",
           "sortOrder": 2,
-          "overview": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001, and SOC-2 Type II standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
+          "overview": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001-aligned security practices, and SOC 2-aligned security controls standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
           "heroImage": null,
           "solutions": [],
           "specs": [
             {
               "id": "6b114b904dcce90001b46e6b",
-              "label": "PCI-DSS Level 1 & SOC-2 Compliance"
+              "label": "PCI-DSS Level 1 & SOC 2-aligned security controls"
             },
             {
               "id": "6b114b904dcce90001b46e6c",
@@ -46190,7 +46113,7 @@
                   "children": [
                     {
                       "mode": "normal",
-                      "text": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001, and SOC-2 Type II standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
+                      "text": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001-aligned security practices, and SOC 2-aligned security controls standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous message queues to prevent double-spend anomalies while settling thousands of financial events per second.",
                       "type": "text",
                       "style": "",
                       "detail": 0,
@@ -46238,7 +46161,7 @@
                       "children": [
                         {
                           "mode": "normal",
-                          "text": "PCI-DSS Level 1 & SOC-2 Compliance",
+                          "text": "PCI-DSS Level 1 & SOC 2-aligned security controls",
                           "type": "text",
                           "style": "",
                           "detail": 0,
@@ -46319,7 +46242,7 @@
           "verificationNotes": "Sector capabilities verified; illustrative vertical metrics (Transactions/Sec: 15,000+; Dispute Automation: 94%; Audit Compliance: 100%) await owner sign-off. Note original UI uses CSS/Lucide icons without bespoke image files.",
           "seo": {
             "metaTitle": "FinTech, Banking & Payments Engineering | CoVision Infotech",
-            "metaDescription": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001, and SOC-2 Type II standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous mess",
+            "metaDescription": "Financial applications demand uncompromising zero-defect engineering. We construct banking portals, payment orchestration gateways, and micro-lending algorithms adhering strictly to PCI-DSS Level 1, ISO 27001-aligned security practices, and SOC 2-aligned security controls standards.\n\nOur architectures utilize immutable event-sourcing ledgers and asynchronous mess",
             "canonicalUrl": "/industries/fintech",
             "ogImage": null,
             "noIndex": false
@@ -46338,7 +46261,7 @@
             "sortOrder": 1,
             "tagline": "Elevate your business with custom software solutions",
             "summary": "Every business operates within its own operating system, shaped by its unique audience, processes, and objectives. We engineer tailored software solutions that align seamlessly with your business needs and goals.",
-            "sla": "99.99% Guaranteed Uptime • Enterprise Data Isolation • Sub-100ms API SLAs",
+            "sla": "High-Availability Engineering • Enterprise Data Isolation • Sub-100ms API SLAs",
             "heroImage": {
               "id": 39,
               "alt": "Software engineering architectural topology for enterprise systems",
@@ -46579,7 +46502,7 @@
               {
                 "id": "6b114b914dcce90001b46e90",
                 "label": "System Uptime SLA",
-                "value": "99.99%"
+                "value": "High Availability"
               }
             ],
             "deliverables": [
@@ -47367,7 +47290,7 @@
               {
                 "id": "6b114b914dcce90001b46ea1",
                 "label": "Global PoPs",
-                "value": "120+"
+                "value": "Multi-Region"
               },
               {
                 "id": "6b114b914dcce90001b46ea2",
@@ -48267,7 +48190,7 @@
           "slug": "ecommerce",
           "subtitle": "Sub-second transactions during peak traffic surges",
           "sortOrder": 1,
-          "overview": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, guaranteeing 99.99% availability during Black Friday events.",
+          "overview": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, designed for high availability during Black Friday events.",
           "heroImage": null,
           "solutions": [],
           "specs": [
@@ -48302,7 +48225,7 @@
             {
               "id": "6b114b904dcce90001b46e6a",
               "label": "Annual GMV Processed",
-              "value": "$240M+"
+              "value": "High-Volume"
             }
           ],
           "body": {
@@ -48339,7 +48262,7 @@
                   "children": [
                     {
                       "mode": "normal",
-                      "text": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, guaranteeing 99.99% availability during Black Friday events.",
+                      "text": "Online shoppers decide in milliseconds, and catalog latency kills conversions. We engineer headless commerce engines, real-time OMS/ERP inventory synchronization, and AI-powered visual search for global brands like Puma, Fila, and Mango.\n\nEvery checkout pipeline is hardened against flash-sale concurrency spikes with distributed edge queues, Redis caching layers, and Anycast CDN routing, designed for high availability during Black Friday events.",
                       "type": "text",
                       "style": "",
                       "detail": 0,
@@ -48487,7 +48410,7 @@
             "sortOrder": 2,
             "tagline": "Turbo-charge your mobile app development with CoVision Infotech",
             "summary": "Wide array of mobile app development solutions engineered for startups to enterprise-level IT architectures, delivering fluid 60fps performance and mission-critical reliability.",
-            "sla": "Fluid 60fps Performance • Offline-First Reliability • App Store Approval Guarantee",
+            "sla": "Fluid 60fps Performance • Offline-First Reliability • App Store Submission Readiness",
             "heroImage": {
               "id": 42,
               "alt": "Native mobile iOS and Android 3D application showcase",
@@ -49152,7 +49075,7 @@
             "serviceNumber": "06",
             "sortOrder": 6,
             "tagline": "ux/ui Design Is a Dialogue, Not Decoration—Creating Seamless Connections Between Brands and Users",
-            "summary": "At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+            "summary": "At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
             "sla": "Pixel-Perfect Dev Fidelity • WCAG Accessibility Standards • 60fps Fluid Interactions",
             "heroImage": {
               "id": 49,
@@ -49203,24 +49126,13 @@
               {
                 "id": 95,
                 "externalId": "tech-covision-lattice",
-                "name": "Covision Lattice",
+                "name": "CoVision Design System",
                 "slug": "covision-lattice",
                 "category": "frontend",
                 "icon": null,
-                "summary": "Covision Lattice — extracted from IT_SERVICES_DATA.ux-ui-design.",
+                "summary": "CoVision Design System — extracted from IT_SERVICES_DATA.ux-ui-design.",
                 "updatedAt": "2026-12-03T10:59:27.189Z",
                 "createdAt": "2026-12-03T05:47:08.085Z"
-              },
-              {
-                "id": 96,
-                "externalId": "tech-monolith",
-                "name": "monolith",
-                "slug": "monolith",
-                "category": "frontend",
-                "icon": null,
-                "summary": "monolith — extracted from IT_SERVICES_DATA.ux-ui-design.",
-                "updatedAt": "2026-12-03T10:59:27.212Z",
-                "createdAt": "2026-12-03T05:47:08.175Z"
               },
               {
                 "id": 56,
@@ -49399,7 +49311,7 @@
               },
               {
                 "id": "6b114b914dcce90001b46eb0",
-                "label": "CoVision Lattice / Monolith™ Design System",
+                "label": "CoVision Design System Design System",
                 "detail": "Not just a library — an operational design strategy delivering scalable, tokenized, and user-centric interfaces with unmatched consistency."
               },
               {
@@ -49481,7 +49393,7 @@
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "At CoVision Infotech, design is grounded in cognitive psychology and behavioural science. We design interfaces that think, react, and resonate with users — powered by the CoVision Lattice™ design system: an operational strategy delivering scalable, user-centric products.",
+                        "text": "At CoVision Infotech, design is grounded in cognitive psychology and behavioural science. We design interfaces that think, react, and resonate with users — powered by the CoVision Design System design system: an operational strategy delivering scalable, user-centric products.",
                         "type": "text",
                         "style": "",
                         "detail": 0,
@@ -49548,7 +49460,7 @@
                         "children": [
                           {
                             "mode": "normal",
-                            "text": "Our Own Design System — Covision Lattice/ monolith: An operational strategy that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality",
+                            "text": "Our Own Design System — CoVision Design System: An operational strategy that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality",
                             "type": "text",
                             "style": "",
                             "detail": 0,
@@ -49628,7 +49540,7 @@
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "Our Own Design System- Covision Lattice/ monolith",
+                        "text": "Our Own Design System- CoVision Design System",
                         "type": "text",
                         "style": "",
                         "detail": 0,
@@ -49664,7 +49576,7 @@
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "Cognitive Science–Backed Design Thinking: At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+                        "text": "Cognitive Science–Backed Design Thinking: At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
                         "type": "text",
                         "style": "",
                         "detail": 0,
@@ -49684,7 +49596,7 @@
                     "children": [
                       {
                         "mode": "normal",
-                        "text": "Covision Lattice/ monolith isn’t just a library; it’s an operational strategy—one that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality.",
+                        "text": "CoVision Design System isn’t just a library; it’s an operational strategy—one that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality.",
                         "type": "text",
                         "style": "",
                         "detail": 0,
@@ -49706,7 +49618,7 @@
             "verificationNotes": "Descriptive practice scope is authentic; numeric SLA/ROI metrics (e.g. 99.99%, 120+ PoPs, +300% ROI, 99% CSAT) require owner confirmation before marketing publication.",
             "seo": {
               "metaTitle": "UX/UI | CoVision Infotech",
-              "metaDescription": "At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+              "metaDescription": "At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
               "canonicalUrl": "/services/ux-ui-design",
               "ogImage": {
                 "id": 49,
@@ -50245,7 +50157,7 @@
             "sortOrder": 5,
             "tagline": "Autonomous Cognitive Agents, Machine Learning & Vision Systems",
             "summary": "Enterprise-grade artificial intelligence and machine learning pipelines engineered for autonomous decision-making, predictive modeling, and secure proprietary automation.",
-            "sla": "Sub-200ms Inference Speed • Zero Proprietary Data Leaks • Enterprise SOC 2 Standards",
+            "sla": "Sub-200ms Inference Speed • Private Data Isolation Controls • Enterprise SOC 2-aligned Standards",
             "heroImage": {
               "id": 47,
               "alt": "Applied Enterprise AI and ML integration system illustration",
@@ -51399,7 +51311,7 @@
       {
         "id": 3,
         "externalId": "testimonial-3",
-        "quote": "The level of craftsmanship, CoVision Lattice™ design fidelity, and performance obsession is unmatched. Every single interaction on our enterprise dashboard is silky smooth, and the automated CI/CD pipeline cut our release cycle to 10 minutes.",
+        "quote": "The level of craftsmanship, CoVision Design System design fidelity, and performance obsession is unmatched. Every single interaction on our enterprise dashboard is silky smooth, and the automated CI/CD pipeline cut our release cycle to 10 minutes.",
         "authorName": "Siddharth Mehta",
         "authorRole": "Head of Infrastructure",
         "companyName": "LogiCore Global (Singapore)",
@@ -51471,7 +51383,7 @@
           "serviceNumber": "06",
           "sortOrder": 6,
           "tagline": "ux/ui Design Is a Dialogue, Not Decoration—Creating Seamless Connections Between Brands and Users",
-          "summary": "At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+          "summary": "At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
           "sla": "Pixel-Perfect Dev Fidelity • WCAG Accessibility Standards • 60fps Fluid Interactions",
           "heroImage": {
             "id": 49,
@@ -51522,24 +51434,13 @@
             {
               "id": 95,
               "externalId": "tech-covision-lattice",
-              "name": "Covision Lattice",
+              "name": "CoVision Design System",
               "slug": "covision-lattice",
               "category": "frontend",
               "icon": null,
-              "summary": "Covision Lattice — extracted from IT_SERVICES_DATA.ux-ui-design.",
+              "summary": "CoVision Design System — extracted from IT_SERVICES_DATA.ux-ui-design.",
               "updatedAt": "2026-12-03T10:59:27.189Z",
               "createdAt": "2026-12-03T05:47:08.085Z"
-            },
-            {
-              "id": 96,
-              "externalId": "tech-monolith",
-              "name": "monolith",
-              "slug": "monolith",
-              "category": "frontend",
-              "icon": null,
-              "summary": "monolith — extracted from IT_SERVICES_DATA.ux-ui-design.",
-              "updatedAt": "2026-12-03T10:59:27.212Z",
-              "createdAt": "2026-12-03T05:47:08.175Z"
             },
             {
               "id": 56,
@@ -51718,7 +51619,7 @@
             },
             {
               "id": "6b114b914dcce90001b46eb0",
-              "label": "CoVision Lattice / Monolith™ Design System",
+              "label": "CoVision Design System Design System",
               "detail": "Not just a library — an operational design strategy delivering scalable, tokenized, and user-centric interfaces with unmatched consistency."
             },
             {
@@ -51800,7 +51701,7 @@
                   "children": [
                     {
                       "mode": "normal",
-                      "text": "At CoVision Infotech, design is grounded in cognitive psychology and behavioural science. We design interfaces that think, react, and resonate with users — powered by the CoVision Lattice™ design system: an operational strategy delivering scalable, user-centric products.",
+                      "text": "At CoVision Infotech, design is grounded in cognitive psychology and behavioural science. We design interfaces that think, react, and resonate with users — powered by the CoVision Design System design system: an operational strategy delivering scalable, user-centric products.",
                       "type": "text",
                       "style": "",
                       "detail": 0,
@@ -51867,7 +51768,7 @@
                       "children": [
                         {
                           "mode": "normal",
-                          "text": "Our Own Design System — Covision Lattice/ monolith: An operational strategy that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality",
+                          "text": "Our Own Design System — CoVision Design System: An operational strategy that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality",
                           "type": "text",
                           "style": "",
                           "detail": 0,
@@ -51947,7 +51848,7 @@
                   "children": [
                     {
                       "mode": "normal",
-                      "text": "Our Own Design System- Covision Lattice/ monolith",
+                      "text": "Our Own Design System- CoVision Design System",
                       "type": "text",
                       "style": "",
                       "detail": 0,
@@ -51983,7 +51884,7 @@
                   "children": [
                     {
                       "mode": "normal",
-                      "text": "Cognitive Science–Backed Design Thinking: At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+                      "text": "Cognitive Science–Backed Design Thinking: At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
                       "type": "text",
                       "style": "",
                       "detail": 0,
@@ -52003,7 +51904,7 @@
                   "children": [
                     {
                       "mode": "normal",
-                      "text": "Covision Lattice/ monolith isn’t just a library; it’s an operational strategy—one that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality.",
+                      "text": "CoVision Design System isn’t just a library; it’s an operational strategy—one that empowers to deliver exceptional, scalable, and user-centric products with unmatched efficiency and quality.",
                       "type": "text",
                       "style": "",
                       "detail": 0,
@@ -52025,7 +51926,7 @@
           "verificationNotes": "Descriptive practice scope is authentic; numeric SLA/ROI metrics (e.g. 99.99%, 120+ PoPs, +300% ROI, 99% CSAT) require owner confirmation before marketing publication.",
           "seo": {
             "metaTitle": "UX/UI | CoVision Infotech",
-            "metaDescription": "At Covison, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
+            "metaDescription": "At CoVision, design is a dialogue, not decoration. Grounded in cognitive psychology and behavioural science, we design interfaces that think, react, and resonate with users.",
             "canonicalUrl": "/services/ux-ui-design",
             "ogImage": {
               "id": 49,
@@ -52388,7 +52289,7 @@
             {
               "id": "6b114b914dcce90001b46ea1",
               "label": "Global PoPs",
-              "value": "120+"
+              "value": "Multi-Region"
             },
             {
               "id": "6b114b914dcce90001b46ea2",
@@ -53107,7 +53008,7 @@
           "sortOrder": 1,
           "tagline": "Elevate your business with custom software solutions",
           "summary": "Every business operates within its own operating system, shaped by its unique audience, processes, and objectives. We engineer tailored software solutions that align seamlessly with your business needs and goals.",
-          "sla": "99.99% Guaranteed Uptime • Enterprise Data Isolation • Sub-100ms API SLAs",
+          "sla": "High-Availability Engineering • Enterprise Data Isolation • Sub-100ms API SLAs",
           "heroImage": {
             "id": 39,
             "alt": "Software engineering architectural topology for enterprise systems",
@@ -53348,7 +53249,7 @@
             {
               "id": "6b114b914dcce90001b46e90",
               "label": "System Uptime SLA",
-              "value": "99.99%"
+              "value": "High Availability"
             }
           ],
           "deliverables": [
@@ -53930,96 +53831,8 @@
     ],
     "faqs": [
       {
-        "id": 2,
-        "externalId": "faq-mock-2",
-        "question": "What is the \"Living Technology\" philosophy at CoVision Infotech?",
-        "answer": {
-          "root": {
-            "type": "root",
-            "format": "",
-            "indent": 0,
-            "version": 1,
-            "children": [
-              {
-                "type": "paragraph",
-                "format": "",
-                "indent": 0,
-                "version": 1,
-                "children": [
-                  {
-                    "mode": "normal",
-                    "text": "CoVision Infotech: Technology That Connects Business and Creativity. We engineer proprietary software products, SaaS platforms, enterprise applications, and cloud infrastructure built for evolving business demands through the synergy of agile execution, DevOps automation, and autonomous AI integrations.",
-                    "type": "text",
-                    "style": "",
-                    "detail": 0,
-                    "format": 0,
-                    "version": 1
-                  }
-                ],
-                "direction": "ltr",
-                "textStyle": "",
-                "textFormat": 0
-              }
-            ],
-            "direction": "ltr"
-          }
-        },
-        "category": "services",
-        "sourceGroup": "mockData.FAQ_DATA",
-        "sortOrder": 2,
-        "verificationStatus": "VERIFIED",
-        "verificationNotes": "Descriptive architectural / migration methodology question.",
-        "updatedAt": "2026-12-03T10:59:28.006Z",
-        "createdAt": "2026-12-03T05:44:41.903Z",
-        "_status": "published"
-      },
-      {
-        "id": 4,
-        "externalId": "faq-mock-4",
-        "question": "How do you ensure zero downtime during eCommerce and cloud migrations?",
-        "answer": {
-          "root": {
-            "type": "root",
-            "format": "",
-            "indent": 0,
-            "version": 1,
-            "children": [
-              {
-                "type": "paragraph",
-                "format": "",
-                "indent": 0,
-                "version": 1,
-                "children": [
-                  {
-                    "mode": "normal",
-                    "text": "We use automated data replication, strict 301 SEO URL preservation, payment gateway sandbox pre-validation, and parallel traffic routing with automated health checks so your customers never experience a single minute of downtime.",
-                    "type": "text",
-                    "style": "",
-                    "detail": 0,
-                    "format": 0,
-                    "version": 1
-                  }
-                ],
-                "direction": "ltr",
-                "textStyle": "",
-                "textFormat": 0
-              }
-            ],
-            "direction": "ltr"
-          }
-        },
-        "category": "general",
-        "sourceGroup": "mockData.FAQ_DATA",
-        "sortOrder": 4,
-        "verificationStatus": "VERIFIED",
-        "verificationNotes": "Descriptive architectural / migration methodology question.",
-        "updatedAt": "2026-12-03T10:59:28.050Z",
-        "createdAt": "2026-12-03T05:44:41.952Z",
-        "_status": "published"
-      },
-      {
-        "id": 6,
-        "externalId": "faq-html-1",
+        "id": 1,
+        "externalId": "faq-covision-overview",
         "question": "What is CoVision Infotech and what services do you provide?",
         "answer": {
           "root": {
@@ -54027,82 +53840,434 @@
             "format": "",
             "indent": 0,
             "version": 1,
+            "direction": "ltr",
             "children": [
               {
                 "type": "paragraph",
                 "format": "",
                 "indent": 0,
                 "version": 1,
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0,
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "CoVision Infotech is a premier global enterprise digital engineering company. We provide 6 core engineering practices: AI & Automation, Custom Software Engineering, Mobile Applications, Cloud Infrastructure & Global Edge, Data & Analytics, and UX/UI Design Systems, along with 5 proprietary standalone enterprise SaaS platforms.",
+                    "text": "CoVision Infotech Private Limited is an enterprise software engineering, applied AI, cloud infrastructure, and SaaS product studio. We deliver six core service practices—Software Engineering, Application Development, Cloud & Infrastructure, AI & Automation, Data & Analytics, and UX/UI Product Design—alongside three specialized SaaS platforms (Multi-Tenant CRM, Enterprise HRMS & ATS, and Wealthfound FinTech Infrastructure).",
                     "type": "text",
                     "style": "",
                     "detail": 0,
                     "format": 0,
                     "version": 1
                   }
-                ],
-                "direction": "ltr",
-                "textStyle": "",
-                "textFormat": 0
+                ]
               }
-            ],
-            "direction": "ltr"
+            ]
           }
         },
         "category": "general",
-        "sourceGroup": "index.html.FAQPage",
-        "sortOrder": 6,
+        "sourceGroup": "cms.verified_faq_v2",
+        "sortOrder": 1,
         "verificationStatus": "VERIFIED",
-        "verificationNotes": "Descriptive overview from index.html structured schema.",
-        "updatedAt": "2026-12-03T10:59:28.097Z",
-        "createdAt": "2026-12-03T05:44:42.001Z",
+        "verificationNotes": "Verified factual B2B procurement and engineering FAQ.",
+        "updatedAt": "2026-12-28T06:00:00.000Z",
+        "createdAt": "2026-12-28T06:00:00.000Z",
         "_status": "published"
       },
       {
-        "id": 7,
-        "externalId": "faq-html-2",
-        "question": "What is CoVision's Living Technology philosophy?",
+        "id": 2,
+        "externalId": "faq-living-technology",
+        "question": "What is the Living Technology engineering approach at CoVision Infotech?",
         "answer": {
           "root": {
             "type": "root",
             "format": "",
             "indent": 0,
             "version": 1,
+            "direction": "ltr",
             "children": [
               {
                 "type": "paragraph",
                 "format": "",
                 "indent": 0,
                 "version": 1,
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0,
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "Living Technology is our architectural doctrine where software systems are built to dynamically learn, adapt, and self-heal in real-time as enterprise workloads, customer behaviors, and technological paradigms shift.",
+                    "text": "Living Technology is our commitment to building modular, maintainable software that adapts cleanly as your business evolves. Rather than locking teams into fragile handoffs, we pair clear architectural discovery, senior engineering execution, automated CI/CD checks, and full repository handover so your internal team retains complete control.",
                     "type": "text",
                     "style": "",
                     "detail": 0,
                     "format": 0,
                     "version": 1
                   }
-                ],
-                "direction": "ltr",
-                "textStyle": "",
-                "textFormat": 0
+                ]
               }
-            ],
-            "direction": "ltr"
+            ]
           }
         },
-        "category": "general",
-        "sourceGroup": "index.html.FAQPage",
+        "category": "services",
+        "sourceGroup": "cms.verified_faq_v2",
+        "sortOrder": 2,
+        "verificationStatus": "VERIFIED",
+        "verificationNotes": "Verified factual B2B procurement and engineering FAQ.",
+        "updatedAt": "2026-12-28T06:00:00.000Z",
+        "createdAt": "2026-12-28T06:00:00.000Z",
+        "_status": "published"
+      },
+      {
+        "id": 3,
+        "externalId": "faq-low-disruption-migrations",
+        "question": "How do you reduce risk during cloud, database, and platform migrations?",
+        "answer": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "children": [
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "We structure migrations around staged rollouts, automated database schema verification, 301 SEO URL preservation, pre-cutover sandbox validation, and tested rollback playbooks. Cutovers are scheduled with client engineering leads to minimize service interruption and validate health checks before traffic switches.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "category": "services",
+        "sourceGroup": "cms.verified_faq_v2",
+        "sortOrder": 3,
+        "verificationStatus": "VERIFIED",
+        "verificationNotes": "Verified factual B2B procurement and engineering FAQ.",
+        "updatedAt": "2026-12-28T06:00:00.000Z",
+        "createdAt": "2026-12-28T06:00:00.000Z",
+        "_status": "published"
+      },
+      {
+        "id": 4,
+        "externalId": "faq-engagement-models",
+        "question": "How are projects structured and contracted (fixed-scope vs. dedicated pod)?",
+        "answer": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "children": [
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "We offer four transparent structures: time-boxed Discovery & Architecture Scoping, Fixed-Milestone Delivery against written acceptance criteria, Dedicated Engineering Pods working on a recurring sprint cadence alongside your product owners, and SaaS Platform Evaluation & Pilot onboarding. Exact deliverables, milestones, and commercial terms are confirmed in writing before kick-off.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "category": "engagement",
+        "sourceGroup": "cms.verified_faq_v2",
+        "sortOrder": 4,
+        "verificationStatus": "VERIFIED",
+        "verificationNotes": "Verified factual B2B procurement and engineering FAQ.",
+        "updatedAt": "2026-12-28T06:00:00.000Z",
+        "createdAt": "2026-12-28T06:00:00.000Z",
+        "_status": "published"
+      },
+      {
+        "id": 5,
+        "externalId": "faq-ip-ownership",
+        "question": "Who owns the source code, database schemas, and intellectual property?",
+        "answer": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "children": [
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "For custom software and AI engineering engagements, client intellectual property ownership—including source repositories, infrastructure-as-code, database schemas, and architecture documentation—is formally defined in your executed Master Services Agreement and Statement of Work, with no proprietary vendor lock-in.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "category": "engagement",
+        "sourceGroup": "cms.verified_faq_v2",
+        "sortOrder": 5,
+        "verificationStatus": "VERIFIED",
+        "verificationNotes": "Verified factual B2B procurement and engineering FAQ.",
+        "updatedAt": "2026-12-28T06:00:00.000Z",
+        "createdAt": "2026-12-28T06:00:00.000Z",
+        "_status": "published"
+      },
+      {
+        "id": 6,
+        "externalId": "faq-saas-deployment-options",
+        "question": "Can CoVision SaaS platforms be deployed inside our private cloud VPC?",
+        "answer": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "children": [
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Yes. Depending on regulatory and tenant-isolation needs, our Multi-Tenant CRM, Enterprise HRMS & ATS, and Wealthfound FinTech platforms can run in isolated multi-tenant environments or containerized inside your own AWS, Azure, or GCP Virtual Private Cloud with dedicated PostgreSQL and Redis infrastructure.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "category": "saas",
+        "sourceGroup": "cms.verified_faq_v2",
+        "sortOrder": 6,
+        "verificationStatus": "VERIFIED",
+        "verificationNotes": "Verified factual B2B procurement and engineering FAQ.",
+        "updatedAt": "2026-12-28T06:00:00.000Z",
+        "createdAt": "2026-12-28T06:00:00.000Z",
+        "_status": "published"
+      },
+      {
+        "id": 7,
+        "externalId": "faq-native-vs-custom-integrations",
+        "question": "How do you distinguish native connectors from custom enterprise integrations?",
+        "answer": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "children": [
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Every SaaS product page and our side-by-side comparison matrix (/saas#compare) explicitly separates Native capabilities (such as REST APIs, OAuth/RBAC, Elastic Search, Redis caching, and Razorpay billing) from Custom Integration Services (such as bespoke ERP, RTA/market feeds, WhatsApp Business, or legacy payroll bridges) scoped cleanly during discovery.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "category": "saas",
+        "sourceGroup": "cms.verified_faq_v2",
         "sortOrder": 7,
         "verificationStatus": "VERIFIED",
-        "verificationNotes": "Descriptive overview from index.html structured schema.",
-        "updatedAt": "2026-12-03T10:59:28.127Z",
-        "createdAt": "2026-12-03T05:44:42.023Z",
+        "verificationNotes": "Verified factual B2B procurement and engineering FAQ.",
+        "updatedAt": "2026-12-28T06:00:00.000Z",
+        "createdAt": "2026-12-28T06:00:00.000Z",
+        "_status": "published"
+      },
+      {
+        "id": 8,
+        "externalId": "faq-security-and-nda",
+        "question": "How do you protect confidential data and handle NDA or security reviews?",
+        "answer": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "children": [
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "We execute mutual non-disclosure agreements before reviewing private codebases or internal datasets, apply least-privilege RBAC and environment-isolated credentials, and document our security practices transparently at /security. Any formal compliance questionnaires or architecture security packs are handled via our Architecture & Security Desk (/contact?intent=technical).",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "category": "security",
+        "sourceGroup": "cms.verified_faq_v2",
+        "sortOrder": 8,
+        "verificationStatus": "VERIFIED",
+        "verificationNotes": "Verified factual B2B procurement and engineering FAQ.",
+        "updatedAt": "2026-12-28T06:00:00.000Z",
+        "createdAt": "2026-12-28T06:00:00.000Z",
+        "_status": "published"
+      },
+      {
+        "id": 9,
+        "externalId": "faq-ai-data-privacy",
+        "question": "How do you keep private business data safe when implementing AI workflows?",
+        "answer": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "children": [
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Enterprise AI and retrieval workflows are architected with tenant-scoped document indexes, role-based access filtering, human-in-the-loop approval checkpoints for sensitive actions, and private API/VPC deployment boundaries designed to avoid external training on confidential client records.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "category": "security",
+        "sourceGroup": "cms.verified_faq_v2",
+        "sortOrder": 9,
+        "verificationStatus": "VERIFIED",
+        "verificationNotes": "Verified factual B2B procurement and engineering FAQ.",
+        "updatedAt": "2026-12-28T06:00:00.000Z",
+        "createdAt": "2026-12-28T06:00:00.000Z",
+        "_status": "published"
+      },
+      {
+        "id": 10,
+        "externalId": "faq-hours-currency-support",
+        "question": "What are your operating hours, contracting currencies, and post-launch support escalation model?",
+        "answer": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "children": [
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Core delivery operates Monday to Friday, 09:00–18:00 IST (UTC+5:30) with pre-scheduled overlap windows for UK/EU mornings and US East Coast hours. Commercial engagements can be contracted in USD, EUR, GBP, or INR per written SOW/MSA, and active clients follow a documented three-tier escalation ladder (Delivery Desk -> Technical Lead -> Practice Leadership).",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "category": "engagement",
+        "sourceGroup": "cms.verified_faq_v2",
+        "sortOrder": 10,
+        "verificationStatus": "VERIFIED",
+        "verificationNotes": "Verified factual B2B procurement and engineering FAQ.",
+        "updatedAt": "2026-12-28T06:00:00.000Z",
+        "createdAt": "2026-12-28T06:00:00.000Z",
         "_status": "published"
       }
     ],
@@ -54433,7 +54598,7 @@
         "id": 9002,
         "title": "Build vs. Buy, Legacy Modernisation & API-First Delivery Governance",
         "slug": "build-vs-buy-legacy-modernisation-api-first-governance",
-        "excerpt": "How engineering and product leaders evaluate build-versus-buy trade-offs, retire legacy monolith risk incrementally, and maintain source-code portability.",
+        "excerpt": "How engineering and product leaders evaluate build-versus-buy trade-offs, retire legacy modular risk incrementally, and maintain source-code portability.",
         "coverImage": {
           "id": 41,
           "alt": "Clean enterprise software engineering workstation visual",
@@ -55104,7 +55269,7 @@
             "externalId": "cat-saas-platforms",
             "name": "SaaS Platforms",
             "slug": "saas-platforms",
-            "description": "Multi-tenant software products, CoVision Lattice Studio design systems, and BI telemetry hubs.",
+            "description": "Multi-tenant software products, CoVision Design System Studio design systems, and BI telemetry hubs.",
             "parentCategory": null,
             "updatedAt": "2026-12-03T10:59:24.324Z",
             "createdAt": "2026-12-03T05:44:38.760Z"
@@ -55642,7 +55807,7 @@
             "externalId": "cat-saas-platforms",
             "name": "SaaS Platforms",
             "slug": "saas-platforms",
-            "description": "Multi-tenant software products, CoVision Lattice Studio design systems, and BI telemetry hubs.",
+            "description": "Multi-tenant software products, CoVision Design System Studio design systems, and BI telemetry hubs.",
             "parentCategory": null,
             "updatedAt": "2026-12-03T10:59:24.324Z",
             "createdAt": "2026-12-03T05:44:38.760Z"
@@ -56602,7 +56767,7 @@
         "externalId": "cat-saas-platforms",
         "name": "SaaS Platforms",
         "slug": "saas-platforms",
-        "description": "Multi-tenant software products, CoVision Lattice Studio design systems, and BI telemetry hubs.",
+        "description": "Multi-tenant software products, CoVision Design System Studio design systems, and BI telemetry hubs.",
         "parentCategory": null,
         "updatedAt": "2026-12-03T10:59:24.324Z",
         "createdAt": "2026-12-03T05:44:38.760Z"
@@ -57046,8 +57211,8 @@
       },
       {
         "id": 76,
-        "alt": "CoVision Lattice token foundry and component style guide studio",
-        "caption": "Referenced in CoVision Lattice Studio SaaS product card",
+        "alt": "CoVision Design System token foundry and component style guide studio",
+        "caption": "Referenced in CoVision Design System Studio SaaS product card",
         "sourcePath": "/cms-media/senior_image_catalog_08_UX_UI_Design_Systems_02_coui_token_foundry_and_style_gu.webp",
         "sha256": "def2f220ec37059115b3b9490a1f457dca240d301de008e9b281b89de7df9e6b",
         "originalSizeBytes": 37766,
@@ -58091,7 +58256,7 @@
       },
       {
         "id": 50,
-        "alt": "CoVision Lattice design system tokens and component workspace",
+        "alt": "CoVision Design System design system tokens and component workspace",
         "caption": "UX/UI Design editorial showcase image",
         "sourcePath": "/cms-media/images_services_ux_ui_design.webp",
         "sha256": "fe758b349bbb10b3952e2a9ee531a876f8245a9f887c2fa07acb08c4d50facb8",

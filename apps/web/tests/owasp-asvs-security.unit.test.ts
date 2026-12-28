@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { sanitizeLinkUrl, serializeJsonLdSafe } from '../src/lib/security'
+import { extractClientIp } from '../src/server/observability/correlation'
 
 const WEB_ROOT = path.resolve(__dirname, '..')
 
@@ -82,5 +83,39 @@ describe('OWASP ASVS Pre-Launch Security Invariants (#112 / L10)', () => {
       'utf8',
     )
     expect(deliveryBand).not.toContain('localhost:8081')
+  })
+
+  it('hardens client IP extraction against spoofed X-Forwarded-For headers and supports static-mode /api/ready', () => {
+    const vercelReq = new Request('https://covisioninfotech.com/api/leads', {
+      headers: {
+        'x-forwarded-for': '1.2.3.4, 9.9.9.9',
+        'x-vercel-forwarded-for': '198.51.100.42',
+      },
+    })
+    expect(extractClientIp(vercelReq)).toBe('198.51.100.42')
+
+    const spoofedChainReq = new Request('https://covisioninfotech.com/api/leads', {
+      headers: {
+        'x-forwarded-for': 'spoofed-garbage, 203.0.113.7, 198.51.100.88',
+      },
+    })
+    expect(extractClientIp(spoofedChainReq)).toBe('198.51.100.88')
+
+    const malformedReq = new Request('https://covisioninfotech.com/api/leads', {
+      headers: {
+        'x-forwarded-for': 'not-an-ip-injection; DROP TABLE',
+      },
+    })
+    expect(extractClientIp(malformedReq)).toBe('127.0.0.1')
+
+    const readyRoute = fs.readFileSync(path.join(WEB_ROOT, 'src/routes/api/ready.ts'), 'utf8')
+    expect(readyRoute).toContain("mode: 'static-snapshot'")
+    expect(readyRoute).toContain("mode: 'static-snapshot-with-db'")
+
+    const securityHelpers = fs.readFileSync(
+      path.join(WEB_ROOT, 'src/server/db/security-helpers.ts'),
+      'utf8',
+    )
+    expect(securityHelpers).toContain('crypto.randomBytes(32)')
   })
 })

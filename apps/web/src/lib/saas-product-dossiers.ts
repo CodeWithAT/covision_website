@@ -35,6 +35,7 @@ export interface SaasProductDossier {
   deploymentOptions: string[]
   demoWalkthrough: string
   supportRouteNote: string
+  documentationScope: string[]
   keyComparisonPoints: string[]
   integrations: ProductIntegrationItem[]
   onboardingSteps: ProductOnboardingStep[]
@@ -63,6 +64,12 @@ const DOSSIERS: Record<string, SaasProductDossier> = {
       'Live walkthrough showing the full-width Kanban ticket workflow, TipTap structured internal notes & replies, instant Elastic Search lookup, MCP approval hooks, and Razorpay subscription checkout.',
     supportRouteNote:
       'Guided firm onboarding covering role-based permissions (RBAC), Elastic Search index setup, OAuth policies, and automated subscription billing.',
+    documentationScope: [
+      'Multi-tenant PostgreSQL schema isolation & Drizzle ORM migration handbook',
+      'OAuth 2.0 & Redis RBAC session architecture reference',
+      'Model Context Protocol (MCP) in-app API key & approval webhook specification',
+      'Elastic Search indexing runbook & Razorpay billing reconciliation guide',
+    ],
     keyComparisonPoints: [
       'Full-width Kanban workflow engine with role-based assignments',
       'Contained scrollable messaging + TipTap rich-text notes & replies',
@@ -189,6 +196,12 @@ const DOSSIERS: Record<string, SaasProductDossier> = {
       'Walkthrough covering visual ATS hiring stages, candidate-to-employee onboarding conversion, attendance & leave approval hierarchies, and RBAC department controls.',
     supportRouteNote:
       'Includes Docker deployment manifests, CircleCI/Vercel pipeline setup, and HR team onboarding guides.',
+    documentationScope: [
+      'Hono.js REST API reference & Drizzle ORM relational employee/ATS schema guide',
+      'Granular department RBAC permission matrix & leave approval workflow docs',
+      'Docker Compose, CircleCI & Vercel staged deployment runbook',
+      'CSV/spreadsheet migration templates & payroll export field mapping specs',
+    ],
     keyComparisonPoints: [
       'Visual Applicant Tracking System (ATS) hiring & offer pipelines',
       'Digital onboarding checklists, employee directory & RBAC',
@@ -314,6 +327,12 @@ const DOSSIERS: Record<string, SaasProductDossier> = {
       'Backend architecture walkthrough inspecting Hono.js REST API endpoints, Drizzle ORM ACID PostgreSQL ledger schemas, Redis NAV cache invalidation, and Docker deployment parity.',
     supportRouteNote:
       'Delivered with clean TypeScript API contracts, schema migration tooling, Redis cache runbooks, and Docker container configurations.',
+    documentationScope: [
+      'Type-safe Hono.js REST API contract specification for orders & portfolio queries',
+      'PostgreSQL ACID transaction & Drizzle ORM financial ledger modeling guide',
+      'Redis NAV & scheme metadata caching / invalidation operations runbook',
+      'Containerized Docker deployment & backup/recovery architecture manual',
+    ],
     keyComparisonPoints: [
       'High-throughput type-safe Hono.js + TypeScript RESTful APIs',
       'ACID-compliant PostgreSQL financial modeling via Drizzle ORM',
@@ -424,6 +443,11 @@ const FALLBACK_DOSSIER: SaasProductDossier = {
   deploymentOptions: ['Dedicated Cloud VPC (AWS / Azure / GCP)', 'Guided Enterprise Onboarding'],
   demoWalkthrough: 'Live guided walkthrough tailored to your operational workflows and integration requirements.',
   supportRouteNote: 'Direct access to CoVision engineering leads during discovery, onboarding, and post-launch support.',
+  documentationScope: [
+    'Architecture overview & security boundary specification',
+    'API authentication & signed webhook reference',
+    'Deployment, backup & operational handover runbook',
+  ],
   keyComparisonPoints: [
     'Modular API-first enterprise architecture',
     'Isolated tenant deployment & private data boundaries',

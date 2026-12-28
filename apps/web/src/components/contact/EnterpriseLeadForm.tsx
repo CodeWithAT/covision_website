@@ -121,9 +121,13 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
   const [company, setCompany] = useState('')
 
   const [serviceInterest, setServiceInterest] = useState(defaultService)
+  const [projectTimeline, setProjectTimeline] = useState('')
+  const [projectBudget, setProjectBudget] = useState('')
   const [selectedProduct, setSelectedProduct] = useState(resolvedDefaultProduct)
   const [technicalTopic, setTechnicalTopic] = useState('')
   const [partnerType, setPartnerType] = useState('')
+  const [partnerGeography, setPartnerGeography] = useState('')
+  const [supportCategory, setSupportCategory] = useState('')
   const [supportImpact, setSupportImpact] = useState('')
   const [showSlotPicker, setShowSlotPicker] = useState(false)
   const [selectedDayIso, setSelectedDayIso] = useState('')
@@ -258,6 +262,9 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
 
     if (intent === 'project') {
       computedServiceInterest = `[Project] ${serviceInterest.trim() || 'General Software / AI Project'}`
+      if (projectTimeline) metaPairs.push(`Timeline: ${projectTimeline}`)
+      if (projectBudget) metaPairs.push(`Budget: ${projectBudget}`)
+      computedBudgetSlot = [projectTimeline, projectBudget].filter(Boolean).join(' · ')
     } else if (intent === 'demo') {
       const prod = selectedProduct.trim() || serviceInterest.trim() || 'Full CoVision SaaS Suite'
       computedServiceInterest = `[Demo] ${prod}`
@@ -271,12 +278,18 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
       const pType = partnerType.trim() || 'Ecosystem Partnership'
       computedServiceInterest = `[Partnership] ${pType}`
       metaPairs.push(`Partner Type: ${pType}`)
+      if (partnerGeography) {
+        metaPairs.push(`Geography: ${partnerGeography}`)
+        computedBudgetSlot = partnerGeography
+      }
     } else if (intent === 'support') {
       const prod = selectedProduct.trim() || serviceInterest.trim() || 'Existing Platform / Service'
       computedServiceInterest = `[Support] ${prod}`
-      computedBudgetSlot = supportImpact.trim() || 'Standard Priority'
       metaPairs.push(`Product/Service: ${prod}`)
+      if (supportCategory) metaPairs.push(`Issue Category: ${supportCategory}`)
       if (supportImpact) metaPairs.push(`Impact: ${supportImpact}`)
+      computedBudgetSlot =
+        [supportCategory, supportImpact.trim()].filter(Boolean).join(' · ') || 'Standard Priority'
     }
     if (formattedCallSlot) {
       metaPairs.push(`Requested Call Slot: ${formattedCallSlot}`)
@@ -400,8 +413,12 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
       setWorkEmail('')
       setPhone('')
       setCompany('')
+      setProjectTimeline('')
+      setProjectBudget('')
       setTechnicalTopic('')
       setPartnerType('')
+      setPartnerGeography('')
+      setSupportCategory('')
       setSupportImpact('')
       setShowSlotPicker(false)
       setSelectedDayIso('')
@@ -740,6 +757,130 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
             </div>
           ) : null}
         </div>
+
+        {/* Intent-specific structured context row (Roadmap Section 9.2 & 14) */}
+        {intent === 'project' ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="space-y-1">
+              <label htmlFor="lead-timeline" className={LABEL_CLASS}>
+                Expected Timeline
+              </label>
+              <select
+                id="lead-timeline"
+                name="projectTimeline"
+                value={projectTimeline}
+                onChange={(e) => {
+                  setProjectTimeline(e.target.value)
+                  handleFieldChange()
+                }}
+                className={`${INPUT_BASE} border-slate-200`}
+              >
+                <option value="">Select timeline (optional)</option>
+                <option value="Immediate (< 1 month)">Immediate (&lt; 1 month)</option>
+                <option value="1–3 months">1–3 months</option>
+                <option value="3–6 months">3–6 months</option>
+                <option value="6+ months / Planning">6+ months / Planning</option>
+              </select>
+            </div>
+            <div className="space-y-1">
+              <label htmlFor="lead-budget" className={LABEL_CLASS}>
+                Budget Range (Optional)
+              </label>
+              <select
+                id="lead-budget"
+                name="projectBudget"
+                value={projectBudget}
+                onChange={(e) => {
+                  setProjectBudget(e.target.value)
+                  handleFieldChange()
+                }}
+                className={`${INPUT_BASE} border-slate-200`}
+              >
+                <option value="">Prefer not to say</option>
+                <option value="Under $25k">Under $25k</option>
+                <option value="$25k – $75k">$25k – $75k</option>
+                <option value="$75k – $150k">$75k – $150k</option>
+                <option value="$150k+">$150k+</option>
+                <option value="To be scoped during discovery">To be scoped during discovery</option>
+              </select>
+            </div>
+          </div>
+        ) : null}
+
+        {intent === 'partner' ? (
+          <div className="space-y-1">
+            <label htmlFor="lead-partnerGeography" className={LABEL_CLASS}>
+              Geography / Region
+            </label>
+            <select
+              id="lead-partnerGeography"
+              name="partnerGeography"
+              value={partnerGeography}
+              onChange={(e) => {
+                setPartnerGeography(e.target.value)
+                handleFieldChange()
+              }}
+              className={`${INPUT_BASE} border-slate-200`}
+            >
+              <option value="">Select target region (optional)</option>
+              <option value="India & APAC">India &amp; APAC</option>
+              <option value="United Kingdom & Europe">United Kingdom &amp; Europe</option>
+              <option value="North America">North America</option>
+              <option value="Middle East & Africa">Middle East &amp; Africa</option>
+              <option value="Global / Multi-Region">Global / Multi-Region</option>
+            </select>
+          </div>
+        ) : null}
+
+        {intent === 'support' ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="space-y-1">
+              <label htmlFor="lead-supportProduct" className={LABEL_CLASS}>
+                Product / Service
+              </label>
+              <select
+                id="lead-supportProduct"
+                name="supportProduct"
+                value={selectedProduct}
+                onChange={(e) => {
+                  setSelectedProduct(e.target.value)
+                  handleFieldChange()
+                }}
+                className={`${INPUT_BASE} border-slate-200`}
+              >
+                <option value="">Select product or service</option>
+                {Array.from(new Set([...productOptions, ...serviceOptions])).map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="space-y-1">
+              <label htmlFor="lead-supportCategory" className={LABEL_CLASS}>
+                Issue Category
+              </label>
+              <select
+                id="lead-supportCategory"
+                name="supportCategory"
+                value={supportCategory}
+                onChange={(e) => {
+                  setSupportCategory(e.target.value)
+                  handleFieldChange()
+                }}
+                className={`${INPUT_BASE} border-slate-200`}
+              >
+                <option value="">Select issue category</option>
+                <option value="Account & Access">Account &amp; Access</option>
+                <option value="Bug / Functional Issue">Bug / Functional Issue</option>
+                <option value="API / Integration">API / Integration</option>
+                <option value="Performance / Availability">Performance / Availability</option>
+                <option value="Billing & Commercial">Billing &amp; Commercial</option>
+                <option value="General Support">General Support</option>
+              </select>
+            </div>
+          </div>
+        ) : null}
 
         {/* Row 4: Compact Message Box */}
         <div className="space-y-1">

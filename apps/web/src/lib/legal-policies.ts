@@ -210,20 +210,32 @@ export function getLegalPolicyTemplate(
           id: 'written-agreements',
           heading: '2. Written Agreements Govern Paid Services & Software',
           paragraphs: [
-            'All engineering engagements, software licenses, hosting boundaries, intellectual property assignments, support hours, currency, invoicing terms, and response commitments are governed strictly by a mutually executed Master Services Agreement, Statement of Work, or Order Form.',
+            'All engineering engagements, software licenses, hosting boundaries, intellectual property assignments, support hours, currency (USD, EUR, GBP, or INR), invoicing terms, and response commitments are governed strictly by a mutually executed Master Services Agreement, Statement of Work, or Order Form.',
             'Where indicative price brackets, pilot ranges, or illustrative roadmap previews are shown on product or service pages, final commercial terms are confirmed in writing after technical scoping.',
           ],
         },
         {
+          id: 'saas-product-terms',
+          heading: '3. SaaS Product Evaluation & Licensing Summary',
+          paragraphs: [
+            'CoVision Infotech SaaS platforms (including Multi-Tenant CRM, Enterprise HRMS & ATS, and Wealthfound FinTech Infrastructure) are licensed on a scoped subscription or dedicated deployment basis under written customer agreements.',
+          ],
+          bullets: [
+            'Customer Data Ownership: Customers retain ownership of their business and operational data entered into licensed environments.',
+            'Tenant Isolation & Deployment Boundaries: Shared multi-tenant or private VPC deployment boundaries, backup cadences, and data export paths are specified in the executed Order Form.',
+            'Evaluation & Demo Sandboxes: Guided walkthroughs and evaluation sandboxes are provided strictly for assessment and must not be loaded with live regulated production data unless covered by a signed agreement.',
+          ],
+        },
+        {
           id: 'intellectual-property',
-          heading: '3. Intellectual Property & Acceptable Use',
+          heading: '4. Intellectual Property & Acceptable Use',
           paragraphs: [
             `All original copy, interface designs, trademarks, diagrams, and technical publications on this site remain the property of ${legalEntity} or their respective owners. Automated scraping, disruptive load testing, unauthorized probing of administrative routes, or misuse of inquiry forms is prohibited.`,
           ],
         },
         {
           id: 'contact-and-updates',
-          heading: '4. Inquiries & Policy Updates',
+          heading: '5. Inquiries & Policy Updates',
           paragraphs: [
             `Questions regarding commercial contracting terms or website usage can be sent to ${contactEmail}. We may update these terms as services, legal counsel guidance, and regulatory requirements evolve.`,
           ],

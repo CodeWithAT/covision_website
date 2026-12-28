@@ -7,6 +7,7 @@ import { ChevronDown } from 'lucide-react'
 import { serializeJsonLdSafe } from '@covision/shared'
 import { LexicalRenderer } from '../components/LexicalRenderer'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
+import { ContinueExploringStrip } from '../components/shared/ContinueExploringStrip'
 import { CmsEmptyState } from '../components/ui/CmsStates'
 import { HoverArrow } from '../components/ui/HoverArrow'
 import { SafeMediaImage } from '../components/ui/SafeMediaImage'
@@ -718,6 +719,18 @@ function SaaSDetailPage() {
                   <p className="text-xs sm:text-sm text-[#425466] dark:text-slate-300 leading-relaxed">
                     {dossier.supportRouteNote}
                   </p>
+                  {dossier.documentationScope && dossier.documentationScope.length > 0 ? (
+                    <div className="pt-2 space-y-1.5">
+                      <div className="font-mono text-[0.65625rem] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">
+                        Documentation Pack Contents (Shared Under Onboarding / NDA)
+                      </div>
+                      <ul className="list-disc pl-4 space-y-1 text-xs text-slate-600 dark:text-slate-300">
+                        {dossier.documentationScope.map((docItem) => (
+                          <li key={docItem}>{docItem}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
                 </div>
                 <div className="pt-2 flex flex-wrap items-center gap-4">
                   <SmartLink
@@ -814,6 +827,8 @@ function SaaSDetailPage() {
             </div>
           </section>
         ) : null}
+
+        <ContinueExploringStrip contextTitle="Recently Viewed Products & Solutions" />
       </div>
     </div>
   )

@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { sql } from 'drizzle-orm'
-import { getCmsBaseUrl } from '../../server/cms-client'
+import { getCmsBaseUrl, isStaticCmsFallbackEnabled } from '../../server/cms-client'
 import { checkAppDbHealth, getAppDb } from '../../server/db'
 import { attachCorrelationHeader, resolveCorrelationId } from '../../server/observability/correlation'
 import { writeStructuredLog } from '../../server/observability/logger'
@@ -21,6 +21,31 @@ export const Route = createFileRoute('/api/ready')({
           )
         }
 
+        const staticMode = isStaticCmsFallbackEnabled()
+        const hasDatabase = Boolean(process.env.DATABASE_URL || process.env.APP_DATABASE_URL)
+
+        if (staticMode && !hasDatabase) {
+          return Response.json(
+            {
+              ok: true,
+              status: 'ready',
+              mode: 'static-snapshot',
+              checks: {
+                covision_app: {
+                  up: false,
+                  mode: 'unconfigured',
+                },
+                cms: {
+                  up: true,
+                  mode: 'snapshot',
+                },
+              },
+              correlationId,
+            },
+            { status: 200, headers },
+          )
+        }
+
         let appDbReady = false
         let tableCount = 0
         try {
@@ -35,6 +60,32 @@ export const Route = createFileRoute('/api/ready')({
             error: error instanceof Error ? error.message : String(error),
           })
           appDbReady = false
+        }
+
+        const schemaMigrated = tableCount >= 12
+
+        if (staticMode) {
+          const ready = appDbReady && schemaMigrated
+          return Response.json(
+            {
+              ok: ready,
+              status: ready ? 'ready' : 'not_ready',
+              mode: 'static-snapshot-with-db',
+              checks: {
+                covision_app: {
+                  up: appDbReady,
+                  schemaMigrated,
+                  tableCount,
+                },
+                cms: {
+                  up: true,
+                  mode: 'snapshot',
+                },
+              },
+              correlationId,
+            },
+            { status: ready ? 200 : 503, headers },
+          )
         }
 
         let cmsReady = false
@@ -53,7 +104,6 @@ export const Route = createFileRoute('/api/ready')({
           cmsReady = false
         }
 
-        const schemaMigrated = tableCount >= 12
         const ready = appDbReady && schemaMigrated && cmsReady
 
         return Response.json(

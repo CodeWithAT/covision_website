@@ -49,7 +49,7 @@ export const MobileQuickContactBar: React.FC = () => {
           href="/contact?intent=demo"
           className="min-h-[44px] inline-flex items-center justify-center rounded-md border border-slate-300 dark:border-[#3A506B] bg-white dark:bg-[#1C2541] hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 text-[#0A1628] dark:text-slate-100 text-xs font-semibold px-3 transition-colors"
         >
-          <span>Request demo</span>
+          <span>Request a demo</span>
         </SmartLink>
         <SmartLink
           href="/contact?intent=project"

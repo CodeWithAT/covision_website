@@ -84,7 +84,7 @@ const OPEN_ROLES: CareerRole[] = [
     summary:
       'Craft high-precision enterprise interfaces, interactive data visualizations, and accessible design systems powering CoVision client applications and SaaS suites.',
     highlights: [
-      'Evolve the CoVision Lattice design token system for crisp visual hierarchy and fluid micro-interactions',
+      'Evolve the CoVision design token system for crisp visual hierarchy and fluid micro-interactions',
       'Partner directly with frontend engineers to ship accessible, responsive UI components',
       'Translate complex AI, cloud, and analytics workflows into intuitive executive dashboards',
     ],

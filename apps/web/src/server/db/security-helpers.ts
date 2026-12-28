@@ -1,9 +1,27 @@
 import crypto from 'node:crypto'
 
-const FALLBACK_PEPPER = 'covision-app-local-dev-hash-pepper'
+const LOCAL_DEV_FALLBACK_PEPPER = 'covision-app-local-dev-hash-pepper'
+let ephemeralProdPepper: string | null = null
+let warnedMissingProdPepper = false
 
 function getHashPepper(): string {
-  return process.env.APP_HASH_PEPPER || process.env.CMS_WEBHOOK_SECRET || FALLBACK_PEPPER
+  const configured = process.env.APP_HASH_PEPPER?.trim() || process.env.CMS_WEBHOOK_SECRET?.trim()
+  if (configured) return configured
+
+  if (process.env.NODE_ENV === 'production') {
+    if (!ephemeralProdPepper) {
+      ephemeralProdPepper = crypto.randomBytes(32).toString('hex')
+    }
+    if (!warnedMissingProdPepper) {
+      warnedMissingProdPepper = true
+      console.warn(
+        '[security] APP_HASH_PEPPER is not set in production; using ephemeral per-process cryptographic entropy. Configure APP_HASH_PEPPER for stable cross-instance IP hashing.',
+      )
+    }
+    return ephemeralProdPepper
+  }
+
+  return LOCAL_DEV_FALLBACK_PEPPER
 }
 
 export function hashIpAddress(rawIp: string | null | undefined): string {

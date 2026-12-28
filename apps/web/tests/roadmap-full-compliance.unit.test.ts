@@ -489,4 +489,45 @@ describe('Roadmap Sections 4–20 & External Standards Full Sentence-Level Verif
     const healthApi = readWebFile('src/routes/api/health.ts')
     expect(healthApi).toContain("mode: 'static-snapshot-with-db'")
   })
+
+  it('Roadmap completion pass: verifies 10 deduplicated FAQs, /saas/$slug inline Recently Viewed & docs pack, full 5-intent form fields, governance currencies & escalation, SaaS terms, and clean snapshot', () => {
+    // Inline Recently Viewed + technical documentation scope on product detail pages
+    const saasSlug = readWebFile('src/routes/saas.$slug.tsx')
+    expect(saasSlug).toContain('ContinueExploringStrip')
+    expect(saasSlug).toContain('dossier.documentationScope')
+
+    // All 5 structured intent fields in EnterpriseLeadForm (timeline, budget, partner geography, support product & issue category)
+    const leadForm = readWebFile('src/components/contact/EnterpriseLeadForm.tsx')
+    expect(leadForm).toContain('id="lead-timeline"')
+    expect(leadForm).toContain('id="lead-budget"')
+    expect(leadForm).toContain('id="lead-partnerGeography"')
+    expect(leadForm).toContain('id="lead-supportProduct"')
+    expect(leadForm).toContain('id="lead-supportCategory"')
+
+    // International currency readiness + 3-tier support escalation ladder + SaaS terms summary
+    const gov = readWebFile('src/components/about/AboutGovernanceSection.tsx')
+    expect(gov).toContain('USD, EUR, GBP')
+    expect(gov).toContain('Support Model &amp; Escalation Path')
+    expect(gov).toContain('Tier 1 · Delivery Desk')
+    expect(gov).toContain('Tier 3 · Practice Leadership')
+
+    const legal = readWebFile('src/lib/legal-policies.ts')
+    expect(legal).toContain("id: 'saas-product-terms'")
+
+    // Expanded 10 deduplicated FAQs & clean raw cms-snapshot.json
+    const snapshot = JSON.parse(readWebFile('src/server/cms/cms-snapshot.json')) as {
+      collections: {
+        faqs: Array<{ question: string }>
+        technologies: Array<{ slug: string }>
+      }
+    }
+    expect(snapshot.collections.faqs.length).toBeGreaterThanOrEqual(10)
+    const faqQuestions = snapshot.collections.faqs.map((f) => f.question.toLowerCase())
+    expect(new Set(faqQuestions).size).toBe(faqQuestions.length)
+    expect(snapshot.collections.technologies.some((t) => t.slug === 'monolith')).toBe(false)
+
+    // .gitignore explicitly ignores .env.staging
+    const gitignore = readRepoFile('.gitignore')
+    expect(gitignore).toContain('.env.staging')
+  })
 })
