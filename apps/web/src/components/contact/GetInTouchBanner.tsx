@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useNavigate } from '@tanstack/react-router'
-import { ArrowUpRight, ShieldCheck, Sparkles } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 
 interface GetInTouchBannerProps {
   headline?: string
@@ -80,10 +80,9 @@ export const GetInTouchBanner: React.FC<GetInTouchBannerProps> = ({
 
         <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] text-xs font-semibold text-zinc-200 font-inter-tight border border-white/15">
-              <Sparkles className="size-3.5 text-[#7CD5C7]" aria-hidden="true" />
-              <span>Start Your Next Project</span>
-            </div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7CD5C7] font-inter-tight">
+              Start Your Next Project
+            </p>
 
             <h2 className="font-bricolage text-3xl sm:text-5xl lg:text-[3.35rem] font-semibold leading-[1.03] tracking-[-0.03em] text-white">
               {headline.includes("what's next") ? (
@@ -103,12 +102,9 @@ export const GetInTouchBanner: React.FC<GetInTouchBannerProps> = ({
               {description}
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-white/60 font-inter-tight">
-              <span className="flex items-center gap-1.5">
-                <ShieldCheck className="size-3.5 text-emerald-400" aria-hidden="true" />
-                Mutual Non-Disclosure (MNDA) Default
-              </span>
-            </div>
+            <p className="pt-1 text-xs text-slate-400 font-inter-tight">
+              Mutual Non-Disclosure (MNDA) available by default.
+            </p>
           </div>
 
           <div className="lg:col-span-5 font-inter-tight">

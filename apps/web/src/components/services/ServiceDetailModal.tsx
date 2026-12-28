@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { ArrowRight, CheckCircle2, Layers, X } from 'lucide-react'
+import { ArrowRight, X } from 'lucide-react'
 import type { ServiceDto } from '@covision/shared'
 import { LexicalRenderer } from '../LexicalRenderer'
 import { filterPublicTechnologies, sanitizePublicClaimText } from '../../lib/credibility-governance'
@@ -59,9 +59,8 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
             <X className="w-5 h-5" />
           </button>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0052cb]/10 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-slate-300 text-xs font-mono font-bold uppercase tracking-wider mb-3">
-            <Layers className="size-3.5" aria-hidden="true" />
-            <span>Practice {service.serviceNumber || '01'} • Enterprise Practice</span>
+          <div className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#0052cb] dark:text-[#7CD5C7] mb-2">
+            Practice {service.serviceNumber || '01'} · Enterprise Practice
           </div>
 
           <h2
@@ -99,9 +98,8 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
                     key={`${deliv.label}-${idx}`}
                     className="p-3.5 rounded-xl bg-white dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 space-y-1"
                   >
-                    <div className="flex items-center gap-1.5 font-bold text-sm text-slate-900 dark:text-white">
-                      <CheckCircle2 className="size-4 text-[#0052cb] dark:text-slate-200 shrink-0" aria-hidden="true" />
-                      <span>{sanitizePublicClaimText(deliv.label)}</span>
+                    <div className="font-bold text-sm text-slate-900 dark:text-white">
+                      {sanitizePublicClaimText(deliv.label)}
                     </div>
                     {deliv.detail ? (
                       <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{sanitizePublicClaimText(deliv.detail)}</p>

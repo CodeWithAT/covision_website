@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
-import { Calendar, MessageSquare } from 'lucide-react'
 import { COOKIE_BANNER_VISIBILITY_EVENT } from '../../lib/cookie-consent'
 import { HoverArrow } from '../ui/HoverArrow'
 import { SmartLink } from '../ui/SmartLink'
@@ -48,17 +47,15 @@ export const MobileQuickContactBar: React.FC = () => {
       <div className="mx-auto max-w-md grid grid-cols-2 gap-2.5">
         <SmartLink
           href="/contact?intent=demo"
-          className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 dark:border-[#3A506B] bg-white dark:bg-[#1C2541] hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 text-[#0A1628] dark:text-slate-100 text-xs font-semibold px-3 transition-colors"
+          className="min-h-[44px] inline-flex items-center justify-center rounded-md border border-slate-300 dark:border-[#3A506B] bg-white dark:bg-[#1C2541] hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 text-[#0A1628] dark:text-slate-100 text-xs font-semibold px-3 transition-colors"
         >
-          <Calendar className="size-3.5 text-[#0052cb] dark:text-slate-200 shrink-0" aria-hidden="true" />
           <span>Request demo</span>
         </SmartLink>
         <SmartLink
           href="/contact?intent=project"
-          className="group min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#7CD5C7] dark:hover:bg-[#91DFD3] dark:text-[#0B132B] text-xs font-semibold px-3 shadow-xs transition-colors"
+          className="group min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-md bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#7CD5C7] dark:hover:bg-[#91DFD3] dark:text-[#0B132B] text-xs font-semibold px-3 transition-colors"
         >
-          <MessageSquare className="size-3.5 shrink-0" aria-hidden="true" />
-          <span>Let&apos;s talk</span>
+          <span>Talk to Us</span>
           <HoverArrow />
         </SmartLink>
       </div>

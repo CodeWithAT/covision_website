@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
-import { AlertCircle, CheckCircle2, Loader2, Mail } from 'lucide-react'
+import { AlertCircle, Check, Loader2 } from 'lucide-react'
 import { trackAnalyticsEvent } from '../../lib/analytics'
 import { HoverArrow } from '../ui/HoverArrow'
 
@@ -93,10 +93,9 @@ export const NewsletterSignupCard: React.FC<NewsletterSignupCardProps> = ({
       }`}
     >
       <div className="space-y-2">
-        <div className="inline-flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-wider text-blue-400 dark:text-[#7CD5C7] font-semibold">
-          <Mail className="size-3.5" aria-hidden="true" />
-          <span>CoVision Architecture Dispatch</span>
-        </div>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0052cb] dark:text-[#7CD5C7]">
+          CoVision Architecture Dispatch
+        </p>
         <h3 className="font-bricolage text-xl sm:text-2xl font-bold">
           Subscribe to Executive &amp; AI Briefings
         </h3>
@@ -110,7 +109,7 @@ export const NewsletterSignupCard: React.FC<NewsletterSignupCardProps> = ({
           role="status"
           className="rounded-2xl bg-emerald-950/70 border border-emerald-500/40 px-4 py-3 flex items-start gap-2.5 text-xs sm:text-sm text-emerald-100"
         >
-          <CheckCircle2 className="size-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+          <Check className="size-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
           <span>
             Subscription queued cleanly (status:{' '}
             <code className="font-mono font-semibold">{statusData.status}</code>). Check your inbox to complete verification.

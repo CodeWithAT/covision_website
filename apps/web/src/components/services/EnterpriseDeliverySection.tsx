@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Building2, Check, CheckCircle2, ShieldCheck, Sparkles } from 'lucide-react'
 import { DEFAULT_PUBLIC_MEDIA_BASE_URL, formatMediaUrl } from '../../lib/media-url'
 import { HoverArrow } from '../ui/HoverArrow'
 import { SectionEyebrow } from '../ui/SectionEyebrow'
@@ -233,14 +232,13 @@ export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps>
           <button
             type="button"
             onClick={() => setActiveFilter('all')}
-            className={`shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+            className={`shrink-0 inline-flex items-center px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
               activeFilter === 'all'
                 ? 'bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B] shadow-sm dark:shadow-none'
                 : 'bg-white dark:bg-[#1C2541] text-neutral-700 dark:text-slate-300 hover:text-black dark:hover:text-[#7CD5C7] border border-ink-line hover:border-neutral-400 dark:hover:border-[#7CD5C7]/70'
             }`}
           >
-            <Sparkles className="size-3.5" aria-hidden="true" />
-            <span>All Delivery Governance Pillars</span>
+            All Delivery Governance Pillars
           </button>
 
           {DELIVERY_PILLARS.map((pillar) => {
@@ -389,24 +387,18 @@ export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps>
                 className="bg-white dark:bg-[#1C2541] rounded-3xl p-6 sm:p-7 stripe-card flex flex-col justify-between group"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[0.625rem] font-mono font-bold px-2.5 py-1 rounded-full bg-blue-50 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-slate-300 border border-blue-200/80 dark:border-[#3A506B]/85">
-                      {model.tag}
-                    </span>
-                    <Building2 className="size-4 text-neutral-400 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors" aria-hidden="true" />
-                  </div>
+                  <span className="inline-block mb-3 text-[0.625rem] font-mono font-bold px-2.5 py-1 rounded-full bg-blue-50 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-slate-300 border border-blue-200/80 dark:border-[#3A506B]/85">
+                    {model.tag}
+                  </span>
 
                   <h4 className="font-bricolage text-lg font-bold text-ink">{model.title}</h4>
                   <p className="text-xs text-neutral-600 dark:text-slate-300 mt-2 leading-relaxed">{model.description}</p>
 
-                  <div className="space-y-2 mt-5 pt-5 border-t border-ink-line/80">
+                  <ul className="list-disc pl-4 space-y-1.5 mt-5 pt-5 border-t border-ink-line/80 text-xs text-neutral-700 dark:text-slate-300">
                     {model.features.map((feature) => (
-                      <div key={feature} className="flex items-start gap-2 text-xs text-neutral-700 dark:text-slate-300">
-                        <Check className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
-                        <span>{feature}</span>
-                      </div>
+                      <li key={feature}>{feature}</li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-ink-line/80">
@@ -426,19 +418,12 @@ export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps>
         {/* Governance & IP Protection Ribbon */}
         <div className="mt-14 bg-white dark:bg-[#1C2541] rounded-3xl border border-ink-line shadow-xs overflow-hidden">
           <div className="p-7 sm:p-9 border-b border-ink-line">
-            <div className="flex items-start gap-4">
-              <div className="size-12 rounded-2xl bg-blue-50 dark:bg-[#3A506B]/45 flex items-center justify-center shrink-0 border border-blue-200/80 dark:border-[#3A506B]/85">
-                <ShieldCheck className="size-6 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
-              </div>
-              <div>
-                <h4 className="font-bricolage text-base sm:text-xl font-bold text-ink">
-                  Contractual Enterprise Governance, Security &amp; IP Protection
-                </h4>
-                <p className="text-xs sm:text-sm text-neutral-600 dark:text-slate-300 mt-1.5 font-normal leading-relaxed max-w-3xl">
-                  Enterprise solutions are designed around zero-trust principles, automated static &amp; integration checks, and client ownership of intellectual property as agreed in contract.
-                </p>
-              </div>
-            </div>
+            <h4 className="font-bricolage text-base sm:text-xl font-bold text-ink">
+              Contractual Enterprise Governance, Security &amp; IP Protection
+            </h4>
+            <p className="text-xs sm:text-sm text-neutral-600 dark:text-slate-300 mt-1.5 font-normal leading-relaxed max-w-3xl">
+              Enterprise solutions are designed around zero-trust principles, automated static &amp; integration checks, and client ownership of intellectual property as agreed in contract.
+            </p>
           </div>
 
           <div className="p-5 sm:p-7 bg-paper">
@@ -451,10 +436,9 @@ export const EnterpriseDeliverySection: React.FC<EnterpriseDeliverySectionProps>
               ].map((badge) => (
                 <span
                   key={badge}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white dark:bg-[#1C2541] text-neutral-700 dark:text-slate-200 text-xs font-semibold border border-ink-line shadow-2xs"
+                  className="px-3.5 py-2 rounded-full bg-white dark:bg-[#1C2541] text-neutral-700 dark:text-slate-200 text-xs font-semibold border border-ink-line shadow-2xs"
                 >
-                  <CheckCircle2 className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
-                  <span>{badge}</span>
+                  {badge}
                 </span>
               ))}
             </div>

@@ -2,17 +2,6 @@ import { useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { motion } from 'framer-motion'
-import {
-  Bot,
-  CheckCircle2,
-  Cpu,
-  Layers,
-  Lock,
-  ShieldCheck,
-  Sparkles,
-  UserCheck,
-  Workflow,
-} from 'lucide-react'
 import { PageBuilderBlockSchema, serializeJsonLdSafe, type PageBuilderBlock } from '@covision/shared'
 import { ArchitecturalContactSection } from '../components/contact/ArchitecturalContactSection'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
@@ -89,8 +78,6 @@ function classifyCapabilityCategory(heading: string): CapabilityFilter {
   return 'operations'
 }
 
-const AGENTIC_STEP_ICONS = [Cpu, Workflow, ShieldCheck]
-
 const AI_ARCHITECTURE_LAYERS = [
   {
     id: 'foundation',
@@ -103,7 +90,6 @@ const AI_ARCHITECTURE_LAYERS = [
       'Model-flexible routing so cost and speed match each task',
       'Designed to avoid external training on company files or customer records',
     ],
-    icon: Lock,
   },
   {
     id: 'workflows',
@@ -116,7 +102,6 @@ const AI_ARCHITECTURE_LAYERS = [
       'Clean CRM, ticketing, and database updates via approved APIs',
       'Personalized customer guidance backed by verified catalog data',
     ],
-    icon: Workflow,
   },
   {
     id: 'governance',
@@ -129,7 +114,6 @@ const AI_ARCHITECTURE_LAYERS = [
       'Traceable logs showing source records and output summaries',
       'Clear KPI tracking focused on saved hours and error reduction',
     ],
-    icon: UserCheck,
   },
 ]
 
@@ -140,7 +124,6 @@ function AiAutomationPage() {
   const publicMediaBaseUrl = chrome.publicMediaBaseUrl
   const activeLayer =
     AI_ARCHITECTURE_LAYERS.find((l) => l.id === activeLayerId) || AI_ARCHITECTURE_LAYERS[0]
-  const ActiveLayerIcon = activeLayer.icon
 
   const firstHeroParsed =
     Array.isArray(page?.sections) && page.sections[0]
@@ -253,9 +236,8 @@ function AiAutomationPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-dashed border-slate-200 dark:border-[#3A506B]/85">
                 <div className="p-4 rounded-xl bg-white dark:bg-[#1C2541] stripe-card">
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#0052cb] dark:text-slate-200 mb-1">
-                    <UserCheck className="size-3.5" aria-hidden="true" />
-                    <span>Human Oversight, Always</span>
+                  <div className="text-xs font-mono font-bold uppercase text-[#0052cb] dark:text-[#7CD5C7] mb-1">
+                    Human Oversight, Always
                   </div>
                   <p className="text-xs text-[#425466] dark:text-slate-300 leading-normal">
                     Your team stays in full control while AI handles routine research, drafting, and analysis behind the scenes.
@@ -263,9 +245,8 @@ function AiAutomationPage() {
                 </div>
 
                 <div className="p-4 rounded-xl bg-white dark:bg-[#1C2541] stripe-card">
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#0052cb] dark:text-slate-200 mb-1">
-                    <ShieldCheck className="size-3.5" aria-hidden="true" />
-                    <span>Private &amp; Secure by Design</span>
+                  <div className="text-xs font-mono font-bold uppercase text-[#0052cb] dark:text-[#7CD5C7] mb-1">
+                    Private &amp; Secure by Design
                   </div>
                   <p className="text-xs text-[#425466] dark:text-slate-300 leading-normal">
                     Your company files and customer data remain strictly private — never shared with outside public AI models.
@@ -279,35 +260,23 @@ function AiAutomationPage() {
           <div className="mt-14 pt-12 border-t border-slate-200/80 dark:border-[#3A506B]/85 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
             <div className="lg:col-span-5 flex flex-col gap-3">
               {AI_ARCHITECTURE_LAYERS.map((layer) => {
-                const Icon = layer.icon
                 const isSelected = layer.id === activeLayer.id
                 return (
                   <button
                     key={layer.id}
                     type="button"
                     onClick={() => setActiveLayerId(layer.id)}
-                    className={`text-left p-5 rounded-2xl border transition-all cursor-pointer flex items-start gap-3.5 ${
+                    className={`text-left p-5 rounded-2xl border transition-all cursor-pointer ${
                       isSelected
                         ? 'bg-white dark:bg-[#1C2541] border-[#0052cb] dark:border-[#7CD5C7]/55 shadow-md ring-1 ring-[#0052cb]/15 dark:ring-[#7CD5C7]/30'
                         : 'bg-white/80 dark:bg-[#1C2541] border-slate-200 dark:border-[#3A506B]/85 hover:border-slate-300 dark:hover:border-[#7CD5C7]/60'
                     }`}
                   >
-                    <div
-                      className={`size-10 rounded-xl flex items-center justify-center shrink-0 ${
-                        isSelected
-                          ? 'bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B]'
-                          : 'bg-blue-50 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-slate-200 border border-blue-100 dark:border-[#3A506B]/85'
-                      }`}
-                    >
-                      <Icon className="size-4.5" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <span className="font-mono text-[0.625rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-200">
-                        {layer.step}
-                      </span>
-                      <div className="font-bricolage text-base font-bold text-[#0A1628] dark:text-white mt-0.5">
-                        {layer.title}
-                      </div>
+                    <span className="font-mono text-[0.625rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
+                      {layer.step}
+                    </span>
+                    <div className="font-bricolage text-base font-bold text-[#0A1628] dark:text-white mt-1">
+                      {layer.title}
                     </div>
                   </button>
                 )
@@ -316,9 +285,8 @@ function AiAutomationPage() {
 
             <div className="lg:col-span-7 lg:sticky lg:top-24 self-start rounded-3xl bg-[#1C2541] border border-white/10 text-white p-7 sm:p-9 stripe-card-dark flex flex-col justify-between space-y-6">
               <div className="space-y-4">
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[0.6875rem] font-mono uppercase tracking-wider text-zinc-300">
-                  <ActiveLayerIcon className="size-3.5" aria-hidden="true" />
-                  <span>{activeLayer.step} • Enterprise AI Backbone</span>
+                <span className="inline-block font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-[#7CD5C7]">
+                  {activeLayer.step} · Enterprise AI Backbone
                 </span>
                 <h3 className="font-bricolage text-2xl sm:text-3xl font-bold text-white leading-tight">
                   {activeLayer.title}
@@ -326,14 +294,11 @@ function AiAutomationPage() {
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                   {activeLayer.summary}
                 </p>
-                <div className="space-y-2.5 pt-2">
+                <ul className="list-disc pl-4 space-y-2 pt-2 text-sm text-slate-100 marker:text-[#7CD5C7]">
                   {activeLayer.points.map((pt) => (
-                    <div key={pt} className="flex items-start gap-2.5 text-sm text-slate-100">
-                      <CheckCircle2 className="size-4 text-zinc-300 shrink-0 mt-0.5" aria-hidden="true" />
-                      <span>{pt}</span>
-                    </div>
+                    <li key={pt}>{pt}</li>
                   ))}
-                </div>
+                </ul>
               </div>
 
               <div className="pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
@@ -358,9 +323,8 @@ function AiAutomationPage() {
         <section id="generative-ai" className="py-20 md:py-24 bg-paper-deep border-b border-ink-line">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mb-12">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-300 bg-blue-50 dark:bg-[#3A506B]/45 px-3 py-1 rounded-full border border-blue-200/60 dark:border-[#3A506B]/85 inline-flex items-center gap-1.5 mb-3">
-                <Sparkles className="size-3" aria-hidden="true" />
-                <span>{genAiSol.badge || 'Generative AI'}</span>
+              <span className="inline-block text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#0052cb] dark:text-[#7CD5C7] mb-3">
+                {genAiSol.badge || 'Generative AI'}
               </span>
               <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-bold text-ink tracking-tight leading-[1.05]">
                 {genAiSol.title}
@@ -413,9 +377,8 @@ function AiAutomationPage() {
         <section className="py-20 md:py-24 bg-paper border-b border-ink-line">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mb-12">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-300 bg-blue-50 dark:bg-[#3A506B]/45 px-3 py-1 rounded-full border border-blue-200/60 dark:border-[#3A506B]/85 inline-flex items-center gap-1.5 mb-3">
-                <Bot className="size-3" aria-hidden="true" />
-                <span>{agenticSol.badge || 'Autonomous Agents'}</span>
+              <span className="inline-block text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#0052cb] dark:text-[#7CD5C7] mb-3">
+                {agenticSol.badge || 'Autonomous Agents'}
               </span>
               <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-bold text-ink tracking-tight leading-[1.05]">
                 {agenticSol.title}
@@ -466,20 +429,17 @@ function AiAutomationPage() {
 
             {agenticPipelineSteps.length > 0 ? (
               <div className={`grid ${getBalancedGridClass(agenticPipelineSteps.length, 3)} gap-6`}>
-                {agenticPipelineSteps.map((step, idx) => {
-                  const Icon = AGENTIC_STEP_ICONS[idx % AGENTIC_STEP_ICONS.length]
-                  return (
-                    <div key={`${step.title}-${idx}`} className="p-6 rounded-2xl bg-white dark:bg-[#1C2541] border border-ink-line shadow-xs">
-                      <div className="size-10 rounded-xl bg-blue-50 dark:bg-[#3A506B]/45 border border-blue-200/60 dark:border-[#3A506B]/85 flex items-center justify-center text-[#0052cb] dark:text-slate-200 mb-4">
-                        <Icon className="size-5" aria-hidden="true" />
-                      </div>
-                      <h3 className="font-bricolage text-base font-bold text-ink mb-2">
-                        {step.title}
-                      </h3>
-                      <p className="text-xs text-neutral-600 dark:text-slate-300 leading-relaxed">{step.description}</p>
-                    </div>
-                  )
-                })}
+                {agenticPipelineSteps.map((step, idx) => (
+                  <div key={`${step.title}-${idx}`} className="p-6 rounded-2xl bg-white dark:bg-[#1C2541] border border-ink-line shadow-xs">
+                    <span className="block font-mono text-[0.6875rem] font-semibold tracking-wider text-[#0052cb] dark:text-[#7CD5C7] mb-2">
+                      0{idx + 1}
+                    </span>
+                    <h3 className="font-bricolage text-base font-bold text-ink mb-2">
+                      {step.title}
+                    </h3>
+                    <p className="text-xs text-neutral-600 dark:text-slate-300 leading-relaxed">{step.description}</p>
+                  </div>
+                ))}
               </div>
             ) : null}
           </div>
@@ -492,9 +452,8 @@ function AiAutomationPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div>
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-300 bg-blue-50 dark:bg-[#3A506B]/45 px-3 py-1 rounded-full border border-blue-200/60 dark:border-[#3A506B]/85 inline-flex items-center gap-1.5 mb-3">
-                  <Layers className="size-3" aria-hidden="true" />
-                  <span>{capabilitiesSol.badge || 'Core AI Capabilities'}</span>
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#0052cb] dark:text-[#7CD5C7] mb-3">
+                  {capabilitiesSol.badge || 'Core AI Capabilities'}
                 </span>
                 <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-bold text-ink tracking-tight leading-[1.05]">
                   How Can We Help
@@ -580,21 +539,17 @@ function AiAutomationPage() {
                                 {lex.paragraphs[0] || ''}
                               </p>
                               {bullets.length > 0 ? (
-                                <ul className="space-y-1 pt-1">
+                                <ul className="list-disc pl-4 space-y-1 pt-1 text-xs text-neutral-600 dark:text-slate-300">
                                   {bullets.map((b, bIdx) => (
-                                    <li key={`${b}-${bIdx}`} className="flex items-start gap-2 text-xs text-neutral-600 dark:text-slate-300">
-                                      <CheckCircle2 className="size-3.5 text-[#0052cb] dark:text-slate-200 shrink-0 mt-0.5" aria-hidden="true" />
-                                      <span>{b}</span>
-                                    </li>
+                                    <li key={`${b}-${bIdx}`}>{b}</li>
                                   ))}
                                 </ul>
                               ) : null}
                             </div>
                           </div>
                           <div className="p-6 pt-0">
-                            <div className="pt-3.5 border-t border-ink-line flex items-center justify-between text-xs text-[#0052cb] dark:text-slate-200 font-semibold">
-                              <span>Enterprise AI Practice</span>
-                              <CheckCircle2 className="size-4" aria-hidden="true" />
+                            <div className="pt-3.5 border-t border-ink-line text-xs text-[#0052cb] dark:text-[#7CD5C7] font-semibold">
+                              Enterprise AI Practice
                             </div>
                           </div>
                         </motion.article>
@@ -636,9 +591,8 @@ function AiAutomationPage() {
                               />
                             </div>
                             <div className="p-7 sm:p-8">
-                              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-slate-300 text-xs font-mono font-bold uppercase tracking-wider mb-3">
-                                <Sparkles className="size-3 text-[#0052cb] dark:text-slate-300" aria-hidden="true" />
-                                <span>{isEng ? 'Core Engineering • Capability (g)' : 'Growth & Acquisition Engine'}</span>
+                              <div className="text-xs font-mono font-bold uppercase tracking-[0.14em] text-[#0052cb] dark:text-[#7CD5C7] mb-2">
+                                {isEng ? 'Core Engineering · Capability (g)' : 'Growth & Acquisition Engine'}
                               </div>
                               <h3 className="font-bricolage text-2xl sm:text-3xl font-bold text-ink mb-2 group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors">
                                 {cap.heading}
@@ -647,14 +601,11 @@ function AiAutomationPage() {
                                 {lex.paragraphs[0] || ''}
                               </p>
                               {bullets.length > 0 ? (
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2 list-disc pl-4 pt-1 text-xs font-medium text-neutral-700 dark:text-slate-300">
                                   {bullets.map((b, bIdx) => (
-                                    <div key={`${b}-${bIdx}`} className="flex items-start gap-2 text-xs font-medium text-neutral-700 dark:text-slate-300">
-                                      <CheckCircle2 className="size-4 text-[#0052cb] dark:text-slate-200 shrink-0 mt-0.5" aria-hidden="true" />
-                                      <span>{b}</span>
-                                    </div>
+                                    <li key={`${b}-${bIdx}`}>{b}</li>
                                   ))}
-                                </div>
+                                </ul>
                               ) : null}
                             </div>
                           </div>

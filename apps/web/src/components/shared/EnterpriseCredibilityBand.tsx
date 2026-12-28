@@ -1,14 +1,5 @@
 import React, { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import {
-  CheckCircle2,
-  Cpu,
-  Globe2,
-  Lock,
-  Quote,
-  ShieldCheck,
-  TrendingUp,
-} from 'lucide-react'
 import type { StatisticDto } from '@covision/shared'
 import { HoverArrow } from '../ui/HoverArrow'
 import { SectionEyebrow } from '../ui/SectionEyebrow'
@@ -29,7 +20,6 @@ interface ValuePillar {
   quote: string
   quoteAttribution: string
   outcomes: string[]
-  icon: typeof TrendingUp
 }
 
 const VALUE_PILLARS: ValuePillar[] = [
@@ -48,7 +38,6 @@ const VALUE_PILLARS: ValuePillar[] = [
       'Seamless upgrades with automated safety and verification checks',
       'Designed around clear business workflows, not complex maintenance overhead',
     ],
-    icon: TrendingUp,
   },
   {
     id: 'responsible-ai',
@@ -65,7 +54,6 @@ const VALUE_PILLARS: ValuePillar[] = [
       'Human-in-the-loop review checkpoints on every automated action',
       'Measurable time savings across support, operations, and reporting',
     ],
-    icon: Cpu,
   },
   {
     id: 'ip-governance',
@@ -82,7 +70,6 @@ const VALUE_PILLARS: ValuePillar[] = [
       'Mutual NDA executed prior to discovery and architecture workshops',
       'Direct collaboration with principal architects and engineering leads',
     ],
-    icon: Lock,
   },
   {
     id: 'global-scale',
@@ -99,7 +86,6 @@ const VALUE_PILLARS: ValuePillar[] = [
       'Unified product, engineering, QA, and cloud reliability under one partner',
       'Production-hardened workflows built to scale cleanly with demand',
     ],
-    icon: Globe2,
   },
 ]
 
@@ -127,7 +113,6 @@ export const EnterpriseCredibilityBand: React.FC<EnterpriseCredibilityBandProps>
 }) => {
   const [activeIndex, setActiveIndex] = useState(0)
   const active = VALUE_PILLARS[activeIndex] || VALUE_PILLARS[0]
-  const ActiveIcon = active.icon
 
   return (
     <section
@@ -171,41 +156,27 @@ export const EnterpriseCredibilityBand: React.FC<EnterpriseCredibilityBandProps>
           <div className="lg:col-span-5 flex flex-col gap-3">
             {VALUE_PILLARS.map((pillar, idx) => {
               const isSelected = idx === activeIndex
-              const Icon = pillar.icon
               return (
                 <button
                   key={pillar.id}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
                   aria-pressed={isSelected}
-                  className={`text-left rounded-2xl p-5 border transition-all duration-200 cursor-pointer flex items-start gap-4 ${
+                  className={`text-left rounded-2xl p-5 border transition-all duration-200 cursor-pointer ${
                     isSelected
                       ? 'bg-[#F8FAFC] dark:bg-[#1C2541] border-[#0052cb] dark:border-[#7CD5C7]/55 shadow-md shadow-blue-900/5 dark:shadow-none border-l-4'
                       : 'bg-white dark:bg-[#1C2541] border-slate-200/90 dark:border-[#3A506B]/85 hover:border-slate-300 dark:hover:border-[#7CD5C7]/60 hover:bg-slate-50/70 dark:hover:bg-[#1C2541]/70'
                   }`}
                 >
-                  <div
-                    className={`size-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                      isSelected
-                        ? 'bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B]'
-                        : 'bg-blue-50 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-slate-200 border border-blue-100 dark:border-[#3A506B]/85'
-                    }`}
-                  >
-                    <Icon className="size-4.5" aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[0.65625rem] font-bold uppercase tracking-[0.18em] text-[#0052cb] dark:text-slate-200">
-                        {pillar.number} • Pillar
-                      </span>
-                    </div>
-                    <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white mt-1">
-                      {pillar.category}
-                    </h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-1 line-clamp-2">
-                      {pillar.headline}
-                    </p>
-                  </div>
+                  <span className="font-mono text-[0.65625rem] font-bold uppercase tracking-[0.18em] text-[#0052cb] dark:text-[#7CD5C7]">
+                    {pillar.number} · Pillar
+                  </span>
+                  <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white mt-1">
+                    {pillar.category}
+                  </h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-1 line-clamp-2">
+                    {pillar.headline}
+                  </p>
                 </button>
               )
             })}
@@ -225,9 +196,8 @@ export const EnterpriseCredibilityBand: React.FC<EnterpriseCredibilityBandProps>
 
                 <div className="relative z-10 space-y-6">
                   <div className="flex items-center justify-between gap-4">
-                    <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[0.6875rem] font-mono uppercase tracking-[0.16em] text-zinc-300">
-                      <ActiveIcon className="size-3.5" aria-hidden="true" />
-                      <span>{active.category}</span>
+                    <span className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-[#7CD5C7]">
+                      {active.category}
                     </span>
                     <span className="font-mono text-xs text-slate-300">{active.number} / 04</span>
                   </div>
@@ -243,31 +213,24 @@ export const EnterpriseCredibilityBand: React.FC<EnterpriseCredibilityBandProps>
 
                   {/* Accenture-Inspired Editorial Serif Callout Quote */}
                   <blockquote className="rounded-2xl bg-white/[0.06] border-l-2 border-[#7CD5C7] p-5 space-y-2">
-                    <div className="flex items-start gap-3">
-                      <Quote className="size-5 text-[#7CD5C7] shrink-0 mt-1" aria-hidden="true" />
-                      <p className="font-editorial italic text-base sm:text-lg text-white/95 leading-relaxed">
-                        &ldquo;{active.quote}&rdquo;
-                      </p>
-                    </div>
-                    <cite className="block not-italic pl-8 text-[0.6875rem] font-mono uppercase tracking-wider text-zinc-400">
+                    <p className="font-editorial italic text-base sm:text-lg text-white/95 leading-relaxed">
+                      &ldquo;{active.quote}&rdquo;
+                    </p>
+                    <cite className="block not-italic text-[0.6875rem] font-mono uppercase tracking-wider text-zinc-400">
                       — {active.quoteAttribution}
                     </cite>
                   </blockquote>
 
-                  <div className="space-y-2.5 pt-1">
+                  <ul className="list-disc pl-4 space-y-2 pt-1 text-xs sm:text-sm text-slate-200 marker:text-[#7CD5C7]">
                     {active.outcomes.map((outcome) => (
-                      <div key={outcome} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200">
-                        <CheckCircle2 className="size-4 text-zinc-300 shrink-0 mt-0.5" aria-hidden="true" />
-                        <span>{outcome}</span>
-                      </div>
+                      <li key={outcome}>{outcome}</li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
 
                 <div className="relative z-10 mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
-                  <span className="inline-flex items-center gap-2 text-xs text-slate-300">
-                    <ShieldCheck className="size-4 text-emerald-400" aria-hidden="true" />
-                    <span>Designed around open cloud &amp; zero-trust principles</span>
+                  <span className="text-xs text-slate-300">
+                    Designed around open cloud &amp; zero-trust principles
                   </span>
                   <SmartLink
                     href="/contact"

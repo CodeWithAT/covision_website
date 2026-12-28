@@ -1,14 +1,5 @@
 import React, { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import {
-  CheckCircle2,
-  CloudCog,
-  Cpu,
-  Layers,
-  ShieldCheck,
-  Sparkles,
-  Users,
-} from 'lucide-react'
 import type { ServiceDto, TechnologyDto } from '@covision/shared'
 import { filterPublicTechnologies } from '../../lib/credibility-governance'
 import { HoverArrow } from '../ui/HoverArrow'
@@ -34,7 +25,6 @@ interface EngXPillar {
   techCategories: TechnologyDto['category'][]
   preferredServiceSlug: string
   fallbackHref: string
-  icon: typeof Cpu
 }
 
 const ENGX_PILLARS: EngXPillar[] = [
@@ -61,7 +51,6 @@ const ENGX_PILLARS: EngXPillar[] = [
     techCategories: ['backend', 'frontend'],
     preferredServiceSlug: 'software-engineering',
     fallbackHref: '/services',
-    icon: Layers,
   },
   {
     id: 'continuous-quality',
@@ -86,7 +75,6 @@ const ENGX_PILLARS: EngXPillar[] = [
     techCategories: ['devops', 'frontend'],
     preferredServiceSlug: 'application-development',
     fallbackHref: '/services',
-    icon: ShieldCheck,
   },
   {
     id: 'cloud-modernization',
@@ -111,7 +99,6 @@ const ENGX_PILLARS: EngXPillar[] = [
     techCategories: ['cloud', 'database', 'devops'],
     preferredServiceSlug: 'cloud-and-infrastructure',
     fallbackHref: '/services',
-    icon: CloudCog,
   },
   {
     id: 'ai-accelerated-sdlc',
@@ -136,7 +123,6 @@ const ENGX_PILLARS: EngXPillar[] = [
     techCategories: ['ai_data', 'backend'],
     preferredServiceSlug: 'ai-ml-integration',
     fallbackHref: '/ai',
-    icon: Sparkles,
   },
 ]
 
@@ -204,7 +190,6 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
   }, [technologies, activePillar])
 
   const serviceHref = matchedService ? `/services/${matchedService.slug}` : activePillar.fallbackHref
-  const ActiveIcon = activePillar.icon
 
   return (
     <section
@@ -243,7 +228,6 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
           {/* Left Pillar Selector Column */}
           <div className="lg:col-span-5 space-y-3">
             {ENGX_PILLARS.map((pillar) => {
-              const Icon = pillar.icon
               const isSelected = pillar.id === activePillar.id
               return (
                 <button
@@ -264,28 +248,13 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
                     />
                   ) : null}
 
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <span
-                        className={`inline-flex items-center justify-center size-9 rounded-xl border shrink-0 transition-colors ${
-                          isSelected
-                            ? 'bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B] border-[#0052cb] dark:border-[#7CD5C7]'
-                            : 'bg-blue-50/70 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-slate-200 border-blue-100 dark:border-[#3A506B]/85'
-                        }`}
-                      >
-                        <Icon className="size-4" aria-hidden="true" />
-                      </span>
-                      <div>
-                        <div className="font-mono text-[0.625rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-200">
-                          {pillar.code}
-                        </div>
-                        <h3 className="font-bricolage text-base sm:text-lg font-bold text-[#0A1628] dark:text-white leading-snug">
-                          {pillar.title}
-                        </h3>
-                      </div>
-                    </div>
+                  <div className="font-mono text-[0.625rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
+                    {pillar.code}
                   </div>
-                  <p className="text-xs sm:text-sm text-[#425466] dark:text-slate-300 mt-2.5 leading-relaxed">
+                  <h3 className="font-bricolage text-base sm:text-lg font-bold text-[#0A1628] dark:text-white leading-snug mt-1">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#425466] dark:text-slate-300 mt-2 leading-relaxed">
                     {pillar.tagline}
                   </p>
                 </button>
@@ -305,18 +274,13 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
                 className="rounded-3xl bg-[#1C2541] border border-white/10 text-white p-7 sm:p-9 stripe-card-dark space-y-7 relative overflow-hidden"
               >
                 <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex items-center justify-center size-10 rounded-xl bg-white/[0.06] border border-white/15 text-[#7CD5C7]">
-                      <ActiveIcon className="size-5" aria-hidden="true" />
+                  <div>
+                    <span className="text-[0.625rem] font-mono font-bold uppercase tracking-widest text-[#7CD5C7]">
+                      {activePillar.code} · Delivery Blueprint
                     </span>
-                    <div>
-                      <span className="text-[0.625rem] font-mono font-bold uppercase tracking-widest text-zinc-300">
-                        {activePillar.code} • Delivery Blueprint
-                      </span>
-                      <h3 className="font-bricolage text-xl sm:text-2xl font-bold text-white">
-                        {activePillar.title}
-                      </h3>
-                    </div>
+                    <h3 className="font-bricolage text-xl sm:text-2xl font-bold text-white mt-1">
+                      {activePillar.title}
+                    </h3>
                   </div>
 
                   {matchedService ? (
@@ -349,9 +313,8 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
                 {/* Squad Composition + Quality Gates */}
                 <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-white/10">
                   <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 space-y-2.5">
-                    <div className="flex items-center gap-2 text-[0.6875rem] font-mono font-bold uppercase tracking-wider text-zinc-300">
-                      <Users className="size-3.5" aria-hidden="true" />
-                      <span>Multidisciplinary Squad</span>
+                    <div className="text-[0.6875rem] font-mono font-bold uppercase tracking-wider text-zinc-300">
+                      Multidisciplinary Squad
                     </div>
                     <ul className="space-y-1.5">
                       {activePillar.podComposition.map((role) => (
@@ -364,9 +327,8 @@ export const EngineeringCapabilitiesBand: React.FC<EngineeringCapabilitiesBandPr
                   </div>
 
                   <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 space-y-2.5">
-                    <div className="flex items-center gap-2 text-[0.6875rem] font-mono font-bold uppercase tracking-wider text-emerald-300">
-                      <CheckCircle2 className="size-3.5" aria-hidden="true" />
-                      <span>Automated Quality Gates</span>
+                    <div className="text-[0.6875rem] font-mono font-bold uppercase tracking-wider text-emerald-300">
+                      Automated Quality Gates
                     </div>
                     <ul className="space-y-1.5">
                       {activePillar.qualityGates.map((gate) => (

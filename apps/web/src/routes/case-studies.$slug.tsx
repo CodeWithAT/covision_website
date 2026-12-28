@@ -2,7 +2,6 @@ import { createFileRoute, notFound } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { isPubliclyRenderable, serializeJsonLdSafe } from '@covision/shared'
 import { setResponseStatus } from '@tanstack/react-start/server'
-import { CheckCircle2, Layers, ShieldCheck, Users } from 'lucide-react'
 import { LexicalRenderer } from '../components/LexicalRenderer'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { CmsEmptyState } from '../components/ui/CmsStates'
@@ -200,38 +199,30 @@ function CaseStudyDetailPage() {
                 {
                   step: 'Discovery',
                   detail: 'Bottleneck profiling & API contract blueprint',
-                  icon: Layers,
                 },
                 {
                   step: 'Pod Delivery',
                   detail: 'Dedicated engineers building in bi-weekly increments',
-                  icon: Users,
                 },
                 {
                   step: 'Shift-Left QA',
                   detail: 'Automated regression & failover gate verification',
-                  icon: ShieldCheck,
                 },
                 {
                   step: 'Production Telemetry',
                   detail: 'Staged blue/green rollout & live operational monitoring',
-                  icon: CheckCircle2,
                 },
-              ].map((item) => {
-                const Icon = item.icon
-                return (
-                  <div
-                    key={item.step}
-                    className="rounded-2xl bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 p-3.5 space-y-1.5"
-                  >
-                    <div className="flex items-center gap-1.5 text-[0.6875rem] font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-200">
-                      <Icon className="size-3.5" aria-hidden="true" />
-                      <span>{item.step}</span>
-                    </div>
-                    <p className="text-xs text-[#425466] dark:text-slate-300 leading-relaxed">{item.detail}</p>
+              ].map((item, idx) => (
+                <div
+                  key={item.step}
+                  className="rounded-2xl bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 p-3.5 space-y-1.5"
+                >
+                  <div className="text-[0.6875rem] font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
+                    0{idx + 1} · {item.step}
                   </div>
-                )
-              })}
+                  <p className="text-xs text-[#425466] dark:text-slate-300 leading-relaxed">{item.detail}</p>
+                </div>
+              ))}
             </div>
           </section>
         ) : null}

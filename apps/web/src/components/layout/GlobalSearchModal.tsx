@@ -3,16 +3,10 @@ import { createPortal } from 'react-dom'
 import { useNavigate } from '@tanstack/react-router'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
-  ArrowRight,
-  BookOpen,
-  Building2,
   CornerDownLeft,
-  HelpCircle,
-  Layers,
   Loader2,
   RefreshCw,
   Search,
-  Sparkles,
   X,
 } from 'lucide-react'
 import {
@@ -31,24 +25,6 @@ interface GlobalSearchModalProps {
 const EMPTY_SEARCH_ITEMS: SearchIndexItem[] = []
 const emptySubscribe = () => () => {}
 let cachedSearchItems: SearchIndexItem[] | null = null
-
-function getCategoryIcon(category: SearchIndexItem['category']) {
-  switch (category) {
-    case 'Products':
-      return Sparkles
-    case 'Services':
-      return Layers
-    case 'Industries':
-      return Building2
-    case 'Work':
-      return ArrowRight
-    case 'Insights':
-      return BookOpen
-    case 'FAQs':
-    default:
-      return HelpCircle
-  }
-}
 
 export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onClose }) => {
   const navigate = useNavigate()
@@ -367,7 +343,6 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                 </div>
               ) : (
                 filteredItems.map((item, idx) => {
-                  const Icon = getCategoryIcon(item.category)
                   const isHighlighted = idx === clampedIndex
                   return (
                     <button
@@ -378,39 +353,21 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                       data-search-index={idx}
                       onMouseEnter={() => setActiveIndex(idx)}
                       onClick={() => handleSelectItem(item)}
-                      className={`w-full text-left px-3.5 py-3 rounded-xl border transition-colors flex items-start justify-between gap-3 cursor-pointer ${
+                      className={`w-full text-left px-4 py-3 rounded-lg border transition-colors flex items-start justify-between gap-4 cursor-pointer ${
                         isHighlighted
-                          ? 'bg-blue-50/75 dark:bg-[#3A506B]/45 border-blue-200/90 dark:border-[#3A506B]'
-                          : 'bg-white dark:bg-[#1C2541] border-transparent hover:bg-slate-50 dark:hover:bg-[#3A506B]/45'
+                          ? 'bg-slate-100/90 dark:bg-[#3A506B]/55 border-slate-200 dark:border-[#3A506B]'
+                          : 'bg-white dark:bg-[#1C2541] border-transparent hover:bg-slate-50 dark:hover:bg-[#3A506B]/40'
                       }`}
                     >
-                      <div className="flex items-start gap-3 min-w-0">
-                        <span
-                          className={`mt-0.5 size-8 rounded-lg flex items-center justify-center shrink-0 ${
-                            isHighlighted
-                              ? 'bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B]'
-                              : 'bg-slate-100 dark:bg-[#1C2541] text-[#0052cb] dark:text-slate-200'
-                          }`}
-                        >
-                          <Icon className="size-4" aria-hidden="true" />
-                        </span>
-                        <div className="min-w-0">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-bricolage text-sm font-bold text-[#0A1628] dark:text-slate-100">
-                              {item.title}
-                            </span>
-                            {item.badge ? (
-                              <span className="px-2 py-0.5 rounded-full bg-white dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 font-mono text-[0.625rem] font-semibold text-slate-600 dark:text-slate-300">
-                                {item.badge}
-                              </span>
-                            ) : null}
-                          </div>
-                          <p className="text-xs text-[#425466] dark:text-slate-300 line-clamp-1 mt-0.5">
-                            {item.description}
-                          </p>
+                      <div className="min-w-0">
+                        <div className="font-bricolage text-sm font-semibold text-[#0A1628] dark:text-slate-100">
+                          {item.title}
                         </div>
+                        <p className="text-xs text-[#425466] dark:text-slate-300 line-clamp-1 mt-0.5">
+                          {item.description}
+                        </p>
                       </div>
-                      <span className="font-mono text-[0.625rem] uppercase tracking-wider text-slate-600 dark:text-slate-300 shrink-0 mt-1">
+                      <span className="text-[0.6875rem] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400 shrink-0 mt-0.5">
                         {item.category}
                       </span>
                     </button>

@@ -1,6 +1,5 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { Award } from 'lucide-react'
 import type { TestimonialDto } from '@covision/shared'
 import { anonymizePendingTestimonial } from '../../lib/credibility-governance'
 import { getBalancedGridClass } from '../../lib/layout-grid'
@@ -19,10 +18,9 @@ export const TestimonialsAndProofSection: React.FC<TestimonialsAndProofSectionPr
     <section className="section-y bg-[#F8FAFC] dark:bg-[#0B132B] relative overflow-hidden border-t border-ink-line font-inter-tight">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-[#3A506B]/45 border border-blue-200 dark:border-[#3A506B]/85 text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-300">
-            <Award className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Client Perspectives</span>
-          </div>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0052cb] dark:text-[#7CD5C7]">
+            Client Perspectives
+          </p>
           <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0A1628] dark:text-white tracking-[-0.03em] leading-[1.08]">
             Executive Perspectives &amp;{' '}
             <span className="font-editorial italic font-normal text-[#0052cb] dark:text-[#7CD5C7]">

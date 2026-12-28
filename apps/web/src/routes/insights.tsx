@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { motion } from 'framer-motion'
-import { BookOpen, Cpu, FileText, Video } from 'lucide-react'
 import { serializeJsonLdSafe } from '@covision/shared'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { ContinueExploringStrip } from '../components/shared/ContinueExploringStrip'
@@ -137,9 +136,8 @@ function InsightsHubPage() {
         {/* Featured Digital Innovation & AI Hub Briefing Callout */}
         <div className="rounded-3xl bg-[#1C2541] border border-white/10 text-white p-6 sm:p-8 stripe-card-dark flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[0.6875rem] font-mono uppercase tracking-wider text-zinc-300">
-              <Cpu className="size-3.5" aria-hidden="true" />
-              <span>AI &amp; Digital Innovation Spotlight</span>
+            <span className="inline-block font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-[#7CD5C7]">
+              AI &amp; Digital Innovation Spotlight
             </span>
             <h2 className="font-bricolage text-2xl sm:text-3xl font-bold text-white leading-tight">
               From Idea to Supervised{' '}
@@ -263,18 +261,16 @@ function InsightsHubPage() {
                               />
                             </div>
                           ) : (
-                            <div className="h-28 bg-[#1C2541] border border-white/10 p-5 flex items-end justify-between text-white">
+                            <div className="h-28 bg-[#1C2541] border border-white/10 p-5 flex items-end text-white">
                               <span className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-zinc-300">
                                 CoVision Perspectives
                               </span>
-                              <BookOpen className="size-4 text-zinc-300" aria-hidden="true" />
                             </div>
                           )}
                           <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
                             <div className="space-y-2">
-                              <div className="inline-flex items-center gap-1.5 font-mono text-[0.6875rem] uppercase text-[#0052cb] dark:text-slate-200">
-                                <BookOpen className="size-3.5" aria-hidden="true" />
-                                <span>Article</span>
+                              <div className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-[#0052cb] dark:text-[#7CD5C7]">
+                                Article
                               </div>
                               <h2 className="font-bricolage text-xl font-bold text-ink group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors">
                                 {post.title}
@@ -319,9 +315,8 @@ function InsightsHubPage() {
                         href={`/videos/${vid.slug}`}
                         className="rounded-3xl bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 p-6 space-y-3 hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 transition-all"
                       >
-                        <div className="inline-flex items-center gap-1.5 font-mono text-[0.6875rem] uppercase text-[#0052cb] dark:text-slate-200">
-                          <Video className="size-3.5" aria-hidden="true" />
-                          <span>Video</span>
+                        <div className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-[#0052cb] dark:text-[#7CD5C7]">
+                          Video
                         </div>
                         <h3 className="font-bricolage text-xl font-bold text-ink">{vid.title}</h3>
                         <p className="text-sm text-neutral-600 dark:text-slate-300 line-clamp-3">{vid.summary}</p>
@@ -357,9 +352,8 @@ function InsightsHubPage() {
                         href={`/resources/${res.slug}`}
                         className="rounded-3xl bg-white dark:bg-[#1C2541] border border-neutral-200 dark:border-[#3A506B]/85 p-6 space-y-3 hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 transition-all"
                       >
-                        <div className="inline-flex items-center gap-1.5 font-mono text-[0.6875rem] uppercase text-[#0052cb] dark:text-slate-200">
-                          <FileText className="size-3.5" aria-hidden="true" />
-                          <span>{res.resourceType}</span>
+                        <div className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-[#0052cb] dark:text-[#7CD5C7]">
+                          {res.resourceType}
                         </div>
                         <h3 className="font-bricolage text-xl font-bold text-ink">{res.title}</h3>
                         <p className="text-sm text-neutral-600 dark:text-slate-300 line-clamp-3">{res.summary}</p>

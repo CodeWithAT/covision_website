@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
-import { AlertCircle, Calendar, CheckCircle2, ExternalLink, Loader2 } from 'lucide-react'
+import { AlertCircle, Calendar, Check, ExternalLink, Loader2 } from 'lucide-react'
 import type { SaaSProductDto, ServiceDto } from '@covision/shared'
 import { trackAnalyticsEvent } from '../../lib/analytics'
 import {
@@ -415,7 +415,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
         >
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 font-bricolage font-bold text-sm">
-              <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
+              <Check className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
               <span>Message sent — {successData.referenceCode}</span>
             </div>
             <button

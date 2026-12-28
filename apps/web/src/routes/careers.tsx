@@ -2,20 +2,7 @@ import { useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { AnimatePresence, motion } from 'framer-motion'
-import {
-  ArrowRight,
-  Briefcase,
-  CheckCircle2,
-  ChevronDown,
-  Clock,
-  Code2,
-  Cpu,
-  Globe2,
-  MapPin,
-  ShieldCheck,
-  Sparkles,
-  Users,
-} from 'lucide-react'
+import { ArrowRight, ChevronDown } from 'lucide-react'
 import { serializeJsonLdSafe } from '@covision/shared'
 import { ArchitecturalContactSection } from '../components/contact/ArchitecturalContactSection'
 import { Breadcrumbs } from '../components/ui/Breadcrumbs'
@@ -123,25 +110,21 @@ const OPEN_ROLES: CareerRole[] = [
 
 const CULTURE_PILLARS = [
   {
-    icon: Code2,
     title: 'Principal-Led Engineering Pods',
     description:
       'Work alongside seasoned architects in small, high-autonomy delivery teams with direct ownership of production systems.',
   },
   {
-    icon: Cpu,
     title: 'AI-Native Delivery Workflows',
     description:
       'Every stage of our SDLC blends Agile discipline with modern AI tooling, letting engineers focus on high-leverage design.',
   },
   {
-    icon: Globe2,
     title: 'Global Enterprise Impact',
     description:
       'Ship resilient software, SaaS platforms, and multi-cloud infrastructure deployed across international markets.',
   },
   {
-    icon: ShieldCheck,
     title: 'Craftsmanship Without Burnout',
     description:
       'Sustainable sprint cadences, clean architectural standards, continuous learning stipends, and transparent career growth.',
@@ -257,9 +240,8 @@ function CareersPage() {
             />
           </div>
           <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-mono uppercase tracking-[0.18em] text-zinc-300">
-              <Sparkles className="size-3.5" aria-hidden="true" />
-              <span>Careers at CoVision Infotech</span>
+            <div className="text-xs font-mono uppercase tracking-[0.18em] text-[#7CD5C7]">
+              Careers at CoVision Infotech
             </div>
 
             <h1 className="font-bricolage text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] leading-[1.03] text-white">
@@ -328,23 +310,20 @@ function CareersPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {CULTURE_PILLARS.map((pillar) => {
-              const Icon = pillar.icon
-              return (
-                <div
-                  key={pillar.title}
-                  className="rounded-2xl bg-white dark:bg-[#1C2541] stripe-card p-6 sm:p-7 space-y-4"
-                >
-                  <div className="size-11 rounded-xl bg-blue-50 dark:bg-[#3A506B]/45 border border-blue-100 dark:border-[#3A506B]/85 text-[#0052cb] dark:text-slate-200 flex items-center justify-center">
-                    <Icon className="size-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="font-bricolage text-xl font-bold text-[#0A1628] dark:text-white">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-sm text-[#425466] dark:text-slate-300 leading-relaxed">{pillar.description}</p>
-                </div>
-              )
-            })}
+            {CULTURE_PILLARS.map((pillar, idx) => (
+              <div
+                key={pillar.title}
+                className="rounded-2xl bg-white dark:bg-[#1C2541] stripe-card p-6 sm:p-7 space-y-3"
+              >
+                <span className="block font-mono text-[0.6875rem] font-semibold tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
+                  0{idx + 1}
+                </span>
+                <h3 className="font-bricolage text-xl font-bold text-[#0A1628] dark:text-white">
+                  {pillar.title}
+                </h3>
+                <p className="text-sm text-[#425466] dark:text-slate-300 leading-relaxed">{pillar.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -408,18 +387,13 @@ function CareersPage() {
                     className="w-full text-left p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer"
                   >
                     <div className="space-y-2">
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-600 dark:text-slate-300">
                         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-slate-300 text-[0.6875rem] font-mono font-semibold">
                           {role.department}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-xs text-slate-600 dark:text-slate-300">
-                          <MapPin className="size-3.5 text-slate-500 dark:text-slate-300" aria-hidden="true" />
-                          {role.location}
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-xs text-slate-600 dark:text-slate-300">
-                          <Clock className="size-3.5 text-slate-500 dark:text-slate-300" aria-hidden="true" />
-                          {role.employmentType} • {role.experience}
-                        </span>
+                        <span>{role.location}</span>
+                        <span className="text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
+                        <span>{role.employmentType} · {role.experience}</span>
                       </div>
                       <h3 className="font-bricolage text-xl sm:text-2xl font-bold text-[#0A1628] dark:text-white">
                         {role.title}
@@ -458,18 +432,9 @@ function CareersPage() {
                               <div className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-300 font-semibold">
                                 What You Will Own
                               </div>
-                              <ul className="space-y-2">
+                              <ul className="list-disc pl-4 space-y-2 text-sm text-slate-700 dark:text-slate-300">
                                 {role.highlights.map((item) => (
-                                  <li
-                                    key={item}
-                                    className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300"
-                                  >
-                                    <CheckCircle2
-                                      className="size-4 text-[#0052cb] dark:text-slate-200 shrink-0 mt-0.5"
-                                      aria-hidden="true"
-                                    />
-                                    <span>{item}</span>
-                                  </li>
+                                  <li key={item}>{item}</li>
                                 ))}
                               </ul>
                             </div>
@@ -495,7 +460,6 @@ function CareersPage() {
                                 href={`/contact?service=${encodeURIComponent(`Careers - ${role.title}`)}`}
                                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0052cb] hover:bg-[#003da8] text-white dark:bg-[#7CD5C7] dark:hover:bg-[#91DFD3] dark:text-[#0B132B] text-xs font-semibold shadow-sm transition-colors"
                               >
-                                <Briefcase className="size-3.5" aria-hidden="true" />
                                 <span>Apply for This Role</span>
                                 <ArrowRight className="size-3.5" aria-hidden="true" />
                               </SmartLink>
@@ -540,9 +504,8 @@ function CareersPage() {
           {/* Open Application Banner */}
           <div className="mt-12 rounded-3xl bg-[#0A1628] text-white p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-2 text-center md:text-left">
-              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-300">
-                <Users className="size-3.5" aria-hidden="true" />
-                <span>Don&apos;t see your exact role?</span>
+              <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#7CD5C7]">
+                Don&apos;t see your exact role?
               </div>
               <h3 className="font-bricolage text-2xl sm:text-3xl font-bold">
                 We always welcome exceptional architects and builders.

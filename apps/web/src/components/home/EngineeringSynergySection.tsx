@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
-import { CheckCircle2 } from 'lucide-react'
 import type { SynergyParsedData } from '../../lib/cms-section-adapters'
 import { sanitizePublicClaimText } from '../../lib/credibility-governance'
 import { HoverArrow } from '../ui/HoverArrow'
@@ -105,19 +104,13 @@ export const EngineeringSynergySection: React.FC<EngineeringSynergySectionProps>
                             : 'bg-[#F8FAFC] dark:bg-[#1C2541] text-slate-800 dark:text-slate-200 border-slate-200/90 dark:border-[#3A506B]/85 hover:border-[#0052cb]/45 dark:hover:border-[#7CD5C7]/70 hover:bg-white dark:hover:bg-[#3A506B]/60'
                         }`}
                       >
-                        <div className="flex items-center justify-between gap-2">
-                          <span
-                            className={`font-mono text-[0.625rem] font-bold uppercase tracking-wider ${
-                              isActive ? 'text-[#7CD5C7] dark:text-[#0B132B]' : 'text-[#0052cb] dark:text-[#7CD5C7]'
-                            }`}
-                          >
-                            0{idx + 1}
-                          </span>
-                          <CheckCircle2
-                            className={`size-3.5 ${isActive ? 'text-[#7CD5C7] dark:text-[#0B132B]' : 'text-slate-400 dark:text-slate-300'}`}
-                            aria-hidden="true"
-                          />
-                        </div>
+                        <span
+                          className={`font-mono text-[0.6875rem] font-semibold uppercase tracking-wider ${
+                            isActive ? 'text-[#7CD5C7] dark:text-[#0B132B]' : 'text-[#0052cb] dark:text-[#7CD5C7]'
+                          }`}
+                        >
+                          0{idx + 1}
+                        </span>
                         <div className="font-bricolage text-sm sm:text-base font-bold mt-1.5 leading-snug">
                           {sanitizePublicClaimText(stage.layer).replace(/^\d+\s*[•·-]\s*/, '')}
                         </div>

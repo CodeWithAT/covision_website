@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
-import { FileText } from 'lucide-react'
 import { serializeJsonLdSafe } from '@covision/shared'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { ContinueExploringStrip } from '../components/shared/ContinueExploringStrip'
@@ -144,9 +143,8 @@ function ResourcesIndexPage() {
                   href={`/resources/${res.slug}`}
                   className="rounded-3xl bg-white dark:bg-[#1C2541] stripe-card p-6 space-y-3"
                 >
-                  <div className="inline-flex items-center gap-1.5 font-mono text-[0.6875rem] uppercase text-[#0052cb] dark:text-slate-200">
-                    <FileText className="size-3.5" aria-hidden="true" />
-                    <span>{res.resourceType}</span>
+                  <div className="font-mono text-[0.6875rem] font-semibold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
+                    {res.resourceType}
                   </div>
                   <h2 className="font-bricolage text-xl font-bold text-ink">{res.title}</h2>
                   <p className="text-sm text-neutral-600 dark:text-slate-300 line-clamp-3">{res.summary}</p>

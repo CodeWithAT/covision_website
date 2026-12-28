@@ -1,16 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
-import {
-  CheckCircle2,
-  Clock,
-  FileText,
-  KeyRound,
-  Lock,
-  Mail,
-  Server,
-  Shield,
-  SlidersHorizontal,
-} from 'lucide-react'
 import { serializeJsonLdSafe } from '@covision/shared'
 import { ArchitecturalContactSection } from '../components/contact/ArchitecturalContactSection'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
@@ -25,25 +14,21 @@ import { fetchMediaAssetByFilename, fetchPublishedServices, fetchSiteChromeGloba
 const SECURITY_CONTROLS = [
   {
     title: 'Access & Secret Isolation',
-    icon: KeyRound,
     detail:
       'Role-scoped access boundaries, server-side environment secrets, and separation between local preview, staging, and production runtimes.',
   },
   {
     title: 'Encrypted Transport & Storage Boundaries',
-    icon: Lock,
     detail:
       'HTTPS transport encryption for public and administrative traffic, paired with provider-managed encrypted storage when provisioned in client cloud environments.',
   },
   {
     title: 'Code Review & Automated Verification',
-    icon: Shield,
     detail:
       'Peer pull-request review, static TypeScript/lint checks, automated test execution, and structured staging validation prior to release.',
   },
   {
     title: 'Input Validation & Endpoint Guards',
-    icon: Server,
     detail:
       'Schema-validated inquiry payloads, escaped HTML serialization, automated honeypot screening, and authenticated session validation on admin endpoints.',
   },
@@ -197,23 +182,20 @@ function SecurityTrustPage() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-            {SECURITY_CONTROLS.map((ctrl) => {
-              const Icon = ctrl.icon
-              return (
-                <div
-                  key={ctrl.title}
-                  className="rounded-2xl border border-slate-200 dark:border-[#3A506B]/85 bg-slate-50/70 dark:bg-[#1C2541] p-6 md:p-7"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-[#3A506B]/45 border border-blue-100 dark:border-[#3A506B]/85 flex items-center justify-center text-[#0052cb] dark:text-slate-200">
-                    <Icon className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-4 font-bricolage text-xl font-bold text-[#0A1628] dark:text-white">
-                    {ctrl.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{ctrl.detail}</p>
-                </div>
-              )
-            })}
+            {SECURITY_CONTROLS.map((ctrl, idx) => (
+              <div
+                key={ctrl.title}
+                className="rounded-2xl border border-slate-200 dark:border-[#3A506B]/85 bg-slate-50/70 dark:bg-[#1C2541] p-6 md:p-7"
+              >
+                <span className="block font-mono text-[0.6875rem] font-semibold tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
+                  0{idx + 1}
+                </span>
+                <h3 className="mt-2 font-bricolage text-xl font-bold text-[#0A1628] dark:text-white">
+                  {ctrl.title}
+                </h3>
+                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{ctrl.detail}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -232,10 +214,9 @@ function SecurityTrustPage() {
               <button
                 type="button"
                 onClick={openCookiePreferences}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0A1628] dark:bg-[#7CD5C7] px-5 py-2.5 text-xs font-semibold text-white dark:text-[#0B132B] hover:bg-[#0052cb] dark:hover:bg-[#91DFD3] transition-colors cursor-pointer"
+                className="inline-flex items-center rounded-full bg-[#0A1628] dark:bg-[#7CD5C7] px-5 py-2.5 text-xs font-semibold text-white dark:text-[#0B132B] hover:bg-[#0052cb] dark:hover:bg-[#91DFD3] transition-colors cursor-pointer"
               >
-                <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Update Consent Choices</span>
+                Update Consent Choices
               </button>
               <SmartLink
                 href="/legal/privacy-policy"
@@ -332,57 +313,48 @@ function SecurityTrustPage() {
             <p className="mt-3 text-sm md:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
               We welcome responsible vulnerability reports from researchers, partners, and customers. Please follow good-faith testing guidelines when evaluating our web properties:
             </p>
-            <ul className="mt-5 space-y-3 text-sm text-slate-700 dark:text-slate-300">
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-[#0052cb] dark:text-slate-200 shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Avoid destructive load testing, denial-of-service attempts, or automated spam submissions against production forms.</span>
+            <ul className="mt-5 list-disc pl-4 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+              <li>
+                Avoid destructive load testing, denial-of-service attempts, or automated spam submissions against production forms.
               </li>
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-[#0052cb] dark:text-slate-200 shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Do not access, copy, modify, or exfiltrate any third-party inquiry or customer data beyond minimal proof-of-concept verification.</span>
+              <li>
+                Do not access, copy, modify, or exfiltrate any third-party inquiry or customer data beyond minimal proof-of-concept verification.
               </li>
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-[#0052cb] dark:text-slate-200 shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Provide reproducible steps, affected URL, and impact summary while allowing reasonable remediation time prior to public disclosure.</span>
+              <li>
+                Provide reproducible steps, affected URL, and impact summary while allowing reasonable remediation time prior to public disclosure.
               </li>
             </ul>
           </div>
 
           <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] p-7 md:p-9 flex flex-col justify-between">
             <div>
-              <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-200">
+              <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
                 Security &amp; Incident Contact
               </div>
               <h3 className="mt-2 font-bricolage text-xl font-bold text-[#0A1628] dark:text-white">
                 Vulnerability &amp; security incident reporting
               </h3>
               <div className="mt-5 space-y-4 text-sm text-slate-600 dark:text-slate-300">
-                <div className="flex items-start gap-3">
-                  <Mail className="w-4 h-4 text-[#0052cb] dark:text-slate-200 shrink-0 mt-1" aria-hidden="true" />
-                  <div>
-                    <div className="font-semibold text-[#0A1628] dark:text-white">
-                      Primary Disclosure &amp; Incident Email
-                    </div>
-                    <a
-                      href={`mailto:${contactEmail}?subject=Security%20Disclosure%20or%20Incident%20Report`}
-                      className="text-[#0052cb] dark:text-slate-200 hover:underline font-medium"
-                    >
-                      {contactEmail}
-                    </a>
-                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                      For urgent suspected security incidents or vulnerability disclosures, prefix the subject with{' '}
-                      <code className="font-mono">[SECURITY INCIDENT]</code>.
-                    </p>
+                <div>
+                  <div className="font-semibold text-[#0A1628] dark:text-white">
+                    Primary Disclosure &amp; Incident Email
                   </div>
+                  <a
+                    href={`mailto:${contactEmail}?subject=Security%20Disclosure%20or%20Incident%20Report`}
+                    className="text-[#0052cb] dark:text-slate-200 hover:underline font-medium"
+                  >
+                    {contactEmail}
+                  </a>
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                    For urgent suspected security incidents or vulnerability disclosures, prefix the subject with{' '}
+                    <code className="font-mono">[SECURITY INCIDENT]</code>.
+                  </p>
                 </div>
-                <div className="flex items-start gap-3">
-                  <Clock className="w-4 h-4 text-[#0052cb] dark:text-slate-200 shrink-0 mt-1" aria-hidden="true" />
-                  <div>
-                    <div className="font-semibold text-[#0A1628] dark:text-white">Operating Hours &amp; Response</div>
-                    <p>
-                      Initial acknowledgement goal within 1 business day during Mon–Fri, 09:00–18:00 IST (UTC+5:30).
-                    </p>
-                  </div>
+                <div>
+                  <div className="font-semibold text-[#0A1628] dark:text-white">Operating Hours &amp; Response</div>
+                  <p>
+                    Initial acknowledgement goal within 1 business day during Mon–Fri, 09:00–18:00 IST (UTC+5:30).
+                  </p>
                 </div>
               </div>
             </div>
@@ -429,8 +401,7 @@ function SecurityTrustPage() {
                 className="group rounded-2xl border border-slate-200 dark:border-[#3A506B]/85 bg-slate-50/70 dark:bg-[#1C2541] hover:bg-white dark:hover:bg-[#1C2541] hover:border-[#0052cb]/50 dark:hover:border-[#7CD5C7]/70 p-6 transition-all flex flex-col justify-between"
               >
                 <div>
-                  <FileText className="w-5 h-5 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
-                  <h3 className="mt-4 font-bricolage text-lg font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors">
+                  <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] transition-colors">
                     {policy.label}
                   </h3>
                   <p className="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{policy.shortSummary}</p>

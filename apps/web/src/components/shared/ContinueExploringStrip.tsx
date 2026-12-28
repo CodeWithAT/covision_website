@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
-import { History, Trash2 } from 'lucide-react'
 import { trackAnalyticsEvent } from '../../lib/analytics'
 import { COOKIE_CONSENT_UPDATED_EVENT } from '../../lib/cookie-consent'
 import {
@@ -15,20 +14,22 @@ import { SmartLink } from '../ui/SmartLink'
 interface ContinueExploringStripProps {
   contextTitle?: string
   className?: string
+  variant?: 'card' | 'bar'
 }
 
 const CATEGORY_LABELS: Record<RecentlyViewedItem['category'], string> = {
   ai: 'AI & Data',
   cloud: 'Cloud',
   software: 'Service',
-  saas: 'Product',
+  saas: 'Platform',
   work: 'Insights & Work',
   company: 'Company',
 }
 
 export const ContinueExploringStrip: React.FC<ContinueExploringStripProps> = ({
-  contextTitle = 'Continue Exploring',
+  contextTitle = 'Recently Viewed',
   className = '',
+  variant = 'card',
 }) => {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const [mounted, setMounted] = useState(false)
@@ -52,7 +53,7 @@ export const ContinueExploringStrip: React.FC<ContinueExploringStripProps> = ({
   const normalizedCurrent = pathname === '/' ? '/' : pathname.replace(/\/+$/, '')
   const filteredHistory = historyItems
     .filter((item) => item.path !== normalizedCurrent)
-    .slice(0, 5)
+    .slice(0, variant === 'bar' ? 4 : 5)
   const hasHistory = mounted && filteredHistory.length > 0
   const displayItems = hasHistory
     ? filteredHistory
@@ -100,52 +101,101 @@ export const ContinueExploringStrip: React.FC<ContinueExploringStripProps> = ({
     setHistoryItems([])
   }
 
+  const gridClass =
+    displayItems.length <= 3
+      ? 'lg:grid-cols-3'
+      : displayItems.length === 4
+        ? 'lg:grid-cols-4'
+        : 'lg:grid-cols-3 xl:grid-cols-5'
+
+  if (variant === 'bar') {
+    return (
+      <section
+        ref={stripRef}
+        aria-label="Recently viewed pages"
+        className={`w-full bg-[#F8FAFC] dark:bg-[#1C2541]/40 border-b border-slate-200/70 dark:border-[#3A506B]/60 py-7 font-inter-tight ${className}`}
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-4">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0052cb] dark:text-[#7CD5C7]">
+                {hasHistory ? contextTitle : 'Recommended Starting Points'}
+              </h2>
+            </div>
+            {hasHistory ? (
+              <button
+                type="button"
+                onClick={handleClearHistory}
+                className="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-[#0A1628] dark:hover:text-white transition-colors cursor-pointer bg-transparent border-0 p-0"
+              >
+                Clear history
+              </button>
+            ) : null}
+          </div>
+
+          <div className={`grid grid-cols-1 sm:grid-cols-2 ${gridClass} gap-4`}>
+            {displayItems.map((item) => (
+              <SmartLink
+                key={item.path}
+                href={item.path}
+                onClick={() =>
+                  trackAnalyticsEvent('recently_viewed_clicked', {
+                    category: item.category,
+                    page_path: item.path,
+                    cta_location: 'continue_exploring_strip',
+                  })
+                }
+                className="group flex items-center justify-between gap-3 rounded-lg bg-white dark:bg-[#1C2541] border border-slate-200/80 dark:border-[#3A506B]/70 hover:border-[#0052cb]/50 dark:hover:border-[#7CD5C7]/60 px-4 py-3.5 transition-colors"
+              >
+                <div className="min-w-0">
+                  <div className="text-[0.6875rem] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    {CATEGORY_LABELS[item.category]}
+                  </div>
+                  <div className="font-bricolage text-sm font-semibold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] truncate mt-0.5 transition-colors">
+                    {item.title}
+                  </div>
+                </div>
+                <span className="text-[#0052cb] dark:text-[#7CD5C7] shrink-0">
+                  <HoverArrow />
+                </span>
+              </SmartLink>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   return (
     <section
       ref={stripRef}
       aria-label="Recently viewed pages"
-      className={`rounded-3xl bg-white dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 p-5 sm:p-6 shadow-2xs font-inter-tight ${className}`}
+      className={`rounded-xl bg-white dark:bg-[#1C2541] border border-slate-200/80 dark:border-[#3A506B]/75 p-5 sm:p-6 font-inter-tight ${className}`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-dashed border-slate-200 dark:border-[#3A506B]/85">
-        <div className="flex items-center gap-2.5">
-          <span className="size-8 2xl:size-10 rounded-xl bg-blue-50 dark:bg-[#0B132B]/70 border border-blue-100 dark:border-[#3A506B] text-[#0052cb] dark:text-[#7CD5C7] flex items-center justify-center shrink-0">
-            <History className="size-4 2xl:size-5" aria-hidden="true" />
-          </span>
-          <div>
-            <h2 className="font-bricolage text-sm sm:text-base font-bold text-[#0A1628] dark:text-slate-100 leading-tight">
-              {hasHistory ? contextTitle : 'Recommended Starting Points'}
-            </h2>
-            <p className="text-[0.6875rem] text-slate-500 dark:text-slate-300">
-              {hasHistory
-                ? 'Your recent non-sensitive pages stored locally in this browser (max 5 items, 24h auto-expiry).'
-                : 'Jump quickly into CoVision services, products, or technical resources.'}
-            </p>
-          </div>
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200/80 dark:border-[#3A506B]/70">
+        <div>
+          <h2 className="font-bricolage text-sm sm:text-base font-semibold text-[#0A1628] dark:text-white leading-tight">
+            {hasHistory ? contextTitle : 'Recommended Starting Points'}
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            {hasHistory
+              ? 'Your recent non-sensitive pages stored locally in this browser (max 5 items, 24h auto-expiry).'
+              : 'Jump quickly into CoVision services, platforms, or technical resources.'}
+          </p>
         </div>
 
         {hasHistory ? (
           <button
             type="button"
             onClick={handleClearHistory}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#3A506B]/85 hover:border-rose-300 dark:hover:border-rose-400/50 bg-[#F8FAFC] dark:bg-[#1C2541] hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-rose-700 dark:hover:text-rose-300 transition-colors cursor-pointer"
+            className="text-xs font-medium text-slate-500 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-white transition-colors cursor-pointer bg-transparent border-0 p-0"
           >
-            <Trash2 className="size-3.5" aria-hidden="true" />
-            <span>Clear history</span>
+            Clear history
           </button>
-        ) : (
-          <span className="vercel-kbd uppercase tracking-wider">Quick Explore</span>
-        )}
+        ) : null}
       </div>
 
-      <div
-        className={`mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 ${
-          displayItems.length <= 3
-            ? 'lg:grid-cols-3'
-            : displayItems.length === 4
-              ? 'lg:grid-cols-4'
-              : 'lg:grid-cols-3 xl:grid-cols-5'
-        }`}
-      >
+      <div className={`mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 ${gridClass}`}>
         {displayItems.map((item) => (
           <SmartLink
             key={item.path}
@@ -157,20 +207,20 @@ export const ContinueExploringStrip: React.FC<ContinueExploringStripProps> = ({
                 cta_location: 'continue_exploring_strip',
               })
             }
-            className="group rounded-2xl bg-[#F8FAFC] dark:bg-[#0B132B]/65 hover:bg-blue-50/60 dark:hover:bg-[#3A506B]/65 border border-slate-200/80 dark:border-[#3A506B]/85 hover:border-[#0052cb]/40 dark:hover:border-[#7CD5C7]/70 p-3.5 flex flex-col justify-between gap-2 transition-colors"
+            className="group rounded-lg bg-[#F8FAFC] dark:bg-[#0B132B]/65 hover:bg-slate-100/80 dark:hover:bg-[#3A506B]/50 border border-slate-200/80 dark:border-[#3A506B]/75 hover:border-[#0052cb]/40 dark:hover:border-[#7CD5C7]/60 p-4 flex flex-col justify-between gap-2 transition-colors"
           >
             <div className="space-y-1">
-              <span className="inline-block font-mono text-[0.625rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
+              <span className="inline-block text-[0.6875rem] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 {CATEGORY_LABELS[item.category]}
               </span>
-              <div className="font-bricolage text-sm font-bold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] truncate transition-colors">
+              <div className="font-bricolage text-sm font-semibold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] truncate transition-colors">
                 {item.title}
               </div>
-              <p className="text-[0.6875rem] text-slate-600 dark:text-slate-300 line-clamp-2 leading-snug">
+              <p className="text-xs text-[#425466] dark:text-slate-300 line-clamp-2 leading-snug">
                 {item.subtitle}
               </p>
             </div>
-            <span className="inline-flex items-center gap-1 text-[0.6875rem] font-semibold text-[#0052cb] dark:text-[#7CD5C7]">
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0052cb] dark:text-[#7CD5C7] pt-1">
               <span>Open</span>
               <HoverArrow />
             </span>

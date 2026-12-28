@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react'
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { setResponseStatus } from '@tanstack/react-start/server'
-import { Calendar, Clock, User } from 'lucide-react'
 import { serializeJsonLdSafe } from '@covision/shared'
 import { LexicalRenderer } from '../components/LexicalRenderer'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
@@ -169,35 +168,37 @@ function BlogPostDetailPage() {
       />
 
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 space-y-8">
-        <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-neutral-600 dark:text-slate-300 border-b border-neutral-200 dark:border-[#3A506B]/85 pb-5">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-mono text-neutral-600 dark:text-slate-300 border-b border-neutral-200 dark:border-[#3A506B]/85 pb-5">
           {authorObj ? (
             <SmartLink
               href={`/authors/${authorObj.slug}`}
-              className="inline-flex items-center gap-1.5 font-semibold text-ink hover:text-[#0052cb] dark:hover:text-[#7CD5C7]"
+              className="font-semibold text-ink hover:text-[#0052cb] dark:hover:text-[#7CD5C7]"
             >
-              <User className="size-3.5 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
-              <span>{authorObj.fullName}</span>
+              {authorObj.fullName}
             </SmartLink>
           ) : null}
 
+          {authorObj && post.publishedAt ? (
+            <span className="text-neutral-300 dark:text-slate-600" aria-hidden="true">·</span>
+          ) : null}
+
           {post.publishedAt ? (
-            <span className="inline-flex items-center gap-1.5">
-              <Calendar className="size-3.5 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
-              <span>
-                {new Date(post.publishedAt).toLocaleDateString('en-GB', {
-                  day: '2-digit',
-                  month: 'short',
-                  year: 'numeric',
-                })}
-              </span>
+            <span>
+              {new Date(post.publishedAt).toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+              })}
             </span>
           ) : null}
 
           {post.readingMinutes ? (
-            <span className="inline-flex items-center gap-1.5">
-              <Clock className="size-3.5 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
+            <>
+              {(authorObj || post.publishedAt) ? (
+                <span className="text-neutral-300 dark:text-slate-600" aria-hidden="true">·</span>
+              ) : null}
               <span>{post.readingMinutes} min read</span>
-            </span>
+            </>
           ) : null}
 
           {categories.length > 0 ? (

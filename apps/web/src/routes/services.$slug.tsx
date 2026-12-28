@@ -2,20 +2,7 @@ import { useEffect, useRef } from 'react'
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { setResponseStatus } from '@tanstack/react-start/server'
-import {
-  CheckCircle2,
-  ChevronDown,
-  Compass,
-  FileText,
-  Hammer,
-  Layers,
-  LifeBuoy,
-  PenTool,
-  Plug,
-  Rocket,
-  ShieldCheck,
-  Target,
-} from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { serializeJsonLdSafe } from '@covision/shared'
 import { LexicalRenderer } from '../components/LexicalRenderer'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
@@ -37,7 +24,6 @@ import {
   DELIVERY_STAGE_ORDER,
   getServicePageStandard,
   SERVICE_PAGE_PARTS,
-  type DeliveryStageName,
 } from '../lib/service-page-standard'
 import {
   buildCanonicalUrl,
@@ -53,15 +39,6 @@ import {
   fetchPublishedServices,
   fetchSiteChromeGlobals,
 } from '../server/cms/content-api'
-
-const STAGE_ICONS: Record<DeliveryStageName, typeof Compass> = {
-  Discovery: Compass,
-  Design: PenTool,
-  Build: Hammer,
-  'Quality assurance': ShieldCheck,
-  Deployment: Rocket,
-  Support: LifeBuoy,
-}
 
 const getServiceBySlugFn = createServerFn({ method: 'GET' })
   .validator((input: { slug: string }) => input)
@@ -264,12 +241,9 @@ function ServiceDetailPage() {
               <div className="font-mono text-[0.6875rem] font-bold uppercase tracking-wider text-zinc-300">
                 Common enterprise signals
               </div>
-              <ul className="space-y-3">
+              <ul className="list-disc pl-4 space-y-2.5 text-sm text-slate-200 leading-snug marker:text-[#7CD5C7]">
                 {standard.businessProblem.signals.map((signal) => (
-                  <li key={signal} className="flex items-start gap-2.5 text-sm text-slate-200 leading-snug">
-                    <Target className="size-4 text-zinc-300 shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>{signal}</span>
-                  </li>
+                  <li key={signal}>{signal}</li>
                 ))}
               </ul>
             </div>
@@ -310,11 +284,11 @@ function ServiceDetailPage() {
         <section id="capabilities" className="scroll-mt-32 space-y-6">
           <SectionEyebrow label="Core capabilities" />
           <div className="rounded-3xl border border-slate-200 dark:border-[#3A506B]/85 bg-slate-200/80 dark:bg-[#3A506B]/50 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px overflow-hidden shadow-xs">
-            {standard.capabilities.map((cap) => (
+            {standard.capabilities.map((cap, idx) => (
               <div key={cap.title} className="bg-white dark:bg-[#1C2541] p-6 sm:p-7 space-y-3 flex flex-col justify-between">
                 <div className="space-y-2.5">
-                  <span className="inline-flex size-8 rounded-lg bg-blue-50 dark:bg-[#3A506B]/45 border border-blue-100 dark:border-[#3A506B]/85 text-[#0052cb] dark:text-slate-200 items-center justify-center">
-                    <CheckCircle2 className="size-4" aria-hidden="true" />
+                  <span className="block font-mono text-[0.6875rem] font-semibold tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
+                    0{idx + 1}
                   </span>
                   <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white leading-snug">{cap.title}</h3>
                   <p className="text-sm text-[#425466] dark:text-slate-300 leading-relaxed">{cap.detail}</p>
@@ -357,17 +331,13 @@ function ServiceDetailPage() {
             {DELIVERY_STAGE_ORDER.map((stageName, idx) => {
               const stage = standard.delivery.find((d) => d.stage === stageName)
               if (!stage) return null
-              const Icon = STAGE_ICONS[stageName]
               return (
                 <li
                   key={stageName}
                   className="rounded-2xl bg-white/[0.06] border border-white/10 p-5 space-y-2.5 backdrop-blur-xs"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[0.6875rem] font-bold text-zinc-300">
-                      0{idx + 1} · {stageName}
-                    </span>
-                    <Icon className="size-4 text-zinc-300" aria-hidden="true" />
+                  <div className="font-mono text-[0.6875rem] font-bold text-[#7CD5C7]">
+                    0{idx + 1} · {stageName}
                   </div>
                   <p className="text-sm text-slate-200 leading-relaxed">{stage.summary}</p>
                 </li>
@@ -389,10 +359,9 @@ function ServiceDetailPage() {
                   {techs.map((tech) => (
                     <span
                       key={tech.slug}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 px-3 py-1.5 text-xs font-mono font-semibold text-[#0A1628] dark:text-slate-200"
+                      className="rounded-lg bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 px-3 py-1.5 text-xs font-mono font-semibold text-[#0A1628] dark:text-slate-200"
                     >
-                      <Layers className="size-3.5 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
-                      <span>{tech.name}</span>
+                      {tech.name}
                     </span>
                   ))}
                 </div>
@@ -406,12 +375,9 @@ function ServiceDetailPage() {
               <div className="font-mono text-[0.6875rem] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">
                 Integration architecture
               </div>
-              <ul className="space-y-2.5">
+              <ul className="list-disc pl-4 space-y-2 text-sm text-[#425466] dark:text-slate-300">
                 {standard.integrationFocus.map((item) => (
-                  <li key={item} className="flex items-center gap-2.5 text-sm text-[#425466] dark:text-slate-300">
-                    <Plug className="size-4 text-[#0052cb] dark:text-slate-200 shrink-0" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
             </div>
@@ -421,18 +387,13 @@ function ServiceDetailPage() {
           {(service.deliverables && service.deliverables.length > 0) || service.detailedModalBody ? (
             <details className="group rounded-2xl bg-white dark:bg-[#1C2541] stripe-card overflow-hidden">
               <summary className="cursor-pointer list-none px-6 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-4 hover:bg-slate-50/80 dark:hover:bg-[#1C2541]/80 transition-colors">
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <span className="size-9 rounded-xl bg-blue-50 dark:bg-[#3A506B]/45 border border-blue-100 dark:border-[#3A506B]/85 text-[#0052cb] dark:text-slate-200 flex items-center justify-center shrink-0">
-                    <FileText className="size-4" aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0">
-                    <div className="font-bricolage text-base font-bold text-[#0A1628] dark:text-white">
-                      Technical specification for engineering reviewers
-                    </div>
-                    <p className="text-xs text-slate-500 dark:text-slate-300 mt-0.5">
-                      Deliverables breakdown, architectural scope, and review commitment
-                    </p>
+                <div className="min-w-0">
+                  <div className="font-bricolage text-base font-bold text-[#0A1628] dark:text-white">
+                    Technical specification for engineering reviewers
                   </div>
+                  <p className="text-xs text-slate-500 dark:text-slate-300 mt-0.5">
+                    Deliverables breakdown, architectural scope, and review commitment
+                  </p>
                 </div>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 font-mono text-xs font-semibold text-[#0052cb] dark:text-slate-200 shrink-0">
                   <span className="group-open:hidden">Expand</span>
@@ -448,9 +409,8 @@ function ServiceDetailPage() {
                   <p className="text-sm text-[#425466] dark:text-slate-300 leading-relaxed">{safeSummary}</p>
                 ) : null}
                 {safeSla ? (
-                  <div className="rounded-xl bg-blue-50 dark:bg-[#3A506B]/45 border border-blue-200 dark:border-[#3A506B]/85 px-4 py-3 flex items-center gap-2 text-xs md:text-sm font-medium text-[#0052cb] dark:text-slate-300">
-                    <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
-                    <span>Delivery commitment: {safeSla}</span>
+                  <div className="rounded-xl bg-blue-50 dark:bg-[#3A506B]/45 border border-blue-200 dark:border-[#3A506B]/85 px-4 py-3 text-xs md:text-sm font-medium text-[#0052cb] dark:text-slate-300">
+                    Delivery commitment: {safeSla}
                   </div>
                 ) : null}
                 {service.deliverables && service.deliverables.length > 0 ? (
@@ -559,13 +519,8 @@ function ServiceDetailPage() {
             <div className="lg:col-span-5 flex flex-col justify-between gap-5">
               <div className="rounded-3xl bg-white dark:bg-[#1C2541] stripe-card p-6 sm:p-7 flex-1 flex flex-col justify-between gap-4">
                 <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="font-mono text-[0.6875rem] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">
-                      Sample deliverable
-                    </div>
-                    <span className="size-8 rounded-lg bg-blue-50 dark:bg-[#3A506B]/45 border border-blue-100 dark:border-[#3A506B]/85 text-[#0052cb] dark:text-slate-200 flex items-center justify-center shrink-0">
-                      <FileText className="size-4" aria-hidden="true" />
-                    </span>
+                  <div className="font-mono text-[0.6875rem] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">
+                    Sample deliverable
                   </div>
                   <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white leading-snug">
                     See how we scope and document this practice

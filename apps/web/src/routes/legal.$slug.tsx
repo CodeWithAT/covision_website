@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { setResponseStatus } from '@tanstack/react-start/server'
-import { ArrowRight, CheckCircle2, FileText, Mail, ShieldCheck, SlidersHorizontal } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { PageBuilderRenderer } from '../components/blocks/PageBuilderRenderer'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { CmsEmptyState } from '../components/ui/CmsStates'
@@ -183,12 +183,9 @@ function LegalPage() {
                   ))}
                 </div>
                 {section.bullets && section.bullets.length > 0 ? (
-                  <ul className="mt-4 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+                  <ul className="mt-4 list-disc pl-4 space-y-2 text-sm text-slate-700 dark:text-slate-300">
                     {section.bullets.map((bullet, bIdx) => (
-                      <li key={`${section.id}-b-${bIdx}`} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-[#0052cb] dark:text-slate-200 shrink-0 mt-0.5" aria-hidden="true" />
-                        <span>{bullet}</span>
-                      </li>
+                      <li key={`${section.id}-b-${bIdx}`}>{bullet}</li>
                     ))}
                   </ul>
                 ) : null}
@@ -197,10 +194,9 @@ function LegalPage() {
                     <button
                       type="button"
                       onClick={openCookiePreferences}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#0052cb] dark:bg-[#7CD5C7] px-5 py-2.5 text-xs font-semibold text-white dark:text-[#0B132B] hover:bg-[#0044aa] dark:hover:bg-[#91DFD3] transition-colors cursor-pointer"
+                      className="inline-flex items-center rounded-full bg-[#0052cb] dark:bg-[#7CD5C7] px-5 py-2.5 text-xs font-semibold text-white dark:text-[#0B132B] hover:bg-[#0044aa] dark:hover:bg-[#91DFD3] transition-colors cursor-pointer"
                     >
-                      <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Manage Cookie Preferences</span>
+                      Manage Cookie Preferences
                     </button>
                   </div>
                 ) : null}
@@ -226,10 +222,7 @@ function LegalPage() {
                           : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#1C2541] border border-transparent'
                       }`}
                     >
-                      <span className="flex items-center gap-2">
-                        <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
-                        <span>{item.label}</span>
-                      </span>
+                      <span>{item.label}</span>
                       <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     </SmartLink>
                   )
@@ -238,16 +231,14 @@ function LegalPage() {
             </div>
 
             <div className="rounded-2xl border border-slate-200 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] p-6 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-200">
-                <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-                <span>Trust &amp; Governance Links</span>
+              <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
+                Trust &amp; Governance Links
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 Questions about privacy requests, procurement paperwork, or security practices can be directed to our engineering team.
               </p>
               <div className="pt-2 space-y-2 text-xs font-semibold">
-                <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-                  <Mail className="w-3.5 h-3.5 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
+                <div className="text-slate-700 dark:text-slate-300">
                   <a href={`mailto:${contactEmail}`} className="text-[#0052cb] dark:text-slate-200 hover:underline">
                     {contactEmail}
                   </a>

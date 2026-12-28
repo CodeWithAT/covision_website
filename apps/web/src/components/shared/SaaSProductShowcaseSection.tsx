@@ -1,5 +1,4 @@
 import React, { useMemo, useState } from 'react'
-import { Check } from 'lucide-react'
 import type { SaaSProductDto } from '@covision/shared'
 import { trackAnalyticsEvent } from '../../lib/analytics'
 import { getProductMaturity, sanitizePublicClaimText } from '../../lib/credibility-governance'
@@ -102,17 +101,10 @@ export const SaaSProductShowcaseSection: React.FC<SaaSProductShowcaseSectionProp
             </div>
 
             {capabilities.length > 0 ? (
-              <ul className="space-y-2.5">
+              <ul className="list-disc pl-4 space-y-2 text-sm text-[#0A1628] dark:text-slate-200 marker:text-[#0052cb] dark:marker:text-[#7CD5C7]">
                 {capabilities.map((cap, idx) => (
-                  <li
-                    key={`${cap.title}-${idx}`}
-                    className="flex items-start gap-2.5 text-sm text-[#0A1628] dark:text-slate-200"
-                  >
-                    <Check
-                      className="size-4 text-[#0052cb] dark:text-[#7CD5C7] shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <span>{sanitizePublicClaimText(cap.title)}</span>
+                  <li key={`${cap.title}-${idx}`}>
+                    {sanitizePublicClaimText(cap.title)}
                   </li>
                 ))}
               </ul>

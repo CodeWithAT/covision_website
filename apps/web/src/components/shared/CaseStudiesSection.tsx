@@ -1,14 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import {
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  Layers,
-  ShieldCheck,
-  Users,
-  X,
-} from 'lucide-react'
+import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { isPubliclyRenderable, type CaseStudyDto } from '@covision/shared'
 import { extractPlainTextFromLexicalNode } from '../../lib/cms-section-adapters'
 import {
@@ -179,9 +171,8 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                 ) : null}
 
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-slate-300">
-                    <span>Architecture Outcome Profile</span>
-                    <ShieldCheck className="size-3.5 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
+                  <div className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-slate-300">
+                    Architecture Outcome Profile
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
@@ -262,29 +253,23 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                 </div>
 
                 {/* EPAM Multidisciplinary Squad & Quality Profile */}
-                <div className="rounded-2xl bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                  <div className="flex items-start gap-2.5">
-                    <Users className="size-4 text-[#0052cb] dark:text-slate-200 shrink-0 mt-0.5" aria-hidden="true" />
-                    <div>
-                      <div className="font-mono text-[0.625rem] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">
-                        Delivery Pod Model
-                      </div>
-                      <div className="font-semibold text-ink mt-0.5">
-                        Solutions Architect • Engineering Squad • QA Automation
-                      </div>
+                <div className="rounded-2xl bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 p-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                  <div>
+                    <div className="font-mono text-[0.625rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
+                      Delivery Pod Model
+                    </div>
+                    <div className="font-semibold text-ink mt-1">
+                      Solutions Architect · Engineering Squad · QA Automation
                     </div>
                   </div>
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
-                    <div>
-                      <div className="font-mono text-[0.625rem] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">
-                        {services.length > 0 ? 'Engaged Practices' : 'EngX Verification'}
-                      </div>
-                      <div className="font-semibold text-ink mt-0.5 truncate">
-                        {services.length > 0
-                          ? services.map((s) => s.title).join(' · ')
-                          : 'Automated Regression & Staged Blue/Green Cutover'}
-                      </div>
+                  <div>
+                    <div className="font-mono text-[0.625rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
+                      {services.length > 0 ? 'Engaged Practices' : 'EngX Verification'}
+                    </div>
+                    <div className="font-semibold text-ink mt-1 truncate">
+                      {services.length > 0
+                        ? services.map((s) => s.title).join(' · ')
+                        : 'Automated Regression & Staged Blue/Green Cutover'}
                     </div>
                   </div>
                 </div>
@@ -319,10 +304,9 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => setArchitectureModalOpen(true)}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-paper text-ink font-bold text-xs border border-ink-line hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors cursor-pointer"
+                    className="inline-flex items-center px-5 py-3 rounded-xl bg-paper text-ink font-bold text-xs border border-ink-line hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors cursor-pointer"
                   >
-                    <Layers className="size-4 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
-                    <span>View Solution Overview</span>
+                    View Solution Overview
                   </button>
 
                   <SmartLink

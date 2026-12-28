@@ -1,15 +1,4 @@
 import type { CompanyInformationGlobalDto } from '@covision/shared'
-import {
-  Briefcase,
-  Building2,
-  CheckCircle2,
-  Clock,
-  FileText,
-  Globe2,
-  Mail,
-  ShieldCheck,
-  Users,
-} from 'lucide-react'
 import { sanitizePublicClaimText } from '../../lib/credibility-governance'
 import { LEGAL_POLICY_LINKS } from '../../lib/legal-policies'
 import { SectionEyebrow } from '../ui/SectionEyebrow'
@@ -97,17 +86,15 @@ export function AboutGovernanceSection({ companyInfo }: AboutGovernanceSectionPr
             </div>
             <SmartLink
               href="/security"
-              className="shrink-0 inline-flex items-center gap-2 rounded-full bg-white dark:bg-[#1C2541] border border-slate-300 dark:border-[#3A506B]/85 px-5 py-2.5 text-xs font-semibold text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors"
+              className="shrink-0 inline-flex items-center rounded-full bg-white dark:bg-[#1C2541] border border-slate-300 dark:border-[#3A506B]/85 px-5 py-2.5 text-xs font-semibold text-[#0A1628] dark:text-white hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors"
             >
-              <ShieldCheck className="w-4 h-4 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
-              <span>View Security &amp; Trust Center</span>
+              View Security &amp; Trust Center →
             </SmartLink>
           </div>
 
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             <div className="rounded-2xl border border-slate-200 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] p-6">
-              <Building2 className="w-5 h-5 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
-              <div className="mt-4 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-300 font-semibold">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7] font-semibold">
                 Legal Entity
               </div>
               <div className="mt-1.5 font-bricolage text-lg font-bold text-[#0A1628] dark:text-white">
@@ -119,8 +106,7 @@ export function AboutGovernanceSection({ companyInfo }: AboutGovernanceSectionPr
             </div>
 
             <div className="rounded-2xl border border-slate-200 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] p-6">
-              <Mail className="w-5 h-5 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
-              <div className="mt-4 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-300 font-semibold">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7] font-semibold">
                 Official Contact Channel
               </div>
               <a
@@ -139,8 +125,7 @@ export function AboutGovernanceSection({ companyInfo }: AboutGovernanceSectionPr
             </div>
 
             <div className="rounded-2xl border border-slate-200 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] p-6">
-              <Clock className="w-5 h-5 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
-              <div className="mt-4 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-300 font-semibold">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7] font-semibold">
                 Operating Hours &amp; Time Zone
               </div>
               <div className="mt-1.5 font-bricolage text-lg font-bold text-[#0A1628] dark:text-white">
@@ -152,8 +137,7 @@ export function AboutGovernanceSection({ companyInfo }: AboutGovernanceSectionPr
             </div>
 
             <div className="rounded-2xl border border-slate-200 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] p-6">
-              <Globe2 className="w-5 h-5 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
-              <div className="mt-4 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-300 font-semibold">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7] font-semibold">
                 Cross-Border Contracting
               </div>
               <div className="mt-1.5 font-bricolage text-lg font-bold text-[#0A1628] dark:text-white">
@@ -199,15 +183,14 @@ export function AboutGovernanceSection({ companyInfo }: AboutGovernanceSectionPr
           </div>
 
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {OWNERSHIP_STREAMS.map((item) => (
+            {OWNERSHIP_STREAMS.map((item, idx) => (
               <div
                 key={item.stream}
                 className="rounded-2xl border border-slate-200 dark:border-[#3A506B]/85 bg-slate-50/70 dark:bg-[#1C2541] p-6 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#0052cb] dark:text-slate-200 font-bold">
-                    <Users className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>Ownership Stream</span>
+                  <div className="text-xs font-mono uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7] font-bold">
+                    0{idx + 1} · Ownership Stream
                   </div>
                   <h3 className="mt-3 font-bricolage text-lg font-bold text-[#0A1628] dark:text-white">
                     {item.stream}
@@ -222,9 +205,8 @@ export function AboutGovernanceSection({ companyInfo }: AboutGovernanceSectionPr
 
             <div className="rounded-2xl border border-blue-200/80 dark:border-[#3A506B]/85 bg-blue-50/50 dark:bg-[#1C1C22] p-6 flex flex-col justify-between">
               <div>
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#0052cb] dark:text-slate-200 font-bold">
-                  <Briefcase className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>Client References &amp; Diligence</span>
+                <div className="text-xs font-mono uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7] font-bold">
+                  Client References &amp; Diligence
                 </div>
                 <h3 className="mt-3 font-bricolage text-lg font-bold text-[#0A1628] dark:text-white">
                   Confidential portfolio verification
@@ -283,26 +265,22 @@ export function AboutGovernanceSection({ companyInfo }: AboutGovernanceSectionPr
                 <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white">
                   What happens after you submit an inquiry
                 </h3>
-                <ul className="mt-4 space-y-3 text-sm text-slate-700 dark:text-slate-300">
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#0052cb] dark:text-slate-200 shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>Acknowledgement within 1 business day (Mon–Fri, IST / UTC+5:30) with suggested scheduling slots.</span>
+                <ul className="mt-4 list-disc pl-4 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+                  <li>
+                    Acknowledgement within 1 business day (Mon–Fri, IST / UTC+5:30) with suggested scheduling slots.
                   </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#0052cb] dark:text-slate-200 shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>Optional mutual non-disclosure agreement executed prior to accessing private codebases or datasets.</span>
+                  <li>
+                    Optional mutual non-disclosure agreement executed prior to accessing private codebases or datasets.
                   </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#0052cb] dark:text-slate-200 shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>Written technical scoping summary outlining deliverables, risks, currency, and commercial terms.</span>
+                  <li>
+                    Written technical scoping summary outlining deliverables, risks, currency, and commercial terms.
                   </li>
                 </ul>
               </div>
 
               <div className="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-[#3A506B]/85 pt-6 lg:pt-0 lg:pl-8">
-                <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">
-                  <FileText className="w-4 h-4 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
-                  <span>Published Policy Directory</span>
+                <div className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">
+                  Published Policy Directory
                 </div>
                 <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
                   {LEGAL_POLICY_LINKS.map((policy) => (

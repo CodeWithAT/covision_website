@@ -3,16 +3,7 @@ import { createFileRoute, notFound } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { setResponseStatus } from '@tanstack/react-start/server'
 import { motion } from 'framer-motion'
-import {
-  CheckCircle2,
-  ChevronDown,
-  HelpCircle,
-  Layers,
-  LifeBuoy,
-  Milestone,
-  Plug,
-  Rocket,
-} from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { serializeJsonLdSafe } from '@covision/shared'
 import { LexicalRenderer } from '../components/LexicalRenderer'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
@@ -411,8 +402,8 @@ function SaaSDetailPage() {
                   }`}
                 >
                   <div className="space-y-2">
-                    <span className="inline-flex size-8 rounded-lg bg-blue-50 dark:bg-[#3A506B]/45 border border-blue-100 dark:border-[#3A506B]/85 text-[#0052cb] dark:text-slate-200 items-center justify-center">
-                      <CheckCircle2 className="size-4" aria-hidden="true" />
+                    <span className="block font-mono text-[0.6875rem] font-semibold tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
+                      0{idx + 1}
                     </span>
                     <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white leading-snug">
                       {sanitizePublicClaimText(cap.title)}
@@ -500,10 +491,7 @@ function SaaSDetailPage() {
                 {filteredIntegrations.map((item) => (
                   <tr key={item.name} className="hover:bg-slate-50/70 dark:hover:bg-[#1C2541]/70 transition-colors">
                     <td className="py-3.5 px-4 font-semibold text-[#0A1628] dark:text-white align-top">
-                      <span className="inline-flex items-center gap-2">
-                        <Plug className="size-3.5 text-[#0052cb] dark:text-slate-200 shrink-0" aria-hidden="true" />
-                        <span>{item.name}</span>
-                      </span>
+                      {item.name}
                     </td>
                     <td className="py-3.5 px-4 text-slate-600 dark:text-slate-300 align-top whitespace-nowrap">
                       {item.category}
@@ -562,12 +550,12 @@ function SaaSDetailPage() {
             >
               {(
                 [
-                  ['onboarding', 'Onboarding Steps', Rocket],
-                  ['faqs', `FAQs (${dossier.faqs.length})`, HelpCircle],
-                  ['releases', 'Release Notes', Milestone],
-                  ['support', 'Demo & Support', LifeBuoy],
+                  ['onboarding', 'Onboarding Steps'],
+                  ['faqs', `FAQs (${dossier.faqs.length})`],
+                  ['releases', 'Release Notes'],
+                  ['support', 'Demo & Support'],
                 ] as const
-              ).map(([key, label, Icon]) => {
+              ).map(([key, label]) => {
                 const isSelected = readinessTab === key
                 return (
                   <button
@@ -576,7 +564,7 @@ function SaaSDetailPage() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setReadinessTab(key)}
-                    className={`relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                    className={`relative inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                       isSelected ? 'text-white dark:text-[#0B132B]' : 'text-slate-600 dark:text-slate-300 hover:text-[#0A1628] dark:hover:text-[#7CD5C7]'
                     }`}
                   >
@@ -587,7 +575,6 @@ function SaaSDetailPage() {
                         transition={{ duration: 0.18 }}
                       />
                     ) : null}
-                    <Icon className="relative z-10 size-3.5" aria-hidden="true" />
                     <span className="relative z-10">{label}</span>
                   </button>
                 )
@@ -679,15 +666,9 @@ function SaaSDetailPage() {
                     <span className="font-mono text-[0.6875rem] text-slate-500 dark:text-slate-300">{rel.dateLabel}</span>
                   </div>
                   <p className="text-xs sm:text-sm text-[#425466] dark:text-slate-300 leading-relaxed">{rel.summary}</p>
-                  <ul className="space-y-1.5 pt-2 border-t border-dashed border-slate-200 dark:border-[#3A506B]/85">
+                  <ul className="list-disc pl-4 space-y-1.5 pt-2 border-t border-dashed border-slate-200 dark:border-[#3A506B]/85 text-xs text-slate-700 dark:text-slate-300">
                     {rel.highlights.map((hl) => (
-                      <li key={hl} className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300">
-                        <CheckCircle2
-                          className="size-3.5 text-[#0052cb] dark:text-slate-200 shrink-0 mt-0.5"
-                          aria-hidden="true"
-                        />
-                        <span>{hl}</span>
-                      </li>
+                      <li key={hl}>{hl}</li>
                     ))}
                   </ul>
                 </div>
@@ -776,10 +757,9 @@ function SaaSDetailPage() {
                 {techs.map((tech) => (
                   <span
                     key={tech.slug}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 px-3.5 py-2 text-xs font-mono font-semibold text-[#0A1628] dark:text-slate-200"
+                    className="rounded-lg bg-[#F8FAFC] dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 px-3.5 py-2 text-xs font-mono font-semibold text-[#0A1628] dark:text-slate-200"
                   >
-                    <Layers className="size-3.5 text-[#0052cb] dark:text-slate-200" aria-hidden="true" />
-                    <span>{tech.name}</span>
+                    {tech.name}
                   </span>
                 ))}
               </div>

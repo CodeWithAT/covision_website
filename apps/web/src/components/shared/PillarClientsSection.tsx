@@ -1,14 +1,5 @@
 import React, { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
-import {
-  Activity,
-  Cpu,
-  Globe2,
-  Layers,
-  ShieldCheck,
-  Sparkles,
-  Zap,
-} from 'lucide-react'
 import type { ClientDto } from '@covision/shared'
 import { anonymizePendingClient } from '../../lib/credibility-governance'
 import { HoverArrow } from '../ui/HoverArrow'
@@ -21,8 +12,6 @@ interface PillarClientsSectionProps {
 }
 
 type SectorFilter = 'all' | 'commerce' | 'fintech' | 'healthcare_ai' | 'platforms'
-
-const PARTNER_ICONS = [Globe2, Cpu, Layers, Zap, Activity, ShieldCheck, Sparkles]
 
 function classifySector(sectorText: string): SectorFilter {
   const hay = sectorText.toLowerCase()
@@ -136,30 +125,22 @@ export const PillarClientsSection: React.FC<PillarClientsSectionProps> = ({
 
         {/* Calm Structured Enterprise Sector Grid */}
         <div className="rounded-3xl border border-slate-200 dark:border-[#3A506B]/85 bg-slate-200/75 dark:bg-[#3A506B]/50 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden shadow-xs">
-          {filteredClients.map((client, idx) => {
-            const IconComponent = PARTNER_ICONS[idx % PARTNER_ICONS.length]
-            return (
-              <div
-                key={client.slug}
-                className="bg-white dark:bg-[#1C2541] p-6 flex flex-col justify-between gap-4 hover:bg-[#F8FAFC] dark:hover:bg-[#1C2541] transition-colors"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="size-10 rounded-xl bg-blue-50 dark:bg-[#3A506B]/45 border border-blue-100 dark:border-[#3A506B]/85 text-[#0052cb] dark:text-slate-200 flex items-center justify-center shrink-0">
-                    <IconComponent className="size-4.5" aria-hidden="true" />
-                  </div>
-                  <span className="font-mono text-[0.625rem] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                    0{idx + 1}
-                  </span>
-                </div>
-                <div className="space-y-1">
-                  <h3 className="font-bricolage text-base font-bold text-[#0A1628] dark:text-white leading-snug">
-                    {client.displayName}
-                  </h3>
-                  <p className="text-xs font-medium text-[#0052cb] dark:text-slate-200">{client.sectorLabel}</p>
-                </div>
+          {filteredClients.map((client, idx) => (
+            <div
+              key={client.slug}
+              className="bg-white dark:bg-[#1C2541] p-6 flex flex-col justify-between gap-4 hover:bg-[#F8FAFC] dark:hover:bg-[#1C2541] transition-colors"
+            >
+              <span className="font-mono text-[0.6875rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
+                0{idx + 1}
+              </span>
+              <div className="space-y-1">
+                <h3 className="font-bricolage text-base font-bold text-[#0A1628] dark:text-white leading-snug">
+                  {client.displayName}
+                </h3>
+                <p className="text-xs font-medium text-[#0052cb] dark:text-slate-200">{client.sectorLabel}</p>
               </div>
-            )
-          })}
+            </div>
+          ))}
         </div>
 
         {/* Clean Enterprise Consultation Callout */}

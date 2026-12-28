@@ -2,19 +2,7 @@ import { useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { motion } from 'framer-motion'
-import {
-  Award,
-  ChevronDown,
-  Compass,
-  HeartHandshake,
-  HelpCircle,
-  Lightbulb,
-  Search,
-  ShieldCheck,
-  Target,
-  Trophy,
-  Users,
-} from 'lucide-react'
+import { ChevronDown, Search } from 'lucide-react'
 import { PageBuilderBlockSchema, serializeJsonLdSafe } from '@covision/shared'
 import { AboutGovernanceSection } from '../components/about/AboutGovernanceSection'
 import { ArchitecturalContactSection } from '../components/contact/ArchitecturalContactSection'
@@ -80,8 +68,6 @@ export const Route = createFileRoute('/about')({
   },
   component: AboutPage,
 })
-
-const VALUE_ICON_MAP = [HeartHandshake, Award, Users, Trophy, Lightbulb, ShieldCheck]
 
 function AboutPage() {
   const { chrome, page, faqs, services, cmsUnavailable } = Route.useLoaderData()
@@ -182,10 +168,7 @@ function AboutPage() {
                   transition={{ duration: 0.5 }}
                   className="bg-white dark:bg-[#1C2541] rounded-3xl p-8 sm:p-10 stripe-card"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-slate-200 flex items-center justify-center mb-6">
-                    <Compass className="w-6 h-6" aria-hidden="true" />
-                  </div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-200">
+                  <div className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#0052cb] dark:text-[#7CD5C7]">
                     Our Vision
                   </div>
                   <h3 className="font-bricolage text-2xl font-bold text-slate-900 dark:text-white mt-1">
@@ -206,10 +189,7 @@ function AboutPage() {
                   transition={{ duration: 0.5 }}
                   className="bg-white dark:bg-[#1C2541] rounded-3xl p-8 sm:p-10 stripe-card"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-slate-200 flex items-center justify-center mb-6">
-                    <Target className="w-6 h-6" aria-hidden="true" />
-                  </div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-200">
+                  <div className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#0052cb] dark:text-[#7CD5C7]">
                     Our Mission
                   </div>
                   <h3 className="font-bricolage text-2xl font-bold text-slate-900 dark:text-white mt-1">
@@ -236,29 +216,26 @@ function AboutPage() {
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {aboutData.values.map((val, idx) => {
-                      const Icon = VALUE_ICON_MAP[idx % VALUE_ICON_MAP.length]
-                      return (
-                        <motion.article
-                          key={`${sanitizePublicClaimText(val.title)}-${idx}`}
-                          initial={{ opacity: 0, y: 20 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          viewport={{ once: true, amount: 0.08 }}
-                          transition={{ duration: 0.45, delay: idx * 0.06 }}
-                          className="bg-white dark:bg-[#1C2541] p-6 sm:p-7 rounded-3xl stripe-card"
-                        >
-                          <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-slate-200 flex items-center justify-center mb-4">
-                            <Icon className="w-5 h-5" aria-hidden="true" />
-                          </div>
-                          <h4 className="font-bricolage text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-                            {sanitizePublicClaimText(val.title)}
-                          </h4>
-                          <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                            {sanitizePublicClaimText(val.desc)}
-                          </p>
-                        </motion.article>
-                      )
-                    })}
+                    {aboutData.values.map((val, idx) => (
+                      <motion.article
+                        key={`${sanitizePublicClaimText(val.title)}-${idx}`}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.08 }}
+                        transition={{ duration: 0.45, delay: idx * 0.06 }}
+                        className="bg-white dark:bg-[#1C2541] p-6 sm:p-7 rounded-3xl stripe-card"
+                      >
+                        <span className="block font-mono text-[0.6875rem] font-semibold tracking-wider text-[#0052cb] dark:text-[#7CD5C7] mb-3">
+                          0{idx + 1}
+                        </span>
+                        <h4 className="font-bricolage text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                          {sanitizePublicClaimText(val.title)}
+                        </h4>
+                        <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                          {sanitizePublicClaimText(val.desc)}
+                        </p>
+                      </motion.article>
+                    ))}
                   </div>
 
                   <div className="mt-12 text-center">
@@ -282,9 +259,8 @@ function AboutPage() {
         <section id="faq" className="scroll-mt-24 py-20 md:py-24 bg-white dark:bg-[#1C2541] border-b border-ink-line">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-[#3A506B]/45 border border-blue-200 dark:border-[#3A506B]/85 text-xs font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-300 mb-4">
-                  <HelpCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Clear Answers for Decision Makers</span>
+                <div className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#0052cb] dark:text-[#7CD5C7] mb-3">
+                  Clear Answers for Decision Makers
                 </div>
                 <h2 className="font-bricolage text-3xl sm:text-5xl font-bold text-slate-900 dark:text-white tracking-[-0.03em]">
                   Frequently Asked{' '}

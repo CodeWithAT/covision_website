@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Cpu } from 'lucide-react'
 import type { TechnologyDto } from '@covision/shared'
 import { filterPublicTechnologies } from '../../lib/credibility-governance'
 import { SectionEyebrow } from '../ui/SectionEyebrow'
@@ -80,16 +79,13 @@ export const TechStackMatrixSection: React.FC<TechStackMatrixSectionProps> = ({
             {filteredTech.map((tech) => (
               <div
                 key={tech.slug}
-                className="rounded-2xl bg-paper stripe-card p-3.5 flex items-center gap-2.5"
+                className="rounded-lg bg-paper stripe-card px-4 py-3"
               >
-                <Cpu className="size-3.5 text-[#0052cb] dark:text-slate-200 shrink-0" aria-hidden="true" />
-                <div className="min-w-0">
-                  <div className="font-bricolage text-xs sm:text-sm font-bold text-ink truncate">
-                    {tech.name}
-                  </div>
-                  <div className="font-mono text-[0.625rem] text-neutral-500 dark:text-slate-300 uppercase">
-                    {tech.category}
-                  </div>
+                <div className="font-bricolage text-sm font-semibold text-ink truncate">
+                  {tech.name}
+                </div>
+                <div className="font-mono text-[0.625rem] text-neutral-500 dark:text-slate-400 uppercase mt-0.5">
+                  {tech.category}
                 </div>
               </div>
             ))}

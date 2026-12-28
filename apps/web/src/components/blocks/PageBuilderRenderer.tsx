@@ -1,5 +1,5 @@
 import React from 'react'
-import { ArrowUpRight, CheckCircle2, Play, Sparkles } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, Play } from 'lucide-react'
 import {
   extractAllowedVideoEmbedUrl,
   isPubliclyRenderable,
@@ -167,9 +167,8 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
               >
                 <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
                   <div className="max-w-2xl space-y-3">
-                    <div className="inline-flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-blue-300 dark:text-[#7CD5C7]">
-                      <Sparkles className="size-3.5" aria-hidden="true" />
-                      <span>Enterprise Architecture Consultation</span>
+                    <div className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-blue-300 dark:text-[#7CD5C7]">
+                      Enterprise Architecture Consultation
                     </div>
                     <h2 className="font-bricolage text-2xl sm:text-4xl font-extrabold tracking-tight">
                       {block.headline}
@@ -556,8 +555,8 @@ export const PageBuilderRenderer: React.FC<PageBuilderRendererProps> = ({
                       >
                         <summary className="font-bricolage text-base md:text-lg font-bold text-ink cursor-pointer list-none flex items-center justify-between gap-4">
                           <span>{String(faq.question)}</span>
-                          <CheckCircle2
-                            className="size-4 text-[#0052cb] dark:text-slate-200 shrink-0 opacity-70 group-open:opacity-100"
+                          <ChevronDown
+                            className="size-4 text-slate-500 dark:text-slate-300 shrink-0 transition-transform duration-200 group-open:rotate-180"
                             aria-hidden="true"
                           />
                         </summary>

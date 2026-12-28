@@ -1,13 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
-import {
-  Briefcase,
-  CheckCircle2,
-  GitBranch,
-  Handshake,
-  Layers,
-  ShieldCheck,
-} from 'lucide-react'
 import { serializeJsonLdSafe } from '@covision/shared'
 import { ArchitecturalContactSection } from '../components/contact/ArchitecturalContactSection'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
@@ -40,7 +32,6 @@ const getPartnersFn = createServerFn({ method: 'GET' }).handler(async () => {
 
 const PARTNER_PILLARS = [
   {
-    icon: Layers,
     eyebrow: 'Co-Delivery Pods',
     title: 'Senior engineering capacity alongside your practice',
     summary:
@@ -52,7 +43,6 @@ const PARTNER_PILLARS = [
     ],
   },
   {
-    icon: Briefcase,
     eyebrow: 'SaaS Implementation Partners',
     title: 'Deploy and customise our production platforms for your clients',
     summary:
@@ -64,7 +54,6 @@ const PARTNER_PILLARS = [
     ],
   },
   {
-    icon: Handshake,
     eyebrow: 'Technology & Domain Alliances',
     title: 'Combine advisory leadership with resilient build execution',
     summary:
@@ -193,48 +182,36 @@ function PartnersPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {PARTNER_PILLARS.map((pillar) => {
-              const Icon = pillar.icon
-              return (
-                <article
-                  key={pillar.title}
-                  className="rounded-3xl bg-white dark:bg-[#1C2541] stripe-card p-6 sm:p-7 flex flex-col justify-between gap-5"
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="size-10 rounded-xl bg-blue-50 dark:bg-[#0B132B]/70 border border-blue-100 dark:border-[#3A506B] text-[#0052cb] dark:text-[#7CD5C7] grid place-items-center">
-                        <Icon className="size-5" aria-hidden="true" />
-                      </span>
-                      <span className="font-mono text-[0.6875rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
-                        {pillar.eyebrow}
-                      </span>
-                    </div>
+            {PARTNER_PILLARS.map((pillar) => (
+              <article
+                key={pillar.title}
+                className="rounded-xl bg-white dark:bg-[#1C2541] stripe-card p-6 sm:p-7 flex flex-col justify-between gap-5"
+              >
+                <div className="space-y-3">
+                  <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#0052cb] dark:text-[#7CD5C7]">
+                    {pillar.eyebrow}
+                  </span>
 
-                    <h3 className="font-bricolage text-xl font-bold text-[#0A1628] dark:text-white leading-snug">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-sm text-[#425466] dark:text-slate-300 leading-relaxed">
-                      {pillar.summary}
-                    </p>
-                  </div>
+                  <h3 className="font-bricolage text-xl font-semibold text-[#0A1628] dark:text-white leading-snug">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-sm text-[#425466] dark:text-slate-300 leading-relaxed">
+                    {pillar.summary}
+                  </p>
+                </div>
 
-                  <ul className="space-y-2.5 pt-4 border-t border-dashed border-slate-200 dark:border-[#3A506B]/85">
-                    {pillar.points.map((pt) => (
-                      <li
-                        key={pt}
-                        className="flex items-start gap-2.5 text-xs sm:text-sm text-[#0A1628] dark:text-slate-200"
-                      >
-                        <CheckCircle2
-                          className="size-4 text-[#0052cb] dark:text-[#7CD5C7] shrink-0 mt-0.5"
-                          aria-hidden="true"
-                        />
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              )
-            })}
+                <ul className="space-y-2 pt-4 border-t border-slate-200/80 dark:border-[#3A506B]/70 list-disc pl-4">
+                  {pillar.points.map((pt) => (
+                    <li
+                      key={pt}
+                      className="text-xs sm:text-sm text-[#0A1628] dark:text-slate-200 leading-relaxed"
+                    >
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -257,9 +234,8 @@ function PartnersPage() {
             </div>
             <SmartLink
               href="/security"
-              className="group shrink-0 inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-2 text-xs font-semibold text-white transition-colors"
+              className="group shrink-0 inline-flex items-center gap-2 rounded-md bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-2 text-xs font-semibold text-white transition-colors"
             >
-              <ShieldCheck className="size-4 text-[#7CD5C7]" aria-hidden="true" />
               <span>Inspect Security Practices</span>
               <HoverArrow />
             </SmartLink>
@@ -269,14 +245,11 @@ function PartnersPage() {
             {INTEGRATION_MODEL_STEPS.map((item) => (
               <div
                 key={item.step}
-                className="rounded-2xl bg-[#0B132B]/70 border border-[#3A506B]/75 p-5 sm:p-6 space-y-3"
+                className="rounded-xl bg-[#0B132B]/70 border border-[#3A506B]/75 p-5 sm:p-6 space-y-2.5"
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#7CD5C7]">
-                    Stage {item.step}
-                  </span>
-                  <GitBranch className="size-4 text-slate-400" aria-hidden="true" />
-                </div>
+                <span className="block font-mono text-xs font-semibold uppercase tracking-wider text-[#7CD5C7]">
+                  Stage {item.step}
+                </span>
                 <h3 className="font-bricolage text-lg font-bold text-white leading-snug">
                   {item.title}
                 </h3>

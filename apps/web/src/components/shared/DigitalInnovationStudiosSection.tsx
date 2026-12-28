@@ -1,20 +1,5 @@
 import React, { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import {
-  Bot,
-  CheckCircle2,
-  Cloud,
-  Cpu,
-  Database,
-  Eye,
-  GitBranch,
-  Layers,
-  Lock,
-  ShieldCheck,
-  Sparkles,
-  UserCheck,
-  Workflow,
-} from 'lucide-react'
 import { HoverArrow } from '../ui/HoverArrow'
 import { SectionEyebrow } from '../ui/SectionEyebrow'
 import { SmartLink } from '../ui/SmartLink'
@@ -39,7 +24,6 @@ interface StudioProfile {
   outcomeHighlight: string
   href: string
   ctaLabel: string
-  icon: typeof Cpu
 }
 
 const INNOVATION_STUDIOS: StudioProfile[] = [
@@ -61,7 +45,6 @@ const INNOVATION_STUDIOS: StudioProfile[] = [
     outcomeHighlight: 'Faster turnaround across operations while keeping your business data strictly private.',
     href: '/ai',
     ctaLabel: 'Explore AI & Automation Practice',
-    icon: Bot,
   },
   {
     id: 'commerce-products',
@@ -81,7 +64,6 @@ const INNOVATION_STUDIOS: StudioProfile[] = [
     outcomeHighlight: 'Built for smooth everyday adoption, clear brand ownership, and effortless growth.',
     href: '/saas',
     ctaLabel: 'Explore SaaS & Product Suite',
-    icon: Sparkles,
   },
   {
     id: 'cloud-modernization',
@@ -101,7 +83,6 @@ const INNOVATION_STUDIOS: StudioProfile[] = [
     outcomeHighlight: 'Modern systems that stay dependable during peak demand and stay under your full control.',
     href: '/services/cloud-infrastructure',
     ctaLabel: 'Explore Cloud Modernization',
-    icon: Cloud,
   },
   {
     id: 'data-intelligence',
@@ -121,7 +102,6 @@ const INNOVATION_STUDIOS: StudioProfile[] = [
     outcomeHighlight: 'Real-time clarity that turns operational data into confident everyday decisions.',
     href: '/services/data-analytics',
     ctaLabel: 'Explore Data & Analytics',
-    icon: Database,
   },
 ]
 
@@ -130,25 +110,21 @@ const POD_STAGES = [
     step: '01',
     title: 'Clear Scope & Data Boundaries',
     detail: 'Senior leaders define business outcomes, security rules, and strict data privacy limits before any build starts.',
-    icon: Lock,
   },
   {
     step: '02',
     title: 'AI-Assisted Parallel Build',
     detail: 'Specialized engineers pair structured AI acceleration with clean code standards to draft interfaces, APIs, and tests faster.',
-    icon: Workflow,
   },
   {
     step: '03',
     title: 'Human Expert Quality Gates',
     detail: 'Every piece of software and automated output goes through senior engineer review, security validation, and stakeholder checks.',
-    icon: UserCheck,
   },
   {
     step: '04',
     title: 'Measured Launch & Handover',
     detail: 'We ship cleanly to your environment with full documentation, transparent training, and client code ownership as agreed in contract.',
-    icon: CheckCircle2,
   },
 ]
 
@@ -181,28 +157,24 @@ const AI_MANIFESTO_PILLARS = [
     title: 'Your Data Stays Under Your Control',
     description:
       'Client documents, customer records, and internal codebases are designed to remain private — kept out of public model training by default.',
-    icon: Lock,
   },
   {
     code: '02',
     title: 'Freedom Across Leading AI Models',
     description:
       'We architect model-independent solutions so your organization can switch or combine models smoothly as capabilities and costs evolve.',
-    icon: GitBranch,
   },
   {
     code: '03',
     title: 'Human Oversight on Critical Actions',
     description:
       'Smart assistants prepare, summarize, and route work — while trained team members retain clear approval over financial or customer decisions.',
-    icon: ShieldCheck,
   },
   {
     code: '04',
     title: 'Transparent, Traceable Outcomes',
     description:
       'Every automated workflow records clear activity logs so leadership and compliance teams can inspect sources, timing, and results anytime.',
-    icon: Eye,
   },
 ]
 
@@ -216,7 +188,6 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
 
   const activeStudio =
     INNOVATION_STUDIOS.find((s) => s.id === selectedStudioId) || INNOVATION_STUDIOS[0]
-  const StudioIcon = activeStudio.icon
 
   return (
     <section
@@ -293,40 +264,28 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
               {/* Left Specialized Studio Tabs */}
               <div className="lg:col-span-5 flex flex-col gap-3">
                 {INNOVATION_STUDIOS.map((studio) => {
-                  const Icon = studio.icon
                   const isActive = studio.id === activeStudio.id
                   return (
                     <button
                       key={studio.id}
                       type="button"
                       onClick={() => setSelectedStudioId(studio.id)}
-                      className={`text-left p-5 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-1 items-center gap-4 ${
+                      className={`text-left p-5 rounded-2xl border transition-all duration-200 cursor-pointer flex-1 ${
                         isActive
                           ? 'bg-white dark:bg-[#1C2541] border-[#0052cb] dark:border-[#7CD5C7]/55 shadow-md ring-1 ring-[#0052cb]/20 dark:ring-[#7CD5C7]/30'
                           : 'bg-white/75 dark:bg-[#1C2541] border-slate-200/90 dark:border-[#3A506B]/85 hover:bg-white dark:hover:bg-[#1C2541]/80 hover:border-slate-300 dark:hover:border-[#7CD5C7]/60'
                       }`}
                     >
-                      <div
-                        className={`size-11 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                          isActive
-                            ? 'bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B]'
-                            : 'bg-blue-50 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-slate-200 border border-blue-100 dark:border-[#3A506B]/85'
-                        }`}
-                      >
-                        <Icon className="size-5" aria-hidden="true" />
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[0.625rem] font-bold uppercase tracking-widest text-[#0052cb] dark:text-[#7CD5C7]">
+                          {studio.code}
+                        </span>
+                        <span className="text-[0.6875rem] font-medium text-slate-500 dark:text-slate-300 truncate">
+                          {studio.focusBadge}
+                        </span>
                       </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-[0.625rem] font-bold uppercase tracking-widest text-[#0052cb] dark:text-slate-200">
-                            {studio.code}
-                          </span>
-                          <span className="text-[0.6875rem] font-medium text-slate-500 dark:text-slate-300 truncate">
-                            {studio.focusBadge}
-                          </span>
-                        </div>
-                        <div className="font-bricolage text-base sm:text-lg font-bold text-[#0A1628] dark:text-white mt-1">
-                          {studio.name}
-                        </div>
+                      <div className="font-bricolage text-base sm:text-lg font-bold text-[#0A1628] dark:text-white mt-1.5">
+                        {studio.name}
                       </div>
                     </button>
                   )
@@ -337,9 +296,8 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
               <div className="lg:col-span-7 lg:sticky lg:top-24 self-start rounded-3xl bg-[#1C2541] border border-white/10 text-white p-7 sm:p-10 stripe-card-dark flex flex-col justify-between relative overflow-hidden">
                 <div className="relative z-10 space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[0.6875rem] font-mono uppercase tracking-wider text-zinc-300">
-                      <StudioIcon className="size-3.5" aria-hidden="true" />
-                      <span>{activeStudio.focusBadge}</span>
+                    <span className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-[#7CD5C7]">
+                      {activeStudio.focusBadge}
                     </span>
                     <span className="font-mono text-xs text-slate-400">
                       {activeStudio.code} / 04
@@ -373,17 +331,11 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
                     <div className="font-mono text-[0.6875rem] uppercase tracking-wider text-slate-400">
                       What This Studio Delivers
                     </div>
-                    <div className="space-y-2">
+                    <ul className="list-disc pl-4 space-y-2 text-sm text-slate-100 marker:text-[#7CD5C7]">
                       {activeStudio.capabilities.map((cap) => (
-                        <div key={cap} className="flex items-start gap-2.5 text-sm text-slate-100">
-                          <CheckCircle2
-                            className="size-4 text-zinc-300 shrink-0 mt-0.5"
-                            aria-hidden="true"
-                          />
-                          <span>{cap}</span>
-                        </div>
+                        <li key={cap}>{cap}</li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 </div>
 
@@ -413,32 +365,24 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
               className="space-y-6"
             >
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-                {POD_STAGES.map((stage) => {
-                  const Icon = stage.icon
-                  return (
-                    <div
-                      key={stage.step}
-                      className="rounded-2xl bg-white dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 p-6 shadow-xs flex flex-col justify-between space-y-4"
-                    >
-                      <div className="flex items-center justify-between">
-                        <div className="size-10 rounded-xl bg-blue-50 dark:bg-[#3A506B]/45 border border-blue-100 dark:border-[#3A506B]/85 text-[#0052cb] dark:text-slate-200 flex items-center justify-center">
-                          <Icon className="size-5" aria-hidden="true" />
-                        </div>
-                        <span className="font-mono text-xs font-bold text-[#0052cb] dark:text-slate-200">
-                          Stage {stage.step}
-                        </span>
-                      </div>
-                      <div className="space-y-2">
-                        <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white">
-                          {stage.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                          {stage.detail}
-                        </p>
-                      </div>
+                {POD_STAGES.map((stage) => (
+                  <div
+                    key={stage.step}
+                    className="rounded-2xl bg-white dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 p-6 shadow-xs flex flex-col justify-between space-y-4"
+                  >
+                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
+                      Stage {stage.step}
+                    </span>
+                    <div className="space-y-2">
+                      <h3 className="font-bricolage text-lg font-bold text-[#0A1628] dark:text-white">
+                        {stage.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {stage.detail}
+                      </p>
                     </div>
-                  )
-                })}
+                  </div>
+                ))}
               </div>
 
               <div className="rounded-3xl bg-[#1C2541] border border-white/10 text-white p-6 sm:p-8 border border-white/10 shadow-xl">
@@ -489,46 +433,33 @@ export const DigitalInnovationStudiosSection: React.FC<DigitalInnovationStudiosS
               transition={{ duration: 0.12 }}
               className="grid grid-cols-1 md:grid-cols-2 gap-6"
             >
-              {AI_MANIFESTO_PILLARS.map((item) => {
-                const Icon = item.icon
-                return (
-                  <div
-                    key={item.code}
-                    className="rounded-2xl bg-white dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 p-6 sm:p-7 shadow-xs flex items-start gap-4"
-                  >
-                    <div className="size-11 rounded-xl bg-blue-50 dark:bg-[#3A506B]/45 border border-blue-100 dark:border-[#3A506B]/85 text-[#0052cb] dark:text-slate-200 flex items-center justify-center shrink-0">
-                      <Icon className="size-5" aria-hidden="true" />
-                    </div>
-                    <div className="space-y-1.5">
-                      <div className="font-mono text-[0.6875rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-200">
-                        Commitment {item.code}
-                      </div>
-                      <h3 className="font-bricolage text-lg sm:text-xl font-bold text-[#0A1628] dark:text-white">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                        {item.description}
-                      </p>
-                    </div>
+              {AI_MANIFESTO_PILLARS.map((item) => (
+                <div
+                  key={item.code}
+                  className="rounded-2xl bg-white dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 p-6 sm:p-7 shadow-xs space-y-2"
+                >
+                  <div className="font-mono text-[0.6875rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-[#7CD5C7]">
+                    Commitment {item.code}
                   </div>
-                )
-              })}
+                  <h3 className="font-bricolage text-lg sm:text-xl font-bold text-[#0A1628] dark:text-white">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
             </motion.div>
           ) : null}
         </AnimatePresence>
 
         {/* Unified Cross-Site Innovation Anchor Ribbon */}
         <div className="rounded-2xl bg-white dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
-          <div className="flex items-center gap-3">
-            <div className="size-9 rounded-xl bg-blue-50 dark:bg-[#3A506B]/45 text-[#0052cb] dark:text-slate-200 flex items-center justify-center shrink-0">
-              <Layers className="size-4" aria-hidden="true" />
-            </div>
-            <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-medium">
-              Every engagement combines <strong className="text-[#0A1628] dark:text-white">business clarity</strong>,{' '}
-              <strong className="text-[#0A1628] dark:text-white">AI-assisted speed</strong>, and{' '}
-              <strong className="text-[#0A1628] dark:text-white">senior engineering accountability</strong>.
-            </p>
-          </div>
+          <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-medium">
+            Every engagement combines <strong className="text-[#0A1628] dark:text-white">business clarity</strong>,{' '}
+            <strong className="text-[#0A1628] dark:text-white">AI-assisted speed</strong>, and{' '}
+            <strong className="text-[#0A1628] dark:text-white">senior engineering accountability</strong>.
+          </p>
           <SmartLink
             href="/living-tech"
             className="group inline-flex items-center gap-1.5 text-xs font-bold text-[#0052cb] dark:text-slate-200 hover:underline shrink-0"

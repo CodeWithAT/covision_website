@@ -1,6 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
-import { BarChart3, Brain, Cloud, Code2, Palette, Smartphone } from 'lucide-react'
 import { PageBuilderBlockSchema, serializeJsonLdSafe } from '@covision/shared'
 import { ArchitecturalContactSection } from '../components/contact/ArchitecturalContactSection'
 import { PageBuilderRenderer } from '../components/blocks/PageBuilderRenderer'
@@ -54,16 +53,6 @@ export const Route = createFileRoute('/services/')({
   },
   component: ServicesPage,
 })
-
-function getServiceIcon(slug: string) {
-  if (slug.includes('software')) return Code2
-  if (slug.includes('app')) return Smartphone
-  if (slug.includes('data')) return BarChart3
-  if (slug.includes('cloud')) return Cloud
-  if (slug.includes('ai')) return Brain
-  if (slug.includes('ux') || slug.includes('design')) return Palette
-  return Code2
-}
 
 function ServicesPage() {
   const { chrome, page, services, technologies, cmsUnavailable } = Route.useLoaderData()
@@ -128,35 +117,33 @@ function ServicesPage() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
               {services.map((card, idx) => {
-                const Icon = getServiceIcon(card.slug)
                 const num = card.serviceNumber || `0${idx + 1}`
                 const summary = getServicePageStandard(card.slug).heroSummary
                 return (
                   <SmartLink
                     key={`${card.slug}-${idx}`}
                     href={`/services/${card.slug}`}
-                    className="group flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-[#1C2541] stripe-card"
+                    className="group flex flex-col"
                   >
-                    <div className="relative aspect-[16/10] overflow-hidden bg-slate-900">
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-slate-900">
                       <SafeMediaImage
                         media={card.heroImage}
                         publicMediaBaseUrl={publicMediaBaseUrl}
                         fallbackAlt={card.title}
-                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
                     </div>
-                    <div className="flex flex-1 flex-col p-6">
-                      <div className="flex items-center gap-2 font-mono text-[0.6875rem] font-bold uppercase tracking-wider text-[#0052cb] dark:text-slate-200">
-                        <Icon className="size-4" aria-hidden="true" />
-                        <span>Practice {num}</span>
-                      </div>
-                      <h3 className="mt-2.5 font-bricolage text-xl font-bold leading-snug text-ink transition-colors group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7]">
+                    <div className="flex flex-1 flex-col pt-5">
+                      <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        Practice {num}
+                      </span>
+                      <h3 className="mt-2 font-bricolage text-xl font-semibold leading-snug text-ink transition-colors group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7]">
                         {card.title}
                       </h3>
                       <p className="mt-2 flex-1 text-sm leading-relaxed text-neutral-600 dark:text-slate-300">{summary}</p>
-                      <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0052cb] dark:text-slate-200">
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#0052cb] dark:text-[#7CD5C7]">
                         <span>View practice</span>
                         <HoverArrow />
                       </span>

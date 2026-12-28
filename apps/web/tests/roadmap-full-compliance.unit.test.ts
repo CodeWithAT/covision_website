@@ -333,4 +333,109 @@ describe('Roadmap Sections 4–20 & External Standards Full Sentence-Level Verif
     expect(ciYml).toContain('schedule:')
     expect(fs.existsSync(path.join(REPO_ROOT, '.github/dependabot.yml'))).toBe(true)
   })
+
+  it('UI polish guard: restores Recently Viewed on homepage and bans decorative AI cliché icons across all public routes and components', () => {
+    const home = readWebFile('src/routes/index.tsx')
+    expect(home).toContain('ContinueExploringStrip')
+    expect(home).toContain('Recently Viewed')
+
+    const recentWidget = readWebFile('src/components/shared/RecentlyViewedWidget.tsx')
+    expect(recentWidget).toContain('Recently Viewed')
+    expect(recentWidget).not.toContain('Sparkles')
+
+    const searchModal = readWebFile('src/components/layout/GlobalSearchModal.tsx')
+    expect(searchModal).not.toContain('Sparkles')
+    expect(searchModal).not.toContain('Layers')
+
+    const bannedDecorativeIcons = new Set([
+      'Sparkles',
+      'Bot',
+      'Brain',
+      'Cpu',
+      'Rocket',
+      'Zap',
+      'Lightbulb',
+      'Trophy',
+      'Award',
+      'Gauge',
+      'Layers',
+      'HeartHandshake',
+      'Handshake',
+      'Compass',
+      'Hammer',
+      'PenTool',
+      'Plug',
+      'LifeBuoy',
+      'Milestone',
+      'Factory',
+      'Film',
+      'Truck',
+      'ShoppingBag',
+      'Building2',
+      'Briefcase',
+      'Code2',
+      'Smartphone',
+      'BarChart3',
+      'Cloud',
+      'CloudCog',
+      'Palette',
+      'Globe2',
+      'Users',
+      'UserCheck',
+      'Target',
+      'Workflow',
+      'Database',
+      'Eye',
+      'GitBranch',
+      'KeyRound',
+      'Server',
+      'Shield',
+      'ShieldCheck',
+      'Lock',
+      'Activity',
+      'TrendingUp',
+      'Cookie',
+      'BookOpen',
+      'FileText',
+      'HelpCircle',
+      'Clock',
+      'User',
+      'MapPin',
+      'History',
+      'Quote',
+      'CheckCircle2',
+      'SlidersHorizontal',
+    ])
+
+    const srcDir = path.join(WEB_ROOT, 'src')
+    const walkPublicTsx = (dir: string): string[] =>
+      fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+        const full = path.join(dir, entry.name)
+        if (entry.isDirectory()) {
+          if (entry.name === 'admin') return []
+          return walkPublicTsx(full)
+        }
+        if (!entry.name.endsWith('.tsx') || entry.name === 'admin.tsx') return []
+        return [full]
+      })
+
+    const violations: string[] = []
+    for (const file of walkPublicTsx(srcDir)) {
+      const content = fs.readFileSync(file, 'utf8')
+      const matches = content.matchAll(/import\s*\{([^}]+)\}\s*from\s*['"]lucide-react['"]/g)
+      for (const m of matches) {
+        const icons = m[1]
+          .split(',')
+          .map((s) => s.trim().split(/\s+as\s+/)[0].trim())
+          .filter(Boolean)
+        for (const icon of icons) {
+          if (bannedDecorativeIcons.has(icon)) {
+            violations.push(`${path.relative(srcDir, file)}: ${icon}`)
+          }
+        }
+      }
+    }
+
+    expect(violations).toEqual([])
+  })
 })

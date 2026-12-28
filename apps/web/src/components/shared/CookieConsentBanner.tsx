@@ -4,9 +4,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 import {
   Check,
   ChevronDown,
-  Cookie,
-  ShieldCheck,
-  SlidersHorizontal,
   X,
 } from 'lucide-react'
 import {
@@ -156,11 +153,7 @@ export const CookieConsentBanner: React.FC = () => {
             className="fixed inset-x-0 bottom-0 z-[75] border-t border-slate-200/95 dark:border-[#3A506B]/85 bg-white/98 dark:bg-[#1C2541]/98 backdrop-blur-xl shadow-[0_-14px_40px_-14px_rgba(10,22,40,0.14)] font-inter-tight"
           >
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 sm:py-5 lg:py-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5 lg:gap-8">
-              <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-                <div className="hidden sm:flex size-10 2xl:size-11 rounded-xl bg-blue-50 dark:bg-[#0B132B]/70 border border-blue-100 dark:border-[#3A506B] text-[#0052cb] dark:text-[#7CD5C7] items-center justify-center shrink-0">
-                  <Cookie className="size-5 2xl:size-5.5" aria-hidden="true" />
-                </div>
-                <div className="space-y-1 min-w-0">
+              <div className="space-y-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-bricolage text-sm font-bold text-[#0A1628] dark:text-slate-100">
                       Your Privacy &amp; Cookie Choices
@@ -186,7 +179,6 @@ export const CookieConsentBanner: React.FC = () => {
                     </button>
                   </p>
                 </div>
-              </div>
 
               <div className="grid grid-cols-2 sm:flex sm:flex-nowrap items-center gap-2 sm:gap-3 shrink-0">
                 <button
@@ -195,9 +187,8 @@ export const CookieConsentBanner: React.FC = () => {
                     setShowDeclaration(false)
                     setShowModal(true)
                   }}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-2.5 sm:px-4 py-2.5 rounded-lg border border-slate-300 dark:border-[#3A506B] bg-white dark:bg-[#1C2541] hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 text-slate-700 dark:text-slate-200 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] text-xs sm:text-[0.8125rem] font-semibold transition-colors cursor-pointer sm:whitespace-nowrap"
+                  className="inline-flex items-center justify-center min-h-[40px] px-3 sm:px-4 py-2.5 rounded-md border border-slate-300 dark:border-[#3A506B] bg-white dark:bg-[#1C2541] hover:border-[#0052cb] dark:hover:border-[#7CD5C7]/70 text-slate-700 dark:text-slate-200 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] text-xs sm:text-[0.8125rem] font-semibold transition-colors cursor-pointer sm:whitespace-nowrap"
                 >
-                  <SlidersHorizontal className="size-3.5" aria-hidden="true" />
                   <span>Customize</span>
                 </button>
                 <button
@@ -243,22 +234,17 @@ export const CookieConsentBanner: React.FC = () => {
               className="w-full max-w-2xl rounded-2xl bg-white dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 shadow-[0_30px_80px_-16px_rgba(6,14,27,0.45)] overflow-hidden"
             >
               {/* Modal Header */}
-              <div className="px-6 py-5 bg-[#1C2541] border border-white/10 text-white flex items-start justify-between gap-4">
-                <div className="flex items-start gap-3">
-                  <div className="size-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-zinc-300 shrink-0 mt-0.5">
-                    <ShieldCheck className="size-5" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <span className="text-[0.65625rem] font-mono uppercase tracking-[0.18em] text-zinc-300 font-semibold">
-                      CoVision Infotech • Privacy Center
-                    </span>
-                    <h2
-                      id="cookie-preferences-title"
-                      className="font-bricolage text-lg sm:text-xl font-bold mt-0.5 text-white"
-                    >
-                      Cookie &amp; Privacy Preferences
-                    </h2>
-                  </div>
+              <div className="px-6 py-5 bg-[#0B132B] border-b border-white/10 text-white flex items-start justify-between gap-4">
+                <div>
+                  <span className="text-[0.65625rem] font-mono uppercase tracking-[0.18em] text-slate-300 font-semibold">
+                    CoVision Infotech • Privacy Center
+                  </span>
+                  <h2
+                    id="cookie-preferences-title"
+                    className="font-bricolage text-lg sm:text-xl font-bold mt-0.5 text-white"
+                  >
+                    Cookie &amp; Privacy Preferences
+                  </h2>
                 </div>
 
                 <button

@@ -1,16 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
-import {
-  Activity,
-  Building2,
-  CheckCircle2,
-  Factory,
-  Film,
-  Layers,
-  ShieldCheck,
-  ShoppingBag,
-  Truck,
-} from 'lucide-react'
 import { serializeJsonLdSafe } from '@covision/shared'
 import { ArchitecturalContactSection } from '../components/contact/ArchitecturalContactSection'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
@@ -74,17 +63,6 @@ export const Route = createFileRoute('/industries')({
   },
   component: IndustriesPage,
 })
-
-function getIndustryIcon(slug: string) {
-  const lower = slug.toLowerCase()
-  if (lower.includes('commerce') || lower.includes('retail')) return ShoppingBag
-  if (lower.includes('fin') || lower.includes('bank')) return Building2
-  if (lower.includes('health') || lower.includes('life')) return Activity
-  if (lower.includes('logistic') || lower.includes('supply')) return Truck
-  if (lower.includes('media') || lower.includes('stream')) return Film
-  if (lower.includes('manufactur') || lower.includes('iot')) return Factory
-  return Layers
-}
 
 function IndustriesPage() {
   const { chrome, industries, caseStudies, services, products, bannerAsset, cmsUnavailable } =
@@ -153,7 +131,6 @@ function IndustriesPage() {
           ) : (
             <div className={`grid ${getBalancedGridClass(industries.length, 3)} gap-6`}>
               {industries.map((ind, idx) => {
-                const Icon = getIndustryIcon(ind.slug)
                 const safeSubtitle = sanitizePublicClaimText(ind.subtitle || ind.title)
                 const firstParagraph = sanitizePublicClaimText(
                   (ind.overview || '').split(/\n\s*\n/)[0] || '',
@@ -166,14 +143,9 @@ function IndustriesPage() {
                     className="rounded-2xl bg-white dark:bg-[#1C2541] stripe-card p-6 sm:p-7 flex flex-col justify-between gap-6"
                   >
                     <div className="space-y-4">
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="size-11 rounded-xl bg-blue-50 dark:bg-[#3A506B]/45 border border-blue-100 dark:border-[#3A506B]/85 text-[#0052cb] dark:text-slate-200 flex items-center justify-center shrink-0">
-                          <Icon className="size-5" aria-hidden="true" />
-                        </div>
-                        <span className="font-mono text-[0.6875rem] font-semibold uppercase tracking-widest text-slate-400">
-                          Sector 0{idx + 1}
-                        </span>
-                      </div>
+                      <span className="block font-mono text-[0.6875rem] font-semibold uppercase tracking-widest text-[#0052cb] dark:text-[#7CD5C7]">
+                        Sector 0{idx + 1}
+                      </span>
 
                       <div className="space-y-2">
                         <h3 className="font-bricolage text-xl font-bold text-[#0A1628] dark:text-white leading-snug">
@@ -191,17 +163,10 @@ function IndustriesPage() {
                       ) : null}
 
                       {safeSpecs.length > 0 ? (
-                        <ul className="pt-2 border-t border-dashed border-slate-200 dark:border-[#3A506B]/85 space-y-2">
+                        <ul className="pt-3 border-t border-dashed border-slate-200 dark:border-[#3A506B]/85 list-disc pl-4 space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
                           {safeSpecs.map((spec, sIdx) => (
-                            <li
-                              key={`${spec.label}-${sIdx}`}
-                              className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300"
-                            >
-                              <CheckCircle2
-                                className="size-3.5 text-[#0052cb] dark:text-slate-200 shrink-0 mt-0.5"
-                                aria-hidden="true"
-                              />
-                              <span>{sanitizePublicClaimText(spec.label)}</span>
+                            <li key={`${spec.label}-${sIdx}`}>
+                              {sanitizePublicClaimText(spec.label)}
                             </li>
                           ))}
                         </ul>
@@ -231,12 +196,9 @@ function IndustriesPage() {
 
           {/* Sector Governance Note */}
           <div className="rounded-2xl bg-white dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-start gap-3 text-xs sm:text-sm text-[#425466] dark:text-slate-300">
-              <ShieldCheck className="size-4 text-[#0052cb] dark:text-slate-200 shrink-0 mt-0.5" aria-hidden="true" />
-              <span>
-                Need compliance documentation, NDA-protected architecture samples, or sector-specific security questionnaires?
-              </span>
-            </div>
+            <p className="text-xs sm:text-sm text-[#425466] dark:text-slate-300">
+              Need compliance documentation, NDA-protected architecture samples, or sector-specific security questionnaires?
+            </p>
             <SmartLink
               href="/contact?intent=technical"
               className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052cb] dark:text-slate-200 shrink-0"

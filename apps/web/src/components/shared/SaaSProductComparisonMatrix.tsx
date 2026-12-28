@@ -1,5 +1,4 @@
 import React, { useMemo, useState } from 'react'
-import { CheckCircle2, Layers, ShieldCheck, SlidersHorizontal } from 'lucide-react'
 import type { SaaSProductDto } from '@covision/shared'
 import { trackAnalyticsEvent } from '../../lib/analytics'
 import { getProductMaturity } from '../../lib/credibility-governance'
@@ -58,8 +57,7 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
             </p>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-mono text-slate-600 dark:text-slate-300 bg-white dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 rounded-xl px-4 py-2.5 self-start lg:self-auto">
-            <SlidersHorizontal className="size-3.5 text-[#0052cb] dark:text-slate-200 shrink-0" aria-hidden="true" />
+          <div className="flex items-center text-xs font-mono text-slate-600 dark:text-slate-300 bg-white dark:bg-[#1C2541] border border-slate-200 dark:border-[#3A506B]/85 rounded-xl px-4 py-2.5 self-start lg:self-auto">
             <span>
               Comparing <strong className="text-[#0A1628] dark:text-white">{visibleProducts.length}</strong> of{' '}
               {products.length} platforms
@@ -205,15 +203,9 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                         key={`${prod.slug}-caps`}
                         className="p-5 align-top border-r last:border-r-0 border-slate-200/80 dark:border-[#3A506B]/85"
                       >
-                        <ul className="space-y-2">
+                        <ul className="list-disc pl-4 space-y-1.5 text-[#425466] dark:text-slate-300">
                           {dossier.keyComparisonPoints.map((pt) => (
-                            <li key={pt} className="flex items-start gap-2 text-[#425466] dark:text-slate-300">
-                              <CheckCircle2
-                                className="size-3.5 text-[#0052cb] dark:text-slate-200 shrink-0 mt-0.5"
-                                aria-hidden="true"
-                              />
-                              <span>{pt}</span>
-                            </li>
+                            <li key={pt}>{pt}</li>
                           ))}
                         </ul>
                       </td>
@@ -279,17 +271,11 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                         key={`${prod.slug}-deploy`}
                         className="p-5 align-top border-r last:border-r-0 border-slate-200/80 dark:border-[#3A506B]/85"
                       >
-                        <div className="space-y-1.5">
+                        <ul className="list-disc pl-4 space-y-1.5 text-[#425466] dark:text-slate-300">
                           {dossier.deploymentOptions.map((opt) => (
-                            <div key={opt} className="flex items-start gap-1.5 text-[#425466] dark:text-slate-300">
-                              <Layers
-                                className="size-3.5 text-slate-400 shrink-0 mt-0.5"
-                                aria-hidden="true"
-                              />
-                              <span>{opt}</span>
-                            </div>
+                            <li key={opt}>{opt}</li>
                           ))}
-                        </div>
+                        </ul>
                       </td>
                     )
                   })}
@@ -377,12 +363,9 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
                     <div className="font-mono text-[0.625rem] uppercase tracking-wider text-slate-500 dark:text-slate-300 font-bold">
                       Core Capabilities
                     </div>
-                    <ul className="mt-1 space-y-1">
+                    <ul className="mt-1 list-disc pl-4 space-y-1 text-[#425466] dark:text-slate-300">
                       {dossier.keyComparisonPoints.map((pt) => (
-                        <li key={pt} className="flex items-start gap-1.5 text-[#425466] dark:text-slate-300">
-                          <CheckCircle2 className="size-3.5 text-[#0052cb] dark:text-slate-200 shrink-0 mt-0.5" />
-                          <span>{pt}</span>
-                        </li>
+                        <li key={pt}>{pt}</li>
                       ))}
                     </ul>
                   </div>
@@ -439,8 +422,7 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
 
         {/* Honesty & Transparency Footer Bar */}
         <div className="rounded-2xl bg-white dark:bg-[#1C2541] border border-slate-200/90 dark:border-[#3A506B]/85 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-start gap-2.5 text-xs text-[#425466] dark:text-slate-300">
-            <ShieldCheck className="size-4 text-[#0052cb] dark:text-slate-200 shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="text-xs text-[#425466] dark:text-slate-300 leading-relaxed">
             <span>
               <strong className="text-[#0A1628] dark:text-white">Maturity transparency:</strong> Status badges
               reflect current commercial availability (<code className="font-mono">Available</code>,{' '}

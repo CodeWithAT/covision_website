@@ -1,6 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
-import { BookOpen, Clock } from 'lucide-react'
 import { serializeJsonLdSafe } from '@covision/shared'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
 import { ContinueExploringStrip } from '../components/shared/ContinueExploringStrip'
@@ -155,11 +154,10 @@ function BlogIndexPage() {
                       />
                     </div>
                   ) : (
-                    <div className="h-28 bg-[#1C2541] border border-white/10 p-5 flex items-end justify-between text-white">
-                      <span className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-zinc-300">
+                    <div className="h-28 bg-[#0B132B] p-5 flex items-end text-white">
+                      <span className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-slate-300">
                         CoVision Perspectives
                       </span>
-                      <BookOpen className="size-4 text-zinc-300" aria-hidden="true" />
                     </div>
                   )}
                   <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
@@ -175,10 +173,7 @@ function BlogIndexPage() {
                           </span>
                         ) : null}
                         {post.readingMinutes ? (
-                          <span className="inline-flex items-center gap-1">
-                            <Clock className="size-3" aria-hidden="true" />
-                            <span>{post.readingMinutes} min read</span>
-                          </span>
+                          <span>{post.readingMinutes} min read</span>
                         ) : null}
                       </div>
                       <h2 className="font-bricolage text-xl font-bold text-ink">
