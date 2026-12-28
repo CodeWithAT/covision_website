@@ -5,7 +5,6 @@ import { HomeInsightsSection } from '../components/home/HomeInsightsSection'
 import { LivingTechnologySection } from '../components/home/LivingTechnologySection'
 import { OurWorkSpotlightSection } from '../components/home/OurWorkSpotlightSection'
 import { PracticePortfoliosSection } from '../components/home/PracticePortfoliosSection'
-import { ContinueExploringStrip } from '../components/shared/ContinueExploringStrip'
 import { SaaSProductShowcaseSection } from '../components/shared/SaaSProductShowcaseSection'
 import { CmsErrorBanner } from '../components/ui/CmsStates'
 import { HoverArrow } from '../components/ui/HoverArrow'
@@ -124,7 +123,7 @@ function HomePage() {
         </div>
       ) : null}
 
-      {/* 1. Full-Bleed Minimal Editorial Hero */}
+      {/* 1. Full-Bleed Minimal Editorial Hero + Elevated Recently Viewed Card */}
       <HeroEditorialLight
         homepage={homepage}
         heroMedia={heroMedia}
@@ -132,9 +131,6 @@ function HomePage() {
         services={featuredServices}
         verifiedStats={verifiedStats}
       />
-
-      {/* Minimal Recently Viewed Bar (Zero Icons, High-Trust Continuity) */}
-      <ContinueExploringStrip variant="bar" contextTitle="Recently Viewed" />
 
       {/* 2. Core Capabilities */}
       <PracticePortfoliosSection

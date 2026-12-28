@@ -334,10 +334,11 @@ describe('Roadmap Sections 4–20 & External Standards Full Sentence-Level Verif
     expect(fs.existsSync(path.join(REPO_ROOT, '.github/dependabot.yml'))).toBe(true)
   })
 
-  it('UI polish guard: restores Recently Viewed on homepage and bans decorative AI cliché icons across all public routes and components', () => {
-    const home = readWebFile('src/routes/index.tsx')
-    expect(home).toContain('ContinueExploringStrip')
-    expect(home).toContain('Recently Viewed')
+  it('UI polish guard: restores Recently Viewed card box inside Hero and bans decorative AI cliché icons across all public routes and components', () => {
+    const hero = readWebFile('src/components/home/HeroEditorialLight.tsx')
+    expect(hero).toContain('Recently Viewed')
+    expect(hero).toContain('Clear All')
+    expect(hero).toContain('resolveRecentThumbnail')
 
     const recentWidget = readWebFile('src/components/shared/RecentlyViewedWidget.tsx')
     expect(recentWidget).toContain('Recently Viewed')

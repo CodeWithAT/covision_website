@@ -15,18 +15,10 @@ import {
   promoteSessionHistoryIfConsented,
   readRecentlyViewed,
   recordRecentlyViewed,
+  resolveRecentThumbnail,
   type RecentlyViewedItem,
 } from '../../lib/recently-viewed'
 import { SmartLink } from '../ui/SmartLink'
-
-const CATEGORY_LABELS: Record<RecentlyViewedItem['category'], string> = {
-  ai: 'AI & Data',
-  cloud: 'Cloud',
-  software: 'Service',
-  saas: 'Platform',
-  work: 'Insights & Work',
-  company: 'Company',
-}
 
 export const RecentlyViewedWidget: React.FC = () => {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
@@ -162,6 +154,7 @@ export const RecentlyViewedWidget: React.FC = () => {
             <div className="divide-y divide-slate-100 dark:divide-[#3A506B]/60 max-h-[320px] overflow-y-auto">
               {visibleItems.map((item) => {
                 const isCurrent = pathname.replace(/\/+$/, '') === item.path
+                const thumbSrc = resolveRecentThumbnail(item.path, item.category)
                 return (
                   <SmartLink
                     key={item.path}
@@ -173,17 +166,25 @@ export const RecentlyViewedWidget: React.FC = () => {
                       })
                       setIsOpen(false)
                     }}
-                    className={`flex items-center justify-between gap-3 px-4 py-3 transition-colors group ${
+                    className={`flex items-center gap-3 px-4 py-3 transition-colors group ${
                       isCurrent
                         ? 'bg-slate-50 dark:bg-[#3A506B]/40'
                         : 'hover:bg-slate-50 dark:hover:bg-[#3A506B]/40'
                     }`}
                   >
+                    <div className="size-10 rounded-lg overflow-hidden bg-[#0B132B] shrink-0 border border-slate-200/70 dark:border-[#3A506B]/75">
+                      <img
+                        src={thumbSrc}
+                        alt=""
+                        aria-hidden="true"
+                        width={40}
+                        height={40}
+                        loading="lazy"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
                     <div className="min-w-0 flex-1">
-                      <div className="text-[0.6875rem] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                        {CATEGORY_LABELS[item.category]}
-                      </div>
-                      <div className="font-bricolage text-sm font-semibold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] truncate mt-0.5 transition-colors">
+                      <div className="font-bricolage text-sm font-semibold text-[#0A1628] dark:text-white group-hover:text-[#0052cb] dark:group-hover:text-[#7CD5C7] truncate transition-colors">
                         {item.title}
                       </div>
                       <div className="text-xs text-slate-500 dark:text-slate-300 line-clamp-1 mt-0.5">

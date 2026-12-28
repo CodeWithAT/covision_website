@@ -159,6 +159,53 @@ export const DEFAULT_QUICK_EXPLORE_ITEMS: RecentlyViewedItem[] = [
   { path: '/services/software-engineering', ...ROUTE_CATALOG['/services/software-engineering'], visitedAt: 1 },
 ]
 
+const ROUTE_THUMBNAILS: Record<string, string> = {
+  '/ai': '/cms-media/images_services_ai_ml-400w.webp',
+  '/services/ai-ml-integration': '/cms-media/images_services_ai_ml-400w.webp',
+  '/services/cloud-infrastructure': '/cms-media/images_services_cloud_infrastructure-400w.webp',
+  '/services/software-engineering': '/cms-media/images_services_software_engineering-400w.webp',
+  '/services/app-development': '/cms-media/images_services_mobile_app_development-400x250.webp',
+  '/services/data-analytics': '/cms-media/images_services_data_analytics-400w.webp',
+  '/services/ux-ui-design': '/cms-media/images_services_ux_ui_design_modern-400w.webp',
+  '/services': '/cms-media/images_banners_services_banner_4k-400w.webp',
+  '/saas': '/cms-media/product_crm_editorial-400w.webp',
+  '/saas/multi-tenant-crm': '/cms-media/product_crm_editorial-400w.webp',
+  '/saas/enterprise-hrms-ats': '/cms-media/product_hrms_editorial-400w.webp',
+  '/saas/wealthfound': '/cms-media/product_wealthfound_editorial-400w.webp',
+  '/living-tech': '/cms-media/images_banners_living_tech_banner_4k-400x250.webp',
+  '/security': '/cms-media/senior_image_catalog_11_Cybersecurity_and_SOC_01_enterprise_soc_operations_center-400w.webp',
+  '/case-studies': '/cms-media/images_banners_case_studies_banner_4k-400x250.webp',
+  '/industries': '/cms-media/images_banners_case_studies_banner_4k-400x250.webp',
+  '/about': '/cms-media/images_banners_about_banner_4k-400x250.webp',
+  '/partners': '/cms-media/images_banners_about_banner_4k-400x250.webp',
+  '/careers': '/cms-media/images_banners_about_banner_4k-400x250.webp',
+}
+
+const CATEGORY_THUMBNAILS: Record<RecentlyViewedItem['category'], string> = {
+  ai: '/cms-media/images_services_ai_ml-400w.webp',
+  cloud: '/cms-media/images_services_cloud_infrastructure-400w.webp',
+  software: '/cms-media/images_services_software_engineering-400w.webp',
+  saas: '/cms-media/product_crm_editorial-400w.webp',
+  work: '/cms-media/images_banners_case_studies_banner_4k-400x250.webp',
+  company: '/cms-media/images_banners_about_banner_4k-400x250.webp',
+}
+
+export function resolveRecentThumbnail(
+  pathname: string,
+  category: RecentlyViewedItem['category'],
+): string {
+  const clean = pathname === '/' ? '/' : pathname.trim().toLowerCase().replace(/\/+$/, '')
+  if (ROUTE_THUMBNAILS[clean]) {
+    return ROUTE_THUMBNAILS[clean]
+  }
+  if (clean.startsWith('/saas/')) {
+    if (clean.includes('hrms')) return '/cms-media/product_hrms_editorial-400w.webp'
+    if (clean.includes('wealth')) return '/cms-media/product_wealthfound_editorial-400w.webp'
+    return '/cms-media/product_crm_editorial-400w.webp'
+  }
+  return CATEGORY_THUMBNAILS[category]
+}
+
 function formatSlugTitle(slug: string): string {
   return slug
     .split('-')
