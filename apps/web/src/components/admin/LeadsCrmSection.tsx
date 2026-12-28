@@ -108,7 +108,10 @@ export const LeadsCrmSection: React.FC<{
   ])
 
   useEffect(() => {
-    void loadList()
+    const raf = window.requestAnimationFrame(() => {
+      void loadList()
+    })
+    return () => window.cancelAnimationFrame(raf)
   }, [loadList])
 
   const openLeadDetail = useCallback(async (leadId: string) => {
@@ -131,10 +134,12 @@ export const LeadsCrmSection: React.FC<{
   }, [])
 
   useEffect(() => {
-    if (initialSelectedLeadId) {
+    if (!initialSelectedLeadId) return
+    const raf = window.requestAnimationFrame(() => {
       void openLeadDetail(initialSelectedLeadId)
       onClearInitialSelectedLead?.()
-    }
+    })
+    return () => window.cancelAnimationFrame(raf)
   }, [initialSelectedLeadId, onClearInitialSelectedLead, openLeadDetail])
 
   const handleSaveWorkflow = async (e: React.FormEvent) => {

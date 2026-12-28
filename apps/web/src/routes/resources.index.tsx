@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { serializeJsonLdSafe } from '@covision/shared'
 import { PageHeroBanner } from '../components/layout/PageHeroBanner'
@@ -65,7 +65,15 @@ export const Route = createFileRoute('/resources/')({
 function ResourcesIndexPage() {
   const { chrome, resources, cmsUnavailable } = Route.useLoaderData()
   const { page } = Route.useSearch()
+  const navigate = useNavigate({ from: '/resources/' })
   const [typeFilter, setTypeFilter] = useState<string>('all')
+
+  const handleFilterChange = (nextType: string) => {
+    setTypeFilter(nextType)
+    if ((page ?? 1) > 1) {
+      void navigate({ search: {} })
+    }
+  }
 
   const filtered =
     typeFilter === 'all' ? resources : resources.filter((r) => r.resourceType === typeFilter)
@@ -113,7 +121,7 @@ function ResourcesIndexPage() {
             <button
               key={t}
               type="button"
-              onClick={() => setTypeFilter(t)}
+              onClick={() => handleFilterChange(t)}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
                 typeFilter === t
                   ? 'bg-[#0052cb] dark:bg-[#7CD5C7] text-white dark:text-[#0B132B]'
@@ -126,10 +134,27 @@ function ResourcesIndexPage() {
         </div>
 
         {visible.length === 0 ? (
-          <CmsEmptyState
-            title="No Resources Published Yet"
-            description="Whitepapers, guides, checklists, and datasheets appear here once approved for release."
-          />
+          resources.length > 0 && typeFilter !== 'all' ? (
+            <CmsEmptyState
+              badge="Filtered Resources"
+              title={`No ${typeFilter} resources available yet`}
+              description="Reset the category filter to browse all published technical guides, playbooks, and checklists."
+              action={
+                <button
+                  type="button"
+                  onClick={() => handleFilterChange('all')}
+                  className="rounded-md bg-[#0052cb] dark:bg-[#7CD5C7] px-4 py-2 text-xs font-semibold text-white dark:text-[#0B132B] hover:bg-[#003da8] dark:hover:bg-[#91DFD3] transition-colors cursor-pointer"
+                >
+                  Show All Resources
+                </button>
+              }
+            />
+          ) : (
+            <CmsEmptyState
+              title="No Resources Published Yet"
+              description="Whitepapers, guides, checklists, and datasheets appear here once approved for release."
+            />
+          )
         ) : (
           <>
             <div

@@ -208,7 +208,7 @@ function CareersPage() {
   }
 
   return (
-    <div className="w-full overflow-x-clip bg-white text-[#0A1628] font-inter-tight">
+    <div className="w-full overflow-x-clip bg-white dark:bg-[#0B132B] text-[#0A1628] dark:text-slate-100 font-inter-tight">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLdSafe(careersJsonLd) }}

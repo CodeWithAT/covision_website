@@ -6,6 +6,13 @@ import {
   sanitizeAnalyticsProperties,
   trackAnalyticsEvent,
 } from '../src/lib/analytics'
+import {
+  ANALYTICS_STORAGE_KEY,
+  COOKIE_CONSENT_STORAGE_KEY,
+  hasCategoryConsent,
+  MARKETING_STORAGE_KEY,
+  syncRouteConsentEffects,
+} from '../src/lib/cookie-consent'
 import { TelemetryEventSchema } from '../src/routes/api/telemetry'
 
 describe('Consent-Gated Analytics & Real-Device CWV Helpers (Roadmap Sec 12, 16, 18.14)', () => {
@@ -76,6 +83,63 @@ describe('Consent-Gated Analytics & Real-Device CWV Helpers (Roadmap Sec 12, 16,
 
     expect(isAnalyticsAllowed()).toBe(false)
     expect(trackAnalyticsEvent('page_view', { page_path: '/' })).toBe(false)
+  })
+
+  it('BUG-01: enforces Global Privacy Control across cookie consent effects and storage cleanup', () => {
+    const store = new Map<string, string>([
+      [
+        COOKIE_CONSENT_STORAGE_KEY,
+        JSON.stringify({
+          version: '2026.1',
+          functional: true,
+          analytics: true,
+          marketing: true,
+        }),
+      ],
+      [ANALYTICS_STORAGE_KEY, JSON.stringify({ pageViews: 3, paths: ['/'] })],
+      [MARKETING_STORAGE_KEY, JSON.stringify({ utmSource: 'stale' })],
+    ])
+    const cookieWrites: string[] = []
+    vi.stubGlobal('window', {
+      localStorage: {
+        getItem: (k: string) => store.get(k) ?? null,
+        setItem: (k: string, v: string) => {
+          store.set(k, v)
+        },
+        removeItem: (k: string) => {
+          store.delete(k)
+        },
+      },
+      sessionStorage: {
+        getItem: () => null,
+        setItem: vi.fn(),
+        removeItem: vi.fn(),
+      },
+      location: { protocol: 'https:', pathname: '/services', search: '?utm_source=partner' },
+      dispatchEvent: vi.fn(),
+    })
+    vi.stubGlobal('document', {
+      get cookie() {
+        return ''
+      },
+      set cookie(val: string) {
+        cookieWrites.push(val)
+      },
+    })
+    vi.stubGlobal('navigator', { globalPrivacyControl: true, doNotTrack: null })
+
+    expect(hasCategoryConsent('necessary')).toBe(true)
+    expect(hasCategoryConsent('functional')).toBe(true)
+    expect(hasCategoryConsent('analytics')).toBe(false)
+    expect(hasCategoryConsent('marketing')).toBe(false)
+
+    syncRouteConsentEffects('/services', '?utm_source=partner&utm_campaign=launch')
+    expect(store.has(ANALYTICS_STORAGE_KEY)).toBe(false)
+    expect(store.has(MARKETING_STORAGE_KEY)).toBe(false)
+    expect(cookieWrites.some((c) => c.startsWith('_covision_analytics=') && c.includes('Max-Age=0'))).toBe(true)
+    expect(cookieWrites.some((c) => c.startsWith('_covision_campaign=') && c.includes('Max-Age=0'))).toBe(true)
+    expect(cookieWrites.some((c) => c.startsWith('_covision_analytics=') && !c.includes('Max-Age=0'))).toBe(false)
+    expect(cookieWrites.some((c) => c.startsWith('_covision_campaign=') && !c.includes('Max-Age=0'))).toBe(false)
   })
 
   it('forwards zero-PII events via sendBeacon when analytics consent is granted and validates telemetry schema', () => {

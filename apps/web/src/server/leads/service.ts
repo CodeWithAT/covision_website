@@ -17,6 +17,7 @@ import {
   type LeadStatus,
 } from '../db/schema'
 import { hashIpAddress, hashRequestPayload } from '../db/security-helpers'
+import { resolveNotificationRecipient } from '../notifications/mailer'
 
 const RETENTION_DAYS = 730
 
@@ -102,8 +103,7 @@ export async function submitLeadWithOutbox(
     ...input,
     workEmail: normalizedEmail,
   })
-  const recipientEmail =
-    context.notifyEmail || process.env.LEADS_NOTIFICATION_EMAIL || 'sales@covisioninfotech.local'
+  const recipientEmail = context.notifyEmail || resolveNotificationRecipient()
 
   return db.transaction(async (tx) => {
     if (idempotencyKey) {

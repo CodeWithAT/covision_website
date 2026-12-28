@@ -34,7 +34,10 @@ export const AnalyticsSearchSection: React.FC = () => {
   }, [fromDate, toDate])
 
   useEffect(() => {
-    void loadReport()
+    const raf = window.requestAnimationFrame(() => {
+      void loadReport()
+    })
+    return () => window.cancelAnimationFrame(raf)
   }, [loadReport])
 
   const landingColumns: AdminColumn<AnalyticsAndSearchReport['topLandingPages'][number]>[] = [

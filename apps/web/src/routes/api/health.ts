@@ -19,7 +19,9 @@ export const Route = createFileRoute('/api/health')({
         const headers = attachCorrelationHeader({ 'Cache-Control': 'no-store' }, correlationId)
 
         const staticMode = isStaticCmsFallbackEnabled()
-        if (staticMode && !process.env.DATABASE_URL && !process.env.APP_DATABASE_URL) {
+        const hasDatabase = Boolean(process.env.DATABASE_URL || process.env.APP_DATABASE_URL)
+
+        if (staticMode && !hasDatabase) {
           return Response.json(
             {
               service: 'covision-web-poc',
@@ -39,6 +41,31 @@ export const Route = createFileRoute('/api/health')({
         }
 
         const dbUp = await checkAppDbHealth().catch(() => false)
+
+        if (staticMode) {
+          return Response.json(
+            {
+              service: 'covision-web-poc',
+              status: dbUp ? 'healthy' : 'degraded',
+              mode: 'static-snapshot-with-db',
+              nodeVersion: process.version,
+              databases: {
+                covision_app: dbUp ? 'up' : 'down',
+              },
+              dependencies: {
+                cms: 'snapshot',
+                mail: getMailTransport().name,
+              },
+              cache: {
+                articles: getCacheDiagnostics(),
+                content: getContentCacheMetrics(),
+              },
+              correlationId,
+            },
+            { status: dbUp ? 200 : 503, headers },
+          )
+        }
+
         let cmsUp = false
         try {
           const r = await fetch(`${getCmsBaseUrl()}/healthz`, {
@@ -60,6 +87,7 @@ export const Route = createFileRoute('/api/health')({
             },
             dependencies: {
               cms: cmsUp ? 'up' : 'down',
+              mail: getMailTransport().name,
             },
             cache: {
               articles: getCacheDiagnostics(),

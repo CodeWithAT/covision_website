@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
 import { AlertCircle, Calendar, Check, ExternalLink, Loader2 } from 'lucide-react'
 import type { SaaSProductDto, ServiceDto } from '@covision/shared'
@@ -8,6 +8,7 @@ import {
   formatSelectedCallSlot,
   getConfiguredCalendarBookingUrl,
   getUpcomingBusinessDays,
+  type BusinessDayOption,
 } from '../../lib/booking-slots'
 import { SmartLink } from '../ui/SmartLink'
 
@@ -149,6 +150,7 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
   const FormHeading = headingTag
 
   const serviceOptions = useMemo(() => {
+    const customDefault = defaultService.trim()
     const names = services.map((s) => s.title).filter(Boolean)
     const extras = [
       'AI & Automation Practice',
@@ -156,19 +158,35 @@ export const EnterpriseLeadForm: React.FC<EnterpriseLeadFormProps> = ({
       'SaaS Platform Architecture',
       'General Architecture Scoping',
     ]
-    return Array.from(new Set([...names, ...extras]))
-  }, [services])
+    return Array.from(new Set([...(customDefault ? [customDefault] : []), ...names, ...extras]))
+  }, [services, defaultService])
 
   const productOptions = useMemo(() => {
     const cmsNames = products.map((p) => p.name).filter(Boolean)
     const defaults = Object.values(PRODUCT_SLUG_TO_NAME)
-    return Array.from(new Set([...cmsNames, ...defaults, 'Full CoVision SaaS Suite']))
-  }, [products])
+    return Array.from(
+      new Set([
+        ...(resolvedDefaultProduct ? [resolvedDefaultProduct] : []),
+        ...cmsNames,
+        ...defaults,
+        'Full CoVision SaaS Suite',
+      ]),
+    )
+  }, [products, resolvedDefaultProduct])
 
-  const upcomingDays = useMemo(() => getUpcomingBusinessDays(5), [])
+  const [upcomingDays, setUpcomingDays] = useState<BusinessDayOption[]>([])
+  const [visitorTz, setVisitorTz] = useState('UTC')
   const externalCalendarUrl = getConfiguredCalendarBookingUrl()
-  const visitorTz =
-    typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone : 'UTC'
+
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => {
+      setUpcomingDays(getUpcomingBusinessDays(5))
+      if (typeof Intl !== 'undefined') {
+        setVisitorTz(Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC')
+      }
+    })
+    return () => window.cancelAnimationFrame(raf)
+  }, [])
   const selectedDayObj = upcomingDays.find((d) => d.isoDate === selectedDayIso)
   const selectedSlotObj = CALL_TIME_SLOTS.find((s) => s.id === selectedTimeSlotId)
   const formattedCallSlot =

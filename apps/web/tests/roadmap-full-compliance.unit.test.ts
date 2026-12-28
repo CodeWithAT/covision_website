@@ -439,4 +439,54 @@ describe('Roadmap Sections 4–20 & External Standards Full Sentence-Level Verif
 
     expect(violations).toEqual([])
   })
+
+  it('Deep logic audit regression guard (BUG-02 to BUG-13): verifies email safety, search indexing, dark mode, hydration safety, nav drawer, filters, footer fallback, and health endpoint', () => {
+    // BUG-02 & BUG-07: dynamic defaultService option + client-deferred timezone/date hydration safety
+    const leadForm = readWebFile('src/components/contact/EnterpriseLeadForm.tsx')
+    expect(leadForm).toContain('const customDefault = defaultService.trim()')
+    expect(leadForm).toContain("const [visitorTz, setVisitorTz] = useState('UTC')")
+    expect(leadForm).toContain('setUpcomingDays(getUpcomingBusinessDays(5))')
+
+    // BUG-03 & BUG-09: zero internal Zoho/local emails exposed in public APIs + newsletter GET 405 & honeypot
+    const leadsApi = readWebFile('src/routes/api/leads.ts')
+    const newsletterApi = readWebFile('src/routes/api/newsletter.ts')
+    const leadsService = readWebFile('src/server/leads/service.ts')
+    expect(leadsApi).not.toContain('covisioninfotech@zohomail.in')
+    expect(newsletterApi).not.toContain('covisioninfotech@zohomail.in')
+    expect(leadsService).not.toContain('sales@covisioninfotech.local')
+    expect(leadsService).toContain('resolveNotificationRecipient()')
+    expect(newsletterApi).toContain('METHOD_NOT_ALLOWED')
+    expect(newsletterApi).toContain('SPAM_DETECTED')
+
+    // BUG-05: Careers page root dark mode surface
+    const careers = readWebFile('src/routes/careers.tsx')
+    expect(careers).toContain('bg-white dark:bg-[#0B132B] text-[#0A1628] dark:text-slate-100')
+
+    // BUG-06: /partners indexed in global search
+    const searchApi = readWebFile('src/routes/api/search.ts')
+    expect(searchApi).toContain("href: '/partners'")
+
+    // BUG-08: Mobile navigation drawer includes Home and closes on link tap
+    const navbar = readWebFile('src/components/layout/CoVisionNavbar.tsx')
+    expect(navbar).toMatch(/id="mobile-navigation-drawer"[\s\S]*href="\/"[\s\S]*Home/)
+    expect(navbar).toContain('onClick={() => setMobileOpenPath(null)}')
+
+    // BUG-10 & BUG-11: Resources filter resets page & shows filter-empty reset; Case Studies sequential numbering + consistent labels
+    const resourcesIdx = readWebFile('src/routes/resources.index.tsx')
+    expect(resourcesIdx).toContain('Show All Resources')
+    expect(resourcesIdx).toContain("useNavigate({ from: '/resources/' })")
+
+    const caseStudiesIdx = readWebFile('src/routes/case-studies.index.tsx')
+    expect(caseStudiesIdx).toContain('anonymizePendingCaseStudy(cs).industryLabel')
+    expect(caseStudiesIdx).toContain('sectionNumber={capabilitiesSectionNumber}')
+    expect(caseStudiesIdx).toContain('sectionNumber={contactSectionNumber}')
+
+    // BUG-12: Footer always renders a valid contact email fallback
+    const footer = readWebFile('src/components/layout/CoVisionFooter.tsx')
+    expect(footer).toContain("companyInfo?.primaryContactEmail?.trim() || 'contact@covisioninfotech.com'")
+
+    // BUG-13: Health endpoint handles static snapshot + DB hybrid without failing on localhost CMS
+    const healthApi = readWebFile('src/routes/api/health.ts')
+    expect(healthApi).toContain("mode: 'static-snapshot-with-db'")
+  })
 })

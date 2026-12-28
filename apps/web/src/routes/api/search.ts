@@ -84,6 +84,16 @@ const SECONDARY_STATIC_ITEMS: SearchIndexItem[] = [
     keywords: ['about', 'company', 'values', 'leadership', 'governance', 'faq'],
   },
   {
+    id: 'static-partners',
+    title: 'Partnerships, Co-Delivery & Co-Selling',
+    description:
+      'Technology, consulting agency, and channel partnership tracks for co-delivery, integrations, and enterprise reselling.',
+    href: '/partners',
+    category: 'Services',
+    badge: 'Partnerships',
+    keywords: ['partners', 'partnership', 'co-delivery', 'co-selling', 'agency', 'reseller', 'integration', 'alliance'],
+  },
+  {
     id: 'static-careers',
     title: 'Careers at CoVision Infotech',
     description: 'Open roles across software engineering, AI & data, cloud & DevOps, and product design.',

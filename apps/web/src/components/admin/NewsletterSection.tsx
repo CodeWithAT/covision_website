@@ -69,7 +69,10 @@ export const NewsletterSection: React.FC<{
   }, [confirmed, fromDate, page, search, status, toDate])
 
   useEffect(() => {
-    void loadList()
+    const raf = window.requestAnimationFrame(() => {
+      void loadList()
+    })
+    return () => window.cancelAnimationFrame(raf)
   }, [loadList])
 
   const openDetail = async (id: string) => {

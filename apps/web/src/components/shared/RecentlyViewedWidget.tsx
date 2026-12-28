@@ -14,6 +14,7 @@ import {
   DEFAULT_QUICK_EXPLORE_ITEMS,
   promoteSessionHistoryIfConsented,
   readRecentlyViewed,
+  RECENTLY_VIEWED_UPDATED_EVENT,
   recordRecentlyViewed,
   resolveRecentThumbnail,
   type RecentlyViewedItem,
@@ -85,8 +86,19 @@ export const RecentlyViewedWidget: React.FC = () => {
         setItems(promoteSessionHistoryIfConsented() || readRecentlyViewed())
       }
     }
+    const handleRecentUpdate = () => {
+      const latest = readRecentlyViewed()
+      setItems(latest)
+      if (latest.length === 0) {
+        setShowAll(false)
+      }
+    }
     window.addEventListener(COOKIE_CONSENT_UPDATED_EVENT, handleConsentChange)
-    return () => window.removeEventListener(COOKIE_CONSENT_UPDATED_EVENT, handleConsentChange)
+    window.addEventListener(RECENTLY_VIEWED_UPDATED_EVENT, handleRecentUpdate)
+    return () => {
+      window.removeEventListener(COOKIE_CONSENT_UPDATED_EVENT, handleConsentChange)
+      window.removeEventListener(RECENTLY_VIEWED_UPDATED_EVENT, handleRecentUpdate)
+    }
   }, [])
 
   if (!mounted) return null

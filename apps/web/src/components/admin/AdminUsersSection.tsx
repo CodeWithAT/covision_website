@@ -60,7 +60,10 @@ export const AdminUsersSection: React.FC<{
   }, [])
 
   useEffect(() => {
-    void loadUsers()
+    const raf = window.requestAnimationFrame(() => {
+      void loadUsers()
+    })
+    return () => window.cancelAnimationFrame(raf)
   }, [loadUsers])
 
   const handleCreate = async (e: React.FormEvent) => {

@@ -5,6 +5,7 @@ import {
   getUpcomingBusinessDays,
 } from '../src/lib/booking-slots'
 import { LeadSubmissionSchema, generateLeadReferenceCode } from '../src/server/leads/service'
+import { NewsletterSubscribeSchema } from '../src/server/newsletter/service'
 import { consumeInMemoryRateLimit } from '../src/server/db/rate-limiter'
 import {
   buildLeadConfirmationAutoReplyEmail,
@@ -139,5 +140,26 @@ describe('Contact & Zoho Mail Unit Tests', () => {
 
     const formatted = formatSelectedCallSlot(days[0], CALL_TIME_SLOTS[1], 'Asia/Kolkata')
     expect(formatted).toBe('Mon, 14 Dec (2026-12-14) at 14:00 IST (Visitor TZ: Asia/Kolkata)')
+  })
+
+  it('BUG-09: validates newsletter payloads and accepts optional honeypot field for spam detection', () => {
+    const valid = NewsletterSubscribeSchema.safeParse({
+      email: 'architect@enterprise.example',
+      fullName: 'Priya Nair',
+      sourcePath: '/insights',
+      topics: ['engineering'],
+      consentAccepted: true,
+    })
+    expect(valid.success).toBe(true)
+
+    const botSubmission = NewsletterSubscribeSchema.safeParse({
+      email: 'bot@spam.example',
+      websiteUrl: 'https://spam.example/promo',
+      consentAccepted: true,
+    })
+    expect(botSubmission.success).toBe(true)
+    if (botSubmission.success) {
+      expect(botSubmission.data.websiteUrl).toBe('https://spam.example/promo')
+    }
   })
 })

@@ -67,7 +67,10 @@ export const NotificationsSection: React.FC<{
   }, [fromDate, page, search, toDate, verificationState])
 
   useEffect(() => {
-    void loadList()
+    const raf = window.requestAnimationFrame(() => {
+      void loadList()
+    })
+    return () => window.cancelAnimationFrame(raf)
   }, [loadList])
 
   const handleRetry = async (job: NotificationAdminItem, e?: React.MouseEvent) => {

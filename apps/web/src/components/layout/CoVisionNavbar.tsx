@@ -586,9 +586,18 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
               className="lg:hidden pb-5 pt-2 border-t border-slate-100 dark:border-[#3A506B]/65 space-y-3 mobile-drawer-scroll overflow-y-auto overscroll-contain"
             >
               <nav aria-label="Mobile navigation" className="space-y-2">
+                <SmartLink
+                  href="/"
+                  onClick={() => setMobileOpenPath(null)}
+                  className="flex items-center justify-between min-h-[44px] rounded-md px-2.5 py-2 text-sm font-semibold text-[#0A1628] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
+                >
+                  Home
+                </SmartLink>
+
                 <div className="space-y-0.5">
                   <SmartLink
                     href="/services"
+                    onClick={() => setMobileOpenPath(null)}
                     className="flex items-center justify-between min-h-[44px] rounded-md px-2.5 py-2 text-sm font-semibold text-[#0A1628] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
                   >
                     Services
@@ -598,6 +607,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                       <SmartLink
                         key={`m-srv-${idx}`}
                         href={child.href}
+                        onClick={() => setMobileOpenPath(null)}
                         className="flex items-center min-h-[44px] rounded-md px-2.5 py-2 text-sm text-slate-700 dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-[#7CD5C7]"
                       >
                         {child.label}
@@ -609,6 +619,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                 <div className="space-y-0.5">
                   <SmartLink
                     href="/saas"
+                    onClick={() => setMobileOpenPath(null)}
                     className="flex items-center justify-between min-h-[44px] rounded-md px-2.5 py-2 text-sm font-semibold text-[#0A1628] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
                   >
                     Products
@@ -618,6 +629,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                       <SmartLink
                         key={`m-prod-${item.href}`}
                         href={item.href}
+                        onClick={() => setMobileOpenPath(null)}
                         className="flex items-center min-h-[44px] rounded-md px-2.5 py-2 text-sm text-slate-700 dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-[#7CD5C7]"
                       >
                         {item.label}
@@ -644,6 +656,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                     <SmartLink
                       key={item.href}
                       href={item.href}
+                      onClick={() => setMobileOpenPath(null)}
                       className="flex items-center min-h-[44px] rounded-md px-2.5 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#3A506B]/45"
                     >
                       {item.label}
@@ -656,6 +669,7 @@ export const CoVisionNavbar: React.FC<CoVisionNavbarProps> = ({
                 <ThemeToggleButton variant="row" />
                 <SmartLink
                   href={ctaHref}
+                  onClick={() => setMobileOpenPath(null)}
                   className="group w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-md bg-[#0052cb] dark:bg-[#7CD5C7] px-4 py-2.5 text-sm font-semibold text-white dark:text-[#0B132B] hover:bg-[#003da8] dark:hover:bg-[#91DFD3]"
                 >
                   <span>Talk to Us</span>

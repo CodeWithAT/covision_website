@@ -105,19 +105,20 @@ function AdminDashboardPage() {
       setSession(null)
       setSessionNotice('Your operations session expired or was revoked. Please sign in again.')
     })
-    void checkSession()
-    return () => setAdminUnauthorizedHandler(null)
+    const raf = window.requestAnimationFrame(() => {
+      void checkSession()
+    })
+    return () => {
+      window.cancelAnimationFrame(raf)
+      setAdminUnauthorizedHandler(null)
+    }
   }, [checkSession])
 
   const permissions = new Set(session?.user.permissions ?? [])
   const visibleNavItems = NAV_ITEMS.filter((item) => permissions.has(item.requiredPermission))
-
-  useEffect(() => {
-    if (!session) return
-    if (!visibleNavItems.some((item) => item.id === activeTab)) {
-      setActiveTab(visibleNavItems[0]?.id ?? 'overview')
-    }
-  }, [activeTab, session, visibleNavItems])
+  const resolvedActiveTab: AdminTabId = visibleNavItems.some((item) => item.id === activeTab)
+    ? activeTab
+    : (visibleNavItems[0]?.id ?? 'overview')
 
   const handleLogout = async () => {
     setSigningOut(true)
@@ -155,7 +156,8 @@ function AdminDashboardPage() {
     )
   }
 
-  const currentTabMeta = visibleNavItems.find((t) => t.id === activeTab) ?? visibleNavItems[0]
+  const currentTabMeta =
+    visibleNavItems.find((t) => t.id === resolvedActiveTab) ?? visibleNavItems[0]
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B132B] text-[#0A1628] dark:text-slate-100 flex flex-col">
@@ -221,7 +223,7 @@ function AdminDashboardPage() {
         >
           {visibleNavItems.map((item) => {
             const Icon = item.icon
-            const active = activeTab === item.id
+            const active = resolvedActiveTab === item.id
             return (
               <button
                 key={item.id}
@@ -261,7 +263,7 @@ function AdminDashboardPage() {
           >
             {visibleNavItems.map((item) => {
               const Icon = item.icon
-              const active = activeTab === item.id
+              const active = resolvedActiveTab === item.id
               return (
                 <button
                   key={item.id}
@@ -310,7 +312,7 @@ function AdminDashboardPage() {
             </div>
           </div>
 
-          {activeTab === 'overview' && permissions.has('dashboard:view') ? (
+          {resolvedActiveTab === 'overview' && permissions.has('dashboard:view') ? (
             <OverviewSection
               onOpenLead={(leadId) => {
                 if (permissions.has('leads:read')) {
@@ -325,7 +327,7 @@ function AdminDashboardPage() {
             />
           ) : null}
 
-          {activeTab === 'leads' && permissions.has('leads:read') ? (
+          {resolvedActiveTab === 'leads' && permissions.has('leads:read') ? (
             <LeadsCrmSection
               canWriteLeads={permissions.has('leads:write')}
               initialSelectedLeadId={selectedLeadFromOverview}
@@ -333,24 +335,24 @@ function AdminDashboardPage() {
             />
           ) : null}
 
-          {activeTab === 'newsletter' && permissions.has('newsletter:read') ? (
+          {resolvedActiveTab === 'newsletter' && permissions.has('newsletter:read') ? (
             <NewsletterSection
               canWrite={permissions.has('newsletter:write')}
               canExport={permissions.has('newsletter:export')}
             />
           ) : null}
 
-          {activeTab === 'notifications' && permissions.has('notifications:read') ? (
+          {resolvedActiveTab === 'notifications' && permissions.has('notifications:read') ? (
             <NotificationsSection canRetry={permissions.has('notifications:retry')} />
           ) : null}
 
-          {activeTab === 'analytics' && permissions.has('dashboard:view') ? (
+          {resolvedActiveTab === 'analytics' && permissions.has('dashboard:view') ? (
             <AnalyticsSearchSection />
           ) : null}
 
-          {activeTab === 'audit' && permissions.has('audit:read') ? <AuditLogsSection /> : null}
+          {resolvedActiveTab === 'audit' && permissions.has('audit:read') ? <AuditLogsSection /> : null}
 
-          {activeTab === 'users' && permissions.has('users:read') ? (
+          {resolvedActiveTab === 'users' && permissions.has('users:read') ? (
             <AdminUsersSection
               currentAdminId={session.user.id}
               canManageUsers={permissions.has('users:manage')}

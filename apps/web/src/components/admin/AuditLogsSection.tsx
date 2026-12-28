@@ -52,7 +52,10 @@ export const AuditLogsSection: React.FC = () => {
   }, [actionFilter, actorTypeFilter, fromDate, page, resourceFilter, search, toDate])
 
   useEffect(() => {
-    void loadLogs()
+    const raf = window.requestAnimationFrame(() => {
+      void loadLogs()
+    })
+    return () => window.cancelAnimationFrame(raf)
   }, [loadLogs])
 
   const columns: AdminColumn<AuditLogEntryView>[] = [

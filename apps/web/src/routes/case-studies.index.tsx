@@ -66,13 +66,17 @@ function CaseStudiesIndexPage() {
   const publicMediaBaseUrl = chrome.publicMediaBaseUrl
   const [activeIndustry, setActiveIndustry] = useState<string>('all')
 
+  const hasFeaturedShowcase = caseStudies.length > 3
+  const directorySectionNumber = hasFeaturedShowcase ? '02' : '01'
+  const capabilitiesSectionNumber =
+    caseStudies.length === 0 ? '01' : hasFeaturedShowcase ? '03' : '02'
+  const contactSectionNumber =
+    caseStudies.length === 0 ? '02' : hasFeaturedShowcase ? '04' : '03'
+
   const industries = useMemo(() => {
     const seen = new Set<string>()
     caseStudies.forEach((cs) => {
-      const label =
-        cs.industry && typeof cs.industry === 'object'
-          ? cs.industry.title
-          : cs.legacyCategory || 'Enterprise Solution'
+      const label = anonymizePendingCaseStudy(cs).industryLabel
       if (label) seen.add(label)
     })
     return ['all', ...Array.from(seen)]
@@ -80,13 +84,7 @@ function CaseStudiesIndexPage() {
 
   const filteredCaseStudies = useMemo(() => {
     if (activeIndustry === 'all') return caseStudies
-    return caseStudies.filter((cs) => {
-      const label =
-        cs.industry && typeof cs.industry === 'object'
-          ? cs.industry.title
-          : cs.legacyCategory || 'Enterprise Solution'
-      return label === activeIndustry
-    })
+    return caseStudies.filter((cs) => anonymizePendingCaseStudy(cs).industryLabel === activeIndustry)
   }, [caseStudies, activeIndustry])
 
   const caseStudiesJsonLd = buildWebPageSchema({
@@ -124,7 +122,7 @@ function CaseStudiesIndexPage() {
       {/* EPAM-Style Directory Grid + Optional Featured Showcase (avoids duplicating 3 studies back-to-back) */}
       {caseStudies.length > 0 ? (
         <>
-          {caseStudies.length > 3 ? (
+          {hasFeaturedShowcase ? (
             <CaseStudiesSection
               caseStudies={caseStudies}
               publicMediaBaseUrl={publicMediaBaseUrl}
@@ -138,7 +136,7 @@ function CaseStudiesIndexPage() {
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                 <div className="max-w-2xl">
                   <SectionEyebrow
-                    number={caseStudies.length > 3 ? '02' : '01'}
+                    number={directorySectionNumber}
                     label="All Featured Stories"
                     tone="dark"
                     className="mb-4"
@@ -275,7 +273,7 @@ function CaseStudiesIndexPage() {
       <EngineeringCapabilitiesBand
         services={services}
         technologies={technologies}
-        sectionNumber="03"
+        sectionNumber={capabilitiesSectionNumber}
         contextLabel="Engineering Excellence & Delivery Rigor"
       />
 
@@ -283,7 +281,7 @@ function CaseStudiesIndexPage() {
         companyInfo={chrome.companyInfo}
         services={services}
         defaultService="Case Study & Project Consultation"
-        sectionNumber="04"
+        sectionNumber={contactSectionNumber}
       />
     </div>
   )

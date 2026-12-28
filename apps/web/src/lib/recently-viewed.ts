@@ -9,6 +9,7 @@ export interface RecentlyViewedItem {
 }
 
 export const RECENTLY_VIEWED_STORAGE_KEY = 'covision_recently_viewed_v1'
+export const RECENTLY_VIEWED_UPDATED_EVENT = 'covision:recently-viewed-updated'
 // Roadmap Section 9.1: display the last 3-5 unique non-sensitive pages
 export const MAX_RECENT_ITEMS = 5
 // Automatically expire items older than 24 hours so storage never grows stale
@@ -309,6 +310,23 @@ function readFromStorage(storage: Storage): RecentlyViewedItem[] {
   }
 }
 
+function notifyRecentlyViewedUpdated(): void {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent(RECENTLY_VIEWED_UPDATED_EVENT))
+  }
+}
+
+function clearRecentlyViewedStorageOnly(): void {
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.removeItem(RECENTLY_VIEWED_STORAGE_KEY)
+      window.sessionStorage.removeItem(RECENTLY_VIEWED_STORAGE_KEY)
+    } catch {
+      // Ignore storage errors
+    }
+  }
+}
+
 export function promoteSessionHistoryIfConsented(): RecentlyViewedItem[] {
   if (typeof window === 'undefined') return []
   const tier = getRecentStorageTier()
@@ -334,6 +352,7 @@ export function promoteSessionHistoryIfConsented(): RecentlyViewedItem[] {
   } catch {
     // Ignore storage quota errors
   }
+  notifyRecentlyViewedUpdated()
   return merged
 }
 
@@ -341,7 +360,7 @@ export function readRecentlyViewed(): RecentlyViewedItem[] {
   if (typeof window === 'undefined') return []
   const tier = getRecentStorageTier()
   if (tier === 'none') {
-    clearRecentlyViewed()
+    clearRecentlyViewedStorageOnly()
     return []
   }
   if (tier === 'session') {
@@ -360,7 +379,7 @@ export function recordRecentlyViewed(pathname: string): RecentlyViewedItem[] {
   if (typeof window === 'undefined') return []
   const tier = getRecentStorageTier()
   if (tier === 'none') {
-    clearRecentlyViewed()
+    clearRecentlyViewedStorageOnly()
     return []
   }
 
@@ -384,16 +403,11 @@ export function recordRecentlyViewed(pathname: string): RecentlyViewedItem[] {
   } catch {
     // Ignore storage quota errors
   }
+  notifyRecentlyViewedUpdated()
   return next
 }
 
 export function clearRecentlyViewed(): void {
-  if (typeof window !== 'undefined') {
-    try {
-      window.localStorage.removeItem(RECENTLY_VIEWED_STORAGE_KEY)
-      window.sessionStorage.removeItem(RECENTLY_VIEWED_STORAGE_KEY)
-    } catch {
-      // Ignore storage errors
-    }
-  }
+  clearRecentlyViewedStorageOnly()
+  notifyRecentlyViewedUpdated()
 }

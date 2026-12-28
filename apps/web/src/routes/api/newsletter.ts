@@ -21,6 +21,12 @@ import { ensureGracefulShutdownHooks } from '../../server/observability/shutdown
 export const Route = createFileRoute('/api/newsletter')({
   server: {
     handlers: {
+      GET: async ({ request }) => {
+        const correlationId = resolveCorrelationId(request)
+        return jsonError(405, 'METHOD_NOT_ALLOWED', 'Use POST to subscribe to the newsletter.', {
+          correlationId,
+        })
+      },
       POST: async ({ request }) => {
         ensureGracefulShutdownHooks()
         const correlationId = resolveCorrelationId(request)
@@ -31,6 +37,19 @@ export const Route = createFileRoute('/api/newsletter')({
         )
         if (!parsed.ok) return parsed.response
 
+        if (parsed.data.websiteUrl && parsed.data.websiteUrl.trim().length > 0) {
+          writeStructuredLog('warn', 'api.newsletter.spam_blocked', {
+            correlationId,
+            sourcePath: parsed.data.sourcePath,
+          })
+          return jsonError(
+            400,
+            'SPAM_DETECTED',
+            'Unable to process automated submission. Please contact us directly by email.',
+            { correlationId },
+          )
+        }
+
         const rawIp = extractClientIp(request)
         const hasDatabase = Boolean(process.env.DATABASE_URL || process.env.APP_DATABASE_URL)
 
@@ -40,7 +59,7 @@ export const Route = createFileRoute('/api/newsletter')({
             return jsonError(
               503,
               'DATABASE_UNCONFIGURED',
-              'Newsletter database persistence is not yet connected in this deployment. Please email covisioninfotech@zohomail.in to subscribe.',
+              'Newsletter database persistence is not yet connected in this deployment. Please email contact@covisioninfotech.com to subscribe.',
               { correlationId },
             )
           }
@@ -101,7 +120,7 @@ export const Route = createFileRoute('/api/newsletter')({
             return jsonError(
               502,
               'MAIL_DELIVERY_FAILED',
-              'Unable to register subscription right now. Please email covisioninfotech@zohomail.in directly.',
+              'Unable to register subscription right now. Please email contact@covisioninfotech.com directly.',
               { correlationId },
             )
           }

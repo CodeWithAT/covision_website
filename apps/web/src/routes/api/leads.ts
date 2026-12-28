@@ -59,7 +59,7 @@ export const Route = createFileRoute('/api/leads')({
             return jsonError(
               503,
               'DATABASE_UNCONFIGURED',
-              'Online enquiry persistence is not yet connected in this deployment. Please email covisioninfotech@zohomail.in directly.',
+              'Online enquiry persistence is not yet connected in this deployment. Please email contact@covisioninfotech.com directly.',
               { correlationId },
             )
           }
@@ -164,7 +164,7 @@ export const Route = createFileRoute('/api/leads')({
             return jsonError(
               502,
               'MAIL_DELIVERY_FAILED',
-              'Unable to deliver your enquiry right now. Please email covisioninfotech@zohomail.in directly.',
+              'Unable to deliver your enquiry right now. Please email contact@covisioninfotech.com directly.',
               { correlationId },
             )
           }

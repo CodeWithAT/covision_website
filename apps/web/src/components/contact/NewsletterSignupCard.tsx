@@ -16,6 +16,7 @@ export const NewsletterSignupCard: React.FC<NewsletterSignupCardProps> = ({
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const [email, setEmail] = useState('')
   const [fullName, setFullName] = useState('')
+  const [honeypotWebsite, setHoneypotWebsite] = useState('')
   const [consentAccepted, setConsentAccepted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
@@ -23,10 +24,19 @@ export const NewsletterSignupCard: React.FC<NewsletterSignupCardProps> = ({
 
   const isDark = tone === 'dark'
 
+  const clearFeedback = () => {
+    if (errorMsg) setErrorMsg(null)
+    if (statusData) setStatusData(null)
+  }
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setErrorMsg(null)
 
+    if (honeypotWebsite.trim().length > 0) {
+      setErrorMsg('Unable to process automated submission. Please contact us directly by email.')
+      return
+    }
     if (!NEWSLETTER_EMAIL_REGEX.test(email.trim())) {
       setErrorMsg('Please enter a valid business email address.')
       return
@@ -46,6 +56,7 @@ export const NewsletterSignupCard: React.FC<NewsletterSignupCardProps> = ({
           fullName: fullName.trim() || null,
           sourcePath: pathname || '/',
           topics: ['engineering', 'ai-architecture'],
+          websiteUrl: honeypotWebsite.trim() || null,
           consentAccepted: true,
         }),
       })
@@ -76,6 +87,7 @@ export const NewsletterSignupCard: React.FC<NewsletterSignupCardProps> = ({
       )
       setEmail('')
       setFullName('')
+      setHoneypotWebsite('')
       setConsentAccepted(false)
     } catch {
       setErrorMsg('Network error submitting subscription. Please retry.')
@@ -107,9 +119,19 @@ export const NewsletterSignupCard: React.FC<NewsletterSignupCardProps> = ({
       {statusData ? (
         <div
           role="status"
-          className="rounded-2xl bg-emerald-950/70 border border-emerald-500/40 px-4 py-3 flex items-start gap-2.5 text-xs sm:text-sm text-emerald-100"
+          aria-live="polite"
+          className={`rounded-2xl border px-4 py-3 flex items-start gap-2.5 text-xs sm:text-sm ${
+            isDark
+              ? 'bg-emerald-950/70 border-emerald-500/40 text-emerald-100'
+              : 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-500/40 text-emerald-950 dark:text-emerald-100'
+          }`}
         >
-          <Check className="size-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+          <Check
+            className={`size-4 shrink-0 mt-0.5 ${
+              isDark ? 'text-emerald-400' : 'text-emerald-600 dark:text-emerald-400'
+            }`}
+            aria-hidden="true"
+          />
           <span>
             Subscription queued cleanly (status:{' '}
             <code className="font-mono font-semibold">{statusData.status}</code>). Check your inbox to complete verification.
@@ -120,21 +142,47 @@ export const NewsletterSignupCard: React.FC<NewsletterSignupCardProps> = ({
       {errorMsg ? (
         <div
           role="alert"
-          className="rounded-2xl bg-rose-950/70 border border-rose-500/40 px-4 py-3 flex items-start gap-2.5 text-xs sm:text-sm text-rose-100"
+          aria-live="assertive"
+          className={`rounded-2xl border px-4 py-3 flex items-start gap-2.5 text-xs sm:text-sm ${
+            isDark
+              ? 'bg-rose-950/70 border-rose-500/40 text-rose-100'
+              : 'bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-500/40 text-rose-900 dark:text-rose-100'
+          }`}
         >
-          <AlertCircle className="size-4 text-rose-400 shrink-0 mt-0.5" aria-hidden="true" />
+          <AlertCircle
+            className={`size-4 shrink-0 mt-0.5 ${
+              isDark ? 'text-rose-400' : 'text-rose-600 dark:text-rose-400'
+            }`}
+            aria-hidden="true"
+          />
           <span>{errorMsg}</span>
         </div>
       ) : null}
 
       <form onSubmit={handleSubmit} noValidate className="space-y-3">
+        <div aria-hidden="true" className="hidden">
+          <label htmlFor={`newsletter-website-${tone}`}>Website</label>
+          <input
+            id={`newsletter-website-${tone}`}
+            name="websiteUrl"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={honeypotWebsite}
+            onChange={(e) => setHoneypotWebsite(e.target.value)}
+          />
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <input
             type="text"
             name="fullName"
             aria-label="Your name"
             value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
+            onChange={(e) => {
+              setFullName(e.target.value)
+              clearFeedback()
+            }}
             placeholder="Your name (optional)"
             className={`stripe-input rounded-xl border px-3.5 py-2.5 text-base sm:text-sm ${
               isDark
@@ -148,7 +196,10 @@ export const NewsletterSignupCard: React.FC<NewsletterSignupCardProps> = ({
             required
             aria-label="Work email for newsletter"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value)
+              clearFeedback()
+            }}
             placeholder="you@company.com *"
             className={`stripe-input rounded-xl border px-3.5 py-2.5 text-base sm:text-sm ${
               isDark
@@ -166,7 +217,10 @@ export const NewsletterSignupCard: React.FC<NewsletterSignupCardProps> = ({
           <input
             type="checkbox"
             checked={consentAccepted}
-            onChange={(e) => setConsentAccepted(e.target.checked)}
+            onChange={(e) => {
+              setConsentAccepted(e.target.checked)
+              clearFeedback()
+            }}
             className="mt-0.5 size-4 rounded border-neutral-400 text-[#0052cb] dark:text-[#7CD5C7] accent-[#0052cb] dark:accent-[#7CD5C7]"
           />
           <span>I agree to receive technical briefings from CoVision Infotech (unsubscribe anytime).</span>

@@ -7,6 +7,7 @@ import {
   clearRecentlyViewed,
   DEFAULT_QUICK_EXPLORE_ITEMS,
   readRecentlyViewed,
+  RECENTLY_VIEWED_UPDATED_EVENT,
   resolveRecentThumbnail,
   type RecentlyViewedItem,
 } from '../../lib/recently-viewed'
@@ -51,9 +52,11 @@ export const HeroEditorialLight: React.FC<HeroEditorialLightProps> = ({
     }
     const raf = window.requestAnimationFrame(syncHeroRecent)
     window.addEventListener(COOKIE_CONSENT_UPDATED_EVENT, syncHeroRecent)
+    window.addEventListener(RECENTLY_VIEWED_UPDATED_EVENT, syncHeroRecent)
     return () => {
       window.cancelAnimationFrame(raf)
       window.removeEventListener(COOKIE_CONSENT_UPDATED_EVENT, syncHeroRecent)
+      window.removeEventListener(RECENTLY_VIEWED_UPDATED_EVENT, syncHeroRecent)
     }
   }, [])
 

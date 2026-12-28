@@ -1,15 +1,22 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
+  clearRecentlyViewed,
   DEFAULT_QUICK_EXPLORE_ITEMS,
   isExcludedRecentPath,
   MAX_RECENT_ITEMS,
+  readRecentlyViewed,
+  RECENTLY_VIEWED_UPDATED_EVENT,
+  recordRecentlyViewed,
   resolveRecentMeta,
   resolveRecentThumbnail,
 } from '../src/lib/recently-viewed'
 
 describe('Phase 5 Recently Viewed Privacy & Capping Rules (Roadmap Section 9.1)', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
   it('enforces a strict 3-5 item cap (MAX_RECENT_ITEMS = 5)', () => {
     expect(MAX_RECENT_ITEMS).toBe(5)
   })
@@ -68,5 +75,45 @@ describe('Phase 5 Recently Viewed Privacy & Capping Rules (Roadmap Section 9.1)'
       expect(thumb).toMatch(/^\/cms-media\/.+\.webp$/)
       expect(fs.existsSync(path.join(publicDir, thumb.slice(1))), `${thumb} must exist`).toBe(true)
     }
+  })
+
+  it('BUG-04: broadcasts RECENTLY_VIEWED_UPDATED_EVENT on record and clear without firing on read', () => {
+    const localMap = new Map<string, string>()
+    const sessionMap = new Map<string, string>()
+    const dispatched: string[] = []
+
+    const makeStorage = (m: Map<string, string>) => ({
+      getItem: (k: string) => m.get(k) ?? null,
+      setItem: (k: string, v: string) => {
+        m.set(k, v)
+      },
+      removeItem: (k: string) => {
+        m.delete(k)
+      },
+    })
+
+    vi.stubGlobal('window', {
+      localStorage: makeStorage(localMap),
+      sessionStorage: makeStorage(sessionMap),
+      location: { protocol: 'https:', pathname: '/services/cloud-infrastructure' },
+      dispatchEvent: (evt: Event) => {
+        dispatched.push(evt.type)
+        return true
+      },
+    })
+    vi.stubGlobal('navigator', { globalPrivacyControl: false, doNotTrack: null })
+
+    const recorded = recordRecentlyViewed('/services/cloud-infrastructure')
+    expect(recorded).toHaveLength(1)
+    expect(dispatched).toEqual([RECENTLY_VIEWED_UPDATED_EVENT])
+
+    // Reading must never trigger update events (prevents listener loops)
+    const readBack = readRecentlyViewed()
+    expect(readBack).toHaveLength(1)
+    expect(dispatched).toEqual([RECENTLY_VIEWED_UPDATED_EVENT])
+
+    clearRecentlyViewed()
+    expect(readRecentlyViewed()).toHaveLength(0)
+    expect(dispatched).toEqual([RECENTLY_VIEWED_UPDATED_EVENT, RECENTLY_VIEWED_UPDATED_EVENT])
   })
 })

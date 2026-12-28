@@ -122,6 +122,8 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
   )
 
   const legalEntity = companyInfo?.legalEntityName?.trim() || 'CoVision Infotech Private Limited'
+  const primaryContactEmail =
+    companyInfo?.primaryContactEmail?.trim() || 'contact@covisioninfotech.com'
   const copyrightText = footer?.copyrightNotice || `© 2026 ${legalEntity}. All rights reserved.`
 
   const seenLegalHrefs = new Set<string>(['/security'])
@@ -159,15 +161,13 @@ export const CoVisionFooter: React.FC<CoVisionFooterProps> = ({
             </p>
 
             <div className="space-y-2 pt-1 text-sm text-[#425466] dark:text-slate-300">
-              {companyInfo?.primaryContactEmail ? (
-                <a
-                  href={`mailto:${companyInfo.primaryContactEmail}`}
-                  className="flex w-fit items-center gap-2.5 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors"
-                >
-                  <Mail className="size-4 text-[#0052cb] dark:text-[#7CD5C7]" aria-hidden="true" />
-                  <span>{companyInfo.primaryContactEmail}</span>
-                </a>
-              ) : null}
+              <a
+                href={`mailto:${primaryContactEmail}`}
+                className="flex w-fit items-center gap-2.5 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors"
+              >
+                <Mail className="size-4 text-[#0052cb] dark:text-[#7CD5C7]" aria-hidden="true" />
+                <span>{primaryContactEmail}</span>
+              </a>
 
               {verifiedPhones.map((phone, idx) => (
                 <div key={`${phone.label}-${idx}`} className="flex items-center gap-2.5">

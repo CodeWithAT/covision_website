@@ -12,6 +12,7 @@ export const NewsletterSubscribeSchema = z.object({
   fullName: z.string().trim().max(160).optional().nullable(),
   sourcePath: z.string().trim().max(512).default('/'),
   topics: z.array(z.string().trim().min(1).max(60)).max(10).default([]),
+  websiteUrl: z.string().max(500).optional().nullable(),
   consentAccepted: z.literal(true),
 })
 

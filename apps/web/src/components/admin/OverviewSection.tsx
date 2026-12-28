@@ -53,7 +53,10 @@ export const OverviewSection: React.FC<{
   }, [fromDate, toDate])
 
   useEffect(() => {
-    void load()
+    const raf = window.requestAnimationFrame(() => {
+      void load()
+    })
+    return () => window.cancelAnimationFrame(raf)
   }, [load])
 
   const handlePreset = (next: Exclude<DatePreset, 'custom'>) => {

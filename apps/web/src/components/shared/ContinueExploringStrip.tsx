@@ -6,6 +6,7 @@ import {
   clearRecentlyViewed,
   DEFAULT_QUICK_EXPLORE_ITEMS,
   readRecentlyViewed,
+  RECENTLY_VIEWED_UPDATED_EVENT,
   type RecentlyViewedItem,
 } from '../../lib/recently-viewed'
 import { HoverArrow } from '../ui/HoverArrow'
@@ -44,9 +45,11 @@ export const ContinueExploringStrip: React.FC<ContinueExploringStripProps> = ({
     }
     const raf = window.requestAnimationFrame(sync)
     window.addEventListener(COOKIE_CONSENT_UPDATED_EVENT, sync)
+    window.addEventListener(RECENTLY_VIEWED_UPDATED_EVENT, sync)
     return () => {
       window.cancelAnimationFrame(raf)
       window.removeEventListener(COOKIE_CONSENT_UPDATED_EVENT, sync)
+      window.removeEventListener(RECENTLY_VIEWED_UPDATED_EVENT, sync)
     }
   }, [pathname])
 

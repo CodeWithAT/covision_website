@@ -252,6 +252,9 @@ export function syncConsentRuntimeState(consent: CookieConsentPreferences | null
 
 export function enforceCookieCategoryRules(consent: CookieConsentPreferences | null): void {
   if (typeof window === 'undefined') return
+  const signals = detectBrowserPrivacySignal()
+  const allowAnalytics = Boolean(consent?.analytics && !signals.gpc)
+  const allowMarketing = Boolean(consent?.marketing && !signals.gpc)
   try {
     if (consent && !consent.functional) {
       for (const key of RECENTLY_VIEWED_COOKIE_CLEAR_KEYS) {
@@ -260,12 +263,12 @@ export function enforceCookieCategoryRules(consent: CookieConsentPreferences | n
       }
     }
 
-    if (!consent || !consent.analytics) {
+    if (!allowAnalytics) {
       window.localStorage.removeItem(ANALYTICS_STORAGE_KEY)
       deleteFirstPartyCookie(ANALYTICS_COOKIE_NAME)
     }
 
-    if (!consent || !consent.marketing) {
+    if (!allowMarketing) {
       window.localStorage.removeItem(MARKETING_STORAGE_KEY)
       deleteFirstPartyCookie(MARKETING_COOKIE_NAME)
     }
@@ -277,12 +280,13 @@ export function enforceCookieCategoryRules(consent: CookieConsentPreferences | n
 export function syncRouteConsentEffects(pathname: string, search = ''): void {
   if (typeof window === 'undefined') return
   const consent = readCookieConsent()
+  const signals = detectBrowserPrivacySignal()
   syncConsentRuntimeState(consent)
   enforceCookieCategoryRules(consent)
 
   if (!consent) return
 
-  if (consent.analytics) {
+  if (consent.analytics && !signals.gpc) {
     try {
       const existingRaw = window.localStorage.getItem(ANALYTICS_STORAGE_KEY)
       const parsed = existingRaw
@@ -304,7 +308,7 @@ export function syncRouteConsentEffects(pathname: string, search = ''): void {
     }
   }
 
-  if (consent.marketing && search) {
+  if (consent.marketing && !signals.gpc && search) {
     try {
       const params = new URLSearchParams(search)
       const utmSource = params.get('utm_source')
@@ -336,6 +340,9 @@ export function hasCategoryConsent(category: CookieCategory): boolean {
   if (category === 'necessary') return true
   const consent = readCookieConsent()
   if (!consent) return false
+  if ((category === 'analytics' || category === 'marketing') && detectBrowserPrivacySignal().gpc) {
+    return false
+  }
   return Boolean(consent[category])
 }
 
