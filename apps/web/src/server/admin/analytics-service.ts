@@ -1,6 +1,10 @@
 import { and, desc, gte, lte, sql, type SQL } from 'drizzle-orm'
 import { getAppDb, type AppDatabase } from '../db'
 import { analyticsEvents, auditLogs, leads, newsletterSubscriptions } from '../db/schema'
+import {
+  getObservabilityReadiness,
+  type ObservabilityReadiness,
+} from '../observability/error-alerts'
 import { resolveIndexNowConfig } from '../seo/indexnow'
 import type { DashboardDateRangeFilter } from './dashboard-service'
 
@@ -30,6 +34,7 @@ export interface AnalyticsAndSearchReport {
     host: string
     recentSubmissions: number
   }
+  observabilityReadiness: ObservabilityReadiness
   conversions: {
     totalLeads: number
     totalNewsletterSubscribers: number
@@ -38,6 +43,16 @@ export interface AnalyticsAndSearchReport {
     consentedConsultationEvents: number
     consentedNewsletterEvents: number
     consentedCtaClicks: number
+  }
+  funnel: {
+    intentSelectedCount: number
+    validationErrorCount: number
+    submittedCount: number
+    completionRatePercent: number | null
+    productScroll75Count: number
+    productDemoCtaCount: number
+    recentlyViewedOpenedCount: number
+    recentlyViewedClickedCount: number
   }
   engagement: {
     consentedPageViews: number
@@ -50,6 +65,24 @@ export interface AnalyticsAndSearchReport {
     leadConversions: number
     consentedPageViews: number
   }>
+  serviceBreakdown: Array<{
+    service: string
+    leadsCount: number
+    engagedEvents: number
+  }>
+  sourceBreakdown: Array<{
+    sourceChannel: string
+    leadsCount: number
+  }>
+  errors: {
+    clientErrorsCount: number
+    recentClientErrors: Array<{
+      category: string
+      field: string
+      pagePath: string
+      createdAt: string
+    }>
+  }
   webVitals: Array<{
     metricName: string
     samples: number
@@ -102,6 +135,10 @@ export async function getAnalyticsAndSearchReport(
     eventCountRows,
     leadLandingRows,
     eventLandingRows,
+    leadServiceRows,
+    eventServiceRows,
+    leadSourceRows,
+    recentClientErrorRows,
     vitalRows,
     indexNowAuditRows,
   ] = await Promise.all([
@@ -140,6 +177,57 @@ export async function getAnalyticsAndSearchReport(
       .groupBy(analyticsEvents.pagePath)
       .orderBy(desc(sql`COUNT(*)`))
       .limit(12),
+    db
+      .select({
+        service: sql<string>`COALESCE(NULLIF(${leads.serviceInterest}, ''), 'Unspecified')`,
+        count: sql<number>`COUNT(*)::int`,
+      })
+      .from(leads)
+      .where(leadWhere)
+      .groupBy(sql`COALESCE(NULLIF(${leads.serviceInterest}, ''), 'Unspecified')`)
+      .orderBy(desc(sql`COUNT(*)`))
+      .limit(10),
+    db
+      .select({
+        serviceSlug: analyticsEvents.serviceSlug,
+        count: sql<number>`COUNT(*)::int`,
+      })
+      .from(analyticsEvents)
+      .where(
+        eventWhere
+          ? and(eventWhere, sql`${analyticsEvents.serviceSlug} IS NOT NULL`)
+          : sql`${analyticsEvents.serviceSlug} IS NOT NULL`,
+      )
+      .groupBy(analyticsEvents.serviceSlug)
+      .orderBy(desc(sql`COUNT(*)`))
+      .limit(10),
+    db
+      .select({
+        sourceChannel: sql<string>`COALESCE(NULLIF(${leads.utmSource}, ''), CASE WHEN ${leads.referrerUrl} IS NOT NULL AND ${leads.referrerUrl} <> '' THEN 'referral' ELSE 'direct' END)`,
+        count: sql<number>`COUNT(*)::int`,
+      })
+      .from(leads)
+      .where(leadWhere)
+      .groupBy(
+        sql`COALESCE(NULLIF(${leads.utmSource}, ''), CASE WHEN ${leads.referrerUrl} IS NOT NULL AND ${leads.referrerUrl} <> '' THEN 'referral' ELSE 'direct' END)`,
+      )
+      .orderBy(desc(sql`COUNT(*)`))
+      .limit(8),
+    db
+      .select({
+        category: analyticsEvents.category,
+        intent: analyticsEvents.intent,
+        pagePath: analyticsEvents.pagePath,
+        createdAt: analyticsEvents.createdAt,
+      })
+      .from(analyticsEvents)
+      .where(
+        eventWhere
+          ? and(eventWhere, sql`${analyticsEvents.eventName} = 'client_error'`)
+          : sql`${analyticsEvents.eventName} = 'client_error'`,
+      )
+      .orderBy(desc(analyticsEvents.createdAt))
+      .limit(10),
     db
       .select({
         metricName: analyticsEvents.metricName,
@@ -191,27 +279,52 @@ export async function getAnalyticsAndSearchReport(
     .sort((a, b) => b.leadConversions - a.leadConversions || b.consentedPageViews - a.consentedPageViews)
     .slice(0, 10)
 
+  const serviceMap = new Map<string, { service: string; leadsCount: number; engagedEvents: number }>()
+  for (const r of leadServiceRows) {
+    const name = r.service || 'Unspecified'
+    const cur = serviceMap.get(name) ?? { service: name, leadsCount: 0, engagedEvents: 0 }
+    cur.leadsCount += r.count
+    serviceMap.set(name, cur)
+  }
+  for (const r of eventServiceRows) {
+    const name = r.serviceSlug || 'unspecified'
+    const cur = serviceMap.get(name) ?? { service: name, leadsCount: 0, engagedEvents: 0 }
+    cur.engagedEvents += r.count
+    serviceMap.set(name, cur)
+  }
+  const serviceBreakdown = Array.from(serviceMap.values())
+    .sort((a, b) => b.leadsCount - a.leadsCount || b.engagedEvents - a.engagedEvents)
+    .slice(0, 10)
+
+  const sourceBreakdown = leadSourceRows.map((r) => ({
+    sourceChannel: r.sourceChannel || 'direct',
+    leadsCount: r.count,
+  }))
+
+  const intentSelectedCount = eventMap.get('lead_intent_selected') ?? 0
+  const validationErrorCount = eventMap.get('lead_form_validation_error') ?? 0
+  const submittedCount = eventMap.get('lead_form_submitted') ?? 0
+  const completionRatePercent =
+    intentSelectedCount > 0
+      ? Number(((submittedCount / intentSelectedCount) * 100).toFixed(1))
+      : null
+
   const indexNowCfg = resolveIndexNowConfig()
-  const plausibleDomain = process.env.VITE_PLAUSIBLE_DOMAIN?.trim()
-  const gaId = process.env.VITE_GA_MEASUREMENT_ID?.trim()
-  const selectedExternalProvider = plausibleDomain
-    ? 'plausible'
-    : gaId
-      ? 'ga4'
-      : 'first-party-only'
+  const readiness = getObservabilityReadiness()
 
   return {
     filterRange: {
       from: fromDate ? fromDate.toISOString() : null,
       to: toDate ? toDate.toISOString() : null,
     },
-    selectedExternalProvider,
+    selectedExternalProvider: readiness.analyticsProvider,
     searchConsole: {
       connected: false,
       provider: 'google-search-console',
       verificationMethod: 'dns_txt_or_meta',
-      statusLabel:
-        'Not Connected — Pending domain TXT verification and Search Console API credentials (zero fabricated metrics).',
+      statusLabel: readiness.gscMetaTokenConfigured
+        ? 'Verification meta tag detected; Search Console API metrics stay unconnected until OAuth/service credentials are linked.'
+        : 'Not Connected — Pending domain TXT verification and Search Console API credentials (zero fabricated metrics).',
       metrics: {
         organicTraffic: null,
         searchImpressions: null,
@@ -228,14 +341,25 @@ export async function getAnalyticsAndSearchReport(
       host: indexNowCfg.host,
       recentSubmissions: indexNowAuditRows[0]?.count ?? 0,
     },
+    observabilityReadiness: readiness,
     conversions: {
       totalLeads: leadCountRows[0]?.count ?? 0,
       totalNewsletterSubscribers: totalSubscribers,
       activeConfirmedSubscribers: activeSubscribers,
-      consentedLeadEvents: eventMap.get('lead_form_submitted') ?? 0,
+      consentedLeadEvents: submittedCount,
       consentedConsultationEvents: eventMap.get('consultation_requested') ?? 0,
       consentedNewsletterEvents: eventMap.get('newsletter_subscribed') ?? 0,
       consentedCtaClicks: eventMap.get('cta_clicked') ?? 0,
+    },
+    funnel: {
+      intentSelectedCount,
+      validationErrorCount,
+      submittedCount,
+      completionRatePercent,
+      productScroll75Count: eventMap.get('product_page_scroll_depth') ?? 0,
+      productDemoCtaCount: eventMap.get('product_demo_cta_clicked') ?? 0,
+      recentlyViewedOpenedCount: eventMap.get('recently_viewed_opened') ?? 0,
+      recentlyViewedClickedCount: eventMap.get('recently_viewed_clicked') ?? 0,
     },
     engagement: {
       consentedPageViews: eventMap.get('page_view') ?? 0,
@@ -244,6 +368,17 @@ export async function getAnalyticsAndSearchReport(
       articleReads: eventMap.get('article_read') ?? 0,
     },
     topLandingPages,
+    serviceBreakdown,
+    sourceBreakdown,
+    errors: {
+      clientErrorsCount: eventMap.get('client_error') ?? 0,
+      recentClientErrors: recentClientErrorRows.map((row) => ({
+        category: row.category || 'runtime_error',
+        field: row.intent || 'Error',
+        pagePath: row.pagePath || '/',
+        createdAt: row.createdAt.toISOString(),
+      })),
+    },
     webVitals: vitalRows.map((v) => ({
       metricName: String(v.metricName || ''),
       samples: v.samples,

@@ -332,10 +332,10 @@ function SaaSIndexPage() {
                       </div>
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-dashed border-slate-200 dark:border-[#3A506B]/85 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#0052cb] dark:text-slate-200">
+                    <div className="mt-6 pt-4 border-t border-dashed border-slate-200 dark:border-[#3A506B]/85 flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-[#0052cb] dark:text-slate-200">
                       <SmartLink
                         href={`/saas/${prod.slug}`}
-                        className="inline-flex items-center gap-1.5 hover:underline"
+                        className="min-h-[28px] py-1 inline-flex items-center gap-1.5 hover:underline"
                       >
                         <span>Inspect Platform Specs</span>
                         <HoverArrow />
@@ -348,7 +348,7 @@ function SaaSIndexPage() {
                             cta_location: 'saas_hub_card',
                           })
                         }
-                        className="text-[0.6875rem] font-semibold text-slate-700 dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors"
+                        className="min-h-[28px] py-1 inline-flex items-center text-[0.6875rem] font-semibold text-slate-700 dark:text-slate-300 hover:text-[#0052cb] dark:hover:text-[#7CD5C7] transition-colors"
                       >
                         {maturity.tailoredCta} &rarr;
                       </SmartLink>

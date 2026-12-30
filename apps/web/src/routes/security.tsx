@@ -274,7 +274,12 @@ function SecurityTrustPage() {
             Specific hosting providers and subprocessor schedules for paid software or client builds are named explicitly in each commercial agreement based on the client&apos;s chosen region and architecture.
           </p>
 
-          <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-200 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] shadow-xs">
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label="Infrastructure and service subprocessor categories"
+            className="mt-8 overflow-x-auto rounded-2xl border border-slate-200 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] shadow-xs"
+          >
             <table className="w-full text-left border-collapse min-w-[680px]">
               <thead>
                 <tr className="border-b border-slate-200 dark:border-[#3A506B]/85 bg-slate-50/90 dark:bg-[#1C2541] text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-300">

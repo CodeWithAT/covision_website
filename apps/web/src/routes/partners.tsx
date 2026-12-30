@@ -284,7 +284,12 @@ function PartnersPage() {
           </div>
 
           <div className="rounded-3xl bg-white dark:bg-[#1C2541] stripe-card overflow-hidden">
-            <div className="overflow-x-auto">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="Partner co-selling and delivery tracks"
+              className="overflow-x-auto"
+            >
               <table className="w-full text-left border-collapse min-w-[680px]">
                 <thead>
                   <tr className="border-b border-slate-200 dark:border-[#3A506B]/85 bg-[#F8FAFC] dark:bg-[#0B132B]/70 font-mono text-[0.6875rem] uppercase tracking-wider text-slate-600 dark:text-slate-300">

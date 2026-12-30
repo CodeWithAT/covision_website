@@ -470,7 +470,12 @@ function SaaSDetailPage() {
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-slate-200/90 dark:border-[#3A506B]/85">
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label="Integrations and connector compatibility table"
+            className="overflow-x-auto rounded-2xl border border-slate-200/90 dark:border-[#3A506B]/85"
+          >
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr className="bg-[#F8FAFC] dark:bg-[#1C2541] border-b border-slate-200 dark:border-[#3A506B]/85 text-[0.6875rem] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-300">

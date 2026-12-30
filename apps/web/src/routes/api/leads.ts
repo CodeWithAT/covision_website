@@ -19,6 +19,7 @@ import {
 } from '../../server/notifications/mailer'
 import { processNotificationOutboxBatch } from '../../server/notifications/outbox-worker'
 import { extractClientIp, resolveCorrelationId } from '../../server/observability/correlation'
+import { dispatchErrorAlert } from '../../server/observability/error-alerts'
 import { writeStructuredLog } from '../../server/observability/logger'
 import { ensureGracefulShutdownHooks } from '../../server/observability/shutdown'
 
@@ -163,6 +164,15 @@ export const Route = createFileRoute('/api/leads')({
               referenceCode,
               error: error instanceof Error ? error.message : String(error),
             })
+            await dispatchErrorAlert({
+              source: 'mail_delivery_failed',
+              severity: 'error',
+              correlationId,
+              pagePath: parsed.data.sourcePath || '/contact',
+              category: 'smtp_delivery',
+              errorCode: 'MAIL_DELIVERY_FAILED',
+              errorName: error instanceof Error ? error.name || 'SmtpError' : 'SmtpError',
+            }).catch(() => {})
             return jsonError(
               502,
               'MAIL_DELIVERY_FAILED',

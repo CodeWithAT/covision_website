@@ -561,5 +561,14 @@ describe('Roadmap Sections 4–20 & External Standards Full Sentence-Level Verif
     for (const coreSlug of ['react-js', 'next-js', 'typescript', 'node-js', 'python', 'postgresql', 'docker', 'kubernetes', 'aws']) {
       expect(logoCatalog).toContain(`"${coreSlug}"`)
     }
+
+    // Sec 9.2 (R387/R388): Unobtrusive Support Assistant widget with explicit automated-vs-human disclosure
+    const rootRoute = readWebFile('src/routes/__root.tsx')
+    expect(rootRoute).toContain('<SupportAssistantWidget />')
+    const supportWidget = readWebFile('src/components/shared/SupportAssistantWidget.tsx')
+    expect(supportWidget).toContain('Automated Guide · Not a Human Agent')
+    expect(supportWidget).toContain('[Support] Automated Assistant Human Handoff')
+    expect(supportWidget).toContain('aria-modal="true"')
+    expect(supportWidget).toContain("pathname === '/contact'")
   })
 })

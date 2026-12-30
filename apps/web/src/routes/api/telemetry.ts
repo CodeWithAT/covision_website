@@ -5,6 +5,7 @@ import { consumeInMemoryRateLimit } from '../../server/db/rate-limiter'
 import { hashIpAddress } from '../../server/db/security-helpers'
 import { jsonError, parseValidatedJson } from '../../server/http/api-helpers'
 import { extractClientIp, resolveCorrelationId } from '../../server/observability/correlation'
+import { dispatchErrorAlert } from '../../server/observability/error-alerts'
 import { writeStructuredLog } from '../../server/observability/logger'
 
 export const TelemetryEventSchema = z
@@ -87,7 +88,11 @@ export const Route = createFileRoute('/api/telemetry')({
               .values({
                 eventName: event,
                 pagePath: props.page_path || '/',
-                intent: props.intent ?? null,
+                intent:
+                  props.intent ??
+                  (event === 'client_error' || event === 'lead_form_validation_error'
+                    ? props.field ?? null
+                    : null),
                 productSlug: props.product_slug ?? null,
                 serviceSlug: props.service_slug ?? null,
                 category: props.category ?? null,
@@ -108,11 +113,23 @@ export const Route = createFileRoute('/api/telemetry')({
           }
         }
 
-        writeStructuredLog('info', 'telemetry.event', {
+        writeStructuredLog(event === 'client_error' ? 'error' : 'info', 'telemetry.event', {
           correlationId,
           event,
           ...props,
         })
+
+        if (event === 'client_error' && !props.replayed) {
+          await dispatchErrorAlert({
+            source: 'client_error',
+            severity: 'error',
+            correlationId,
+            pagePath: props.page_path || '/',
+            category: props.category || 'runtime_error',
+            errorCode: 'CLIENT_RUNTIME_ERROR',
+            errorName: props.field || 'Error',
+          }).catch(() => {})
+        }
 
         return new Response(null, {
           status: 204,

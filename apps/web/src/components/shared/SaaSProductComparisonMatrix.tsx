@@ -107,7 +107,12 @@ export const SaaSProductComparisonMatrix: React.FC<SaaSProductComparisonMatrixPr
 
         {/* Desktop Side-by-Side Comparison Table */}
         <div className="hidden lg:block rounded-3xl bg-white dark:bg-[#1C2541] vercel-grid-frame overflow-hidden">
-          <div className="overflow-x-auto">
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label="Side-by-side SaaS product comparison matrix"
+            className="overflow-x-auto"
+          >
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-slate-200 dark:border-[#3A506B]/85 bg-[#F8FAFC]/90 dark:bg-[#1C2541]/90">

@@ -15,6 +15,7 @@ import { CoVisionNavbar } from '../components/layout/CoVisionNavbar'
 import { MobileQuickContactBar } from '../components/layout/MobileQuickContactBar'
 import { CookieConsentBanner } from '../components/shared/CookieConsentBanner'
 import { RecentlyViewedWidget } from '../components/shared/RecentlyViewedWidget'
+import { SupportAssistantWidget } from '../components/shared/SupportAssistantWidget'
 import { CtaPill } from '../components/ui/CtaPill'
 import {
   initCoreWebVitalsObserver,
@@ -269,6 +270,7 @@ function RootLayout() {
               />
               <RecentlyViewedWidget />
               <MobileQuickContactBar />
+              <SupportAssistantWidget />
               <CookieConsentBanner />
             </>
           ) : null}

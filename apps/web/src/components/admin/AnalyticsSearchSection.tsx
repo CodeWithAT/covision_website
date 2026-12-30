@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { AlertCircle, BarChart3, Globe, RefreshCw, TrendingUp } from 'lucide-react'
+import { AlertCircle, AlertTriangle, BarChart3, Globe, RefreshCw, ShieldCheck, TrendingUp } from 'lucide-react'
 import { AdminApiError, fetchAdminAnalyticsReport } from '../../lib/admin-api'
 import type { AnalyticsAndSearchReport } from '../../server/admin/analytics-service'
 import {
@@ -57,6 +57,40 @@ export const AnalyticsSearchSection: React.FC = () => {
       header: 'Consented Page Views',
       align: 'right',
       render: (row) => <span className="tabular-nums text-slate-600 dark:text-slate-300">{row.consentedPageViews}</span>,
+    },
+  ]
+
+  const serviceColumns: AdminColumn<AnalyticsAndSearchReport['serviceBreakdown'][number]>[] = [
+    {
+      key: 'service',
+      header: 'Service / Interest',
+      render: (row) => <span className="text-xs font-semibold">{row.service}</span>,
+    },
+    {
+      key: 'leadsCount',
+      header: 'Leads',
+      align: 'right',
+      render: (row) => <span className="font-semibold tabular-nums">{row.leadsCount}</span>,
+    },
+    {
+      key: 'engagedEvents',
+      header: 'Engaged Events',
+      align: 'right',
+      render: (row) => <span className="tabular-nums text-slate-600 dark:text-slate-300">{row.engagedEvents}</span>,
+    },
+  ]
+
+  const sourceColumns: AdminColumn<AnalyticsAndSearchReport['sourceBreakdown'][number]>[] = [
+    {
+      key: 'sourceChannel',
+      header: 'Acquisition Channel',
+      render: (row) => <span className="font-mono text-xs font-semibold">{row.sourceChannel}</span>,
+    },
+    {
+      key: 'leadsCount',
+      header: 'Leads',
+      align: 'right',
+      render: (row) => <span className="font-semibold tabular-nums">{row.leadsCount}</span>,
     },
   ]
 
@@ -131,7 +165,7 @@ export const AnalyticsSearchSection: React.FC = () => {
             <AdminKpiCard
               label="Verified DB Leads"
               value={report.conversions.totalLeads}
-              sublabel={`Consented lead events: ${report.conversions.consentedLeadEvents}`}
+              sublabel={`Funnel rate: ${report.funnel.completionRatePercent !== null ? `${report.funnel.completionRatePercent}%` : 'No intent baseline'} • Validation errs: ${report.funnel.validationErrorCount}`}
             />
             <AdminKpiCard
               label="Newsletter Subscribers"
@@ -141,13 +175,88 @@ export const AnalyticsSearchSection: React.FC = () => {
             <AdminKpiCard
               label="Product & Service Engagement"
               value={report.engagement.serviceEngagements + report.engagement.productEngagements}
-              sublabel={`Services: ${report.engagement.serviceEngagements} • Products: ${report.engagement.productEngagements} • Articles: ${report.engagement.articleReads}`}
+              sublabel={`Demo CTAs: ${report.funnel.productDemoCtaCount} • Scroll depth: ${report.funnel.productScroll75Count} • Recent clicks: ${report.funnel.recentlyViewedClickedCount}`}
             />
             <AdminKpiCard
-              label="Search Impressions / Clicks"
-              value="Unconnected"
-              sublabel={`Provider: ${report.selectedExternalProvider} • IndexNow key: ${report.indexNowStatus.configured ? 'Configured' : 'Unconfigured'}`}
+              label="Runtime Client Errors (Zero-PII)"
+              value={report.errors.clientErrorsCount}
+              sublabel={`Alert webhook: ${report.observabilityReadiness.alertWebhookConfigured ? 'Configured' : 'Unconfigured'} • Sentry: ${report.observabilityReadiness.sentryConfigured ? 'Configured' : 'Unconfigured'}`}
             />
+          </div>
+
+          <div className="rounded-2xl border border-slate-200/90 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm font-bold text-[#0A1628] dark:text-white inline-flex items-center gap-2">
+                <ShieldCheck className="size-4 text-[#0052cb] dark:text-[#7CD5C7]" aria-hidden="true" />
+                <span>Telemetry, Search Console &amp; Alerting Readiness Matrix</span>
+              </h2>
+              <AdminStatusBadge
+                value={report.selectedExternalProvider === 'first-party-only' ? 'normal' : 'active'}
+                label={report.selectedExternalProvider}
+              />
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+              {[
+                {
+                  label: 'External Analytics (Plausible / GA4)',
+                  configured:
+                    report.observabilityReadiness.plausibleConfigured ||
+                    report.observabilityReadiness.ga4Configured,
+                  detail: report.observabilityReadiness.plausibleConfigured
+                    ? 'Plausible active (consent-gated)'
+                    : report.observabilityReadiness.ga4Configured
+                      ? 'GA4 active (consent-gated)'
+                      : 'First-party /api/telemetry only',
+                },
+                {
+                  label: 'Google Search Console Meta Hook',
+                  configured: report.observabilityReadiness.gscMetaTokenConfigured,
+                  detail: report.observabilityReadiness.gscMetaTokenConfigured
+                    ? 'VITE_GSC_VERIFICATION set'
+                    : 'Set VITE_GSC_VERIFICATION or DNS TXT',
+                },
+                {
+                  label: 'IndexNow Crawl Ping',
+                  configured: report.observabilityReadiness.indexNowConfigured,
+                  detail: `Submissions recorded: ${report.indexNowStatus.recentSubmissions}`,
+                },
+                {
+                  label: 'HTTPS Incident Webhook',
+                  configured: report.observabilityReadiness.alertWebhookConfigured,
+                  detail: report.observabilityReadiness.alertWebhookConfigured
+                    ? 'ALERT_WEBHOOK_URL active'
+                    : 'Set ALERT_WEBHOOK_URL for error pushes',
+                },
+                {
+                  label: 'Sentry DSN Error Forwarding',
+                  configured: report.observabilityReadiness.sentryConfigured,
+                  detail: report.observabilityReadiness.sentryConfigured
+                    ? 'SENTRY_DSN active'
+                    : 'Set SENTRY_DSN for exception grouping',
+                },
+                {
+                  label: 'PostgreSQL Telemetry Store',
+                  configured: report.observabilityReadiness.databaseConfigured,
+                  detail: report.observabilityReadiness.databaseConfigured
+                    ? 'Persisting to analytics_events table'
+                    : 'In-memory + stdout structured logs',
+                },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-xl border border-slate-200 dark:border-[#3A506B]/80 bg-[#F8FAFC] dark:bg-[#0B132B] p-3.5 space-y-1.5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-semibold text-[#0A1628] dark:text-white">{item.label}</span>
+                    <AdminStatusBadge
+                      value={item.configured ? 'active' : 'normal'}
+                      label={item.configured ? 'Configured' : 'Pending'}
+                    />
+                  </div>
+                  <div className="text-slate-500 dark:text-slate-400">{item.detail}</div>
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -226,6 +335,68 @@ export const AnalyticsSearchSection: React.FC = () => {
                     )
                   })}
                 </div>
+              )}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="rounded-2xl border border-slate-200/90 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] p-5 space-y-4">
+              <h2 className="text-sm font-bold text-[#0A1628] dark:text-white">
+                Lead Attribution by Service &amp; Channel
+              </h2>
+              <div className="space-y-4">
+                <AdminDataTable
+                  rows={report.serviceBreakdown}
+                  columns={serviceColumns}
+                  loading={loading}
+                  error={error}
+                  onRetry={() => void loadReport()}
+                  getRowKey={(r) => r.service}
+                  ariaLabel="Leads and engagement by service"
+                  emptyTitle="No Service Attribution Yet"
+                  emptyDescription="Submit or track service enquiries to populate breakdown."
+                />
+                <AdminDataTable
+                  rows={report.sourceBreakdown}
+                  columns={sourceColumns}
+                  loading={loading}
+                  error={error}
+                  onRetry={() => void loadReport()}
+                  getRowKey={(r) => r.sourceChannel}
+                  ariaLabel="Leads by acquisition channel"
+                  emptyTitle="No Source Channel Data Yet"
+                  emptyDescription="Source attribution populates from UTM parameters and referrer headers."
+                />
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200/90 dark:border-[#3A506B]/85 bg-white dark:bg-[#1C2541] p-5 space-y-4">
+              <h2 className="text-sm font-bold text-[#0A1628] dark:text-white inline-flex items-center gap-2">
+                <AlertTriangle className="size-4 text-[#0052cb] dark:text-[#7CD5C7]" aria-hidden="true" />
+                <span>Recent Zero-PII Runtime Exceptions</span>
+              </h2>
+              {report.errors.recentClientErrors.length === 0 ? (
+                <div className="rounded-xl border border-dashed border-slate-200 dark:border-[#3A506B] p-6 text-center text-xs text-slate-500 dark:text-slate-300">
+                  No zero-PII client runtime errors recorded in PostgreSQL for this filter window.
+                </div>
+              ) : (
+                <ul className="divide-y divide-slate-200 dark:divide-[#3A506B]/70 text-xs">
+                  {report.errors.recentClientErrors.map((errItem, idx) => (
+                    <li key={`${errItem.createdAt}-${idx}`} className="py-2.5 flex items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <div className="font-semibold text-[#0A1628] dark:text-white truncate">
+                          {errItem.category}
+                        </div>
+                        <div className="font-mono text-[0.7rem] text-slate-500 dark:text-slate-400 truncate">
+                          {errItem.pagePath}
+                        </div>
+                      </div>
+                      <span className="shrink-0 font-mono text-[0.68rem] text-slate-500 dark:text-slate-400">
+                        {errItem.createdAt.slice(0, 10)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               )}
             </div>
           </div>

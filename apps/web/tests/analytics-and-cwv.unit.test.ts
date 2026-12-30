@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, it, vi, afterEach } from 'vitest'
 import {
   isAnalyticsAllowed,
@@ -14,6 +16,7 @@ import {
   syncRouteConsentEffects,
 } from '../src/lib/cookie-consent'
 import { TelemetryEventSchema } from '../src/routes/api/telemetry'
+import { getObservabilityReadiness } from '../src/server/observability/error-alerts'
 
 describe('Consent-Gated Analytics & Real-Device CWV Helpers (Roadmap Sec 12, 16, 18.14)', () => {
   afterEach(() => {
@@ -252,5 +255,60 @@ describe('Consent-Gated Analytics & Real-Device CWV Helpers (Roadmap Sec 12, 16,
         },
       }).success,
     ).toBe(true)
+  })
+
+  it('reports honest observability & Search Console readiness and wires admin funnel breakdown', () => {
+    expect(
+      getObservabilityReadiness({
+        VITE_PLAUSIBLE_DOMAIN: '',
+        VITE_GA_MEASUREMENT_ID: '',
+        VITE_GSC_VERIFICATION: '',
+        ALERT_WEBHOOK_URL: '',
+        SENTRY_DSN: '',
+        DATABASE_URL: '',
+      }),
+    ).toMatchObject({
+      analyticsProvider: 'first-party-only',
+      ga4Configured: false,
+      plausibleConfigured: false,
+      gscMetaTokenConfigured: false,
+      alertWebhookConfigured: false,
+      sentryConfigured: false,
+      databaseConfigured: false,
+    })
+
+    expect(
+      getObservabilityReadiness({
+        VITE_PLAUSIBLE_DOMAIN: 'covisioninfotech.com',
+        VITE_GSC_VERIFICATION: 'gsc-token-123',
+        ALERT_WEBHOOK_URL: 'https://hooks.slack.com/services/T1/B1/S1',
+        SENTRY_DSN: 'https://pub@o1.ingest.sentry.io/123',
+        DATABASE_URL: 'postgres://localhost/db',
+      }),
+    ).toMatchObject({
+      analyticsProvider: 'plausible',
+      plausibleConfigured: true,
+      gscMetaTokenConfigured: true,
+      alertWebhookConfigured: true,
+      sentryConfigured: true,
+      databaseConfigured: true,
+    })
+
+    const analyticsService = fs.readFileSync(
+      path.resolve(__dirname, '../src/server/admin/analytics-service.ts'),
+      'utf8',
+    )
+    expect(analyticsService).toContain('completionRatePercent')
+    expect(analyticsService).toContain('serviceBreakdown')
+    expect(analyticsService).toContain('sourceBreakdown')
+    expect(analyticsService).toContain('recentClientErrors')
+
+    const adminUi = fs.readFileSync(
+      path.resolve(__dirname, '../src/components/admin/AnalyticsSearchSection.tsx'),
+      'utf8',
+    )
+    expect(adminUi).toContain('Telemetry, Search Console &amp; Alerting Readiness Matrix')
+    expect(adminUi).toContain('Lead Attribution by Service &amp; Channel')
+    expect(adminUi).toContain('Recent Zero-PII Runtime Exceptions')
   })
 })

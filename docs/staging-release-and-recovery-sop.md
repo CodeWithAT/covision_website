@@ -94,3 +94,16 @@ dropdb covision_restore_check
 | SaaS Pages & Maturity Labels | Product Owner | Monthly / Before release | Availability badges, demos, screenshots, connectors |
 | Insights & SEO Hygiene | Content / SEO Owner | Bi-weekly / Monthly | 5-pillar articles, Search Console, `sitemap.xml` |
 | Security, CWV, CI/CD & Uptime | Technical Owner (Dev) | Monthly / Per release | Security headers, `npm audit`, CWV vitals, backups & Zoho delivery |
+
+---
+
+## 6. Data Retention, Error Alerting & Automated Accessibility QA Schedule
+
+- **Data Retention Schedule (`Privacy / Retention Rules`):**
+  - **Browser Storage:** Functional `Recently Viewed` history expires after `24h`; opt-in analytics/marketing attribution entries expire after `30d`; consent preferences expire after `180d` (`cookie-consent.ts`, `recently-viewed.ts`).
+  - **Server Database Records (when PostgreSQL active):** Enquiry records (`leads`) set `retentionExpiresAt = createdAt + 730 days` (`RETENTION_DAYS = 730` in `apps/web/src/server/leads/service.ts`); transient `rate_limit_buckets` and `idempotency_records` expire automatically by `window_end` / `expires_at` windows.
+  - **Scheduled Purge Verification:** Monthly review of expired leads (`WHERE retention_expires_at < NOW()`) and telemetry aggregates prior to exporting anonymised funnel metrics.
+- **Zero-PII Runtime Error & SMTP Alerting:**
+  - `apps/web/src/server/observability/error-alerts.ts` dispatches sanitized alerts (correlation ID, route path, error code — zero visitor PII) to `ALERT_WEBHOOK_URL` and/or `SENTRY_DSN` on `client_error` telemetry events and `/api/leads` delivery failures, with SSRF URL validation and 60s burst deduplication.
+- **Accessibility & Core Web Vitals Verification:**
+  - Automated Deque `axe-core` WCAG 2.2 AA scan across Desktop Light (`1440x900`), Mobile Light (`375x812`), and Desktop Dark (`1440x900`), paired with Playwright lab CWV and keyboard-navigation regression runs prior to every release. Manual assistive-technology walkthroughs (NVDA/VoiceOver) remain scheduled separately by human QA.

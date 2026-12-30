@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import {
   getMailTransport,
   LoggingMailTransport,
@@ -11,6 +11,13 @@ import {
   sanitizeMailError,
   SmtpMailTransport,
 } from '../src/server/notifications/mailer'
+import {
+  clearErrorAlertDedupeCache,
+  dispatchErrorAlert,
+  isSafeExternalAlertUrl,
+  parseSentryDsn,
+  sanitizeAlertText,
+} from '../src/server/observability/error-alerts'
 
 const WEB_ROOT = path.resolve(__dirname, '..')
 
@@ -160,5 +167,85 @@ describe('Phase 6.1 Operations Hardening Unit Tests', () => {
       recipientEmail: 'leads@covisioninfotech.com',
       configuredOwnerOverride: false,
     })
+  })
+
+  it('dispatches zero-PII error alerts with SSRF URL validation, Sentry DSN parsing, and burst deduplication', async () => {
+    clearErrorAlertDedupeCache()
+
+    expect(isSafeExternalAlertUrl('https://hooks.slack.com/services/T000/B000/XXXX')).toBe(true)
+    expect(isSafeExternalAlertUrl('http://hooks.slack.com/services/insecure')).toBe(false)
+    expect(isSafeExternalAlertUrl('https://127.0.0.1/internal')).toBe(false)
+    expect(isSafeExternalAlertUrl('https://169.254.169.254/latest/meta-data')).toBe(false)
+    expect(isSafeExternalAlertUrl('https://metadata.google.internal/computeMetadata')).toBe(false)
+
+    expect(parseSentryDsn('https://abc123def@o12345.ingest.sentry.io/67890')).toEqual({
+      dsn: 'https://abc123def@o12345.ingest.sentry.io/67890',
+      envelopeUrl: 'https://o12345.ingest.sentry.io/api/67890/envelope/',
+      publicKey: 'abc123def',
+      projectId: '67890',
+    })
+    expect(parseSentryDsn('http://key@localhost/123')).toBeNull()
+
+    expect(sanitizeAlertText('Failed for user@secret.example?token=abc')).toBe(
+      'Failed for [redacted-email]',
+    )
+
+    const requests: Array<{ url: string; headers: Record<string, string>; body: string }> = []
+    const fetchMock: typeof fetch = vi.fn(async (input, init) => {
+      requests.push({
+        url: String(input),
+        headers: (init?.headers ?? {}) as Record<string, string>,
+        body: String(init?.body ?? ''),
+      })
+      return new Response('ok', { status: 200 })
+    })
+
+    const env = {
+      ALERT_WEBHOOK_URL: 'https://hooks.slack.com/services/T000/B000/TESTHOOK',
+      SENTRY_DSN: 'https://pubkey123@o99999.ingest.sentry.io/424242',
+      NODE_ENV: 'production',
+    }
+
+    const first = await dispatchErrorAlert(
+      {
+        source: 'mail_delivery_failed',
+        severity: 'error',
+        correlationId: 'corr-alert-1',
+        pagePath: '/contact?email=private@buyer.com',
+        category: 'smtp_delivery',
+        errorCode: 'MAIL_DELIVERY_FAILED',
+        errorName: 'SmtpDeliveryError',
+      },
+      { env, fetchImpl: fetchMock, nowMs: 1_700_000_000_000 },
+    )
+
+    expect(first).toEqual({ alerted: true, channels: ['webhook', 'sentry'] })
+    expect(requests).toHaveLength(2)
+    expect(requests.map((r) => r.url)).toContain(
+      'https://hooks.slack.com/services/T000/B000/TESTHOOK',
+    )
+    expect(requests.map((r) => r.url)).toContain(
+      'https://o99999.ingest.sentry.io/api/424242/envelope/',
+    )
+    expect(JSON.stringify(requests)).not.toContain('private@buyer.com')
+
+    // Burst within 60s cooldown is throttled cleanly
+    const second = await dispatchErrorAlert(
+      {
+        source: 'mail_delivery_failed',
+        severity: 'error',
+        correlationId: 'corr-alert-2',
+        pagePath: '/contact',
+        category: 'smtp_delivery',
+        errorCode: 'MAIL_DELIVERY_FAILED',
+        errorName: 'SmtpDeliveryError',
+      },
+      { env, fetchImpl: fetchMock, nowMs: 1_700_000_010_000 },
+    )
+    expect(second).toEqual({ alerted: false, channels: [], skippedReason: 'throttled' })
+
+    const envExample = fs.readFileSync(path.join(WEB_ROOT, '.env.example'), 'utf8')
+    expect(envExample).toMatch(/^ALERT_WEBHOOK_URL=/m)
+    expect(envExample).toMatch(/^SENTRY_DSN=/m)
   })
 })
